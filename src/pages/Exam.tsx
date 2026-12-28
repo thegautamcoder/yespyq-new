@@ -1,7 +1,11 @@
+import { Fragment, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
+import { CountUp } from '../components/motion';
+import { examQuestions } from '../data';
+import './examchapter.css';
 import { chapterStats, chapterUrl, examHasContent, examUrl, getExam, getGroup, getPapers, getSubject, papersUrl, paperUrl, subjectUrl, type Exam } from '../data';
 import { Breadcrumb, Empty, Icon, PdfButton, Trend } from '../components/ui';
-import { ExamLogo } from '../components/ExamLogo';
+import { ExamLogo, photoStyle } from '../components/ExamLogo';
 import { Ring } from '../components/Momentum';
 import { chapterProgress, useProgress } from '../lib/progress';
 import { chapterQuestions } from '../data';
@@ -13,109 +17,111 @@ export function ComingSoon({ exam }: { exam: Exam }) {
   return <Empty title={`${exam.name} questions are being added`}><p>This preview has sample content for JEE Main and NEET. <Link to="/past-years/jee/jee-main">Open JEE Main</Link></p></Empty>;
 }
 
-function topChapter(examId: string, s: { id: string; units: { chapters: { id: string }[] }[] }) {
-  const all = s.units.flatMap((u) => u.chapters.map((c) => ({ id: c.id, w: chapterStats(examId, s.id, c.id).latest?.weightage ?? 0 })));
-  return all.sort((a, b) => b.w - a.w)[0]?.id;
-}
+type Sort = 'weight' | 'rising' | 'progress' | 'unit';
+const SORTS: [Sort, string][] = [['weight', 'Highest weightage'], ['rising', 'Rising fastest'], ['progress', 'My progress'], ['unit', 'Syllabus order']];
 
 export default function ExamPage() {
   const { group, exam: examId, subject: subjectId } = useParams();
   const prog = useProgress();
+  const [sort, setSort] = useState<Sort>('weight');
   const exam = getExam(examId);
   if (!exam || exam.group !== group) return <NotFound what="exam" />;
   const only = getSubject(exam, subjectId);
   if (subjectId && !only) return <NotFound what="subject" />;
   const subjects = only ? [only] : exam.subjects;
-  return (
-    <div className="page">
-      <Breadcrumb items={[{ label: getGroup(exam.group)!.name, to: `/#${exam.group}` }, { label: exam.name, to: only ? examUrl(exam) : undefined }, ...(only ? [{ label: only.name }] : [])]} />
-      <div className="page-head">
-        <div className="title-with-logo"><ExamLogo exam={exam} size={56} className="ready" /><div>
-          <h1>{exam.name} {only ? only.name + ' ' : ''}previous year questions</h1>
-          <p className="lead">Chapter-wise PYQs with solutions. Each chapter shows how much it counted in the latest year.</p>
-        </div></div>
-        <Link className="btn primary" to={papersUrl(exam)}><Icon name="doc" />Paper-wise</Link>
+  const crumbs = [{ label: getGroup(exam.group)!.name, to: `/#${exam.group}` }, { label: exam.name, to: only ? examUrl(exam) : undefined }, ...(only ? [{ label: only.name }] : [])];
+  if (!examHasContent(exam)) {
+    return (
+      <div className="page">
+        <Breadcrumb items={crumbs} />
+        <div className="page-head"><div className="title-with-logo"><ExamLogo exam={exam} size={56} /><div><h1>{exam.name} previous year questions</h1></div></div></div>
+        <ComingSoon exam={exam} />
       </div>
-      {!examHasContent(exam) ? <ComingSoon exam={exam} /> : (
-        <>
-          <div className="exam-top">
-            <nav className="chip-row" aria-label="Subjects">
-              {exam.subjects.map((s) => only ? <Link key={s.id} to={subjectUrl(exam, s.id)} className={`chip-link ${s.id === only.id ? 'on' : ''}`}>{s.name}</Link> : <a key={s.id} href={`#${s.id}`} className="chip-link">{s.name}</a>)}
-              {only && <Link to={examUrl(exam)} className="chip-link">All subjects</Link>}
-            </nav>
-            <Link to={`${examUrl(exam)}/pdfs`} className="card pdf-card"><span className="pdf-ico"><Icon name="pdf" size={22} /></span><span><b>{exam.name} PYQ PDFs</b><span className="muted small">Chapter-wise and full papers, printable</span></span><Icon name="chevron" /></Link>
+    );
+  }
+  const rows = subjects.flatMap((s) => s.units.flatMap((u) => u.chapters.map((c) => {
+    const ids = chapterQuestions(exam.id, s.id, c.id).map((q) => q.id);
+    return { s, u, c, st: chapterStats(exam.id, s.id, c.id), cp: chapterProgress(prog.solved, ids), n: ids.length };
+  })));
+  const w = (r: typeof rows[number]) => r.st.latest?.weightage ?? 0;
+  const ch = (r: typeof rows[number]) => r.st.latest?.change ?? -999;
+  const ranked = [...rows].sort((x, y) => w(y) - w(x));
+  const sorted = sort === 'unit' ? rows : sort === 'rising' ? [...rows].sort((x, y) => ch(y) - ch(x)) : sort === 'progress' ? [...rows].sort((x, y) => y.cp.pct - x.cp.pct || y.cp.done - x.cp.done) : ranked;
+  const maxW = Math.max(...rows.map(w), 1);
+  const top = ranked[0], riser = [...rows].sort((x, y) => ch(y) - ch(x)).find((r) => r !== top && ch(r) > 0), untouched = ranked.find((r) => r.cp.done === 0 && r !== top && r !== riser);
+  const totalQ = rows.reduce((n, r) => n + r.n, 0), right = rows.reduce((n, r) => n + r.cp.right, 0);
+  const latestYear = top?.st.latest?.year;
+  const share = exam.subjects.map((s) => ({ s, n: examQuestions(exam.id).filter((q) => q.subject === s.id && q.year === latestYear).length }));
+  const shareTotal = share.reduce((n, x) => n + x.n, 0) || 1;
+  const Row = ({ r, rank }: { r: typeof rows[number]; rank?: number }) => {
+    const l = r.st.latest;
+    return (
+      <Link to={chapterUrl(exam, r.s.id, r.c.id)} className={`ch-row subj-${r.s.id} ${rank && rank <= 3 ? 'top' : ''}`}>
+        <span className="ch-rank">{rank ?? <Icon name="list" size={14} />}</span>
+        <span className="ch-name"><b>{r.c.name}</b><i><em />{r.s.name} · {r.u.name}{r.c.syllabusReduced && <span className="chip warn">Syllabus reduced</span>}</i></span>
+        <span className="ch-year">{l ? <><b>{l.questions}</b><i>Qs in {l.year}</i></> : <i>no dated Qs</i>}</span>
+        <span className="ch-weight"><span className="ch-bar"><span style={{ width: `${(w(r) / maxW) * 100}%` }} /></span><b>{l ? l.weightage.toFixed(1) + '%' : '—'}</b></span>
+        <span className="ch-trend">{l && <Trend change={l.change} />}</span>
+        <span className="ch-prog"><Ring value={r.cp.right} max={r.cp.total} size={30} stroke={4} /><i>{r.cp.right}/{r.cp.total}</i></span>
+        <span className="ch-go"><Icon name="chevron" size={16} /></span>
+      </Link>
+    );
+  };
+  return (
+    <div className="exam-page">
+      <section className="ex-hero" style={photoStyle(exam.group)}>
+        <div className="ex-hero-in">
+          <Breadcrumb items={crumbs} />
+          <div className="ex-hero-main">
+            <ExamLogo exam={exam} size={76} className="ready" />
+            <div className="ex-hero-title">
+              <h1>{exam.name} {only ? only.name + ' ' : ''}<em>previous year questions</em></h1>
+              <p>Chapter-wise PYQs with solutions, ranked by how much each chapter counted in {latestYear ?? 'the latest year'}.</p>
+              <div className="ex-cta">
+                <Link className="btn ex-white" to={top ? chapterUrl(exam, top.s.id, top.c.id) : examUrl(exam)}><Icon name="bolt" />Start with {top?.c.name ?? 'a chapter'}</Link>
+                <Link className="btn ex-ghost" to={papersUrl(exam)}><Icon name="doc" />Paper-wise</Link>
+                <Link className="btn ex-ghost" to={`${examUrl(exam)}/pdfs`}><Icon name="pdf" />PYQ PDFs</Link>
+              </div>
+            </div>
+            <div className="ex-ring"><Ring value={right} max={totalQ} size={112} stroke={10}><b><CountUp value={totalQ ? Math.round((right / totalQ) * 100) : 0} suffix="%" /></b></Ring><span>{right} of {totalQ} mastered</span></div>
           </div>
-          {subjects.map((s) => (
-            <section key={s.id} id={s.id} className={`subject-section subj-${s.id}`}>
-              <h2><span className="subj-dot" /><Link to={subjectUrl(exam, s.id)}>{s.name}</Link><span className="muted h-count">{s.units.reduce((n, u) => n + u.chapters.length, 0)} chapters</span></h2>
-              {(() => {
-                const all = s.units.flatMap((u) => u.chapters.map((c) => ({ c, st: chapterStats(exam.id, s.id, c.id) }))).filter((x) => x.st.latest);
-                if (!all.length) return null;
-                const top = [...all].sort((a, b) => b.st.latest!.weightage - a.st.latest!.weightage)[0];
-                const riser = [...all].sort((a, b) => (b.st.latest!.change ?? -99) - (a.st.latest!.change ?? -99))[0];
-                return <p className="insight slim"><span className="insight-ico"><Icon name="bolt" size={16} /></span><span>Start with <Link to={chapterUrl(exam, s.id, top.c.id)}><b>{top.c.name}</b></Link>: the highest share of {s.name} in {top.st.latest!.year} ({top.st.latest!.weightage.toFixed(1)}%).{riser.c.id !== top.c.id && (riser.st.latest!.change ?? 0) > 0 ? <> Fastest riser: <Link to={chapterUrl(exam, s.id, riser.c.id)}><b>{riser.c.name}</b></Link>.</> : null}</span></p>;
-              })()}
-              {s.units.map((u) => (
-                <div key={u.name}>
-                  <h3 className="unit-head">{u.name}</h3>
-                  <div className="grid chapter-grid">
-                    {u.chapters.map((c) => {
-                      const st = chapterStats(exam.id, s.id, c.id);
-                      const l = st.latest;
-                      const cp = chapterProgress(prog.solved, chapterQuestions(exam.id, s.id, c.id).map((q) => q.id));
-                      return (
-                        <Link key={c.id} to={chapterUrl(exam, s.id, c.id)} className="card chapter-card">
-                          <div className="chapter-card-name">{c.name}{topChapter(exam.id, s) === c.id && <span className="chip hot">High yield</span>}{c.syllabusReduced && <span className="chip warn">Syllabus reduced</span>}</div>
-                          {l ? (
-                            <div className="chapter-card-stats">
-                              <span><b>{l.year}</b><i>latest year</i></span>
-                              <span><b>{l.questions}</b><i>questions</i></span>
-                              <span><b>{l.weightage.toFixed(1)}%</b><i>weightage</i></span>
-                              <Trend change={l.change} />
-                            </div>
-                          ) : <div className="muted small">No dated questions yet</div>}
-                          <div className="wbar" aria-hidden="true"><span style={{ width: `${Math.min(100, (l?.weightage ?? 0) * 4)}%` }} /></div>
-                          <div className="chapter-card-foot"><span className="cprog"><Ring value={cp.right} max={cp.total} size={26} stroke={3.5} /><span className="muted small">{cp.done ? <><b>{cp.right}/{cp.total}</b> mastered</> : `${st.total} questions · not started`}</span></span><span className="go">{cp.done ? 'Continue' : 'Start'} <Icon name="chevron" size={12} /></span></div>
-                        </Link>
-                      );
-                    })}
-                  </div>
-                </div>
-              ))}
-            </section>
-          ))}
-        </>
-      )}
+          <div className="ex-stats">
+            <div><b><CountUp value={totalQ} /></b><i>questions</i></div>
+            <div><b><CountUp value={rows.length} /></b><i>chapters</i></div>
+            <div><b><CountUp value={getPapers(exam.id).length} /></b><i>papers</i></div>
+            <div className="ex-share"><i>{latestYear} paper split</i><span className="share-bar">{share.filter((x) => x.n).map((x) => <span key={x.s.id} className={`subj-${x.s.id}`} style={{ flex: x.n }} title={`${x.s.name}: ${Math.round((x.n / shareTotal) * 100)}%`}>{x.s.name} {Math.round((x.n / shareTotal) * 100)}%</span>)}</span></div>
+          </div>
+        </div>
+      </section>
+      <div className="page">
+        <nav className="subj-tabs" aria-label="Subjects">
+          <Link to={examUrl(exam)} className={!only ? 'on' : ''}>All subjects<span>{exam.subjects.reduce((n, s) => n + s.units.reduce((m, u) => m + u.chapters.length, 0), 0)}</span></Link>
+          {exam.subjects.map((s) => <Link key={s.id} to={subjectUrl(exam, s.id)} className={`subj-${s.id} ${only?.id === s.id ? 'on' : ''}`}><i />{s.name}<span>{s.units.reduce((m, u) => m + u.chapters.length, 0)}</span></Link>)}
+        </nav>
+        <div className="spot-grid">
+          {top && <Link to={chapterUrl(exam, top.s.id, top.c.id)} className="spot spot-top"><span className="spot-tag"><Icon name="fire" size={14} />Start here</span><b>{top.c.name}</b><p>The biggest share of the paper: {w(top).toFixed(1)}% in {top.st.latest?.year}. {top.cp.done ? `You have mastered ${top.cp.right} of ${top.cp.total}.` : `${top.cp.total} questions, about ${Math.max(1, Math.round((top.cp.total * (exam.secondsPerQuestion ?? 120)) / 60))} minutes.`}</p><span className="spot-go">{top.cp.done ? 'Continue' : 'Begin'} →</span></Link>}
+          {riser && <Link to={chapterUrl(exam, riser.s.id, riser.c.id)} className="spot spot-rise"><span className="spot-tag"><Icon name="up" size={14} />Rising</span><b>{riser.c.name}</b><p>Up {ch(riser).toFixed(1)} points on last year. Examiners are leaning on it more.</p><span className="spot-go">Open →</span></Link>}
+          {untouched && <Link to={chapterUrl(exam, untouched.s.id, untouched.c.id)} className="spot spot-new"><span className="spot-tag"><Icon name="target" size={14} />Not started yet</span><b>{untouched.c.name}</b><p>Worth {w(untouched).toFixed(1)}% and you have not tried a single question. A quick win.</p><span className="spot-go">Try one →</span></Link>}
+        </div>
+        <div className="list-head">
+          <h2>{only ? only.name : 'All'} chapters <span className="muted h-count">{rows.length}</span></h2>
+          <div className="seg">{SORTS.map(([k, label]) => <button key={k} className={sort === k ? 'on' : ''} onClick={() => setSort(k)}>{label}</button>)}</div>
+        </div>
+        <div className="ch-cols" aria-hidden="true"><span>#</span><span>Chapter</span><span>Latest year</span><span>Weightage</span><span>Trend</span><span>Mastered</span><span /></div>
+        {sort !== 'unit' ? (
+          <div className="ch-list" key={sort}>{sorted.map((r, i) => <Fragment key={r.s.id + r.c.id}>{Row({ r, rank: sort === 'weight' ? i + 1 : undefined })}</Fragment>)}</div>
+        ) : subjects.map((s) => (
+          <section key={s.id} id={s.id} className={`subject-section subj-${s.id}`}>
+            <h3 className="subj-head"><span className="subj-dot" />{s.name}</h3>
+            {s.units.map((u) => (
+              <div key={u.name}><h4 className="unit-head">{u.name}</h4><div className="ch-list">{rows.filter((r) => r.s.id === s.id && r.u.name === u.name).map((r) => <Fragment key={r.c.id}>{Row({ r })}</Fragment>)}</div></div>
+            ))}
+          </section>
+        ))}
+      </div>
     </div>
   );
 }
 
-export function PdfsPage() {
-  const { group, exam: examId } = useParams();
-  const exam = getExam(examId);
-  if (!exam || exam.group !== group) return <NotFound what="exam" />;
-  return (
-    <div className="page">
-      <Breadcrumb items={[{ label: getGroup(exam.group)!.name, to: `/#${exam.group}` }, { label: exam.name, to: examUrl(exam) }, { label: 'PYQ PDFs' }]} />
-      <div className="page-head"><div><h1>{exam.name} PYQ PDFs</h1><p className="lead">Printable question papers and chapter-wise sets, with answer keys.</p></div></div>
-      {!examHasContent(exam) ? <ComingSoon exam={exam} /> : (
-        <div className="two-col">
-          <section>
-            <h2>Full papers</h2>
-            <div className="card list">
-              {getPapers(exam.id).map((p) => <div key={p.id} className="list-row"><Link to={paperUrl(exam, p.id)}>{p.name}</Link><PdfButton label="PDF" what={p.name} className="btn small" /></div>)}
-            </div>
-          </section>
-          <section>
-            <h2>Chapter-wise</h2>
-            <div className="card list">
-              {exam.subjects.flatMap((s) => s.units.flatMap((u) => u.chapters.map((c) => (
-                <div key={s.id + c.id} className="list-row"><Link to={chapterUrl(exam, s.id, c.id)}>{c.name}<span className="muted small"> · {s.name}</span></Link><PdfButton label="PDF" what={c.name} className="btn small" /></div>
-              ))))}
-            </div>
-          </section>
-        </div>
-      )}
-    </div>
-  );
-}
+// The PDFs page lives in its own file.
+export { PdfsPage } from './Pdfs';

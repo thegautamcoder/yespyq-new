@@ -1,4 +1,4 @@
-import { examLogo, type Exam } from '../data';
+import { examLogo, getExam, paperName, type Exam, type Question } from '../data';
 
 const mono = (name: string) => name.split(' ').map((w) => w[0]).join('').slice(0, 2).toUpperCase();
 
@@ -12,3 +12,14 @@ export function ExamLogo({ exam, size = 38, className = '' }: { exam: Exam; size
     </span>
   );
 }
+
+/** Paper name with the exam's logo in front. Use wherever a question's source paper is shown. */
+export function PaperTag({ q, className = 'paper-tag' }: { q: Question; className?: string }) {
+  const exam = getExam(q.exam);
+  return <span className={`${className} with-logo`}>{exam && <ExamLogo exam={exam} size={18} />}{paperName(q)}</span>;
+}
+
+/** Photo for an exam group (IIT for JEE, AIIMS for Medical, ...). Files live in public/photos/{groupId}.jpg. */
+// Absolute URL: the value is used inside a CSS variable, where a relative path would resolve against the stylesheet.
+export const groupPhoto = (groupId: string) => new URL(`${import.meta.env.BASE_URL}photos/${groupId}.jpg`, document.baseURI).href;
+export const photoStyle = (groupId: string) => ({ '--photo': `url("${groupPhoto(groupId)}")` }) as React.CSSProperties;

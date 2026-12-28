@@ -26,5 +26,10 @@
  "ugc-net": "/exam-logos/ugc.png",
  "ibps-po": "/exam-logos/ibps.png",
  "sbi-po": "/exam-logos/sbi.png",
- "sbi-clerk": "/exam-logos/sbi.png"
+ "sbi-clerk": "/exam-logos/sbi.png",
+ "upsc-prelims-gs": "/exam-logos/upsc.png",
+ "upsc-csat": "/exam-logos/upsc.png",
+ "cds": "/exam-logos/upsc.png",
+ "ese-prelims": "/exam-logos/upsc.png",
+ "nda": "/exam-logos/nda.png"
 }

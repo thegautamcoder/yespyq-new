@@ -122,19 +122,19 @@ export function chapterStats(examId: string, subjectId: string, chapterId: strin
 }
 
 /* ── search (our addition) ── */
-export interface SearchHit { kind: 'exam' | 'chapter' | 'question'; title: string; sub: string; url: string; html?: string }
+export interface SearchHit { kind: 'exam' | 'chapter' | 'question'; title: string; sub: string; url: string; html?: string; examId: string }
 export function search(query: string, limit = 30): SearchHit[] {
   const q = query.trim().toLowerCase();
   if (q.length < 2) return [];
   const hits: SearchHit[] = [];
   for (const e of catalog.exams) {
-    if (e.name.toLowerCase().includes(q)) hits.push({ kind: 'exam', title: e.name, sub: `${getGroup(e.group)?.name} · Exam`, url: examUrl(e) });
+    if (e.name.toLowerCase().includes(q)) hits.push({ kind: 'exam', title: e.name, sub: `${getGroup(e.group)?.name} · Exam`, url: examUrl(e), examId: e.id });
     for (const s of e.subjects) for (const u of s.units) for (const c of u.chapters)
-      if (c.name.toLowerCase().includes(q)) hits.push({ kind: 'chapter', title: c.name, sub: `${e.name} · ${s.name} · Chapter`, url: chapterUrl(e, s.id, c.id) });
+      if (c.name.toLowerCase().includes(q)) hits.push({ kind: 'chapter', title: c.name, sub: `${e.name} · ${s.name} · Chapter`, url: chapterUrl(e, s.id, c.id), examId: e.id });
   }
   for (const qu of questions) {
     const text = stripHtml(Object.values(qu.content).join(' ')) + ' ' + qu.topic;
-    if (text.toLowerCase().includes(q)) hits.push({ kind: 'question', title: qu.topic, sub: paperName(qu), url: questionUrl(qu), html: qu.content.english });
+    if (text.toLowerCase().includes(q)) hits.push({ kind: 'question', title: qu.topic, sub: paperName(qu), url: questionUrl(qu), html: qu.content.english, examId: qu.exam });
   }
   return hits.slice(0, limit);
 }

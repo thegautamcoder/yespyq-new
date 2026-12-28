@@ -1,6 +1,6 @@
 // Small Room pieces used by shared components (question card, site header).
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { Icon, Modal } from '../../components/ui';
 import { toast, useStore } from '../../lib/store';
 import type { User } from '../../lib/room';
@@ -28,7 +28,8 @@ export function NoteButton({ questionId }: { questionId: string }) {
 /** Header slot: "Log in" when logged out, the student's avatar and name when logged in. */
 export function UserLink({ className = 'btn small only-desktop' }: { className?: string }) {
   const [user] = useStore<User | null>('user', null);
-  if (!user) return <Link className={className} to="/login">Log in</Link>;
+  const loc = useLocation();
+  if (!user || user.guest) return <Link className={className} to={loc.pathname === '/login' ? '/login' : `/login?next=${encodeURIComponent(loc.pathname + loc.search)}`}>Log in</Link>;
   const ini = user.name.split(/\s+/).map((w) => w[0]).slice(0, 2).join('').toUpperCase();
   return <Link className={className} to="/room" title="Open Practice Room"><span className="rm-avatar rm-avatar-sm">{ini}</span>{user.name.split(' ')[0]}</Link>;
 }

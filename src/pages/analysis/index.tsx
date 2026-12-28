@@ -5,7 +5,8 @@ import {
   getAttempt, groupBy, movement, pct, speedBand, verdict,
   type ADifficulty, type AOutcome, type AQuestion, type AType, type AttemptData, type AttemptKind,
 } from '../../data/analysis';
-import { getQuestion } from '../../data';
+import { getExam, getGroups, examsOfGroup, getQuestion } from '../../data';
+import { ExamLogo, photoStyle } from '../../components/ExamLogo';
 import { Icon, Modal } from '../../components/ui';
 import { RichHtml } from '../../components/RichHtml';
 import { CountUp, Reveal } from '../../components/motion';
@@ -82,6 +83,46 @@ function BreakTable({ first, groups, marks = true }: { first: string; groups: { 
   );
 }
 
+/* ───────── signature visuals ───────── */
+function Dial({ value, max, label }: { value: number; max: number; label: string }) {
+  const r = 84, len = Math.PI * r, p = Math.max(0, Math.min(1, value / max));
+  return (
+    <div className="an-dial">
+      <svg viewBox="0 0 200 116" role="img" aria-label={`${value} of ${max}`}>
+        <path d="M16 104 A84 84 0 0 1 184 104" className="an-dial-bg" />
+        <path d="M16 104 A84 84 0 0 1 184 104" className="an-dial-fg" strokeDasharray={len} strokeDashoffset={len * (1 - p)} />
+        {[0.25, 0.5, 0.75].map((t) => { const a = Math.PI * (1 - t); return <line key={t} x1={100 + Math.cos(a) * 70} y1={104 - Math.sin(a) * 70} x2={100 + Math.cos(a) * 62} y2={104 - Math.sin(a) * 62} className="an-dial-tick" />; })}
+      </svg>
+      <div className="an-dial-num"><b><N v={value} /></b><span>/ {max}</span><i>{label}</i></div>
+    </div>
+  );
+}
+/** Every question as one square, grouped by subject: the whole paper at a glance. */
+function Waffle({ d, onPick }: { d: AttemptData; onPick?: (q: AQuestion) => void }) {
+  return (
+    <div className="an-waffle">
+      {groupBy(d.questions, (q) => q.subject).map((s) => (
+        <div key={s.key} className="an-waffle-row"><span className="an-waffle-label"><i className={SUBJ_CLASS(s.key)} />{s.key}</span>
+          <div className="an-waffle-cells">{s.rows.map((q, i) => <button key={q.n} onClick={() => onPick?.(q)} className={`an-o-${q.outcome}`} style={{ animationDelay: `${i * 18}ms` }} title={`Q${q.n} · ${q.chapter} · ${OUTCOME_NAME[q.outcome]}`} aria-label={`Question ${q.n}, ${OUTCOME_NAME[q.outcome]}`} />)}</div>
+          <b>{agg(s.rows).marks}</b>
+        </div>
+      ))}
+    </div>
+  );
+}
+function Donut({ parts, center, sub }: { parts: { cls: string; value: number; label: string }[]; center: ReactNode; sub: string }) {
+  const total = parts.reduce((s, p) => s + p.value, 0) || 1, r = 70, c = 2 * Math.PI * r;
+  let off = 0;
+  return (
+    <div className="an-donut">
+      <svg viewBox="0 0 180 180" role="img" aria-label={parts.map((p) => `${p.label} ${p.value}`).join(', ')}>
+        {parts.map((p) => { const len = (p.value / total) * c; const el = <circle key={p.label} cx="90" cy="90" r={r} className={`an-donut-seg ${p.cls}`} strokeDasharray={`${Math.max(0, len - 3)} ${c}`} strokeDashoffset={-off} transform="rotate(-90 90 90)" />; off += len; return el; })}
+      </svg>
+      <div className="an-donut-in"><b>{center}</b><span>{sub}</span></div>
+    </div>
+  );
+}
+
 /* ───────── 1. Overview ───────── */
 function Overview({ d }: { d: AttemptData }) {
   const all = agg(d.questions);
@@ -94,33 +135,39 @@ function Overview({ d }: { d: AttemptData }) {
   const ranked = subjects.map((s) => ({ k: s.key, a: agg(s.rows) })).sort((x, y) => y.a.marks - x.a.marks);
   const best = ranked[0], worst = ranked[ranked.length - 1];
   const unopened = worst.a.notVisited + worst.a.notAttempted;
+  const [pick, setPick] = useState<AQuestion | null>(null);
   return (
     <>
       <Insight><b>{best.k}</b> carried this paper with {best.a.marks} of {best.a.maxMarks}. <b>{worst.k}</b> held you back at {worst.a.marks}{unopened ? <>, and {unopened} of its questions got no answer at all — that is a time problem before it is a knowledge problem</> : null}.</Insight>
-      <div className="an-top">
-        <div className="card an-score">
+      <div className="an-ov-hero">
+        <div className="an-ov-dial">
           <span className="an-kicker">Your score</span>
-          <div className="an-score-num"><b><N v={all.marks} /></b><span>/ {all.maxMarks}</span></div>
-          <Bar value={all.marks} max={all.maxMarks} />
-          <div className="an-verdict"><span className={`chip ${v.tone}`}>{v.label}</span><span className="muted small">Rank {d.test.rank.toLocaleString('en-IN')} of {d.test.takers.toLocaleString('en-IN')} in this mock</span></div>
+          <Dial value={all.marks} max={all.maxMarks} label={v.label} />
           <p className="small">{v.line}</p>
+          <span className="an-ov-rank">Rank <b>{d.test.rank.toLocaleString('en-IN')}</b> of {d.test.takers.toLocaleString('en-IN')}</span>
         </div>
-        <div className="an-subjects">
-          {subjects.map((s) => { const a = agg(s.rows); return (
-            <div key={s.key} className="card an-subject">
-              <div className="an-subject-name"><i className={SUBJ_CLASS(s.key)} />{s.key}</div>
-              <div className="an-subject-score"><b><N v={a.marks} /></b><span className="muted"> / {a.maxMarks}</span></div>
-              <Bar value={a.marks} max={a.maxMarks} cls={SUBJ_CLASS(s.key)} />
-              <div className="muted small">Accuracy {a.accuracy}% · {a.attempted} of {a.total} attempted</div>
+        <div className="an-trio">
+          {subjects.map((s, i) => { const a = agg(s.rows); const h = Math.max(4, pct(a.marks, a.maxMarks)); return (
+            <div key={s.key} className="an-trio-col">
+              <b><N v={a.marks} /></b>
+              <div className="an-trio-tube"><span className={SUBJ_CLASS(s.key)} style={{ height: `${h}%`, animationDelay: `${i * 120}ms` }} /><em style={{ bottom: `${a.accuracy}%` }} title={`Accuracy ${a.accuracy}%`} /></div>
+              <span className="an-trio-name">{s.key}</span>
+              <span className="an-trio-sub">{a.accuracy}% accurate · {a.attempted}/{a.total}</span>
+              {s.key === best.k && <span className="an-trio-tag good">Strongest</span>}{s.key === worst.k && <span className="an-trio-tag bad">Fix first</span>}
             </div>
           ); })}
+          <span className="an-trio-note">Column = marks out of {subjects[0] ? agg(subjects[0].rows).maxMarks : 100}. The tick is your accuracy.</span>
         </div>
       </div>
-      <div className="stat-tiles three an-gap">
-        <div className="tile good"><i>Correct</i><b><N v={all.correct} /></b><span className="muted small">+{all.correct * d.test.marking.correct} marks</span></div>
-        <div className="tile bad"><i>Wrong</i><b><N v={all.wrong} /></b><span className="muted small">{all.negative} marks</span></div>
-        <div className="tile"><i>Not attempted</i><b><N v={all.total - all.attempted} /></b><span className="muted small">{all.skipped} skipped · {all.notAttempted} left blank · {all.notVisited} never opened</span></div>
-      </div>
+      <Section title="The whole paper at a glance" hint="One square per question. Hover or tap a square to see which question it was." right={<OutcomeLegend />}>
+        <Waffle d={d} onPick={setPick} />
+        <div className="an-tally">
+          <span className="good"><b><N v={all.correct} /></b>correct<i>+{all.correct * d.test.marking.correct}</i></span>
+          <span className="bad"><b><N v={all.wrong} /></b>wrong<i>{all.negative}</i></span>
+          <span><b><N v={all.skipped} /></b>skipped</span><span><b><N v={all.notAttempted} /></b>left blank</span><span><b><N v={all.notVisited} /></b>never opened</span>
+        </div>
+        {pick && <QsModal title={`Q${pick.n} · ${pick.chapter}`} rows={[pick]} onClose={() => setPick(null)} />}
+      </Section>
       <Section title="Predicted percentile and rank" hint="Where a score like this would have landed in the real exam.">
         <div className="an-pred">
           <div className="an-range">
@@ -180,6 +227,22 @@ function Performance({ d }: { d: AttemptData }) {
   return (
     <>
     <Insight><b>{leak.k}</b> is your biggest leak: {String(leak.a.marks).replace('-', '−')} of {leak.a.maxMarks} marks from {leak.a.total} questions. {strong && <>Your safest ground is <b>{strong.k}</b> ({strong.a.correct} of {strong.a.total} correct) — revise the first, bank the second.</>}</Insight>
+    <Section title="Chapter heat map" hint="Each strip is one chapter; each cell is one question, in paper order. Long red or grey strips are where the marks leaked." right={<OutcomeLegend />}>
+      <div className="an-heat">
+        {groupBy(d.questions, (q) => q.subject).map((s) => (
+          <div key={s.key} className="an-heat-subject">
+            <div className="an-heat-head"><i className={SUBJ_CLASS(s.key)} />{s.key}<span>{agg(s.rows).marks} / {agg(s.rows).maxMarks}</span></div>
+            {groupBy(s.rows, (q) => q.chapter).map((c) => { const a = agg(c.rows); return (
+              <button key={c.key} className="an-heat-row" onClick={() => setView({ title: `${c.key} · ${c.rows.length} questions`, rows: c.rows })}>
+                <span className="an-heat-name">{c.key}</span>
+                <span className="an-heat-cells">{c.rows.map((q) => <i key={q.n} className={`an-o-${q.outcome}`} title={`Q${q.n} · ${OUTCOME_NAME[q.outcome]}`} />)}</span>
+                <b className={a.marks < 0 ? 'an-bad' : a.marks === a.maxMarks ? 'an-good' : ''}>{String(a.marks).replace('-', '−')}<span className="muted">/{a.maxMarks}</span></b>
+              </button>
+            ); })}
+          </div>
+        ))}
+      </div>
+    </Section>
     <Section title="Subject, unit and chapter" hint="Open a subject to see its units, and a unit to see its chapters. Time is shown against the ideal time for those questions."
       right={<div className="seg"><button className={!asPct ? 'on' : ''} onClick={() => setAsPct(false)}>Counts</button><button className={asPct ? 'on' : ''} onClick={() => setAsPct(true)}>Percentage</button></div>}>
       <div className="table-wrap an-plain">
@@ -218,10 +281,23 @@ function Booster({ d }: { d: AttemptData }) {
   return (
     <>
       <Insight tag="Fix these first">You lost <b>{b.lost.silly + b.lost.easySkips} marks</b> on {b.silly.length + b.easySkips.length} questions that most students got right. Nothing new to learn here — win those back and {b.score} becomes <b>{b.reach}</b>.</Insight>
-      <div className="an-boost">
-        <div><span className="an-kicker">Your score</span><b><N v={b.score} /></b></div>
-        <div className="an-boost-arrow"><span className="chip good">+{b.reach - b.score} within reach</span><div className="an-boost-track"><span className="an-fill" style={{ width: `${(b.score / max) * 100}%` }} /><span className="an-reach" style={{ width: `${((b.reach - b.score) / max) * 100}%` }} /></div><span className="muted small">out of {max}</span></div>
-        <div><span className="an-kicker">Within reach</span><b className="an-reach-num"><N v={b.reach} /></b></div>
+      <div className="an-stairs" role="img" aria-label={`From ${b.score} to ${b.reach} marks`}>
+        {(() => { let run = b.score; const steps = [{ name: 'Your score', add: 0, cls: 'base', note: 'today' }, { name: 'Silly mistakes', add: b.lost.silly, cls: 'bad', note: `${b.silly.length} questions` }, { name: 'Easy skips', add: b.lost.easySkips, cls: 'warn', note: `${b.easySkips.length} questions` }, { name: 'Risky guesses', add: b.lost.risky, cls: 'mark', note: `${b.risky.length} questions` }];
+          const top = b.reach * 1.08;
+          return [...steps.map((st, i) => { const from = run; run += st.add; return (
+            <div key={st.name} className={`an-stair ${st.cls}`} style={{ animationDelay: `${i * 140}ms` }}>
+              <span className="an-stair-val">{i === 0 ? <N v={run} /> : <>+{st.add}</>}</span>
+              <div className="an-stair-col"><span className="an-stair-add" style={{ height: `${(st.add / top) * 100}%` }} /><span className="an-stair-base" style={{ height: `${(from / top) * 100}%` }} /></div>
+              <b>{st.name}</b><i>{st.note}</i>
+            </div>
+          ); }), (
+            <div key="reach" className="an-stair reach" style={{ animationDelay: '560ms' }}>
+              <span className="an-stair-val"><N v={b.reach} /></span>
+              <div className="an-stair-col"><span className="an-stair-base" style={{ height: `${(b.reach / top) * 100}%` }} /></div>
+              <b>Within reach</b><i>+{b.reach - b.score} with no new syllabus</i>
+            </div>
+          )]; })()}
+        <span className="an-stairs-max">out of {max}</span>
       </div>
       <div className="an-buckets">
         {buckets.map((k) => <div key={k.name} className={`card an-bucket ${k.tone}`}><i>{k.name}</i><b>{k.marks ? <CountUp value={k.marks} prefix="−" /> : '0'}</b><span className="small">{k.n} question{k.n === 1 ? '' : 's'}</span><p className="muted small">{k.help}</p></div>)}
@@ -255,8 +331,18 @@ function Attempt({ d }: { d: AttemptData }) {
   return (
     <>
       <Insight><b>{perfect} of your {correct} correct answers</b> came inside the ideal time — that part of your game is exam-ready. But {count('wasted')} questions soaked up <b>{fmtMin(wastedT)}</b> and gave nothing back; learning to walk away sooner is your cheapest gain.</Insight>
-      <div className="an-kinds">
-        {KINDS.map((k) => <div key={k} className={`card an-kind an-k-${k}`}><i>{KIND_NAME[k]}</i><b><N v={count(k)} /></b><span className="muted small">{fmtMin(kinds.filter((x) => x.k === k).reduce((s, x) => s + x.q.timeSpent, 0))}</span><p className="muted small">{KIND_HELP[k]}</p></div>)}
+      <div className="an-quad-wrap">
+        <span className="an-quad-y">result →</span>
+        <div className="an-quad">
+          {(['overtime', 'perfect', 'confused', 'wasted'] as const).map((k) => { const rows = kinds.filter((x) => x.k === k); return (
+            <div key={k} className={`an-quad-cell an-k-${k}`}>
+              <div className="an-quad-head"><i>{KIND_NAME[k]}</i><b><N v={rows.length} /></b><span>{fmtMin(rows.reduce((s, x) => s + x.q.timeSpent, 0))}</span></div>
+              <div className="an-quad-dots">{rows.map((x, i) => <u key={x.q.n} style={{ animationDelay: `${i * 30}ms` }} title={`Q${x.q.n} · ${x.q.chapter} · ${fmtMin(x.q.timeSpent)}`}>{x.q.n}</u>)}</div>
+              <p>{KIND_HELP[k]}</p>
+            </div>
+          ); })}
+        </div>
+        <span className="an-quad-x">← slower · faster →</span>
       </div>
       <Section title="How your attempts split" hint="Every opened question gets one label. Questions answered plainly wrong or skipped quickly are left unlabelled."
         right={<div className="seg">{(['subject', 'type', 'difficulty'] as const).map((x) => <button key={x} className={by === x ? 'on' : ''} onClick={() => setBy(x)}>By {x}</button>)}</div>}>
@@ -275,21 +361,37 @@ function Attempt({ d }: { d: AttemptData }) {
 }
 
 /* ───────── 5 + 6. Difficulty and question type ───────── */
-function Split<K extends string>({ d, keys, names, of, title, hint, first, insight }: { insight: ReactNode; d: AttemptData; keys: K[]; names: Record<K, string>; of: (q: AQuestion) => K; title: string; hint: string; first: string }) {
+function Split<K extends string>({ d, keys, names, of, title, hint, first, insight, visual }: { visual: 'columns' | 'bars'; insight: ReactNode; d: AttemptData; keys: K[]; names: Record<K, string>; of: (q: AQuestion) => K; title: string; hint: string; first: string }) {
   const groups = keys.map((k) => ({ k, rows: d.questions.filter((q) => of(q) === k) })).filter((g) => g.rows.length);
   return (
     <>
       <Insight>{insight}</Insight>
-      <div className="an-cards">
-        {groups.map((g) => { const a = agg(g.rows); return (
-          <div key={g.k} className="card an-split">
-            <div className="an-split-head"><b>{names[g.k]}</b><span className="muted small">{a.total} questions</span></div>
-            <div className="an-split-score"><b><N v={a.marks} /></b><span className="muted"> / {a.maxMarks} marks</span></div>
-            <Stack tall parts={outcomeParts(g.rows)} />
-            <div className="an-split-facts"><span><b>{a.accuracy}%</b>accuracy</span><span><b>{a.attempted}/{a.total}</b>attempted</span><span><b>{fmtMin(a.time / (a.total - a.notVisited || 1))}</b>avg time</span></div>
-          </div>
-        ); })}
-      </div>
+      {visual === 'columns' ? (
+        <div className="an-cols">
+          {groups.map((g, gi) => { const a = agg(g.rows); const maxN = Math.max(...groups.map((x) => x.rows.length)); return (
+            <div key={g.k} className={`an-col an-col-${gi}`}>
+              <div className="an-col-top"><b><N v={a.marks} /></b><span>/ {a.maxMarks}</span></div>
+              <div className="an-col-stack" style={{ height: `${(g.rows.length / maxN) * 100}%` }}>
+                {OUTCOMES.map((o) => { const n = g.rows.filter((r) => r.outcome === o).length; return n ? <span key={o} className={`an-o-${o}`} style={{ flex: n }} title={`${OUTCOME_NAME[o]}: ${n}`}>{n}</span> : null; })}
+              </div>
+              <h3>{names[g.k]}</h3>
+              <div className="an-col-facts"><span><b>{a.accuracy}%</b>accuracy</span><span><b>{a.attempted}/{a.total}</b>attempted</span><span><b>{fmtMin(a.time / (a.total - a.notVisited || 1))}</b>avg time</span></div>
+            </div>
+          ); })}
+        </div>
+      ) : (
+        <div className="card an-vs">
+          {([['Marks won', (a: ReturnType<typeof agg>) => pct(Math.max(0, a.marks), a.maxMarks)], ['Accuracy', (a: ReturnType<typeof agg>) => a.accuracy], ['Attempted', (a: ReturnType<typeof agg>) => pct(a.attempted, a.total)]] as const).map(([label, f]) => (
+            <div key={label} className="an-vs-block">
+              <h3>{label}</h3>
+              {groups.map((g, gi) => { const a = agg(g.rows); const val = f(a); return (
+                <div key={g.k} className="an-vs-row"><span>{names[g.k]}</span><div className="an-vs-track"><span className={`an-vs-fill an-vs-${gi}`} style={{ width: `${Math.max(2, val)}%`, animationDelay: `${gi * 100}ms` }} /></div><b>{val}%</b></div>
+              ); })}
+            </div>
+          ))}
+          <div className="an-vs-cards">{groups.map((g, gi) => { const a = agg(g.rows); return <div key={g.k} className={`an-vs-card an-vs-${gi}`}><i>{names[g.k]}</i><b><N v={a.marks} /><span> / {a.maxMarks}</span></b><span>{a.total} questions · {fmtMin(a.time / (a.total - a.notVisited || 1))} each</span></div>; })}</div>
+        </div>
+      )}
       <Section title={title} hint={hint} right={<OutcomeLegend />}>
         <BreakTable first={first} groups={groups.map((g) => ({ label: names[g.k], rows: g.rows }))} />
         <h3 className="an-h3 an-gap">By subject</h3>
@@ -312,16 +414,25 @@ function Time({ d }: { d: AttemptData }) {
   const maxBand = Math.max(...bands.map((x) => x.rows.length), 1);
   const maxT = Math.max(...d.questions.map((q) => Math.max(q.timeSpent, q.allotted)));
   const slowWrong = d.questions.filter((q) => q.outcome === 'wrong' && q.timeSpent > q.allotted * 1.2);
+  const tOf = (os: AOutcome[]) => d.questions.filter((q) => os.includes(q.outcome)).reduce((s2, q) => s2 + q.timeSpent, 0);
   return (
     <>
       <Insight><b>{fmtMin(wasted)}</b> — {pct(wasted, all.time)}% of your paper — went to questions that earned nothing, while {all.notVisited} questions were never opened. {slowWrong.length > 0 && <>{slowWrong.length} wrong answers took longer than they deserved: when a question passes its ideal time, mark it and move.</>}</Insight>
-      <div className="stat-tiles">
-        <div className="tile"><i>Time used</i><b>{fmtMin(all.time)}</b><span className="muted small">of {fmtMin(d.test.durationSec)}</span></div>
-        <div className="tile"><i>Average per question</i><b>{fmtMin(all.time / opened.length)}</b><span className="muted small">on {opened.length} opened questions</span></div>
-        <div className="tile bad"><i>Time wasted</i><b>{fmtMin(wasted)}</b><span className="muted small">{pct(wasted, all.time)}% went to wrong or unanswered questions</span></div>
-        <div className="tile"><i>Average on correct</i><b>{fmtMin(d.questions.filter((q) => q.outcome === 'correct').reduce((s, q) => s + q.timeSpent, 0) / (all.correct || 1))}</b><span className="muted small">vs {fmtMin(d.questions.filter((q) => q.outcome === 'wrong').reduce((s, q) => s + q.timeSpent, 0) / (all.wrong || 1))} on wrong</span></div>
+      <div className="an-time-hero">
+        <Donut center={fmtMin(all.time)} sub={`of ${fmtMin(d.test.durationSec)} used`} parts={[
+          { cls: 'an-o-correct', value: tOf(['correct']), label: 'On correct answers' }, { cls: 'an-o-wrong', value: tOf(['wrong']), label: 'On wrong answers' },
+          { cls: 'an-o-skipped', value: tOf(['skipped', 'not-attempted']), label: 'On unanswered questions' }, { cls: 'an-o-not-attempted', value: Math.max(0, d.test.durationSec - all.time), label: 'Unused' }]} />
+        <div className="an-time-list">
+          {[['an-o-correct', 'Earned marks', tOf(['correct']), `${all.correct} correct answers, ${fmtMin(tOf(['correct']) / (all.correct || 1))} each`], ['an-o-wrong', 'Cost marks', tOf(['wrong']), `${all.wrong} wrong answers, ${fmtMin(tOf(['wrong']) / (all.wrong || 1))} each`], ['an-o-skipped', 'Earned nothing', tOf(['skipped', 'not-attempted']), 'time on questions left unanswered'], ['an-o-not-attempted', 'Left on the clock', Math.max(0, d.test.durationSec - all.time), `${all.notVisited} questions never opened`]].map(([cls, name, sec, note]) => (
+            <div key={name as string} className="an-time-row"><i className={cls as string} /><span><b>{name}</b><em>{note}</em></span><strong>{fmtMin(sec as number)}</strong></div>
+          ))}
+          <p className="an-time-avg">Average <b>{fmtMin(all.time / opened.length)}</b> on each of the {opened.length} questions you opened.</p>
+        </div>
       </div>
       <Section title="Speed bands" hint="Each answered or attempted question, by how its time compares with the ideal time for its difficulty." right={<Legend items={[{ cls: 'an-o-correct', label: 'Correct' }, { cls: 'an-o-wrong', label: 'Wrong' }, { cls: 'an-o-not-attempted', label: 'Left blank' }]} />}>
+        <svg className="an-curve" viewBox="0 0 500 100" preserveAspectRatio="none" aria-hidden="true">
+          {(() => { const pts = bands.map((x, i) => [50 + i * 100, 96 - (x.rows.length / maxBand) * 88]); const dd = pts.map((pt, i) => { if (!i) return `M${pt[0]} ${pt[1]}`; const pr = pts[i - 1]; const mx = (pr[0] + pt[0]) / 2; return `C${mx} ${pr[1]} ${mx} ${pt[1]} ${pt[0]} ${pt[1]}`; }).join(' '); return <><path d={`M0 100 L${pts[0][0]} ${pts[0][1]} ${dd.slice(dd.indexOf('C'))} L500 100 Z`} className="an-curve-area" /><path d={dd} className="an-curve-line" /></>; })()}
+        </svg>
         <div className="an-bands">
           {bands.map(({ b, rows }) => { const a = agg(rows); return (
             <div key={b} className="an-band">
@@ -366,19 +477,17 @@ function Movement({ d }: { d: AttemptData }) {
   return (
     <>
       <Insight>You changed your answer on <b>{changedQ.length} questions</b> and {changedWrong} of them still ended wrong{changedWrong * 2 >= changedQ.length ? ' — second-guessing is costing you, so trust a worked answer' : ' — your second looks are mostly paying off'}. You came back to {m.revisits} questions but never reached {m.unseen.length}: revisit less, open everything once.</Insight>
-      <div className="stat-tiles">
-        <div className="tile"><i>Section switches</i><b><N v={m.switches} /></b><span className="muted small">times you moved between subjects</span></div>
-        <div className="tile"><i>Revisits</i><b><N v={m.revisits} /></b><span className="muted small">returns to a question already seen</span></div>
-        <div className="tile"><i>Answers changed</i><b><N v={m.changed} /></b><span className="muted small">across {m.changedQs} questions</span></div>
-        <div className="tile"><i>Never opened</i><b><N v={m.unseen.length} /></b><span className="muted small">questions</span></div>
-      </div>
-      <Section title="Timeline" hint="Which section you were in, minute by minute." right={<Legend items={[...subjects.map((s) => ({ cls: SUBJ_CLASS(s), label: s })), { cls: 'an-idle', label: 'Unused' }]} />}>
-        <div className="an-timeline" role="img" aria-label="Timeline of sections across the test">
+      <div className="an-tl-hero">
+        <div className="an-tl-top"><div><span className="an-kicker">Your three hours, minute by minute</span><h2>Where you were, and when</h2></div><Legend items={[...subjects.map((s) => ({ cls: SUBJ_CLASS(s), label: s })), { cls: 'an-idle', label: 'Unused' }]} /></div>
+        <div className="an-timeline big" role="img" aria-label="Timeline of sections across the test">
           {m.segments.map((s, i) => <span key={i} className={SUBJ_CLASS(s.subject)} style={{ width: `${(s.dur / total) * 100}%` }} title={`${s.subject}: ${fmtMin(s.dur)} from ${fmtMin(s.at)}`}>{s.dur / total > 0.04 && <>{s.dur / total > 0.13 && <em>{s.subject} · </em>}{Math.round(s.dur / 60)}m</>}</span>)}
           <span className="an-idle" style={{ width: `${((total - m.used) / total) * 100}%` }} title={`Unused: ${fmtMin(total - m.used)}`} />
         </div>
         <div className="an-axis">{[0, 30, 60, 90, 120, 150, 180].filter((x) => x * 60 <= total).map((x) => <span key={x} style={{ left: `${((x * 60) / total) * 100}%` }}>{x}m</span>)}</div>
-      </Section>
+        <div className="an-tl-facts">
+          <span><b><N v={m.switches} /></b>section switches</span><span><b><N v={m.revisits} /></b>revisits</span><span><b><N v={m.changed} /></b>answers changed<i>across {m.changedQs} questions</i></span><span><b><N v={m.unseen.length} /></b>never opened</span>
+        </div>
+      </div>
       <Section title="Your path through the paper" hint="Questions in the order you first opened them. Follow the rows left to right, then right to left. A ring means you came back to it; a dot means you changed the answer." right={<OutcomeLegend />}>
         <div className="an-snake">
           {rows.map((r, i) => (
@@ -411,6 +520,16 @@ function Rankers({ d }: { d: AttemptData }) {
   return (
     <>
       <Insight>The topper attempted {top.correct + top.wrong} questions to your {you.correct + you.wrong} and got only <b>{top.wrong} wrong</b> against your {you.wrong}. The gap of {top.score - you.score} marks is mostly reach and accuracy — not speed: {top.name.split(' ')[0]} used {fmtMin(top.timeSec)}, about the same clock as you.</Insight>
+      <div className="an-podium">
+        {[d.toppers[1], d.toppers[0], d.toppers[2]].filter(Boolean).map((x) => (
+          <button key={x.rank} className={`an-pod an-pod-${x.rank} ${x.rank === sel ? 'sel' : ''}`} onClick={() => setSel(x.rank)} aria-pressed={x.rank === sel}>
+            <span className="an-pod-av">{x.name.split(' ').map((w) => w[0]).join('').slice(0, 2)}</span>
+            <b>{x.name}</b><span className="an-pod-score"><N v={x.score} /></span><i>{x.accuracy}% · {fmtMin(x.timeSec)}</i>
+            <span className="an-pod-block">#{x.rank}</span>
+          </button>
+        ))}
+        <div className="an-pod-you"><span className="an-kicker">You</span><b>{you.score}</b><i>Rank #{d.test.rank.toLocaleString('en-IN')}</i><span>{top.score - you.score} marks behind #1. Tap a podium to compare.</span></div>
+      </div>
       <p className="note"><b>First attempt counts.</b> The leaderboard uses only each student’s first attempt at this mock. Retakes are for practice and do not change ranks.</p>
       <Section title="Top scorers" hint={`${d.test.takers.toLocaleString('en-IN')} students have taken ${d.test.name}.`}>
         <div className="table-wrap an-plain">
@@ -445,10 +564,18 @@ export default function Analysis() {
   const active: ViewId = VIEWS.some((v) => v.id === view) ? (view as ViewId) : 'overview';
   const base = `/test-analysis/${attempt ?? 'sample'}`;
   const all = agg(d.questions);
+  const bo = booster(d), mv = movement(d);
+  const exam = getGroups().flatMap(examsOfGroup).sort((x, y) => y.name.length - x.name.length).find((e) => (d.test.name + ' ' + d.test.series).toLowerCase().includes(e.name.toLowerCase())) ?? getExam('jee-main');
+  const badge: Record<ViewId, [string, string]> = {
+    overview: [`${all.marks}`, ''], performance: [`${all.accuracy}%`, ''], 'score-booster': [`+${bo.reach - bo.score}`, 'good'],
+    attempt: [`${d.questions.filter((q) => attemptKind(q) === 'perfect').length} perfect`, ''], difficulty: [`${d.questions.filter((q) => q.difficulty === 'easy' && q.outcome !== 'correct').length} easy lost`, 'bad'],
+    'question-type': [`${groupBy(d.questions, (q) => q.type).length} types`, ''], time: [fmtMin(all.time), ''], movement: [`${mv.switches} switches`, ''], rankers: [`#${d.test.rank.toLocaleString('en-IN')}`, ''],
+  };
   return (
     <div className="page an-page">
-      <div className="an-head an-hero">
-        <div>
+      <div className="an-head an-hero" style={photoStyle(exam?.group ?? 'jee')}>
+        {exam && <ExamLogo exam={exam} size={64} className="ready an-hero-logo" />}
+        <div className="grow">
           <div className="an-crumb"><Link to="/test-series">Test series</Link><Icon name="chevron" size={12} /><span>{d.test.series}</span></div>
           <h1>{d.test.name} <span className="chip warn">Sample data</span></h1>
           <p>Full analysis · attempted on {new Date(d.test.attemptedOn).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })} · {all.total} questions · {all.maxMarks} marks · {fmtMin(d.test.durationSec)}</p>
@@ -457,15 +584,15 @@ export default function Analysis() {
       </div>
       <div className="an-layout">
         <nav className="an-nav" aria-label="Analysis views">
-          {VIEWS.map((v) => <NavLink key={v.id} to={`${base}/${v.id}`} className={() => (v.id === active ? 'on' : '')}><Icon name={v.icon} size={16} />{v.name}</NavLink>)}
+          {VIEWS.map((v) => <NavLink key={v.id} to={`${base}/${v.id}`} className={() => (v.id === active ? 'on' : '')}><Icon name={v.icon} size={16} />{v.name}<small className={badge[v.id][1]}>{badge[v.id][0]}</small></NavLink>)}
         </nav>
         <div className="an-main" key={active}>
           {active === 'overview' && <Overview d={d} />}
           {active === 'performance' && <Performance d={d} />}
           {active === 'score-booster' && <Booster d={d} />}
           {active === 'attempt' && <Attempt d={d} />}
-          {active === 'difficulty' && <Split<ADifficulty> d={d} insight={(() => { const e = d.questions.filter((q) => q.difficulty === 'easy' && q.outcome !== 'correct'); const h = d.questions.filter((q) => q.difficulty === 'hard' && q.outcome !== 'correct'); return <>You dropped <b>{e.length} easy questions</b> worth {e.length * d.test.marking.correct} marks, while <b>{fmtMin(h.reduce((s, q) => s + q.timeSpent, 0))}</b> went into hard questions that gave nothing. Sweep the easy ones first, then go hunting.</>; })()} keys={['easy', 'moderate', 'hard']} names={DIFF_NAME} of={(q) => q.difficulty} title="Easy, moderate and hard" hint="Difficulty is set from how all test-takers did on each question." first="Difficulty" />}
-          {active === 'question-type' && <Split<AType> d={d} insight={(() => { const g = (['mcq-single', 'mcq-multi', 'numerical'] as AType[]).map((t) => ({ t, a: agg(d.questions.filter((q) => q.type === t)) })).filter((x) => x.a.total).sort((x, y) => x.a.marks / x.a.maxMarks - y.a.marks / y.a.maxMarks); const w = g[0], b = g[g.length - 1]; return <><b>{TYPE_NAME[w.t]}</b> questions are your weak format: {w.a.marks} of {w.a.maxMarks} marks, with {w.a.total - w.a.attempted} left unanswered. You are far steadier on {TYPE_NAME[b.t].toLowerCase()} ({b.a.accuracy}% accuracy) — so the gap is the format, not the syllabus.</>; })()} keys={['mcq-single', 'mcq-multi', 'numerical']} names={TYPE_NAME} of={(q) => q.type} title="By question type" hint="Numerical questions have no options to eliminate, so accuracy there says the most about your working." first="Type" />}
+          {active === 'difficulty' && <Split<ADifficulty> d={d} insight={(() => { const e = d.questions.filter((q) => q.difficulty === 'easy' && q.outcome !== 'correct'); const h = d.questions.filter((q) => q.difficulty === 'hard' && q.outcome !== 'correct'); return <>You dropped <b>{e.length} easy questions</b> worth {e.length * d.test.marking.correct} marks, while <b>{fmtMin(h.reduce((s, q) => s + q.timeSpent, 0))}</b> went into hard questions that gave nothing. Sweep the easy ones first, then go hunting.</>; })()} visual="columns" keys={['easy', 'moderate', 'hard']} names={DIFF_NAME} of={(q) => q.difficulty} title="Easy, moderate and hard" hint="Difficulty is set from how all test-takers did on each question." first="Difficulty" />}
+          {active === 'question-type' && <Split<AType> d={d} insight={(() => { const g = (['mcq-single', 'mcq-multi', 'numerical'] as AType[]).map((t) => ({ t, a: agg(d.questions.filter((q) => q.type === t)) })).filter((x) => x.a.total).sort((x, y) => x.a.marks / x.a.maxMarks - y.a.marks / y.a.maxMarks); const w = g[0], b = g[g.length - 1]; return <><b>{TYPE_NAME[w.t]}</b> questions are your weak format: {w.a.marks} of {w.a.maxMarks} marks, with {w.a.total - w.a.attempted} left unanswered. You are far steadier on {TYPE_NAME[b.t].toLowerCase()} ({b.a.accuracy}% accuracy) — so the gap is the format, not the syllabus.</>; })()} visual="bars" keys={['mcq-single', 'mcq-multi', 'numerical']} names={TYPE_NAME} of={(q) => q.type} title="By question type" hint="Numerical questions have no options to eliminate, so accuracy there says the most about your working." first="Type" />}
           {active === 'time' && <Time d={d} />}
           {active === 'movement' && <Movement d={d} />}
           {active === 'rankers' && <Rankers d={d} />}

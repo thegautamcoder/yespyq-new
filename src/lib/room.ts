@@ -47,8 +47,8 @@ export function describeAttempt(a: Attempt): { title: string; subtitle: string; 
 }
 const DAY = 86400_000;
 const SAMPLE_HISTORY: Omit<HistoryRow, 'date'>[] = [
-  { key: 's1', title: 'Full Mock 1', subtitle: 'JEE Main 2027 Ranker Series · full mock', marks: 172, maxMarks: 300, accuracy: 71, timeTaken: 10380, url: '/test-analysis/sample/overview', sample: true },
-  { key: 's2', title: 'Part Test 1 · Mechanics + Physical Chemistry + Algebra', subtitle: 'JEE Main 2027 Ranker Series · part test', marks: 104, maxMarks: 180, accuracy: 68, timeTaken: 5210, url: '/test-analysis/sample/overview', sample: true },
+  { key: 's1', title: 'Full Mock 1', subtitle: 'JEE Main Test Series · full mock', marks: 172, maxMarks: 300, accuracy: 71, timeTaken: 10380, url: '/test-analysis/sample/overview', sample: true },
+  { key: 's2', title: 'Part Test 1 · Mechanics + Physical Chemistry + Algebra', subtitle: 'JEE Main Test Series · part test', marks: 104, maxMarks: 180, accuracy: 68, timeTaken: 5210, url: '/test-analysis/sample/overview', sample: true },
   { key: 's3', title: 'JEE Main 2025 · 22 Jan · Morning Shift', subtitle: 'PYQ paper as a test', marks: 148, maxMarks: 300, accuracy: 64, timeTaken: 10800, url: '/test-analysis/sample/overview', sample: true },
 ];
 export function history(): HistoryRow[] {

@@ -67,7 +67,7 @@ const toppers = names.map((name, i) => {
   return { rank: i + 1, name, score, correct, wrong, accuracy: Math.round((correct / (correct + wrong)) * 100), timeSec: Math.round(between(9300, 10780)), subjects: { Physics: Math.min(100, p), Chemistry: Math.min(100, c), Mathematics: Math.min(100, score - p - c) }, attempt: 1 };
 });
 const out = {
-  test: { id: 'sample', name: 'JEE Main Full Mock 3', series: 'JEE Main 2027 All-India Test Series', attemptedOn: '2026-12-20', durationSec: DURATION, takers: 18420, rank: 3127, marking: { correct: 4, wrong: -1 } },
+  test: { id: 'sample', name: 'JEE Main Full Mock 3', series: 'JEE Main Test Series', attemptedOn: '2026-12-20', durationSec: DURATION, takers: 18420, rank: 3127, marking: { correct: 4, wrong: -1 } },
   prediction: { percentile: { min: 91.8, expected: 93.6, max: 95.1 }, rank: { min: 58000, max: 98000 }, candidates: 1200000, source: 'Estimated by mapping this score onto the marks-versus-percentile spread of recent JEE Main sessions. Sample figures for this preview.' },
   questions, path, toppers,
 };

@@ -12,6 +12,8 @@ export interface Attempt {
   key: string; questionIds: string[]; startedAt: number; durationSec: number; current: number;
   answers: Record<string, Answer>; marked: string[]; visited: string[];
   timeSpent: Record<string, number>; submittedAt?: number; autoSubmitted?: boolean;
+  /** set once the result has been counted into XP / streak / best score, so a reload never double counts */
+  recorded?: boolean; prevBest?: { marks: number; maxMarks: number } | null;
 }
 export type Outcome = 'correct' | 'wrong' | 'skipped' | 'ungraded';
 export type PaletteState = 'answered' | 'marked' | 'not-answered' | 'not-visited';
@@ -82,3 +84,8 @@ export function fmtDur(sec: number) {
   const m = Math.floor(sec / 60), s = sec % 60;
   return s ? `${m}m ${s}s` : `${m} min`;
 }
+
+/* best score per test (used by the intro "beat your best" line and the result comparison) */
+export interface Best { marks: number; maxMarks: number; accuracy: number; at: number }
+export const loadBest = (key: string) => readStore<Best | null>(`best:${key}`, null);
+export const saveBest = (key: string, b: Best) => writeStore(`best:${key}`, b);

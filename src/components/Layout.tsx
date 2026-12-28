@@ -95,7 +95,7 @@ export function Header() {
             {getGroups().map((g) => (
               <details key={g.id} className="drawer-group">
                 <summary>{g.name}<span className="count">{g.exams.length}</span></summary>
-                {examsOfGroup(g).map((e) => <Link key={e.id} to={examUrl(e)}>{e.name}</Link>)}
+                {examsOfGroup(g).map((e) => <Link key={e.id} to={examUrl(e)} className="drawer-exam"><ExamLogo exam={e} size={24} />{e.name}</Link>)}
               </details>
             ))}
           </aside>

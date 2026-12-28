@@ -2326,5 +2326,1186 @@
   },
   "answer": null,
   "solution": {}
+ },
+ {
+  "id": "q1055",
+  "exam": "jee-advanced",
+  "category": "jee",
+  "year": 2025,
+  "shift": "Paper 1",
+  "paperDate": "2025-05-18",
+  "subject": "physics",
+  "chapter": "kinematics",
+  "topic": "Motion in a plane",
+  "type": "mcq-multi",
+  "difficulty": "hard",
+  "verified": true,
+  "marking": {
+   "correct": 4,
+   "wrong": -2
+  },
+  "content": {
+   "english": "<p>The velocity of a particle is \\(\\vec v = 2t\\,\\hat i + 3\\,\\hat j\\) (m/s, \\(t\\) in s). Which of the following is/are correct?</p>"
+  },
+  "options": {
+   "english": [
+    {
+     "html": "Its acceleration is constant, \\(2\\ \\text{m/s}^2\\) along \\(x\\)",
+     "isCorrect": true
+    },
+    {
+     "html": "Its speed at \\(t = 2\\ \\text{s}\\) is \\(5\\ \\text{m/s}\\)",
+     "isCorrect": true
+    },
+    {
+     "html": "Its path is a straight line",
+     "isCorrect": false
+    },
+    {
+     "html": "Its displacement along \\(y\\) in the first 2 s is \\(6\\ \\text{m}\\)",
+     "isCorrect": true
+    }
+   ]
+  },
+  "answer": "A,B,D",
+  "solution": {
+   "english": "<p>\\(\\vec a = 2\\hat i\\) is constant. At \\(t = 2\\): \\(|\\vec v| = \\sqrt{4^2 + 3^2} = 5\\ \\text{m/s}\\). \\(y = 3t\\) gives 6 m in 2 s. Since \\(x = t^2\\) and \\(y = 3t\\), the path is a parabola, not a line.</p>"
+  },
+  "videoSolutionUrl": "https://videos.example.com/yespyq/solutions/q1055.mp4"
+ },
+ {
+  "id": "q1056",
+  "exam": "jee-advanced",
+  "category": "jee",
+  "year": 2025,
+  "shift": "Paper 1",
+  "paperDate": "2025-05-18",
+  "subject": "physics",
+  "chapter": "laws-of-motion",
+  "topic": "Friction",
+  "type": "mcq-single",
+  "difficulty": "moderate",
+  "verified": true,
+  "marking": {
+   "correct": 4,
+   "wrong": -2
+  },
+  "content": {
+   "english": "<p>A block just begins to slide on a rough incline when the angle of inclination is \\(30^\\circ\\). The coefficient of static friction is</p>"
+  },
+  "options": {
+   "english": [
+    {
+     "html": "\\(\\dfrac{1}{2}\\)",
+     "isCorrect": false
+    },
+    {
+     "html": "\\(\\dfrac{1}{\\sqrt3}\\)",
+     "isCorrect": true
+    },
+    {
+     "html": "\\(\\dfrac{\\sqrt3}{2}\\)",
+     "isCorrect": false
+    },
+    {
+     "html": "\\(\\sqrt3\\)",
+     "isCorrect": false
+    }
+   ]
+  },
+  "answer": "B",
+  "solution": {
+   "english": "<p>At the angle of repose \\(\\mu_s = \\tan\\theta = \\tan 30^\\circ = \\dfrac{1}{\\sqrt3}\\).</p>"
+  }
+ },
+ {
+  "id": "q1057",
+  "exam": "jee-advanced",
+  "category": "jee",
+  "year": 2024,
+  "shift": "Paper 2",
+  "paperDate": "2024-05-26",
+  "subject": "physics",
+  "chapter": "current-electricity",
+  "topic": "Combination of resistors",
+  "type": "numerical",
+  "difficulty": "easy",
+  "verified": true,
+  "marking": {
+   "correct": 4,
+   "wrong": -2
+  },
+  "content": {
+   "english": "<p>Three resistors of \\(6\\ \\Omega\\) each are connected in parallel. Their equivalent resistance is ______ \\(\\Omega\\).</p>"
+  },
+  "options": {},
+  "answer": "2",
+  "solution": {
+   "english": "<p>\\(\\dfrac{1}{R} = \\dfrac{3}{6} \\Rightarrow R = 2\\ \\Omega\\).</p>"
+  }
+ },
+ {
+  "id": "q1058",
+  "exam": "jee-advanced",
+  "category": "jee",
+  "year": 2024,
+  "shift": "Paper 2",
+  "paperDate": "2024-05-26",
+  "subject": "chemistry",
+  "chapter": "thermodynamics",
+  "topic": "First law",
+  "type": "mcq-single",
+  "difficulty": "moderate",
+  "verified": true,
+  "marking": {
+   "correct": 4,
+   "wrong": -2
+  },
+  "content": {
+   "english": "<p>For the free expansion of an ideal gas into vacuum under adiabatic conditions,</p>"
+  },
+  "options": {
+   "english": [
+    {
+     "html": "\\(q = 0,\\ w = 0,\\ \\Delta U = 0\\)",
+     "isCorrect": true
+    },
+    {
+     "html": "\\(q = 0,\\ w < 0,\\ \\Delta U < 0\\)",
+     "isCorrect": false
+    },
+    {
+     "html": "\\(q > 0,\\ w = 0,\\ \\Delta U > 0\\)",
+     "isCorrect": false
+    },
+    {
+     "html": "\\(q = 0,\\ w > 0,\\ \\Delta U > 0\\)",
+     "isCorrect": false
+    }
+   ]
+  },
+  "answer": "A",
+  "solution": {
+   "english": "<p>Adiabatic means \\(q = 0\\); against vacuum \\(p_{ext} = 0\\) so \\(w = 0\\); hence \\(\\Delta U = q + w = 0\\).</p>"
+  }
+ },
+ {
+  "id": "q1059",
+  "exam": "jee-advanced",
+  "category": "jee",
+  "year": 2025,
+  "shift": "Paper 1",
+  "paperDate": "2025-05-18",
+  "subject": "chemistry",
+  "chapter": "chemical-bonding",
+  "topic": "Hybridisation",
+  "type": "mcq-multi",
+  "difficulty": "moderate",
+  "verified": true,
+  "marking": {
+   "correct": 4,
+   "wrong": -2
+  },
+  "content": {
+   "english": "<p>In which of the following is the central atom \\(sp^3\\) hybridised?</p>"
+  },
+  "options": {
+   "english": [
+    {
+     "html": "\\(\\ce{CH4}\\)",
+     "isCorrect": true
+    },
+    {
+     "html": "\\(\\ce{NH3}\\)",
+     "isCorrect": true
+    },
+    {
+     "html": "\\(\\ce{BF3}\\)",
+     "isCorrect": false
+    },
+    {
+     "html": "\\(\\ce{H2O}\\)",
+     "isCorrect": true
+    }
+   ]
+  },
+  "answer": "A,B,D",
+  "solution": {
+   "english": "<p>\\(\\ce{CH4}\\), \\(\\ce{NH3}\\) and \\(\\ce{H2O}\\) each have four electron pairs around the central atom (\\(sp^3\\)). \\(\\ce{BF3}\\) has three (\\(sp^2\\)).</p>"
+  }
+ },
+ {
+  "id": "q1060",
+  "exam": "jee-advanced",
+  "category": "jee",
+  "year": 2025,
+  "shift": "Paper 1",
+  "paperDate": "2025-05-18",
+  "subject": "mathematics",
+  "chapter": "definite-integration",
+  "topic": "Integration by parts",
+  "type": "mcq-single",
+  "difficulty": "moderate",
+  "verified": true,
+  "marking": {
+   "correct": 4,
+   "wrong": -2
+  },
+  "content": {
+   "english": "<p>The value of \\(\\displaystyle\\int_0^1 x e^x\\,dx\\) is</p>"
+  },
+  "options": {
+   "english": [
+    {
+     "html": "\\(e - 1\\)",
+     "isCorrect": false
+    },
+    {
+     "html": "\\(1\\)",
+     "isCorrect": true
+    },
+    {
+     "html": "\\(e\\)",
+     "isCorrect": false
+    },
+    {
+     "html": "\\(e + 1\\)",
+     "isCorrect": false
+    }
+   ]
+  },
+  "answer": "B",
+  "solution": {
+   "english": "<p>\\(\\left[xe^x - e^x\\right]_0^1 = (e - e) - (0 - 1) = 1\\).</p>"
+  }
+ },
+ {
+  "id": "q1061",
+  "exam": "jee-advanced",
+  "category": "jee",
+  "year": 2024,
+  "shift": "Paper 2",
+  "paperDate": "2024-05-26",
+  "subject": "mathematics",
+  "chapter": "matrices-and-determinants",
+  "topic": "Properties of determinants",
+  "type": "numerical",
+  "difficulty": "moderate",
+  "verified": true,
+  "marking": {
+   "correct": 4,
+   "wrong": -2
+  },
+  "content": {
+   "english": "<p>If \\(A = \\begin{bmatrix} 1 & 2 \\\\ 3 & 4 \\end{bmatrix}\\), then \\(\\det(A^2)\\) equals ______.</p>"
+  },
+  "options": {},
+  "answer": "4",
+  "solution": {
+   "english": "<p>\\(\\det A = 4 - 6 = -2\\), so \\(\\det(A^2) = (\\det A)^2 = 4\\).</p>"
+  }
+ },
+ {
+  "id": "q1062",
+  "exam": "upsc-prelims-gs",
+  "category": "civil-services",
+  "year": 2025,
+  "shift": "",
+  "paperDate": "2025-05-25",
+  "subject": "polity",
+  "chapter": "fundamental-rights",
+  "topic": "Constitutional remedies",
+  "type": "mcq-single",
+  "difficulty": "easy",
+  "verified": true,
+  "marking": {
+   "correct": 2,
+   "wrong": -0.66
+  },
+  "content": {
+   "english": "<p>Which Article of the Constitution of India guarantees the right to constitutional remedies?</p>",
+   "hindi": "<p>भारत के संविधान का कौन-सा अनुच्छेद संवैधानिक उपचारों के अधिकार की गारंटी देता है?</p>"
+  },
+  "options": {
+   "english": [
+    {
+     "html": "Article 19",
+     "isCorrect": false
+    },
+    {
+     "html": "Article 21",
+     "isCorrect": false
+    },
+    {
+     "html": "Article 32",
+     "isCorrect": true
+    },
+    {
+     "html": "Article 226",
+     "isCorrect": false
+    }
+   ],
+   "hindi": [
+    {
+     "html": "अनुच्छेद 19",
+     "isCorrect": false
+    },
+    {
+     "html": "अनुच्छेद 21",
+     "isCorrect": false
+    },
+    {
+     "html": "अनुच्छेद 32",
+     "isCorrect": true
+    },
+    {
+     "html": "अनुच्छेद 226",
+     "isCorrect": false
+    }
+   ]
+  },
+  "answer": "C",
+  "solution": {
+   "english": "<p>Article 32 lets a person move the Supreme Court directly to enforce Fundamental Rights. Article 226 gives a similar power to High Courts but is not itself a Fundamental Right.</p>"
+  }
+ },
+ {
+  "id": "q1063",
+  "exam": "upsc-prelims-gs",
+  "category": "civil-services",
+  "year": 2024,
+  "shift": "",
+  "paperDate": "2024-06-16",
+  "subject": "polity",
+  "chapter": "fundamental-rights",
+  "topic": "Right to education",
+  "type": "mcq-single",
+  "difficulty": "moderate",
+  "verified": true,
+  "marking": {
+   "correct": 2,
+   "wrong": -0.66
+  },
+  "content": {
+   "english": "<p>Article 21A, which makes education a Fundamental Right for children aged 6 to 14, was inserted by the</p>"
+  },
+  "options": {
+   "english": [
+    {
+     "html": "42nd Amendment",
+     "isCorrect": false
+    },
+    {
+     "html": "44th Amendment",
+     "isCorrect": false
+    },
+    {
+     "html": "73rd Amendment",
+     "isCorrect": false
+    },
+    {
+     "html": "86th Amendment",
+     "isCorrect": true
+    }
+   ]
+  },
+  "answer": "D",
+  "solution": {
+   "english": "<p>The 86th Constitutional Amendment Act, 2002 inserted Article 21A.</p>"
+  }
+ },
+ {
+  "id": "q1064",
+  "exam": "upsc-prelims-gs",
+  "category": "civil-services",
+  "year": 2025,
+  "shift": "",
+  "paperDate": "2025-05-25",
+  "subject": "polity",
+  "chapter": "parliament",
+  "topic": "Sessions of Parliament",
+  "type": "mcq-single",
+  "difficulty": "easy",
+  "verified": true,
+  "marking": {
+   "correct": 2,
+   "wrong": -0.66
+  },
+  "content": {
+   "english": "<p>The maximum gap permitted between two sessions of Parliament is</p>"
+  },
+  "options": {
+   "english": [
+    {
+     "html": "Three months",
+     "isCorrect": false
+    },
+    {
+     "html": "Four months",
+     "isCorrect": false
+    },
+    {
+     "html": "Six months",
+     "isCorrect": true
+    },
+    {
+     "html": "One year",
+     "isCorrect": false
+    }
+   ]
+  },
+  "answer": "C",
+  "solution": {
+   "english": "<p>Article 85 requires that six months shall not intervene between the last sitting of one session and the first sitting of the next.</p>"
+  }
+ },
+ {
+  "id": "q1065",
+  "exam": "upsc-prelims-gs",
+  "category": "civil-services",
+  "year": 2024,
+  "shift": "",
+  "paperDate": "2024-06-16",
+  "subject": "polity",
+  "chapter": "parliament",
+  "topic": "Money Bills",
+  "type": "mcq-single",
+  "difficulty": "easy",
+  "verified": true,
+  "marking": {
+   "correct": 2,
+   "wrong": -0.66
+  },
+  "content": {
+   "english": "<p>A Money Bill can be introduced</p>"
+  },
+  "options": {
+   "english": [
+    {
+     "html": "only in the Lok Sabha",
+     "isCorrect": true
+    },
+    {
+     "html": "only in the Rajya Sabha",
+     "isCorrect": false
+    },
+    {
+     "html": "in either House of Parliament",
+     "isCorrect": false
+    },
+    {
+     "html": "only in a joint sitting",
+     "isCorrect": false
+    }
+   ]
+  },
+  "answer": "A",
+  "solution": {
+   "english": "<p>Under Article 109 a Money Bill can be introduced only in the Lok Sabha, and only on the recommendation of the President.</p>"
+  }
+ },
+ {
+  "id": "q1066",
+  "exam": "upsc-prelims-gs",
+  "category": "civil-services",
+  "year": 2025,
+  "shift": "",
+  "paperDate": "2025-05-25",
+  "subject": "history",
+  "chapter": "freedom-struggle",
+  "topic": "Gandhian movements",
+  "type": "mcq-single",
+  "difficulty": "easy",
+  "verified": true,
+  "marking": {
+   "correct": 2,
+   "wrong": -0.66
+  },
+  "content": {
+   "english": "<p>The Quit India Movement was launched in</p>"
+  },
+  "options": {
+   "english": [
+    {
+     "html": "1930",
+     "isCorrect": false
+    },
+    {
+     "html": "1940",
+     "isCorrect": false
+    },
+    {
+     "html": "1942",
+     "isCorrect": true
+    },
+    {
+     "html": "1946",
+     "isCorrect": false
+    }
+   ]
+  },
+  "answer": "C",
+  "solution": {
+   "english": "<p>It was launched on 8 August 1942 at the Bombay session of the All India Congress Committee.</p>"
+  },
+  "videoSolutionUrl": "https://videos.example.com/yespyq/solutions/q1066.mp4"
+ },
+ {
+  "id": "q1067",
+  "exam": "upsc-prelims-gs",
+  "category": "civil-services",
+  "year": 2024,
+  "shift": "",
+  "paperDate": "2024-06-16",
+  "subject": "history",
+  "chapter": "freedom-struggle",
+  "topic": "Indian National Congress",
+  "type": "mcq-single",
+  "difficulty": "easy",
+  "verified": true,
+  "marking": {
+   "correct": 2,
+   "wrong": -0.66
+  },
+  "content": {
+   "english": "<p>The first session of the Indian National Congress in 1885 was held at</p>"
+  },
+  "options": {
+   "english": [
+    {
+     "html": "Calcutta",
+     "isCorrect": false
+    },
+    {
+     "html": "Bombay",
+     "isCorrect": true
+    },
+    {
+     "html": "Madras",
+     "isCorrect": false
+    },
+    {
+     "html": "Poona",
+     "isCorrect": false
+    }
+   ]
+  },
+  "answer": "B",
+  "solution": {
+   "english": "<p>It met at Gokuldas Tejpal Sanskrit College, Bombay, with W. C. Bonnerjee presiding.</p>"
+  }
+ },
+ {
+  "id": "q1068",
+  "exam": "upsc-prelims-gs",
+  "category": "civil-services",
+  "year": 2025,
+  "shift": "",
+  "paperDate": "2025-05-25",
+  "subject": "geography",
+  "chapter": "physical-geography-of-india",
+  "topic": "Latitudes",
+  "type": "mcq-single",
+  "difficulty": "moderate",
+  "verified": true,
+  "marking": {
+   "correct": 2,
+   "wrong": -0.66
+  },
+  "content": {
+   "english": "<p>The Tropic of Cancer does <b>not</b> pass through which of the following states?</p>"
+  },
+  "options": {
+   "english": [
+    {
+     "html": "Rajasthan",
+     "isCorrect": false
+    },
+    {
+     "html": "Odisha",
+     "isCorrect": true
+    },
+    {
+     "html": "Tripura",
+     "isCorrect": false
+    },
+    {
+     "html": "Jharkhand",
+     "isCorrect": false
+    }
+   ]
+  },
+  "answer": "B",
+  "solution": {
+   "english": "<p>It passes through Gujarat, Rajasthan, Madhya Pradesh, Chhattisgarh, Jharkhand, West Bengal, Tripura and Mizoram. Odisha lies to its south.</p>"
+  }
+ },
+ {
+  "id": "q1069",
+  "exam": "upsc-prelims-gs",
+  "category": "civil-services",
+  "year": 2024,
+  "shift": "",
+  "paperDate": "2024-06-16",
+  "subject": "geography",
+  "chapter": "physical-geography-of-india",
+  "topic": "Rivers",
+  "type": "mcq-single",
+  "difficulty": "easy",
+  "verified": true,
+  "marking": {
+   "correct": 2,
+   "wrong": -0.66
+  },
+  "content": {
+   "english": "<p>Which is the longest river of peninsular India?</p>"
+  },
+  "options": {
+   "english": [
+    {
+     "html": "Krishna",
+     "isCorrect": false
+    },
+    {
+     "html": "Godavari",
+     "isCorrect": true
+    },
+    {
+     "html": "Kaveri",
+     "isCorrect": false
+    },
+    {
+     "html": "Narmada",
+     "isCorrect": false
+    }
+   ]
+  },
+  "answer": "B",
+  "solution": {
+   "english": "<p>The Godavari, about 1,465 km long, is the longest peninsular river.</p>"
+  }
+ },
+ {
+  "id": "q1070",
+  "exam": "gate-cse",
+  "category": "gate",
+  "year": 2025,
+  "shift": "Forenoon Session",
+  "paperDate": "2025-02-01",
+  "subject": "programming-and-ds",
+  "chapter": "trees",
+  "topic": "Binary search trees",
+  "type": "mcq-single",
+  "difficulty": "easy",
+  "verified": true,
+  "marking": {
+   "correct": 1,
+   "wrong": -0.33
+  },
+  "content": {
+   "english": "<p>The worst-case time to search for a key in a balanced binary search tree with \\(n\\) nodes is</p>"
+  },
+  "options": {
+   "english": [
+    {
+     "html": "\\(O(1)\\)",
+     "isCorrect": false
+    },
+    {
+     "html": "\\(O(\\log n)\\)",
+     "isCorrect": true
+    },
+    {
+     "html": "\\(O(n)\\)",
+     "isCorrect": false
+    },
+    {
+     "html": "\\(O(n\\log n)\\)",
+     "isCorrect": false
+    }
+   ]
+  },
+  "answer": "B",
+  "solution": {
+   "english": "<p>A balanced BST has height \\(O(\\log n)\\), and a search follows one root-to-leaf path.</p>"
+  }
+ },
+ {
+  "id": "q1071",
+  "exam": "gate-cse",
+  "category": "gate",
+  "year": 2024,
+  "shift": "Afternoon Session",
+  "paperDate": "2024-02-10",
+  "subject": "programming-and-ds",
+  "chapter": "trees",
+  "topic": "Binary trees",
+  "type": "numerical",
+  "difficulty": "easy",
+  "verified": true,
+  "marking": {
+   "correct": 1,
+   "wrong": -0.33
+  },
+  "content": {
+   "english": "<p>The maximum number of nodes in a binary tree of height 3 (the root is at height 0) is ______.</p>"
+  },
+  "options": {},
+  "answer": "15",
+  "solution": {
+   "english": "<p>\\(2^{h+1} - 1 = 2^4 - 1 = 15\\).</p>"
+  }
+ },
+ {
+  "id": "q1072",
+  "exam": "gate-cse",
+  "category": "gate",
+  "year": 2025,
+  "shift": "Forenoon Session",
+  "paperDate": "2025-02-01",
+  "subject": "programming-and-ds",
+  "chapter": "sorting-and-graphs",
+  "topic": "Sorting",
+  "type": "mcq-single",
+  "difficulty": "easy",
+  "verified": true,
+  "marking": {
+   "correct": 1,
+   "wrong": -0.33
+  },
+  "content": {
+   "english": "<p>The worst-case time complexity of merge sort on \\(n\\) elements is</p>"
+  },
+  "options": {
+   "english": [
+    {
+     "html": "\\(O(n)\\)",
+     "isCorrect": false
+    },
+    {
+     "html": "\\(O(n\\log n)\\)",
+     "isCorrect": true
+    },
+    {
+     "html": "\\(O(n^2)\\)",
+     "isCorrect": false
+    },
+    {
+     "html": "\\(O(\\log n)\\)",
+     "isCorrect": false
+    }
+   ]
+  },
+  "answer": "B",
+  "solution": {
+   "english": "<p>The recurrence \\(T(n) = 2T(n/2) + O(n)\\) gives \\(O(n\\log n)\\) in every case.</p>"
+  }
+ },
+ {
+  "id": "q1073",
+  "exam": "gate-cse",
+  "category": "gate",
+  "year": 2024,
+  "shift": "Afternoon Session",
+  "paperDate": "2024-02-10",
+  "subject": "programming-and-ds",
+  "chapter": "sorting-and-graphs",
+  "topic": "Shortest paths",
+  "type": "mcq-single",
+  "difficulty": "moderate",
+  "verified": true,
+  "marking": {
+   "correct": 1,
+   "wrong": -0.33
+  },
+  "content": {
+   "english": "<p>Which algorithm finds single-source shortest paths in a graph with non-negative edge weights using a greedy strategy?</p>"
+  },
+  "options": {
+   "english": [
+    {
+     "html": "Kruskal’s algorithm",
+     "isCorrect": false
+    },
+    {
+     "html": "Dijkstra’s algorithm",
+     "isCorrect": true
+    },
+    {
+     "html": "Floyd–Warshall algorithm",
+     "isCorrect": false
+    },
+    {
+     "html": "Prim’s algorithm",
+     "isCorrect": false
+    }
+   ]
+  },
+  "answer": "B",
+  "solution": {
+   "english": "<p>Dijkstra’s algorithm repeatedly settles the closest unsettled vertex. Kruskal and Prim build spanning trees; Floyd–Warshall is all-pairs and uses dynamic programming.</p>"
+  }
+ },
+ {
+  "id": "q1074",
+  "exam": "gate-cse",
+  "category": "gate",
+  "year": 2025,
+  "shift": "Forenoon Session",
+  "paperDate": "2025-02-01",
+  "subject": "databases",
+  "chapter": "normalisation-and-transactions",
+  "topic": "Normal forms",
+  "type": "mcq-single",
+  "difficulty": "moderate",
+  "verified": true,
+  "marking": {
+   "correct": 1,
+   "wrong": -0.33
+  },
+  "content": {
+   "english": "<p>A relation in 2NF is also in 3NF if it has no</p>"
+  },
+  "options": {
+   "english": [
+    {
+     "html": "partial dependency",
+     "isCorrect": false
+    },
+    {
+     "html": "transitive dependency of a non-prime attribute on a key",
+     "isCorrect": true
+    },
+    {
+     "html": "multivalued dependency",
+     "isCorrect": false
+    },
+    {
+     "html": "repeating group",
+     "isCorrect": false
+    }
+   ]
+  },
+  "answer": "B",
+  "solution": {
+   "english": "<p>3NF removes transitive dependencies of non-prime attributes on candidate keys.</p>"
+  }
+ },
+ {
+  "id": "q1075",
+  "exam": "gate-cse",
+  "category": "gate",
+  "year": 2024,
+  "shift": "Afternoon Session",
+  "paperDate": "2024-02-10",
+  "subject": "databases",
+  "chapter": "normalisation-and-transactions",
+  "topic": "Transactions",
+  "type": "mcq-multi",
+  "difficulty": "easy",
+  "verified": true,
+  "marking": {
+   "correct": 1,
+   "wrong": -0.33
+  },
+  "content": {
+   "english": "<p>Which of the following are ACID properties of a transaction?</p>"
+  },
+  "options": {
+   "english": [
+    {
+     "html": "Atomicity",
+     "isCorrect": true
+    },
+    {
+     "html": "Consistency",
+     "isCorrect": true
+    },
+    {
+     "html": "Isolation",
+     "isCorrect": true
+    },
+    {
+     "html": "Distribution",
+     "isCorrect": false
+    }
+   ]
+  },
+  "answer": "A,B,C",
+  "solution": {
+   "english": "<p>ACID stands for Atomicity, Consistency, Isolation and Durability. Distribution is not one of them.</p>"
+  }
+ },
+ {
+  "id": "q1076",
+  "exam": "ssc-cgl",
+  "category": "ssc",
+  "year": 2025,
+  "shift": "Shift 1",
+  "paperDate": "2025-09-12",
+  "subject": "quantitative-aptitude",
+  "chapter": "percentage",
+  "topic": "Basic percentage",
+  "type": "mcq-single",
+  "difficulty": "easy",
+  "verified": true,
+  "marking": {
+   "correct": 2,
+   "wrong": -0.5
+  },
+  "content": {
+   "english": "<p>What is 20% of 250?</p>",
+   "hindi": "<p>250 का 20% कितना होता है?</p>"
+  },
+  "options": {
+   "english": [
+    {
+     "html": "25",
+     "isCorrect": false
+    },
+    {
+     "html": "40",
+     "isCorrect": false
+    },
+    {
+     "html": "50",
+     "isCorrect": true
+    },
+    {
+     "html": "75",
+     "isCorrect": false
+    }
+   ]
+  },
+  "answer": "C",
+  "solution": {
+   "english": "<p>\\(\\dfrac{20}{100} \\times 250 = 50\\).</p>"
+  }
+ },
+ {
+  "id": "q1077",
+  "exam": "ssc-cgl",
+  "category": "ssc",
+  "year": 2024,
+  "shift": "Shift 2",
+  "paperDate": "2024-09-10",
+  "subject": "quantitative-aptitude",
+  "chapter": "percentage",
+  "topic": "Successive change",
+  "type": "mcq-single",
+  "difficulty": "moderate",
+  "verified": true,
+  "marking": {
+   "correct": 2,
+   "wrong": -0.5
+  },
+  "content": {
+   "english": "<p>The price of an article is increased by 25%. By what percentage must the new price be reduced to restore the original price?</p>"
+  },
+  "options": {
+   "english": [
+    {
+     "html": "20%",
+     "isCorrect": true
+    },
+    {
+     "html": "25%",
+     "isCorrect": false
+    },
+    {
+     "html": "30%",
+     "isCorrect": false
+    },
+    {
+     "html": "33⅓%",
+     "isCorrect": false
+    }
+   ]
+  },
+  "answer": "A",
+  "solution": {
+   "english": "<p>Let the price be 100. It becomes 125; the reduction needed is 25 on 125, that is \\(\\dfrac{25}{125} \\times 100 = 20\\%\\).</p>"
+  }
+ },
+ {
+  "id": "q1078",
+  "exam": "ssc-cgl",
+  "category": "ssc",
+  "year": 2025,
+  "shift": "Shift 1",
+  "paperDate": "2025-09-12",
+  "subject": "quantitative-aptitude",
+  "chapter": "time-and-work",
+  "topic": "Combined work",
+  "type": "mcq-single",
+  "difficulty": "easy",
+  "verified": true,
+  "marking": {
+   "correct": 2,
+   "wrong": -0.5
+  },
+  "content": {
+   "english": "<p>A can finish a job in 10 days and B in 15 days. Working together, they finish it in</p>"
+  },
+  "options": {
+   "english": [
+    {
+     "html": "5 days",
+     "isCorrect": false
+    },
+    {
+     "html": "6 days",
+     "isCorrect": true
+    },
+    {
+     "html": "8 days",
+     "isCorrect": false
+    },
+    {
+     "html": "12.5 days",
+     "isCorrect": false
+    }
+   ]
+  },
+  "answer": "B",
+  "solution": {
+   "english": "<p>Combined rate \\(= \\dfrac{1}{10} + \\dfrac{1}{15} = \\dfrac{1}{6}\\) per day, so 6 days.</p>"
+  },
+  "videoSolutionUrl": "https://videos.example.com/yespyq/solutions/q1078.mp4"
+ },
+ {
+  "id": "q1079",
+  "exam": "ssc-cgl",
+  "category": "ssc",
+  "year": 2024,
+  "shift": "Shift 2",
+  "paperDate": "2024-09-10",
+  "subject": "quantitative-aptitude",
+  "chapter": "time-and-work",
+  "topic": "Men and days",
+  "type": "mcq-single",
+  "difficulty": "easy",
+  "verified": true,
+  "marking": {
+   "correct": 2,
+   "wrong": -0.5
+  },
+  "content": {
+   "english": "<p>6 men can complete a piece of work in 12 days. In how many days will 9 men complete it?</p>"
+  },
+  "options": {
+   "english": [
+    {
+     "html": "6 days",
+     "isCorrect": false
+    },
+    {
+     "html": "8 days",
+     "isCorrect": true
+    },
+    {
+     "html": "9 days",
+     "isCorrect": false
+    },
+    {
+     "html": "18 days",
+     "isCorrect": false
+    }
+   ]
+  },
+  "answer": "B",
+  "solution": {
+   "english": "<p>Total work \\(= 6 \\times 12 = 72\\) man-days, so 9 men need \\(72 / 9 = 8\\) days.</p>"
+  }
+ },
+ {
+  "id": "q1080",
+  "exam": "ssc-cgl",
+  "category": "ssc",
+  "year": 2025,
+  "shift": "Shift 1",
+  "paperDate": "2025-09-12",
+  "subject": "reasoning",
+  "chapter": "series",
+  "topic": "Number series",
+  "type": "mcq-single",
+  "difficulty": "easy",
+  "verified": true,
+  "marking": {
+   "correct": 2,
+   "wrong": -0.5
+  },
+  "content": {
+   "english": "<p>Find the next term: 2, 6, 12, 20, 30, ?</p>"
+  },
+  "options": {
+   "english": [
+    {
+     "html": "36",
+     "isCorrect": false
+    },
+    {
+     "html": "40",
+     "isCorrect": false
+    },
+    {
+     "html": "42",
+     "isCorrect": true
+    },
+    {
+     "html": "44",
+     "isCorrect": false
+    }
+   ]
+  },
+  "answer": "C",
+  "solution": {
+   "english": "<p>The differences are 4, 6, 8, 10, so the next difference is 12: \\(30 + 12 = 42\\). (Terms are \\(n(n+1)\\).)</p>"
+  }
+ },
+ {
+  "id": "q1081",
+  "exam": "ssc-cgl",
+  "category": "ssc",
+  "year": 2024,
+  "shift": "Shift 2",
+  "paperDate": "2024-09-10",
+  "subject": "reasoning",
+  "chapter": "series",
+  "topic": "Letter series",
+  "type": "mcq-single",
+  "difficulty": "moderate",
+  "verified": true,
+  "marking": {
+   "correct": 2,
+   "wrong": -0.5
+  },
+  "content": {
+   "english": "<p>Find the next term: A, C, F, J, ?</p>"
+  },
+  "options": {
+   "english": [
+    {
+     "html": "M",
+     "isCorrect": false
+    },
+    {
+     "html": "N",
+     "isCorrect": false
+    },
+    {
+     "html": "O",
+     "isCorrect": true
+    },
+    {
+     "html": "P",
+     "isCorrect": false
+    }
+   ]
+  },
+  "answer": "C",
+  "solution": {
+   "english": "<p>The gaps grow by one each time: +2, +3, +4, then +5. J is the 10th letter, so the next is the 15th: O.</p>"
+  }
  }
 ]

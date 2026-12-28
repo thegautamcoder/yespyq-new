@@ -1,93 +1,737 @@
 {
-  "groups": [
-    { "id": "jee", "name": "JEE", "exams": ["jee-main", "jee-advanced", "bitsat", "wbjee", "mht-cet", "viteee"] },
-    { "id": "medical", "name": "Medical", "exams": ["neet", "aiims", "jipmer"] },
-    { "id": "gate", "name": "GATE", "exams": ["gate-cse", "gate-ece", "gate-ee", "gate-me", "gate-ce"] },
-    { "id": "civil-services", "name": "Civil Services", "exams": ["upsc-prelims-gs", "upsc-csat"] },
-    { "id": "defence", "name": "Defence", "exams": ["nda", "cds", "afcat"] },
-    { "id": "ssc", "name": "SSC", "exams": ["ssc-cgl", "ssc-chsl", "ssc-mts"] },
-    { "id": "cbse", "name": "CBSE", "exams": ["cbse-12", "cbse-10"] },
-    { "id": "railways", "name": "Railways", "exams": ["rrb-ntpc", "rrb-group-d"] },
-    { "id": "teaching", "name": "Teaching", "exams": ["ctet", "ugc-net"] },
-    { "id": "banking", "name": "Banking", "exams": ["ibps-po", "sbi-po", "sbi-clerk"] },
-    { "id": "cuet", "name": "CUET", "exams": ["cuet-ug"] },
-    { "id": "engineering-services", "name": "Engineering Services", "exams": ["ese-prelims"] }
-  ],
-  "exams": [
+ "groups": [
+  {
+   "id": "jee",
+   "name": "JEE",
+   "exams": [
+    "jee-main",
+    "jee-advanced",
+    "bitsat",
+    "wbjee",
+    "mht-cet",
+    "viteee"
+   ]
+  },
+  {
+   "id": "medical",
+   "name": "Medical",
+   "exams": [
+    "neet",
+    "aiims",
+    "jipmer"
+   ]
+  },
+  {
+   "id": "gate",
+   "name": "GATE",
+   "exams": [
+    "gate-cse",
+    "gate-ece",
+    "gate-ee",
+    "gate-me",
+    "gate-ce"
+   ]
+  },
+  {
+   "id": "civil-services",
+   "name": "Civil Services",
+   "exams": [
+    "upsc-prelims-gs",
+    "upsc-csat"
+   ]
+  },
+  {
+   "id": "defence",
+   "name": "Defence",
+   "exams": [
+    "nda",
+    "cds",
+    "afcat"
+   ]
+  },
+  {
+   "id": "ssc",
+   "name": "SSC",
+   "exams": [
+    "ssc-cgl",
+    "ssc-chsl",
+    "ssc-mts"
+   ]
+  },
+  {
+   "id": "cbse",
+   "name": "CBSE",
+   "exams": [
+    "cbse-12",
+    "cbse-10"
+   ]
+  },
+  {
+   "id": "railways",
+   "name": "Railways",
+   "exams": [
+    "rrb-ntpc",
+    "rrb-group-d"
+   ]
+  },
+  {
+   "id": "teaching",
+   "name": "Teaching",
+   "exams": [
+    "ctet",
+    "ugc-net"
+   ]
+  },
+  {
+   "id": "banking",
+   "name": "Banking",
+   "exams": [
+    "ibps-po",
+    "sbi-po",
+    "sbi-clerk"
+   ]
+  },
+  {
+   "id": "cuet",
+   "name": "CUET",
+   "exams": [
+    "cuet-ug"
+   ]
+  },
+  {
+   "id": "engineering-services",
+   "name": "Engineering Services",
+   "exams": [
+    "ese-prelims"
+   ]
+  }
+ ],
+ "exams": [
+  {
+   "id": "jee-main",
+   "group": "jee",
+   "name": "JEE Main",
+   "secondsPerQuestion": 126,
+   "marking": {
+    "correct": 4,
+    "wrong": -1
+   },
+   "languages": [
+    "english",
+    "hindi"
+   ],
+   "subjects": [
     {
-      "id": "jee-main", "group": "jee", "name": "JEE Main", "secondsPerQuestion": 126,
-      "marking": { "correct": 4, "wrong": -1 }, "languages": ["english", "hindi"],
-      "subjects": [
-        { "id": "physics", "name": "Physics", "units": [
-          { "name": "Mechanics", "chapters": [
-            { "id": "kinematics", "name": "Kinematics" },
-            { "id": "laws-of-motion", "name": "Laws of Motion" } ] },
-          { "name": "Electricity and Magnetism", "chapters": [
-            { "id": "current-electricity", "name": "Current Electricity" } ] } ] },
-        { "id": "chemistry", "name": "Chemistry", "units": [
-          { "name": "Inorganic Chemistry", "chapters": [
-            { "id": "chemical-bonding", "name": "Chemical Bonding and Molecular Structure" } ] },
-          { "name": "Physical Chemistry", "chapters": [
-            { "id": "thermodynamics", "name": "Thermodynamics" } ] },
-          { "name": "Organic Chemistry", "chapters": [
-            { "id": "hydrocarbons", "name": "Hydrocarbons" } ] } ] },
-        { "id": "mathematics", "name": "Mathematics", "units": [
-          { "name": "Algebra", "chapters": [
-            { "id": "quadratic-equations", "name": "Quadratic Equations" },
-            { "id": "matrices-and-determinants", "name": "Matrices and Determinants", "syllabusReduced": true } ] },
-          { "name": "Calculus", "chapters": [
-            { "id": "definite-integration", "name": "Definite Integration" } ] } ] }
-      ]
+     "id": "physics",
+     "name": "Physics",
+     "units": [
+      {
+       "name": "Mechanics",
+       "chapters": [
+        {
+         "id": "kinematics",
+         "name": "Kinematics"
+        },
+        {
+         "id": "laws-of-motion",
+         "name": "Laws of Motion"
+        }
+       ]
+      },
+      {
+       "name": "Electricity and Magnetism",
+       "chapters": [
+        {
+         "id": "current-electricity",
+         "name": "Current Electricity"
+        }
+       ]
+      }
+     ]
     },
     {
-      "id": "neet", "group": "medical", "name": "NEET", "secondsPerQuestion": 60,
-      "marking": { "correct": 4, "wrong": -1 }, "languages": ["english", "hindi"],
-      "subjects": [
-        { "id": "physics", "name": "Physics", "units": [
-          { "name": "Mechanics", "chapters": [
-            { "id": "kinematics", "name": "Kinematics" },
-            { "id": "laws-of-motion", "name": "Laws of Motion" } ] },
-          { "name": "Electricity and Magnetism", "chapters": [
-            { "id": "current-electricity", "name": "Current Electricity" } ] } ] },
-        { "id": "chemistry", "name": "Chemistry", "units": [
-          { "name": "Inorganic Chemistry", "chapters": [
-            { "id": "chemical-bonding", "name": "Chemical Bonding and Molecular Structure" } ] },
-          { "name": "Physical Chemistry", "chapters": [
-            { "id": "thermodynamics", "name": "Thermodynamics" } ] },
-          { "name": "Organic Chemistry", "chapters": [
-            { "id": "hydrocarbons", "name": "Hydrocarbons", "syllabusReduced": true } ] } ] }
-      ]
+     "id": "chemistry",
+     "name": "Chemistry",
+     "units": [
+      {
+       "name": "Inorganic Chemistry",
+       "chapters": [
+        {
+         "id": "chemical-bonding",
+         "name": "Chemical Bonding and Molecular Structure"
+        }
+       ]
+      },
+      {
+       "name": "Physical Chemistry",
+       "chapters": [
+        {
+         "id": "thermodynamics",
+         "name": "Thermodynamics"
+        }
+       ]
+      },
+      {
+       "name": "Organic Chemistry",
+       "chapters": [
+        {
+         "id": "hydrocarbons",
+         "name": "Hydrocarbons"
+        }
+       ]
+      }
+     ]
     },
-    { "id": "jee-advanced", "group": "jee", "name": "JEE Advanced", "subjects": [] },
-    { "id": "bitsat", "group": "jee", "name": "BITSAT", "subjects": [] },
-    { "id": "wbjee", "group": "jee", "name": "WBJEE", "subjects": [] },
-    { "id": "mht-cet", "group": "jee", "name": "MHT CET", "subjects": [] },
-    { "id": "viteee", "group": "jee", "name": "VITEEE", "subjects": [] },
-    { "id": "aiims", "group": "medical", "name": "AIIMS", "subjects": [] },
-    { "id": "jipmer", "group": "medical", "name": "JIPMER", "subjects": [] },
-    { "id": "gate-cse", "group": "gate", "name": "GATE CSE", "subjects": [] },
-    { "id": "gate-ece", "group": "gate", "name": "GATE ECE", "subjects": [] },
-    { "id": "gate-ee", "group": "gate", "name": "GATE EE", "subjects": [] },
-    { "id": "gate-me", "group": "gate", "name": "GATE ME", "subjects": [] },
-    { "id": "gate-ce", "group": "gate", "name": "GATE CE", "subjects": [] },
-    { "id": "upsc-prelims-gs", "group": "civil-services", "name": "UPSC Prelims GS", "subjects": [] },
-    { "id": "upsc-csat", "group": "civil-services", "name": "UPSC CSAT", "subjects": [] },
-    { "id": "nda", "group": "defence", "name": "NDA", "subjects": [] },
-    { "id": "cds", "group": "defence", "name": "CDS", "subjects": [] },
-    { "id": "afcat", "group": "defence", "name": "AFCAT", "subjects": [] },
-    { "id": "ssc-cgl", "group": "ssc", "name": "SSC CGL", "subjects": [] },
-    { "id": "ssc-chsl", "group": "ssc", "name": "SSC CHSL", "subjects": [] },
-    { "id": "ssc-mts", "group": "ssc", "name": "SSC MTS", "subjects": [] },
-    { "id": "cbse-12", "group": "cbse", "name": "CBSE Class 12", "subjects": [] },
-    { "id": "cbse-10", "group": "cbse", "name": "CBSE Class 10", "subjects": [] },
-    { "id": "rrb-ntpc", "group": "railways", "name": "RRB NTPC", "subjects": [] },
-    { "id": "rrb-group-d", "group": "railways", "name": "RRB Group D", "subjects": [] },
-    { "id": "ctet", "group": "teaching", "name": "CTET", "subjects": [] },
-    { "id": "ugc-net", "group": "teaching", "name": "UGC NET", "subjects": [] },
-    { "id": "ibps-po", "group": "banking", "name": "IBPS PO", "subjects": [] },
-    { "id": "sbi-po", "group": "banking", "name": "SBI PO", "subjects": [] },
-    { "id": "sbi-clerk", "group": "banking", "name": "SBI Clerk", "subjects": [] },
-    { "id": "cuet-ug", "group": "cuet", "name": "CUET UG", "subjects": [] },
-    { "id": "ese-prelims", "group": "engineering-services", "name": "ESE Prelims", "subjects": [] }
-  ]
+    {
+     "id": "mathematics",
+     "name": "Mathematics",
+     "units": [
+      {
+       "name": "Algebra",
+       "chapters": [
+        {
+         "id": "quadratic-equations",
+         "name": "Quadratic Equations"
+        },
+        {
+         "id": "matrices-and-determinants",
+         "name": "Matrices and Determinants",
+         "syllabusReduced": true
+        }
+       ]
+      },
+      {
+       "name": "Calculus",
+       "chapters": [
+        {
+         "id": "definite-integration",
+         "name": "Definite Integration"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "neet",
+   "group": "medical",
+   "name": "NEET",
+   "secondsPerQuestion": 60,
+   "marking": {
+    "correct": 4,
+    "wrong": -1
+   },
+   "languages": [
+    "english",
+    "hindi"
+   ],
+   "subjects": [
+    {
+     "id": "physics",
+     "name": "Physics",
+     "units": [
+      {
+       "name": "Mechanics",
+       "chapters": [
+        {
+         "id": "kinematics",
+         "name": "Kinematics"
+        },
+        {
+         "id": "laws-of-motion",
+         "name": "Laws of Motion"
+        }
+       ]
+      },
+      {
+       "name": "Electricity and Magnetism",
+       "chapters": [
+        {
+         "id": "current-electricity",
+         "name": "Current Electricity"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "chemistry",
+     "name": "Chemistry",
+     "units": [
+      {
+       "name": "Inorganic Chemistry",
+       "chapters": [
+        {
+         "id": "chemical-bonding",
+         "name": "Chemical Bonding and Molecular Structure"
+        }
+       ]
+      },
+      {
+       "name": "Physical Chemistry",
+       "chapters": [
+        {
+         "id": "thermodynamics",
+         "name": "Thermodynamics"
+        }
+       ]
+      },
+      {
+       "name": "Organic Chemistry",
+       "chapters": [
+        {
+         "id": "hydrocarbons",
+         "name": "Hydrocarbons",
+         "syllabusReduced": true
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "jee-advanced",
+   "group": "jee",
+   "name": "JEE Advanced",
+   "subjects": [
+    {
+     "id": "physics",
+     "name": "Physics",
+     "units": [
+      {
+       "name": "Mechanics",
+       "chapters": [
+        {
+         "id": "kinematics",
+         "name": "Kinematics"
+        },
+        {
+         "id": "laws-of-motion",
+         "name": "Laws of Motion"
+        }
+       ]
+      },
+      {
+       "name": "Electricity and Magnetism",
+       "chapters": [
+        {
+         "id": "current-electricity",
+         "name": "Current Electricity"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "chemistry",
+     "name": "Chemistry",
+     "units": [
+      {
+       "name": "Inorganic Chemistry",
+       "chapters": [
+        {
+         "id": "chemical-bonding",
+         "name": "Chemical Bonding and Molecular Structure"
+        }
+       ]
+      },
+      {
+       "name": "Physical Chemistry",
+       "chapters": [
+        {
+         "id": "thermodynamics",
+         "name": "Thermodynamics"
+        }
+       ]
+      },
+      {
+       "name": "Organic Chemistry",
+       "chapters": [
+        {
+         "id": "hydrocarbons",
+         "name": "Hydrocarbons"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "mathematics",
+     "name": "Mathematics",
+     "units": [
+      {
+       "name": "Algebra",
+       "chapters": [
+        {
+         "id": "quadratic-equations",
+         "name": "Quadratic Equations"
+        },
+        {
+         "id": "matrices-and-determinants",
+         "name": "Matrices and Determinants",
+         "syllabusReduced": true
+        }
+       ]
+      },
+      {
+       "name": "Calculus",
+       "chapters": [
+        {
+         "id": "definite-integration",
+         "name": "Definite Integration"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "secondsPerQuestion": 200,
+   "marking": {
+    "correct": 4,
+    "wrong": -2
+   },
+   "languages": [
+    "english",
+    "hindi"
+   ]
+  },
+  {
+   "id": "bitsat",
+   "group": "jee",
+   "name": "BITSAT",
+   "subjects": []
+  },
+  {
+   "id": "wbjee",
+   "group": "jee",
+   "name": "WBJEE",
+   "subjects": []
+  },
+  {
+   "id": "mht-cet",
+   "group": "jee",
+   "name": "MHT CET",
+   "subjects": []
+  },
+  {
+   "id": "viteee",
+   "group": "jee",
+   "name": "VITEEE",
+   "subjects": []
+  },
+  {
+   "id": "aiims",
+   "group": "medical",
+   "name": "AIIMS",
+   "subjects": []
+  },
+  {
+   "id": "jipmer",
+   "group": "medical",
+   "name": "JIPMER",
+   "subjects": []
+  },
+  {
+   "id": "gate-cse",
+   "group": "gate",
+   "name": "GATE CSE",
+   "subjects": [
+    {
+     "id": "programming-and-ds",
+     "name": "Programming and DS",
+     "units": [
+      {
+       "name": "Data Structures",
+       "chapters": [
+        {
+         "id": "trees",
+         "name": "Trees"
+        }
+       ]
+      },
+      {
+       "name": "Algorithms",
+       "chapters": [
+        {
+         "id": "sorting-and-graphs",
+         "name": "Sorting and Graph Algorithms"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "databases",
+     "name": "Databases",
+     "units": [
+      {
+       "name": "Relational Model",
+       "chapters": [
+        {
+         "id": "normalisation-and-transactions",
+         "name": "Normalisation and Transactions"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "secondsPerQuestion": 108,
+   "marking": {
+    "correct": 1,
+    "wrong": -0.33
+   },
+   "languages": [
+    "english"
+   ]
+  },
+  {
+   "id": "gate-ece",
+   "group": "gate",
+   "name": "GATE ECE",
+   "subjects": []
+  },
+  {
+   "id": "gate-ee",
+   "group": "gate",
+   "name": "GATE EE",
+   "subjects": []
+  },
+  {
+   "id": "gate-me",
+   "group": "gate",
+   "name": "GATE ME",
+   "subjects": []
+  },
+  {
+   "id": "gate-ce",
+   "group": "gate",
+   "name": "GATE CE",
+   "subjects": []
+  },
+  {
+   "id": "upsc-prelims-gs",
+   "group": "civil-services",
+   "name": "UPSC Prelims GS",
+   "subjects": [
+    {
+     "id": "polity",
+     "name": "Polity",
+     "units": [
+      {
+       "name": "Constitution",
+       "chapters": [
+        {
+         "id": "fundamental-rights",
+         "name": "Fundamental Rights"
+        }
+       ]
+      },
+      {
+       "name": "Union Government",
+       "chapters": [
+        {
+         "id": "parliament",
+         "name": "Parliament"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "history",
+     "name": "History",
+     "units": [
+      {
+       "name": "Modern India",
+       "chapters": [
+        {
+         "id": "freedom-struggle",
+         "name": "Freedom Struggle"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "geography",
+     "name": "Geography",
+     "units": [
+      {
+       "name": "Indian Geography",
+       "chapters": [
+        {
+         "id": "physical-geography-of-india",
+         "name": "Physical Geography of India"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "secondsPerQuestion": 72,
+   "marking": {
+    "correct": 2,
+    "wrong": -0.66
+   },
+   "languages": [
+    "english",
+    "hindi"
+   ]
+  },
+  {
+   "id": "upsc-csat",
+   "group": "civil-services",
+   "name": "UPSC CSAT",
+   "subjects": []
+  },
+  {
+   "id": "nda",
+   "group": "defence",
+   "name": "NDA",
+   "subjects": []
+  },
+  {
+   "id": "cds",
+   "group": "defence",
+   "name": "CDS",
+   "subjects": []
+  },
+  {
+   "id": "afcat",
+   "group": "defence",
+   "name": "AFCAT",
+   "subjects": []
+  },
+  {
+   "id": "ssc-cgl",
+   "group": "ssc",
+   "name": "SSC CGL",
+   "subjects": [
+    {
+     "id": "quantitative-aptitude",
+     "name": "Quantitative Aptitude",
+     "units": [
+      {
+       "name": "Arithmetic",
+       "chapters": [
+        {
+         "id": "percentage",
+         "name": "Percentage"
+        },
+        {
+         "id": "time-and-work",
+         "name": "Time and Work"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "reasoning",
+     "name": "Reasoning",
+     "units": [
+      {
+       "name": "Verbal Reasoning",
+       "chapters": [
+        {
+         "id": "series",
+         "name": "Series"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "secondsPerQuestion": 36,
+   "marking": {
+    "correct": 2,
+    "wrong": -0.5
+   },
+   "languages": [
+    "english",
+    "hindi"
+   ]
+  },
+  {
+   "id": "ssc-chsl",
+   "group": "ssc",
+   "name": "SSC CHSL",
+   "subjects": []
+  },
+  {
+   "id": "ssc-mts",
+   "group": "ssc",
+   "name": "SSC MTS",
+   "subjects": []
+  },
+  {
+   "id": "cbse-12",
+   "group": "cbse",
+   "name": "CBSE Class 12",
+   "subjects": []
+  },
+  {
+   "id": "cbse-10",
+   "group": "cbse",
+   "name": "CBSE Class 10",
+   "subjects": []
+  },
+  {
+   "id": "rrb-ntpc",
+   "group": "railways",
+   "name": "RRB NTPC",
+   "subjects": []
+  },
+  {
+   "id": "rrb-group-d",
+   "group": "railways",
+   "name": "RRB Group D",
+   "subjects": []
+  },
+  {
+   "id": "ctet",
+   "group": "teaching",
+   "name": "CTET",
+   "subjects": []
+  },
+  {
+   "id": "ugc-net",
+   "group": "teaching",
+   "name": "UGC NET",
+   "subjects": []
+  },
+  {
+   "id": "ibps-po",
+   "group": "banking",
+   "name": "IBPS PO",
+   "subjects": []
+  },
+  {
+   "id": "sbi-po",
+   "group": "banking",
+   "name": "SBI PO",
+   "subjects": []
+  },
+  {
+   "id": "sbi-clerk",
+   "group": "banking",
+   "name": "SBI Clerk",
+   "subjects": []
+  },
+  {
+   "id": "cuet-ug",
+   "group": "cuet",
+   "name": "CUET UG",
+   "subjects": []
+  },
+  {
+   "id": "ese-prelims",
+   "group": "engineering-services",
+   "name": "ESE Prelims",
+   "subjects": []
+  }
+ ]
 }

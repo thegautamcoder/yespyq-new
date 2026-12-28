@@ -1,27 +1,93 @@
+import { useEffect, type ReactNode } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { search } from '../data';
+import { chapterStats, chapterUrl, examHasContent, getExam, getGroups, examsOfGroup, search, type SearchHit } from '../data';
+import { useStore } from '../lib/store';
 import { SearchBox } from '../components/Layout';
 import { RichHtml } from '../components/RichHtml';
-import { Empty } from '../components/ui';
+import { Icon } from '../components/ui';
+import './library2.css';
+
+function Mark({ text, q }: { text: string; q: string }): ReactNode {
+  const i = q ? text.toLowerCase().indexOf(q.toLowerCase()) : -1;
+  if (i < 0) return text;
+  return <>{text.slice(0, i)}<mark>{text.slice(i, i + q.length)}</mark>{text.slice(i + q.length)}</>;
+}
+const KINDS: { kind: SearchHit['kind']; label: string; icon: string }[] = [
+  { kind: 'exam', label: 'Exams', icon: 'home' }, { kind: 'chapter', label: 'Chapters', icon: 'list' }, { kind: 'question', label: 'Questions', icon: 'doc' },
+];
 
 export default function SearchPage() {
   const [sp] = useSearchParams();
-  const q = sp.get('q') ?? '';
-  const hits = search(q);
+  const q = (sp.get('q') ?? '').trim();
+  const hits = search(q, 60);
+  const [recent, setRecent] = useStore<string[]>('searches', []);
+  useEffect(() => { if (q.length >= 2) setRecent((r) => [q, ...r.filter((x) => x.toLowerCase() !== q.toLowerCase())].slice(0, 6)); }, [q, setRecent]);
+  // suggestions come from the catalogue: the highest-weightage chapters of the exams that have content
+  const ready = getGroups().flatMap((g) => examsOfGroup(g)).filter(examHasContent);
+  const topChapters = ready.flatMap((e) => e.subjects.flatMap((s) => s.units.flatMap((u) => u.chapters.map((c) => ({ e, s, c, w: chapterStats(e.id, s.id, c.id).latest?.weightage ?? 0 }))))).sort((a, b) => b.w - a.w).slice(0, 6);
+  const tries = ['Kinematics', 'projectile', 'NEET', 'bond order', 'determinant', 'GATE'];
   return (
-    <div className="page narrow">
-      <h1>Search</h1>
-      <SearchBox big autoFocus initial={q} key={q} />
-      {q && <p className="muted">{hits.length} result{hits.length === 1 ? '' : 's'} for “{q}”</p>}
-      {q && hits.length === 0 && <Empty title="Nothing matched">Try a chapter name such as “Kinematics” or an exam such as “NEET”.</Empty>}
-      <div className="card list">
-        {hits.map((h, i) => (
-          <Link key={i} to={h.url} className="qrow">
-            <span className={`chip ${h.kind === 'question' ? '' : 'good'}`}>{h.kind}</span>
-            <span className="qrow-body">{h.html ? <RichHtml html={h.html} className="qrow-text" /> : <b>{h.title}</b>}<span className="muted small">{h.sub}</span></span>
-          </Link>
-        ))}
-      </div>
+    <div className="page narrow l2-search">
+      <header className="l2-band l2-search-band">
+        <h1>{q ? <>Results for <em>“{q}”</em></> : 'Search YesPYQ'}</h1>
+        <span className="l2-search-sub">{q ? `${hits.length} match${hits.length === 1 ? '' : 'es'} across exams, chapters and questions` : 'Find an exam, a chapter or the exact question you half remember.'}</span>
+        <SearchBox big autoFocus initial={q} key={q} />
+        <div className="l2-search-tries">
+          <span>{recent.length ? 'Recent' : 'Try'}</span>
+          {(recent.length ? recent : tries).map((t) => <Link key={t} to={`/search?q=${encodeURIComponent(t)}`}>{t}</Link>)}
+          {recent.length > 0 && <button onClick={() => setRecent([])}>Clear</button>}
+        </div>
+      </header>
+
+      {q && hits.length > 0 && (
+        <>
+          <nav className="l2-tabs" aria-label="Result groups">
+            {KINDS.map((k) => { const n = hits.filter((h) => h.kind === k.kind).length; return n ? <a key={k.kind} href={`#res-${k.kind}`}><Icon name={k.icon} size={14} />{k.label}<span>{n}</span></a> : null; })}
+          </nav>
+          {KINDS.map((k) => {
+            const list = hits.filter((h) => h.kind === k.kind);
+            if (!list.length) return null;
+            return (
+              <section key={k.kind} id={`res-${k.kind}`} className={`l2-res l2-res-${k.kind}`}>
+                <h2>{k.label} <span className="muted h-count">{list.length}</span></h2>
+                <div className={k.kind === 'question' ? 'l2-res-list' : 'l2-res-grid'}>
+                  {list.map((h, i) => k.kind === 'question' ? (
+                    <Link key={i} to={h.url} className="l2-hit-q">
+                      <span className="l2-hit-n">{i + 1}</span>
+                      <span className="l2-hit-body"><RichHtml html={h.html} className="qrow-text" /><span className="l2-hit-meta"><span className="paper-tag">{h.sub}</span><span className="l2-topic"><Icon name="target" size={12} /><Mark text={h.title} q={q} /></span></span></span>
+                      <Icon name="chevron" />
+                    </Link>
+                  ) : (
+                    <Link key={i} to={h.url} className={`l2-hit ${k.kind}`}>
+                      <span className="l2-hit-ico"><Icon name={k.icon} size={18} /></span>
+                      <span><b><Mark text={h.title} q={q} /></b><i>{h.sub.replace(/ · (Exam|Chapter)$/, '')}</i></span>
+                      <Icon name="chevron" size={14} />
+                    </Link>
+                  ))}
+                </div>
+              </section>
+            );
+          })}
+        </>
+      )}
+
+      {(!q || hits.length < 4) && (
+        <section className="l2-res l2-empty">
+          {q && hits.length === 0 && <div className="l2-nohit"><span className="l2-hit-ico"><Icon name="search" size={20} /></span><div><b>Nothing matched “{q}”</b><p className="muted">Check the spelling, or search a shorter word such as a chapter name. Questions are matched on their text and topic.</p></div></div>}
+          <h2>{q && hits.length ? 'While you are here: highest-weightage chapters' : q ? 'Students usually start here' : 'Highest-weightage chapters right now'}</h2>
+          <div className="l2-res-grid">
+            {topChapters.map(({ e, s, c, w }) => (
+              <Link key={e.id + s.id + c.id} to={chapterUrl(e, s.id, c.id)} className={`l2-hit chapter subj-${s.id}`}>
+                <span className="l2-hit-ico"><Icon name="fire" size={18} /></span>
+                <span><b>{c.name}</b><i>{e.name} · {s.name} · {w.toFixed(1)}% weightage</i></span>
+                <Icon name="chevron" size={14} />
+              </Link>
+            ))}
+          </div>
+          <h2>Exams with questions live</h2>
+          <div className="l2-res-grid">{ready.map((e) => <Link key={e.id} to={`/past-years/${e.group}/${e.id}`} className="l2-hit exam"><span className="l2-hit-ico"><Icon name="home" size={18} /></span><span><b>{e.name}</b><i>{getExam(e.id)?.subjects.map((s) => s.name).join(' · ')}</i></span><Icon name="chevron" size={14} /></Link>)}</div>
+        </section>
+      )}
     </div>
   );
 }

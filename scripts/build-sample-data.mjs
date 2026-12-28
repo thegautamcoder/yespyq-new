@@ -16,8 +16,17 @@ const P = {
   n25: { exam: 'neet', year: 2025, paperDate: '2025-05-04', shift: '' },
   n24: { exam: 'neet', year: 2024, paperDate: '2024-05-05', shift: '' },
   n23: { exam: 'neet', year: 2023, paperDate: '2023-05-07', shift: '' },
+  ja25: { exam: 'jee-advanced', year: 2025, paperDate: '2025-05-18', shift: 'Paper 1' },
+  ja24: { exam: 'jee-advanced', year: 2024, paperDate: '2024-05-26', shift: 'Paper 2' },
+  up25: { exam: 'upsc-prelims-gs', year: 2025, paperDate: '2025-05-25', shift: '' },
+  up24: { exam: 'upsc-prelims-gs', year: 2024, paperDate: '2024-06-16', shift: '' },
+  g25: { exam: 'gate-cse', year: 2025, paperDate: '2025-02-01', shift: 'Forenoon Session' },
+  g24: { exam: 'gate-cse', year: 2024, paperDate: '2024-02-10', shift: 'Afternoon Session' },
+  s25: { exam: 'ssc-cgl', year: 2025, paperDate: '2025-09-12', shift: 'Shift 1' },
+  s24: { exam: 'ssc-cgl', year: 2024, paperDate: '2024-09-10', shift: 'Shift 2' },
 };
-const CATEGORY = { 'jee-main': 'jee', neet: 'medical' };
+const CATEGORY = { 'jee-main': 'jee', neet: 'medical', 'jee-advanced': 'jee', 'upsc-prelims-gs': 'civil-services', 'gate-cse': 'gate', 'ssc-cgl': 'ssc' };
+const MARK = { 'jee-advanced': { correct: 4, wrong: -2 }, 'upsc-prelims-gs': { correct: 2, wrong: -0.66 }, 'gate-cse': { correct: 1, wrong: -0.33 }, 'ssc-cgl': { correct: 2, wrong: -0.5 } };
 const PASSAGE = {
   p1: {
     english: r`<p><b>Passage.</b> Let \(f(x)=\displaystyle\int_0^x (t^2-4)\,dt\) for all real \(x\). Answer the following two questions.</p>`,
@@ -34,7 +43,7 @@ function Q(paper, subject, chapter, topic, type, difficulty, en, opts, correct, 
   const q = {
     id, exam: p.exam, category: CATEGORY[p.exam], year: p.year, shift: p.shift, paperDate: p.paperDate,
     subject, chapter, topic, type, difficulty, verified: x.verified !== false,
-    marking: type === 'numerical' ? { correct: 4, wrong: p.exam === 'jee-main' ? -1 : 0 } : type === 'other' ? null : { correct: 4, wrong: -1 },
+    marking: MARK[p.exam] && type !== 'other' ? MARK[p.exam] : type === 'numerical' ? { correct: 4, wrong: p.exam === 'jee-main' ? -1 : 0 } : type === 'other' ? null : { correct: 4, wrong: -1 },
     content: { english: en }, options: {}, answer: null, solution: {},
   };
   if (x.hi) q.content.hindi = x.hi;
@@ -268,6 +277,90 @@ Q('jm23a', 'mathematics', 'matrices-and-determinants', 'System of linear equatio
   r`<p>The equations must be proportional: \(\dfrac{1}{2} = \dfrac{1}{k} = \dfrac{2}{4} \Rightarrow k = 2\).</p>`);
 Q('jmx', 'mathematics', 'matrices-and-determinants', 'Types of matrices', 'mcq-single', 'easy',
   r`<p>The trace of the identity matrix of order 3 is</p>`, ['0', '1', '3', '9'], null, null, { verified: false });
+
+/* ───────────── JEE ADVANCED ───────────── */
+Q('ja25', 'physics', 'kinematics', 'Motion in a plane', 'mcq-multi', 'hard',
+  r`<p>The velocity of a particle is \(\vec v = 2t\,\hat i + 3\,\hat j\) (m/s, \(t\) in s). Which of the following is/are correct?</p>`,
+  [r`Its acceleration is constant, \(2\ \text{m/s}^2\) along \(x\)`, r`Its speed at \(t = 2\ \text{s}\) is \(5\ \text{m/s}\)`, 'Its path is a straight line', r`Its displacement along \(y\) in the first 2 s is \(6\ \text{m}\)`], [0, 1, 3],
+  r`<p>\(\vec a = 2\hat i\) is constant. At \(t = 2\): \(|\vec v| = \sqrt{4^2 + 3^2} = 5\ \text{m/s}\). \(y = 3t\) gives 6 m in 2 s. Since \(x = t^2\) and \(y = 3t\), the path is a parabola, not a line.</p>`, { video: true });
+Q('ja25', 'physics', 'laws-of-motion', 'Friction', 'mcq-single', 'moderate',
+  r`<p>A block just begins to slide on a rough incline when the angle of inclination is \(30^\circ\). The coefficient of static friction is</p>`,
+  [r`\(\dfrac{1}{2}\)`, r`\(\dfrac{1}{\sqrt3}\)`, r`\(\dfrac{\sqrt3}{2}\)`, r`\(\sqrt3\)`], 1, r`<p>At the angle of repose \(\mu_s = \tan\theta = \tan 30^\circ = \dfrac{1}{\sqrt3}\).</p>`);
+Q('ja24', 'physics', 'current-electricity', 'Combination of resistors', 'numerical', 'easy',
+  r`<p>Three resistors of \(6\ \Omega\) each are connected in parallel. Their equivalent resistance is ______ \(\Omega\).</p>`, null, '2', r`<p>\(\dfrac{1}{R} = \dfrac{3}{6} \Rightarrow R = 2\ \Omega\).</p>`);
+Q('ja24', 'chemistry', 'thermodynamics', 'First law', 'mcq-single', 'moderate',
+  r`<p>For the free expansion of an ideal gas into vacuum under adiabatic conditions,</p>`,
+  [r`\(q = 0,\ w = 0,\ \Delta U = 0\)`, r`\(q = 0,\ w < 0,\ \Delta U < 0\)`, r`\(q > 0,\ w = 0,\ \Delta U > 0\)`, r`\(q = 0,\ w > 0,\ \Delta U > 0\)`], 0,
+  r`<p>Adiabatic means \(q = 0\); against vacuum \(p_{ext} = 0\) so \(w = 0\); hence \(\Delta U = q + w = 0\).</p>`);
+Q('ja25', 'chemistry', 'chemical-bonding', 'Hybridisation', 'mcq-multi', 'moderate',
+  r`<p>In which of the following is the central atom \(sp^3\) hybridised?</p>`, [r`\(\ce{CH4}\)`, r`\(\ce{NH3}\)`, r`\(\ce{BF3}\)`, r`\(\ce{H2O}\)`], [0, 1, 3],
+  r`<p>\(\ce{CH4}\), \(\ce{NH3}\) and \(\ce{H2O}\) each have four electron pairs around the central atom (\(sp^3\)). \(\ce{BF3}\) has three (\(sp^2\)).</p>`);
+Q('ja25', 'mathematics', 'definite-integration', 'Integration by parts', 'mcq-single', 'moderate',
+  r`<p>The value of \(\displaystyle\int_0^1 x e^x\,dx\) is</p>`, [r`\(e - 1\)`, r`\(1\)`, r`\(e\)`, r`\(e + 1\)`], 1,
+  r`<p>\(\left[xe^x - e^x\right]_0^1 = (e - e) - (0 - 1) = 1\).</p>`);
+Q('ja24', 'mathematics', 'matrices-and-determinants', 'Properties of determinants', 'numerical', 'moderate',
+  r`<p>If \(A = \begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix}\), then \(\det(A^2)\) equals ______.</p>`, null, '4', r`<p>\(\det A = 4 - 6 = -2\), so \(\det(A^2) = (\det A)^2 = 4\).</p>`);
+
+/* ───────────── UPSC PRELIMS GS ───────────── */
+Q('up25', 'polity', 'fundamental-rights', 'Constitutional remedies', 'mcq-single', 'easy',
+  `<p>Which Article of the Constitution of India guarantees the right to constitutional remedies?</p>`, ['Article 19', 'Article 21', 'Article 32', 'Article 226'], 2,
+  `<p>Article 32 lets a person move the Supreme Court directly to enforce Fundamental Rights. Article 226 gives a similar power to High Courts but is not itself a Fundamental Right.</p>`,
+  { hi: `<p>भारत के संविधान का कौन-सा अनुच्छेद संवैधानिक उपचारों के अधिकार की गारंटी देता है?</p>`, optsHi: ['अनुच्छेद 19', 'अनुच्छेद 21', 'अनुच्छेद 32', 'अनुच्छेद 226'] });
+Q('up24', 'polity', 'fundamental-rights', 'Right to education', 'mcq-single', 'moderate',
+  `<p>Article 21A, which makes education a Fundamental Right for children aged 6 to 14, was inserted by the</p>`, ['42nd Amendment', '44th Amendment', '73rd Amendment', '86th Amendment'], 3,
+  `<p>The 86th Constitutional Amendment Act, 2002 inserted Article 21A.</p>`);
+Q('up25', 'polity', 'parliament', 'Sessions of Parliament', 'mcq-single', 'easy',
+  `<p>The maximum gap permitted between two sessions of Parliament is</p>`, ['Three months', 'Four months', 'Six months', 'One year'], 2,
+  `<p>Article 85 requires that six months shall not intervene between the last sitting of one session and the first sitting of the next.</p>`);
+Q('up24', 'polity', 'parliament', 'Money Bills', 'mcq-single', 'easy',
+  `<p>A Money Bill can be introduced</p>`, ['only in the Lok Sabha', 'only in the Rajya Sabha', 'in either House of Parliament', 'only in a joint sitting'], 0,
+  `<p>Under Article 109 a Money Bill can be introduced only in the Lok Sabha, and only on the recommendation of the President.</p>`);
+Q('up25', 'history', 'freedom-struggle', 'Gandhian movements', 'mcq-single', 'easy',
+  `<p>The Quit India Movement was launched in</p>`, ['1930', '1940', '1942', '1946'], 2, `<p>It was launched on 8 August 1942 at the Bombay session of the All India Congress Committee.</p>`, { video: true });
+Q('up24', 'history', 'freedom-struggle', 'Indian National Congress', 'mcq-single', 'easy',
+  `<p>The first session of the Indian National Congress in 1885 was held at</p>`, ['Calcutta', 'Bombay', 'Madras', 'Poona'], 1, `<p>It met at Gokuldas Tejpal Sanskrit College, Bombay, with W. C. Bonnerjee presiding.</p>`);
+Q('up25', 'geography', 'physical-geography-of-india', 'Latitudes', 'mcq-single', 'moderate',
+  `<p>The Tropic of Cancer does <b>not</b> pass through which of the following states?</p>`, ['Rajasthan', 'Odisha', 'Tripura', 'Jharkhand'], 1,
+  `<p>It passes through Gujarat, Rajasthan, Madhya Pradesh, Chhattisgarh, Jharkhand, West Bengal, Tripura and Mizoram. Odisha lies to its south.</p>`);
+Q('up24', 'geography', 'physical-geography-of-india', 'Rivers', 'mcq-single', 'easy',
+  `<p>Which is the longest river of peninsular India?</p>`, ['Krishna', 'Godavari', 'Kaveri', 'Narmada'], 1, `<p>The Godavari, about 1,465 km long, is the longest peninsular river.</p>`);
+
+/* ───────────── GATE CSE ───────────── */
+Q('g25', 'programming-and-ds', 'trees', 'Binary search trees', 'mcq-single', 'easy',
+  r`<p>The worst-case time to search for a key in a balanced binary search tree with \(n\) nodes is</p>`, [r`\(O(1)\)`, r`\(O(\log n)\)`, r`\(O(n)\)`, r`\(O(n\log n)\)`], 1,
+  r`<p>A balanced BST has height \(O(\log n)\), and a search follows one root-to-leaf path.</p>`);
+Q('g24', 'programming-and-ds', 'trees', 'Binary trees', 'numerical', 'easy',
+  r`<p>The maximum number of nodes in a binary tree of height 3 (the root is at height 0) is ______.</p>`, null, '15', r`<p>\(2^{h+1} - 1 = 2^4 - 1 = 15\).</p>`);
+Q('g25', 'programming-and-ds', 'sorting-and-graphs', 'Sorting', 'mcq-single', 'easy',
+  r`<p>The worst-case time complexity of merge sort on \(n\) elements is</p>`, [r`\(O(n)\)`, r`\(O(n\log n)\)`, r`\(O(n^2)\)`, r`\(O(\log n)\)`], 1,
+  r`<p>The recurrence \(T(n) = 2T(n/2) + O(n)\) gives \(O(n\log n)\) in every case.</p>`);
+Q('g24', 'programming-and-ds', 'sorting-and-graphs', 'Shortest paths', 'mcq-single', 'moderate',
+  `<p>Which algorithm finds single-source shortest paths in a graph with non-negative edge weights using a greedy strategy?</p>`, ['Kruskal’s algorithm', 'Dijkstra’s algorithm', 'Floyd–Warshall algorithm', 'Prim’s algorithm'], 1,
+  `<p>Dijkstra’s algorithm repeatedly settles the closest unsettled vertex. Kruskal and Prim build spanning trees; Floyd–Warshall is all-pairs and uses dynamic programming.</p>`);
+Q('g25', 'databases', 'normalisation-and-transactions', 'Normal forms', 'mcq-single', 'moderate',
+  `<p>A relation in 2NF is also in 3NF if it has no</p>`, ['partial dependency', 'transitive dependency of a non-prime attribute on a key', 'multivalued dependency', 'repeating group'], 1,
+  `<p>3NF removes transitive dependencies of non-prime attributes on candidate keys.</p>`);
+Q('g24', 'databases', 'normalisation-and-transactions', 'Transactions', 'mcq-multi', 'easy',
+  `<p>Which of the following are ACID properties of a transaction?</p>`, ['Atomicity', 'Consistency', 'Isolation', 'Distribution'], [0, 1, 2],
+  `<p>ACID stands for Atomicity, Consistency, Isolation and Durability. Distribution is not one of them.</p>`);
+
+/* ───────────── SSC CGL ───────────── */
+Q('s25', 'quantitative-aptitude', 'percentage', 'Basic percentage', 'mcq-single', 'easy',
+  `<p>What is 20% of 250?</p>`, ['25', '40', '50', '75'], 2, r`<p>\(\dfrac{20}{100} \times 250 = 50\).</p>`,
+  { hi: `<p>250 का 20% कितना होता है?</p>` });
+Q('s24', 'quantitative-aptitude', 'percentage', 'Successive change', 'mcq-single', 'moderate',
+  `<p>The price of an article is increased by 25%. By what percentage must the new price be reduced to restore the original price?</p>`, ['20%', '25%', '30%', '33⅓%'], 0,
+  r`<p>Let the price be 100. It becomes 125; the reduction needed is 25 on 125, that is \(\dfrac{25}{125} \times 100 = 20\%\).</p>`);
+Q('s25', 'quantitative-aptitude', 'time-and-work', 'Combined work', 'mcq-single', 'easy',
+  `<p>A can finish a job in 10 days and B in 15 days. Working together, they finish it in</p>`, ['5 days', '6 days', '8 days', '12.5 days'], 1,
+  r`<p>Combined rate \(= \dfrac{1}{10} + \dfrac{1}{15} = \dfrac{1}{6}\) per day, so 6 days.</p>`, { video: true });
+Q('s24', 'quantitative-aptitude', 'time-and-work', 'Men and days', 'mcq-single', 'easy',
+  `<p>6 men can complete a piece of work in 12 days. In how many days will 9 men complete it?</p>`, ['6 days', '8 days', '9 days', '18 days'], 1,
+  r`<p>Total work \(= 6 \times 12 = 72\) man-days, so 9 men need \(72 / 9 = 8\) days.</p>`);
+Q('s25', 'reasoning', 'series', 'Number series', 'mcq-single', 'easy',
+  `<p>Find the next term: 2, 6, 12, 20, 30, ?</p>`, ['36', '40', '42', '44'], 2, r`<p>The differences are 4, 6, 8, 10, so the next difference is 12: \(30 + 12 = 42\). (Terms are \(n(n+1)\).)</p>`);
+Q('s24', 'reasoning', 'series', 'Letter series', 'mcq-single', 'moderate',
+  `<p>Find the next term: A, C, F, J, ?</p>`, ['M', 'N', 'O', 'P'], 2, `<p>The gaps grow by one each time: +2, +3, +4, then +5. J is the 10th letter, so the next is the 15th: O.</p>`);
 
 writeFileSync(new URL('../src/data/questions.json', import.meta.url), JSON.stringify(out, null, 1));
 console.log(`wrote ${out.length} questions`);

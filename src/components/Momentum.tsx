@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { allQuestions, chapterUrl, getChapter, getExam, getSubject, paperName, type Question } from '../data';
+import { allQuestions, chapterUrl, getChapter, getExam, getSubject, type Question } from '../data';
 import { correctIndexes, isGradable } from '../lib/test';
 import { levelOf, recordAnswer, useProgress } from '../lib/progress';
 import { RichHtml } from './RichHtml';
+import { PaperTag } from './ExamLogo';
 import { Icon } from './ui';
 
 export function Ring({ value, max, size = 34, stroke = 4, children }: { value: number; max: number; size?: number; stroke?: number; children?: React.ReactNode }) {
@@ -71,7 +72,7 @@ export function QuickFire() {
   const left = Math.max(0, p.goal - p.today);
   return (
     <div className="quickfire" key={q.id}>
-      <div className="qf-head"><span className="qf-live"><i className="live-dot" />Try one now</span><span className="qf-paper">{paperName(q)}</span>{run >= 2 && <span className="qf-run"><Icon name="fire" size={14} />{run} in a row</span>}</div>
+      <div className="qf-head"><span className="qf-live"><i className="live-dot" />Try one now</span><PaperTag q={q} className="qf-paper" />{run >= 2 && <span className="qf-run"><Icon name="fire" size={14} />{run} in a row</span>}</div>
       <RichHtml html={q.content.english} className="qf-text" />
       <div className="qf-opts">
         {q.options.english.map((o, i) => (
