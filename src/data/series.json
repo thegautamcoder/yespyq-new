@@ -1,0 +1,104 @@
+{
+  "kinds": [
+    { "id": "full", "label": "Full mocks", "blurb": "Whole-syllabus papers in the real exam pattern" },
+    { "id": "part", "label": "Part tests", "blurb": "Two or three units at a time" },
+    { "id": "chapter", "label": "Chapter tests", "blurb": "One chapter, 25 questions" },
+    { "id": "pyq", "label": "PYQ papers as tests", "blurb": "Actual past papers, timed" },
+    { "id": "live", "label": "Live All-India tests", "blurb": "Fixed date, All-India rank" }
+  ],
+  "series": [
+    {
+      "id": "jee-main-2027-ranker", "name": "JEE Main 2027 Ranker Series", "group": "jee", "exam": "jee-main", "status": "live",
+      "tagline": "30 full mocks on the latest pattern with rank prediction after every test.",
+      "price": 1499, "mrp": 2999, "languages": ["english", "hindi"], "students": 18400,
+      "inside": { "full": 30, "part": 12, "chapter": 90, "pyq": 24, "live": 6 }, "questions": 6480,
+      "highlights": ["Latest 75-question pattern with numerical section", "Predicted percentile and rank range after every mock", "Video solutions for every question", "Score Booster: the marks you could have saved", "English and Hindi, switch any time"],
+      "tests": [
+        { "id": "t1", "kind": "full", "name": "Full Mock 1", "questions": 75, "minutes": 180, "state": "analysed", "free": true },
+        { "id": "t2", "kind": "full", "name": "Full Mock 2", "questions": 75, "minutes": 180, "state": "resume" },
+        { "id": "t3", "kind": "full", "name": "Full Mock 3", "questions": 75, "minutes": 180, "state": "open" },
+        { "id": "t4", "kind": "full", "name": "Full Mock 4", "questions": 75, "minutes": 180, "state": "locked" },
+        { "id": "t5", "kind": "live", "name": "All-India Live Test 4", "questions": 75, "minutes": 180, "state": "scheduled", "inHours": 5.5 },
+        { "id": "t6", "kind": "live", "name": "All-India Live Test 5", "questions": 75, "minutes": 180, "state": "scheduled", "inHours": 172 },
+        { "id": "t7", "kind": "part", "name": "Part Test 1 · Mechanics + Physical Chemistry + Algebra", "questions": 45, "minutes": 90, "state": "analysed" },
+        { "id": "t8", "kind": "part", "name": "Part Test 2 · Electricity + Organic + Calculus", "questions": 45, "minutes": 90, "state": "open" },
+        { "id": "t9", "kind": "part", "name": "Part Test 3 · Optics + Inorganic + Coordinate Geometry", "questions": 45, "minutes": 90, "state": "scheduled", "inHours": 52 },
+        { "id": "t10", "kind": "chapter", "name": "Kinematics", "questions": 25, "minutes": 52, "state": "open", "free": true },
+        { "id": "t11", "kind": "chapter", "name": "Chemical Bonding", "questions": 25, "minutes": 52, "state": "open" },
+        { "id": "t12", "kind": "chapter", "name": "Definite Integration", "questions": 25, "minutes": 52, "state": "locked" },
+        { "id": "t13", "kind": "pyq", "name": "JEE Main 2025 · 22 Jan · Morning Shift", "questions": 75, "minutes": 180, "state": "open", "free": true },
+        { "id": "t14", "kind": "pyq", "name": "JEE Main 2025 · 3 Apr · Morning Shift", "questions": 75, "minutes": 180, "state": "locked" }
+      ]
+    },
+    {
+      "id": "neet-2027-complete", "name": "NEET 2027 Complete Test Pack", "group": "medical", "exam": "neet", "status": "live",
+      "tagline": "NCERT-line chapter tests plus 25 full-length mocks on the 180-question pattern.",
+      "price": 1299, "mrp": 2499, "languages": ["english", "hindi"], "students": 26100,
+      "inside": { "full": 25, "part": 10, "chapter": 97, "pyq": 12, "live": 4 }, "questions": 9100,
+      "highlights": ["180 questions in 180 minutes, exactly like the exam", "Chapter tests mapped to NCERT", "All-India rank on live tests", "Detailed time analysis per subject"],
+      "tests": [
+        { "id": "t1", "kind": "full", "name": "Full Mock 1", "questions": 180, "minutes": 180, "state": "open", "free": true },
+        { "id": "t2", "kind": "full", "name": "Full Mock 2", "questions": 180, "minutes": 180, "state": "locked" },
+        { "id": "t3", "kind": "live", "name": "All-India Live Test 2", "questions": 180, "minutes": 180, "state": "scheduled", "inHours": 28 },
+        { "id": "t4", "kind": "part", "name": "Part Test 1 · Class 11 Physics + Chemistry", "questions": 90, "minutes": 90, "state": "scheduled", "inHours": 96 },
+        { "id": "t5", "kind": "chapter", "name": "Laws of Motion", "questions": 25, "minutes": 25, "state": "open", "free": true },
+        { "id": "t6", "kind": "chapter", "name": "Thermodynamics", "questions": 25, "minutes": 25, "state": "locked" },
+        { "id": "t7", "kind": "pyq", "name": "NEET 2025 · 4 May", "questions": 180, "minutes": 180, "state": "open" }
+      ]
+    },
+    {
+      "id": "jee-main-pyq-free", "name": "JEE Main PYQ Papers · Free Pack", "group": "jee", "exam": "jee-main", "status": "live",
+      "tagline": "Every recent JEE Main paper as a timed test. Free for everyone.",
+      "price": 0, "mrp": 0, "languages": ["english", "hindi"], "students": 54200,
+      "inside": { "pyq": 24 }, "questions": 1800,
+      "highlights": ["Real papers, real timing", "Answer key and solutions after submit", "No payment needed"],
+      "tests": [
+        { "id": "t1", "kind": "pyq", "name": "JEE Main 2025 · 22 Jan · Morning Shift", "questions": 75, "minutes": 180, "state": "analysed", "free": true },
+        { "id": "t2", "kind": "pyq", "name": "JEE Main 2025 · 22 Jan · Evening Shift", "questions": 75, "minutes": 180, "state": "open", "free": true },
+        { "id": "t3", "kind": "pyq", "name": "JEE Main 2024 · 27 Jan · Morning Shift", "questions": 75, "minutes": 180, "state": "open", "free": true }
+      ]
+    },
+    {
+      "id": "jee-advanced-2027-elite", "name": "JEE Advanced 2027 Elite Series", "group": "jee", "exam": "jee-advanced", "status": "upcoming", "startsInHours": 310,
+      "tagline": "Two-paper mocks with multi-correct, matrix-match and partial marking.",
+      "price": 1999, "mrp": 3499, "languages": ["english"], "students": 3200,
+      "inside": { "full": 20, "part": 8, "pyq": 16 }, "questions": 2380,
+      "highlights": ["Paper 1 + Paper 2 format", "Partial marking handled exactly", "Starts in January"],
+      "tests": [
+        { "id": "t1", "kind": "full", "name": "Advanced Mock 1 · Paper 1", "questions": 51, "minutes": 180, "state": "scheduled", "inHours": 310 },
+        { "id": "t2", "kind": "full", "name": "Advanced Mock 1 · Paper 2", "questions": 51, "minutes": 180, "state": "scheduled", "inHours": 316 }
+      ]
+    },
+    {
+      "id": "gate-cse-2027", "name": "GATE CSE 2027 Test Series", "group": "gate", "exam": "gate-cse", "status": "live",
+      "tagline": "Subject tests and 12 full mocks with a virtual calculator.",
+      "price": 999, "mrp": 1999, "languages": ["english"], "students": 7900,
+      "inside": { "full": 12, "part": 20, "chapter": 48, "pyq": 10 }, "questions": 3100,
+      "highlights": ["MCQ, MSQ and NAT question types", "Virtual calculator", "Subject-wise rank"],
+      "tests": [
+        { "id": "t1", "kind": "full", "name": "Full Mock 1", "questions": 65, "minutes": 180, "state": "open", "free": true },
+        { "id": "t2", "kind": "part", "name": "Subject Test · Data Structures", "questions": 33, "minutes": 90, "state": "locked" },
+        { "id": "t3", "kind": "live", "name": "All-India Mock", "questions": 65, "minutes": 180, "state": "scheduled", "inHours": 70 }
+      ]
+    },
+    {
+      "id": "ssc-cgl-2026-tier1", "name": "SSC CGL 2026 Tier 1 Series", "group": "ssc", "exam": "ssc-cgl", "status": "completed",
+      "tagline": "Finished series. All 40 mocks stay available for practice.",
+      "price": 399, "mrp": 799, "languages": ["english", "hindi"], "students": 41000,
+      "inside": { "full": 40, "part": 16, "pyq": 30 }, "questions": 5600,
+      "highlights": ["100 questions in 60 minutes", "Sectional timing practice", "Bilingual"],
+      "tests": [
+        { "id": "t1", "kind": "full", "name": "Tier 1 Mock 1", "questions": 100, "minutes": 60, "state": "open", "free": true },
+        { "id": "t2", "kind": "full", "name": "Tier 1 Mock 2", "questions": 100, "minutes": 60, "state": "locked" }
+      ]
+    }
+  ],
+  "faq": [
+    { "q": "Are the chapter tests on the PYQ pages really free?", "a": "Yes. Chapter tests of 10, 15 or 25 questions need no account and no payment. A test series adds full mocks, live tests and the complete analysis." },
+    { "q": "What do I get in the full analysis?", "a": "Predicted percentile and rank range, a subject → unit → chapter breakdown, the marks you lost to silly mistakes and risky guesses, speed bands, your path through the paper and a comparison with top scorers." },
+    { "q": "Can I take a test in Hindi?", "a": "Series marked English + हिन्दी let you switch language on any question, during the test and in solutions." },
+    { "q": "Can I attempt a test more than once?", "a": "Yes, as often as you like. Only your first attempt counts towards the rank list." },
+    { "q": "How long is a series valid?", "a": "Until the exam it is made for is over, plus 30 days so you can finish reviewing." },
+    { "q": "Is there a refund?", "a": "You can ask for a full refund within 7 days if you have attempted two tests or fewer." }
+  ]
+}

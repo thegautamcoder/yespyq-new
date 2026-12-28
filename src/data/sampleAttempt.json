@@ -1,0 +1,1785 @@
+{
+ "test": {
+  "id": "sample",
+  "name": "JEE Main Full Mock 3",
+  "series": "JEE Main 2027 All-India Test Series",
+  "attemptedOn": "2026-12-20",
+  "durationSec": 10800,
+  "takers": 18420,
+  "rank": 3127,
+  "marking": {
+   "correct": 4,
+   "wrong": -1
+  }
+ },
+ "prediction": {
+  "percentile": {
+   "min": 91.8,
+   "expected": 93.6,
+   "max": 95.1
+  },
+  "rank": {
+   "min": 58000,
+   "max": 98000
+  },
+  "candidates": 1200000,
+  "source": "Estimated by mapping this score onto the marks-versus-percentile spread of recent JEE Main sessions. Sample figures for this preview."
+ },
+ "questions": [
+  {
+   "n": 1,
+   "subject": "Physics",
+   "unit": "Mechanics",
+   "chapter": "Kinematics",
+   "type": "mcq-single",
+   "difficulty": "moderate",
+   "outcome": "correct",
+   "marks": 4,
+   "timeSpent": 106,
+   "allotted": 150,
+   "visits": 2,
+   "answerChanges": 2,
+   "pctCorrect": 51,
+   "questionId": "q1001"
+  },
+  {
+   "n": 2,
+   "subject": "Physics",
+   "unit": "Mechanics",
+   "chapter": "Laws of Motion",
+   "type": "mcq-single",
+   "difficulty": "moderate",
+   "outcome": "wrong",
+   "marks": -1,
+   "timeSpent": 262,
+   "allotted": 150,
+   "visits": 2,
+   "answerChanges": 0,
+   "pctCorrect": 38,
+   "questionId": "q1008"
+  },
+  {
+   "n": 3,
+   "subject": "Physics",
+   "unit": "Mechanics",
+   "chapter": "Work, Energy and Power",
+   "type": "mcq-single",
+   "difficulty": "moderate",
+   "outcome": "correct",
+   "marks": 4,
+   "timeSpent": 100,
+   "allotted": 150,
+   "visits": 1,
+   "answerChanges": 0,
+   "pctCorrect": 40
+  },
+  {
+   "n": 4,
+   "subject": "Physics",
+   "unit": "Mechanics",
+   "chapter": "Rotational Motion",
+   "type": "mcq-single",
+   "difficulty": "easy",
+   "outcome": "wrong",
+   "marks": -1,
+   "timeSpent": 175,
+   "allotted": 90,
+   "visits": 1,
+   "answerChanges": 0,
+   "pctCorrect": 61
+  },
+  {
+   "n": 5,
+   "subject": "Physics",
+   "unit": "Electricity and Magnetism",
+   "chapter": "Current Electricity",
+   "type": "mcq-single",
+   "difficulty": "easy",
+   "outcome": "correct",
+   "marks": 4,
+   "timeSpent": 143,
+   "allotted": 90,
+   "visits": 1,
+   "answerChanges": 0,
+   "pctCorrect": 77,
+   "questionId": "q1015"
+  },
+  {
+   "n": 6,
+   "subject": "Physics",
+   "unit": "Electricity and Magnetism",
+   "chapter": "Electrostatics",
+   "type": "mcq-single",
+   "difficulty": "hard",
+   "outcome": "not-visited",
+   "marks": 0,
+   "timeSpent": 0,
+   "allotted": 210,
+   "visits": 0,
+   "answerChanges": 0,
+   "pctCorrect": 27
+  },
+  {
+   "n": 7,
+   "subject": "Physics",
+   "unit": "Electricity and Magnetism",
+   "chapter": "Magnetism",
+   "type": "mcq-single",
+   "difficulty": "moderate",
+   "outcome": "correct",
+   "marks": 4,
+   "timeSpent": 161,
+   "allotted": 150,
+   "visits": 2,
+   "answerChanges": 1,
+   "pctCorrect": 58
+  },
+  {
+   "n": 8,
+   "subject": "Physics",
+   "unit": "Modern Physics",
+   "chapter": "Dual Nature of Matter",
+   "type": "mcq-multi",
+   "difficulty": "moderate",
+   "outcome": "correct",
+   "marks": 4,
+   "timeSpent": 143,
+   "allotted": 150,
+   "visits": 1,
+   "answerChanges": 0,
+   "pctCorrect": 62
+  },
+  {
+   "n": 9,
+   "subject": "Physics",
+   "unit": "Modern Physics",
+   "chapter": "Atoms and Nuclei",
+   "type": "mcq-single",
+   "difficulty": "moderate",
+   "outcome": "skipped",
+   "marks": 0,
+   "timeSpent": 22,
+   "allotted": 150,
+   "visits": 1,
+   "answerChanges": 0,
+   "pctCorrect": 45
+  },
+  {
+   "n": 10,
+   "subject": "Physics",
+   "unit": "Optics",
+   "chapter": "Ray Optics",
+   "type": "mcq-single",
+   "difficulty": "moderate",
+   "outcome": "correct",
+   "marks": 4,
+   "timeSpent": 165,
+   "allotted": 150,
+   "visits": 1,
+   "answerChanges": 0,
+   "pctCorrect": 50
+  },
+  {
+   "n": 11,
+   "subject": "Physics",
+   "unit": "Mechanics",
+   "chapter": "Kinematics",
+   "type": "mcq-single",
+   "difficulty": "moderate",
+   "outcome": "not-attempted",
+   "marks": 0,
+   "timeSpent": 142,
+   "allotted": 150,
+   "visits": 1,
+   "answerChanges": 0,
+   "pctCorrect": 47,
+   "questionId": "q1003"
+  },
+  {
+   "n": 12,
+   "subject": "Physics",
+   "unit": "Mechanics",
+   "chapter": "Laws of Motion",
+   "type": "mcq-single",
+   "difficulty": "moderate",
+   "outcome": "correct",
+   "marks": 4,
+   "timeSpent": 114,
+   "allotted": 150,
+   "visits": 1,
+   "answerChanges": 0,
+   "pctCorrect": 59,
+   "questionId": "q1010"
+  },
+  {
+   "n": 13,
+   "subject": "Physics",
+   "unit": "Mechanics",
+   "chapter": "Work, Energy and Power",
+   "type": "mcq-single",
+   "difficulty": "easy",
+   "outcome": "correct",
+   "marks": 4,
+   "timeSpent": 72,
+   "allotted": 90,
+   "visits": 1,
+   "answerChanges": 0,
+   "pctCorrect": 61
+  },
+  {
+   "n": 14,
+   "subject": "Physics",
+   "unit": "Mechanics",
+   "chapter": "Rotational Motion",
+   "type": "mcq-single",
+   "difficulty": "moderate",
+   "outcome": "not-visited",
+   "marks": 0,
+   "timeSpent": 0,
+   "allotted": 150,
+   "visits": 0,
+   "answerChanges": 0,
+   "pctCorrect": 36
+  },
+  {
+   "n": 15,
+   "subject": "Physics",
+   "unit": "Electricity and Magnetism",
+   "chapter": "Current Electricity",
+   "type": "mcq-single",
+   "difficulty": "hard",
+   "outcome": "not-attempted",
+   "marks": 0,
+   "timeSpent": 139,
+   "allotted": 210,
+   "visits": 2,
+   "answerChanges": 1,
+   "pctCorrect": 16,
+   "questionId": "q1017"
+  },
+  {
+   "n": 16,
+   "subject": "Physics",
+   "unit": "Electricity and Magnetism",
+   "chapter": "Electrostatics",
+   "type": "mcq-multi",
+   "difficulty": "easy",
+   "outcome": "correct",
+   "marks": 4,
+   "timeSpent": 119,
+   "allotted": 90,
+   "visits": 2,
+   "answerChanges": 1,
+   "pctCorrect": 68
+  },
+  {
+   "n": 17,
+   "subject": "Physics",
+   "unit": "Electricity and Magnetism",
+   "chapter": "Magnetism",
+   "type": "mcq-single",
+   "difficulty": "moderate",
+   "outcome": "correct",
+   "marks": 4,
+   "timeSpent": 244,
+   "allotted": 150,
+   "visits": 3,
+   "answerChanges": 2,
+   "pctCorrect": 61
+  },
+  {
+   "n": 18,
+   "subject": "Physics",
+   "unit": "Modern Physics",
+   "chapter": "Dual Nature of Matter",
+   "type": "mcq-single",
+   "difficulty": "easy",
+   "outcome": "wrong",
+   "marks": -1,
+   "timeSpent": 172,
+   "allotted": 90,
+   "visits": 2,
+   "answerChanges": 1,
+   "pctCorrect": 88
+  },
+  {
+   "n": 19,
+   "subject": "Physics",
+   "unit": "Modern Physics",
+   "chapter": "Atoms and Nuclei",
+   "type": "mcq-single",
+   "difficulty": "moderate",
+   "outcome": "correct",
+   "marks": 4,
+   "timeSpent": 99,
+   "allotted": 150,
+   "visits": 1,
+   "answerChanges": 0,
+   "pctCorrect": 52
+  },
+  {
+   "n": 20,
+   "subject": "Physics",
+   "unit": "Optics",
+   "chapter": "Ray Optics",
+   "type": "mcq-single",
+   "difficulty": "moderate",
+   "outcome": "correct",
+   "marks": 4,
+   "timeSpent": 253,
+   "allotted": 150,
+   "visits": 1,
+   "answerChanges": 0,
+   "pctCorrect": 43
+  },
+  {
+   "n": 21,
+   "subject": "Physics",
+   "unit": "Mechanics",
+   "chapter": "Kinematics",
+   "type": "numerical",
+   "difficulty": "easy",
+   "outcome": "correct",
+   "marks": 4,
+   "timeSpent": 55,
+   "allotted": 90,
+   "visits": 1,
+   "answerChanges": 0,
+   "pctCorrect": 74,
+   "questionId": "q1002"
+  },
+  {
+   "n": 22,
+   "subject": "Physics",
+   "unit": "Mechanics",
+   "chapter": "Laws of Motion",
+   "type": "numerical",
+   "difficulty": "easy",
+   "outcome": "correct",
+   "marks": 4,
+   "timeSpent": 51,
+   "allotted": 90,
+   "visits": 1,
+   "answerChanges": 0,
+   "pctCorrect": 67,
+   "questionId": "q1009"
+  },
+  {
+   "n": 23,
+   "subject": "Physics",
+   "unit": "Mechanics",
+   "chapter": "Work, Energy and Power",
+   "type": "numerical",
+   "difficulty": "hard",
+   "outcome": "not-attempted",
+   "marks": 0,
+   "timeSpent": 148,
+   "allotted": 210,
+   "visits": 1,
+   "answerChanges": 0,
+   "pctCorrect": 17
+  },
+  {
+   "n": 24,
+   "subject": "Physics",
+   "unit": "Mechanics",
+   "chapter": "Rotational Motion",
+   "type": "numerical",
+   "difficulty": "hard",
+   "outcome": "skipped",
+   "marks": 0,
+   "timeSpent": 45,
+   "allotted": 210,
+   "visits": 1,
+   "answerChanges": 0,
+   "pctCorrect": 16
+  },
+  {
+   "n": 25,
+   "subject": "Physics",
+   "unit": "Electricity and Magnetism",
+   "chapter": "Current Electricity",
+   "type": "numerical",
+   "difficulty": "easy",
+   "outcome": "correct",
+   "marks": 4,
+   "timeSpent": 141,
+   "allotted": 90,
+   "visits": 1,
+   "answerChanges": 0,
+   "pctCorrect": 73,
+   "questionId": "q1016"
+  },
+  {
+   "n": 26,
+   "subject": "Chemistry",
+   "unit": "Physical Chemistry",
+   "chapter": "Thermodynamics",
+   "type": "mcq-single",
+   "difficulty": "easy",
+   "outcome": "correct",
+   "marks": 4,
+   "timeSpent": 148,
+   "allotted": 90,
+   "visits": 1,
+   "answerChanges": 0,
+   "pctCorrect": 88,
+   "questionId": "q1028"
+  },
+  {
+   "n": 27,
+   "subject": "Chemistry",
+   "unit": "Physical Chemistry",
+   "chapter": "Chemical Equilibrium",
+   "type": "mcq-single",
+   "difficulty": "moderate",
+   "outcome": "correct",
+   "marks": 4,
+   "timeSpent": 246,
+   "allotted": 150,
+   "visits": 1,
+   "answerChanges": 0,
+   "pctCorrect": 61
+  },
+  {
+   "n": 28,
+   "subject": "Chemistry",
+   "unit": "Physical Chemistry",
+   "chapter": "Electrochemistry",
+   "type": "mcq-single",
+   "difficulty": "hard",
+   "outcome": "not-attempted",
+   "marks": 0,
+   "timeSpent": 109,
+   "allotted": 210,
+   "visits": 2,
+   "answerChanges": 1,
+   "pctCorrect": 12
+  },
+  {
+   "n": 29,
+   "subject": "Chemistry",
+   "unit": "Inorganic Chemistry",
+   "chapter": "Chemical Bonding and Molecular Structure",
+   "type": "mcq-single",
+   "difficulty": "easy",
+   "outcome": "correct",
+   "marks": 4,
+   "timeSpent": 113,
+   "allotted": 90,
+   "visits": 1,
+   "answerChanges": 0,
+   "pctCorrect": 84,
+   "questionId": "q1021"
+  },
+  {
+   "n": 30,
+   "subject": "Chemistry",
+   "unit": "Inorganic Chemistry",
+   "chapter": "Coordination Compounds",
+   "type": "mcq-single",
+   "difficulty": "moderate",
+   "outcome": "wrong",
+   "marks": -1,
+   "timeSpent": 58,
+   "allotted": 150,
+   "visits": 1,
+   "answerChanges": 0,
+   "pctCorrect": 48
+  },
+  {
+   "n": 31,
+   "subject": "Chemistry",
+   "unit": "Inorganic Chemistry",
+   "chapter": "p-Block Elements",
+   "type": "mcq-single",
+   "difficulty": "moderate",
+   "outcome": "correct",
+   "marks": 4,
+   "timeSpent": 239,
+   "allotted": 150,
+   "visits": 1,
+   "answerChanges": 0,
+   "pctCorrect": 41
+  },
+  {
+   "n": 32,
+   "subject": "Chemistry",
+   "unit": "Organic Chemistry",
+   "chapter": "Hydrocarbons",
+   "type": "mcq-single",
+   "difficulty": "hard",
+   "outcome": "wrong",
+   "marks": -1,
+   "timeSpent": 289,
+   "allotted": 210,
+   "visits": 1,
+   "answerChanges": 0,
+   "pctCorrect": 29,
+   "questionId": "q1033"
+  },
+  {
+   "n": 33,
+   "subject": "Chemistry",
+   "unit": "Organic Chemistry",
+   "chapter": "Aldehydes and Ketones",
+   "type": "mcq-multi",
+   "difficulty": "hard",
+   "outcome": "skipped",
+   "marks": 0,
+   "timeSpent": 34,
+   "allotted": 210,
+   "visits": 1,
+   "answerChanges": 0,
+   "pctCorrect": 26
+  },
+  {
+   "n": 34,
+   "subject": "Chemistry",
+   "unit": "Organic Chemistry",
+   "chapter": "Amines",
+   "type": "mcq-single",
+   "difficulty": "hard",
+   "outcome": "not-visited",
+   "marks": 0,
+   "timeSpent": 0,
+   "allotted": 210,
+   "visits": 0,
+   "answerChanges": 0,
+   "pctCorrect": 18
+  },
+  {
+   "n": 35,
+   "subject": "Chemistry",
+   "unit": "Physical Chemistry",
+   "chapter": "Thermodynamics",
+   "type": "mcq-single",
+   "difficulty": "moderate",
+   "outcome": "correct",
+   "marks": 4,
+   "timeSpent": 176,
+   "allotted": 150,
+   "visits": 1,
+   "answerChanges": 0,
+   "pctCorrect": 49,
+   "questionId": "q1029"
+  },
+  {
+   "n": 36,
+   "subject": "Chemistry",
+   "unit": "Physical Chemistry",
+   "chapter": "Chemical Equilibrium",
+   "type": "mcq-single",
+   "difficulty": "moderate",
+   "outcome": "correct",
+   "marks": 4,
+   "timeSpent": 193,
+   "allotted": 150,
+   "visits": 1,
+   "answerChanges": 0,
+   "pctCorrect": 57
+  },
+  {
+   "n": 37,
+   "subject": "Chemistry",
+   "unit": "Physical Chemistry",
+   "chapter": "Electrochemistry",
+   "type": "mcq-single",
+   "difficulty": "hard",
+   "outcome": "correct",
+   "marks": 4,
+   "timeSpent": 268,
+   "allotted": 210,
+   "visits": 1,
+   "answerChanges": 0,
+   "pctCorrect": 15
+  },
+  {
+   "n": 38,
+   "subject": "Chemistry",
+   "unit": "Inorganic Chemistry",
+   "chapter": "Chemical Bonding and Molecular Structure",
+   "type": "mcq-single",
+   "difficulty": "hard",
+   "outcome": "correct",
+   "marks": 4,
+   "timeSpent": 208,
+   "allotted": 210,
+   "visits": 3,
+   "answerChanges": 2,
+   "pctCorrect": 13,
+   "questionId": "q1022"
+  },
+  {
+   "n": 39,
+   "subject": "Chemistry",
+   "unit": "Inorganic Chemistry",
+   "chapter": "Coordination Compounds",
+   "type": "mcq-single",
+   "difficulty": "moderate",
+   "outcome": "correct",
+   "marks": 4,
+   "timeSpent": 139,
+   "allotted": 150,
+   "visits": 1,
+   "answerChanges": 0,
+   "pctCorrect": 61
+  },
+  {
+   "n": 40,
+   "subject": "Chemistry",
+   "unit": "Inorganic Chemistry",
+   "chapter": "p-Block Elements",
+   "type": "mcq-single",
+   "difficulty": "hard",
+   "outcome": "wrong",
+   "marks": -1,
+   "timeSpent": 218,
+   "allotted": 210,
+   "visits": 1,
+   "answerChanges": 0,
+   "pctCorrect": 14
+  },
+  {
+   "n": 41,
+   "subject": "Chemistry",
+   "unit": "Organic Chemistry",
+   "chapter": "Hydrocarbons",
+   "type": "mcq-multi",
+   "difficulty": "moderate",
+   "outcome": "wrong",
+   "marks": -1,
+   "timeSpent": 70,
+   "allotted": 150,
+   "visits": 1,
+   "answerChanges": 0,
+   "pctCorrect": 41
+  },
+  {
+   "n": 42,
+   "subject": "Chemistry",
+   "unit": "Organic Chemistry",
+   "chapter": "Aldehydes and Ketones",
+   "type": "mcq-single",
+   "difficulty": "moderate",
+   "outcome": "wrong",
+   "marks": -1,
+   "timeSpent": 314,
+   "allotted": 150,
+   "visits": 2,
+   "answerChanges": 0,
+   "pctCorrect": 39
+  },
+  {
+   "n": 43,
+   "subject": "Chemistry",
+   "unit": "Organic Chemistry",
+   "chapter": "Amines",
+   "type": "mcq-single",
+   "difficulty": "moderate",
+   "outcome": "not-attempted",
+   "marks": 0,
+   "timeSpent": 177,
+   "allotted": 150,
+   "visits": 2,
+   "answerChanges": 1,
+   "pctCorrect": 39
+  },
+  {
+   "n": 44,
+   "subject": "Chemistry",
+   "unit": "Physical Chemistry",
+   "chapter": "Thermodynamics",
+   "type": "mcq-single",
+   "difficulty": "moderate",
+   "outcome": "not-attempted",
+   "marks": 0,
+   "timeSpent": 148,
+   "allotted": 150,
+   "visits": 1,
+   "answerChanges": 0,
+   "pctCorrect": 62,
+   "questionId": "q1030"
+  },
+  {
+   "n": 45,
+   "subject": "Chemistry",
+   "unit": "Physical Chemistry",
+   "chapter": "Chemical Equilibrium",
+   "type": "mcq-single",
+   "difficulty": "easy",
+   "outcome": "correct",
+   "marks": 4,
+   "timeSpent": 83,
+   "allotted": 90,
+   "visits": 1,
+   "answerChanges": 0,
+   "pctCorrect": 78
+  },
+  {
+   "n": 46,
+   "subject": "Chemistry",
+   "unit": "Physical Chemistry",
+   "chapter": "Electrochemistry",
+   "type": "numerical",
+   "difficulty": "hard",
+   "outcome": "correct",
+   "marks": 4,
+   "timeSpent": 226,
+   "allotted": 210,
+   "visits": 2,
+   "answerChanges": 0,
+   "pctCorrect": 34
+  },
+  {
+   "n": 47,
+   "subject": "Chemistry",
+   "unit": "Inorganic Chemistry",
+   "chapter": "Chemical Bonding and Molecular Structure",
+   "type": "numerical",
+   "difficulty": "hard",
+   "outcome": "correct",
+   "marks": 4,
+   "timeSpent": 191,
+   "allotted": 210,
+   "visits": 3,
+   "answerChanges": 3,
+   "pctCorrect": 28,
+   "questionId": "q1024"
+  },
+  {
+   "n": 48,
+   "subject": "Chemistry",
+   "unit": "Inorganic Chemistry",
+   "chapter": "Coordination Compounds",
+   "type": "numerical",
+   "difficulty": "easy",
+   "outcome": "correct",
+   "marks": 4,
+   "timeSpent": 106,
+   "allotted": 90,
+   "visits": 1,
+   "answerChanges": 0,
+   "pctCorrect": 69
+  },
+  {
+   "n": 49,
+   "subject": "Chemistry",
+   "unit": "Inorganic Chemistry",
+   "chapter": "p-Block Elements",
+   "type": "numerical",
+   "difficulty": "hard",
+   "outcome": "correct",
+   "marks": 4,
+   "timeSpent": 218,
+   "allotted": 210,
+   "visits": 2,
+   "answerChanges": 1,
+   "pctCorrect": 25
+  },
+  {
+   "n": 50,
+   "subject": "Chemistry",
+   "unit": "Organic Chemistry",
+   "chapter": "Hydrocarbons",
+   "type": "numerical",
+   "difficulty": "hard",
+   "outcome": "correct",
+   "marks": 4,
+   "timeSpent": 137,
+   "allotted": 210,
+   "visits": 1,
+   "answerChanges": 0,
+   "pctCorrect": 31,
+   "questionId": "q1035"
+  },
+  {
+   "n": 51,
+   "subject": "Mathematics",
+   "unit": "Algebra",
+   "chapter": "Quadratic Equations",
+   "type": "mcq-single",
+   "difficulty": "easy",
+   "outcome": "correct",
+   "marks": 4,
+   "timeSpent": 141,
+   "allotted": 90,
+   "visits": 1,
+   "answerChanges": 0,
+   "pctCorrect": 63,
+   "questionId": "q1039"
+  },
+  {
+   "n": 52,
+   "subject": "Mathematics",
+   "unit": "Algebra",
+   "chapter": "Matrices and Determinants",
+   "type": "mcq-single",
+   "difficulty": "moderate",
+   "outcome": "skipped",
+   "marks": 0,
+   "timeSpent": 12,
+   "allotted": 150,
+   "visits": 1,
+   "answerChanges": 0,
+   "pctCorrect": 54,
+   "questionId": "q1050"
+  },
+  {
+   "n": 53,
+   "subject": "Mathematics",
+   "unit": "Algebra",
+   "chapter": "Sequences and Series",
+   "type": "mcq-single",
+   "difficulty": "moderate",
+   "outcome": "correct",
+   "marks": 4,
+   "timeSpent": 104,
+   "allotted": 150,
+   "visits": 1,
+   "answerChanges": 0,
+   "pctCorrect": 57
+  },
+  {
+   "n": 54,
+   "subject": "Mathematics",
+   "unit": "Algebra",
+   "chapter": "Complex Numbers",
+   "type": "mcq-single",
+   "difficulty": "moderate",
+   "outcome": "correct",
+   "marks": 4,
+   "timeSpent": 210,
+   "allotted": 150,
+   "visits": 2,
+   "answerChanges": 0,
+   "pctCorrect": 61
+  },
+  {
+   "n": 55,
+   "subject": "Mathematics",
+   "unit": "Calculus",
+   "chapter": "Definite Integration",
+   "type": "mcq-single",
+   "difficulty": "moderate",
+   "outcome": "wrong",
+   "marks": -1,
+   "timeSpent": 40,
+   "allotted": 150,
+   "visits": 1,
+   "answerChanges": 0,
+   "pctCorrect": 53,
+   "questionId": "q1044"
+  },
+  {
+   "n": 56,
+   "subject": "Mathematics",
+   "unit": "Calculus",
+   "chapter": "Limits and Continuity",
+   "type": "mcq-single",
+   "difficulty": "hard",
+   "outcome": "not-visited",
+   "marks": 0,
+   "timeSpent": 0,
+   "allotted": 210,
+   "visits": 0,
+   "answerChanges": 0,
+   "pctCorrect": 11
+  },
+  {
+   "n": 57,
+   "subject": "Mathematics",
+   "unit": "Calculus",
+   "chapter": "Differential Equations",
+   "type": "mcq-single",
+   "difficulty": "easy",
+   "outcome": "correct",
+   "marks": 4,
+   "timeSpent": 68,
+   "allotted": 90,
+   "visits": 2,
+   "answerChanges": 1,
+   "pctCorrect": 66
+  },
+  {
+   "n": 58,
+   "subject": "Mathematics",
+   "unit": "Coordinate Geometry",
+   "chapter": "Straight Lines",
+   "type": "mcq-multi",
+   "difficulty": "hard",
+   "outcome": "not-attempted",
+   "marks": 0,
+   "timeSpent": 248,
+   "allotted": 210,
+   "visits": 1,
+   "answerChanges": 0,
+   "pctCorrect": 11
+  },
+  {
+   "n": 59,
+   "subject": "Mathematics",
+   "unit": "Coordinate Geometry",
+   "chapter": "Conic Sections",
+   "type": "mcq-single",
+   "difficulty": "moderate",
+   "outcome": "wrong",
+   "marks": -1,
+   "timeSpent": 179,
+   "allotted": 150,
+   "visits": 1,
+   "answerChanges": 0,
+   "pctCorrect": 56
+  },
+  {
+   "n": 60,
+   "subject": "Mathematics",
+   "unit": "Vectors and 3D",
+   "chapter": "Vector Algebra",
+   "type": "mcq-single",
+   "difficulty": "hard",
+   "outcome": "wrong",
+   "marks": -1,
+   "timeSpent": 207,
+   "allotted": 210,
+   "visits": 1,
+   "answerChanges": 0,
+   "pctCorrect": 13
+  },
+  {
+   "n": 61,
+   "subject": "Mathematics",
+   "unit": "Algebra",
+   "chapter": "Quadratic Equations",
+   "type": "mcq-single",
+   "difficulty": "hard",
+   "outcome": "wrong",
+   "marks": -1,
+   "timeSpent": 63,
+   "allotted": 210,
+   "visits": 1,
+   "answerChanges": 0,
+   "pctCorrect": 13,
+   "questionId": "q1041"
+  },
+  {
+   "n": 62,
+   "subject": "Mathematics",
+   "unit": "Algebra",
+   "chapter": "Matrices and Determinants",
+   "type": "mcq-single",
+   "difficulty": "hard",
+   "outcome": "correct",
+   "marks": 4,
+   "timeSpent": 284,
+   "allotted": 210,
+   "visits": 1,
+   "answerChanges": 0,
+   "pctCorrect": 32,
+   "questionId": "q1052"
+  },
+  {
+   "n": 63,
+   "subject": "Mathematics",
+   "unit": "Algebra",
+   "chapter": "Sequences and Series",
+   "type": "mcq-single",
+   "difficulty": "moderate",
+   "outcome": "wrong",
+   "marks": -1,
+   "timeSpent": 173,
+   "allotted": 150,
+   "visits": 1,
+   "answerChanges": 0,
+   "pctCorrect": 52
+  },
+  {
+   "n": 64,
+   "subject": "Mathematics",
+   "unit": "Algebra",
+   "chapter": "Complex Numbers",
+   "type": "mcq-single",
+   "difficulty": "moderate",
+   "outcome": "correct",
+   "marks": 4,
+   "timeSpent": 250,
+   "allotted": 150,
+   "visits": 2,
+   "answerChanges": 0,
+   "pctCorrect": 54
+  },
+  {
+   "n": 65,
+   "subject": "Mathematics",
+   "unit": "Calculus",
+   "chapter": "Definite Integration",
+   "type": "mcq-single",
+   "difficulty": "hard",
+   "outcome": "wrong",
+   "marks": -1,
+   "timeSpent": 325,
+   "allotted": 210,
+   "visits": 1,
+   "answerChanges": 0,
+   "pctCorrect": 33,
+   "questionId": "q1046"
+  },
+  {
+   "n": 66,
+   "subject": "Mathematics",
+   "unit": "Calculus",
+   "chapter": "Limits and Continuity",
+   "type": "mcq-multi",
+   "difficulty": "easy",
+   "outcome": "correct",
+   "marks": 4,
+   "timeSpent": 144,
+   "allotted": 90,
+   "visits": 1,
+   "answerChanges": 0,
+   "pctCorrect": 67
+  },
+  {
+   "n": 67,
+   "subject": "Mathematics",
+   "unit": "Calculus",
+   "chapter": "Differential Equations",
+   "type": "mcq-single",
+   "difficulty": "hard",
+   "outcome": "not-attempted",
+   "marks": 0,
+   "timeSpent": 137,
+   "allotted": 210,
+   "visits": 1,
+   "answerChanges": 0,
+   "pctCorrect": 17
+  },
+  {
+   "n": 68,
+   "subject": "Mathematics",
+   "unit": "Coordinate Geometry",
+   "chapter": "Straight Lines",
+   "type": "mcq-single",
+   "difficulty": "moderate",
+   "outcome": "wrong",
+   "marks": -1,
+   "timeSpent": 243,
+   "allotted": 150,
+   "visits": 3,
+   "answerChanges": 3,
+   "pctCorrect": 57
+  },
+  {
+   "n": 69,
+   "subject": "Mathematics",
+   "unit": "Coordinate Geometry",
+   "chapter": "Conic Sections",
+   "type": "mcq-single",
+   "difficulty": "hard",
+   "outcome": "not-visited",
+   "marks": 0,
+   "timeSpent": 0,
+   "allotted": 210,
+   "visits": 0,
+   "answerChanges": 0,
+   "pctCorrect": 11
+  },
+  {
+   "n": 70,
+   "subject": "Mathematics",
+   "unit": "Vectors and 3D",
+   "chapter": "Vector Algebra",
+   "type": "mcq-single",
+   "difficulty": "moderate",
+   "outcome": "not-attempted",
+   "marks": 0,
+   "timeSpent": 210,
+   "allotted": 150,
+   "visits": 2,
+   "answerChanges": 1,
+   "pctCorrect": 49
+  },
+  {
+   "n": 71,
+   "subject": "Mathematics",
+   "unit": "Algebra",
+   "chapter": "Quadratic Equations",
+   "type": "numerical",
+   "difficulty": "hard",
+   "outcome": "correct",
+   "marks": 4,
+   "timeSpent": 137,
+   "allotted": 210,
+   "visits": 1,
+   "answerChanges": 0,
+   "pctCorrect": 31,
+   "questionId": "q1040"
+  },
+  {
+   "n": 72,
+   "subject": "Mathematics",
+   "unit": "Algebra",
+   "chapter": "Matrices and Determinants",
+   "type": "numerical",
+   "difficulty": "hard",
+   "outcome": "not-attempted",
+   "marks": 0,
+   "timeSpent": 298,
+   "allotted": 210,
+   "visits": 1,
+   "answerChanges": 0,
+   "pctCorrect": 33,
+   "questionId": "q1051"
+  },
+  {
+   "n": 73,
+   "subject": "Mathematics",
+   "unit": "Algebra",
+   "chapter": "Sequences and Series",
+   "type": "numerical",
+   "difficulty": "hard",
+   "outcome": "not-visited",
+   "marks": 0,
+   "timeSpent": 0,
+   "allotted": 210,
+   "visits": 0,
+   "answerChanges": 0,
+   "pctCorrect": 21
+  },
+  {
+   "n": 74,
+   "subject": "Mathematics",
+   "unit": "Algebra",
+   "chapter": "Complex Numbers",
+   "type": "numerical",
+   "difficulty": "moderate",
+   "outcome": "not-visited",
+   "marks": 0,
+   "timeSpent": 0,
+   "allotted": 150,
+   "visits": 0,
+   "answerChanges": 0,
+   "pctCorrect": 59
+  },
+  {
+   "n": 75,
+   "subject": "Mathematics",
+   "unit": "Calculus",
+   "chapter": "Definite Integration",
+   "type": "numerical",
+   "difficulty": "easy",
+   "outcome": "not-visited",
+   "marks": 0,
+   "timeSpent": 0,
+   "allotted": 90,
+   "visits": 0,
+   "answerChanges": 0,
+   "pctCorrect": 68,
+   "questionId": "q1045"
+  }
+ ],
+ "path": [
+  {
+   "n": 1,
+   "at": 0,
+   "dur": 85
+  },
+  {
+   "n": 2,
+   "at": 85,
+   "dur": 194
+  },
+  {
+   "n": 3,
+   "at": 279,
+   "dur": 100
+  },
+  {
+   "n": 4,
+   "at": 379,
+   "dur": 175
+  },
+  {
+   "n": 5,
+   "at": 554,
+   "dur": 143
+  },
+  {
+   "n": 7,
+   "at": 697,
+   "dur": 108
+  },
+  {
+   "n": 8,
+   "at": 805,
+   "dur": 143
+  },
+  {
+   "n": 9,
+   "at": 948,
+   "dur": 22
+  },
+  {
+   "n": 10,
+   "at": 970,
+   "dur": 165
+  },
+  {
+   "n": 11,
+   "at": 1135,
+   "dur": 142
+  },
+  {
+   "n": 12,
+   "at": 1277,
+   "dur": 114
+  },
+  {
+   "n": 13,
+   "at": 1391,
+   "dur": 72
+  },
+  {
+   "n": 15,
+   "at": 1463,
+   "dur": 109
+  },
+  {
+   "n": 16,
+   "at": 1572,
+   "dur": 72
+  },
+  {
+   "n": 17,
+   "at": 1644,
+   "dur": 171
+  },
+  {
+   "n": 18,
+   "at": 1815,
+   "dur": 100
+  },
+  {
+   "n": 19,
+   "at": 1915,
+   "dur": 99
+  },
+  {
+   "n": 20,
+   "at": 2014,
+   "dur": 253
+  },
+  {
+   "n": 21,
+   "at": 2267,
+   "dur": 55
+  },
+  {
+   "n": 22,
+   "at": 2322,
+   "dur": 51
+  },
+  {
+   "n": 23,
+   "at": 2373,
+   "dur": 148
+  },
+  {
+   "n": 24,
+   "at": 2521,
+   "dur": 45
+  },
+  {
+   "n": 25,
+   "at": 2566,
+   "dur": 141
+  },
+  {
+   "n": 51,
+   "at": 2707,
+   "dur": 141
+  },
+  {
+   "n": 52,
+   "at": 2848,
+   "dur": 12
+  },
+  {
+   "n": 53,
+   "at": 2860,
+   "dur": 104
+  },
+  {
+   "n": 54,
+   "at": 2964,
+   "dur": 151
+  },
+  {
+   "n": 55,
+   "at": 3115,
+   "dur": 40
+  },
+  {
+   "n": 57,
+   "at": 3155,
+   "dur": 52
+  },
+  {
+   "n": 58,
+   "at": 3207,
+   "dur": 248
+  },
+  {
+   "n": 59,
+   "at": 3455,
+   "dur": 179
+  },
+  {
+   "n": 60,
+   "at": 3634,
+   "dur": 207
+  },
+  {
+   "n": 26,
+   "at": 3841,
+   "dur": 148
+  },
+  {
+   "n": 27,
+   "at": 3989,
+   "dur": 246
+  },
+  {
+   "n": 28,
+   "at": 4235,
+   "dur": 84
+  },
+  {
+   "n": 29,
+   "at": 4319,
+   "dur": 113
+  },
+  {
+   "n": 30,
+   "at": 4432,
+   "dur": 58
+  },
+  {
+   "n": 31,
+   "at": 4490,
+   "dur": 239
+  },
+  {
+   "n": 32,
+   "at": 4729,
+   "dur": 289
+  },
+  {
+   "n": 33,
+   "at": 5018,
+   "dur": 34
+  },
+  {
+   "n": 35,
+   "at": 5052,
+   "dur": 176
+  },
+  {
+   "n": 36,
+   "at": 5228,
+   "dur": 193
+  },
+  {
+   "n": 37,
+   "at": 5421,
+   "dur": 268
+  },
+  {
+   "n": 38,
+   "at": 5689,
+   "dur": 144
+  },
+  {
+   "n": 39,
+   "at": 5833,
+   "dur": 139
+  },
+  {
+   "n": 40,
+   "at": 5972,
+   "dur": 218
+  },
+  {
+   "n": 41,
+   "at": 6190,
+   "dur": 70
+  },
+  {
+   "n": 42,
+   "at": 6260,
+   "dur": 182
+  },
+  {
+   "n": 43,
+   "at": 6442,
+   "dur": 138
+  },
+  {
+   "n": 44,
+   "at": 6580,
+   "dur": 148
+  },
+  {
+   "n": 45,
+   "at": 6728,
+   "dur": 83
+  },
+  {
+   "n": 46,
+   "at": 6811,
+   "dur": 156
+  },
+  {
+   "n": 47,
+   "at": 6967,
+   "dur": 142
+  },
+  {
+   "n": 48,
+   "at": 7109,
+   "dur": 106
+  },
+  {
+   "n": 49,
+   "at": 7215,
+   "dur": 121
+  },
+  {
+   "n": 50,
+   "at": 7336,
+   "dur": 137
+  },
+  {
+   "n": 61,
+   "at": 7473,
+   "dur": 63
+  },
+  {
+   "n": 62,
+   "at": 7536,
+   "dur": 284
+  },
+  {
+   "n": 63,
+   "at": 7820,
+   "dur": 173
+  },
+  {
+   "n": 64,
+   "at": 7993,
+   "dur": 197
+  },
+  {
+   "n": 65,
+   "at": 8190,
+   "dur": 325
+  },
+  {
+   "n": 66,
+   "at": 8515,
+   "dur": 144
+  },
+  {
+   "n": 67,
+   "at": 8659,
+   "dur": 137
+  },
+  {
+   "n": 68,
+   "at": 8796,
+   "dur": 141
+  },
+  {
+   "n": 70,
+   "at": 8937,
+   "dur": 136
+  },
+  {
+   "n": 71,
+   "at": 9073,
+   "dur": 137
+  },
+  {
+   "n": 72,
+   "at": 9210,
+   "dur": 298
+  },
+  {
+   "n": 18,
+   "at": 9508,
+   "dur": 72
+  },
+  {
+   "n": 49,
+   "at": 9580,
+   "dur": 97
+  },
+  {
+   "n": 7,
+   "at": 9677,
+   "dur": 53
+  },
+  {
+   "n": 38,
+   "at": 9730,
+   "dur": 32
+  },
+  {
+   "n": 38,
+   "at": 9762,
+   "dur": 32
+  },
+  {
+   "n": 16,
+   "at": 9794,
+   "dur": 47
+  },
+  {
+   "n": 47,
+   "at": 9841,
+   "dur": 25
+  },
+  {
+   "n": 47,
+   "at": 9866,
+   "dur": 24
+  },
+  {
+   "n": 54,
+   "at": 9890,
+   "dur": 59
+  },
+  {
+   "n": 43,
+   "at": 9949,
+   "dur": 39
+  },
+  {
+   "n": 1,
+   "at": 9988,
+   "dur": 21
+  },
+  {
+   "n": 70,
+   "at": 10009,
+   "dur": 74
+  },
+  {
+   "n": 28,
+   "at": 10083,
+   "dur": 25
+  },
+  {
+   "n": 17,
+   "at": 10108,
+   "dur": 37
+  },
+  {
+   "n": 17,
+   "at": 10145,
+   "dur": 36
+  },
+  {
+   "n": 68,
+   "at": 10181,
+   "dur": 51
+  },
+  {
+   "n": 68,
+   "at": 10232,
+   "dur": 51
+  },
+  {
+   "n": 57,
+   "at": 10283,
+   "dur": 16
+  },
+  {
+   "n": 15,
+   "at": 10299,
+   "dur": 30
+  },
+  {
+   "n": 46,
+   "at": 10329,
+   "dur": 70
+  },
+  {
+   "n": 2,
+   "at": 10399,
+   "dur": 68
+  },
+  {
+   "n": 64,
+   "at": 10467,
+   "dur": 53
+  },
+  {
+   "n": 42,
+   "at": 10520,
+   "dur": 132
+  }
+ ],
+ "toppers": [
+  {
+   "rank": 1,
+   "name": "Aarav Menon",
+   "score": 287,
+   "correct": 72,
+   "wrong": 0,
+   "accuracy": 100,
+   "timeSec": 10736,
+   "subjects": {
+    "Physics": 97,
+    "Chemistry": 93,
+    "Mathematics": 97
+   },
+   "attempt": 1
+  },
+  {
+   "rank": 2,
+   "name": "Ishita Rao",
+   "score": 283,
+   "correct": 71,
+   "wrong": 2,
+   "accuracy": 97,
+   "timeSec": 10050,
+   "subjects": {
+    "Physics": 96,
+    "Chemistry": 95,
+    "Mathematics": 92
+   },
+   "attempt": 1
+  },
+  {
+   "rank": 3,
+   "name": "Kabir Sethi",
+   "score": 278,
+   "correct": 70,
+   "wrong": 1,
+   "accuracy": 99,
+   "timeSec": 10557,
+   "subjects": {
+    "Physics": 96,
+    "Chemistry": 93,
+    "Mathematics": 89
+   },
+   "attempt": 1
+  },
+  {
+   "rank": 4,
+   "name": "Meera Pillai",
+   "score": 275,
+   "correct": 69,
+   "wrong": 2,
+   "accuracy": 97,
+   "timeSec": 10680,
+   "subjects": {
+    "Physics": 90,
+    "Chemistry": 91,
+    "Mathematics": 94
+   },
+   "attempt": 1
+  },
+  {
+   "rank": 5,
+   "name": "Rohan Deshmukh",
+   "score": 271,
+   "correct": 69,
+   "wrong": 3,
+   "accuracy": 96,
+   "timeSec": 10478,
+   "subjects": {
+    "Physics": 92,
+    "Chemistry": 87,
+    "Mathematics": 92
+   },
+   "attempt": 1
+  },
+  {
+   "rank": 6,
+   "name": "Tanvi Bhatt",
+   "score": 267,
+   "correct": 67,
+   "wrong": 2,
+   "accuracy": 97,
+   "timeSec": 10027,
+   "subjects": {
+    "Physics": 92,
+    "Chemistry": 92,
+    "Mathematics": 83
+   },
+   "attempt": 1
+  },
+  {
+   "rank": 7,
+   "name": "Vihaan Kapoor",
+   "score": 264,
+   "correct": 67,
+   "wrong": 3,
+   "accuracy": 96,
+   "timeSec": 10340,
+   "subjects": {
+    "Physics": 87,
+    "Chemistry": 87,
+    "Mathematics": 90
+   },
+   "attempt": 1
+  },
+  {
+   "rank": 8,
+   "name": "Sana Qureshi",
+   "score": 259,
+   "correct": 66,
+   "wrong": 3,
+   "accuracy": 96,
+   "timeSec": 9891,
+   "subjects": {
+    "Physics": 84,
+    "Chemistry": 85,
+    "Mathematics": 90
+   },
+   "attempt": 1
+  },
+  {
+   "rank": 9,
+   "name": "Arjun Nambiar",
+   "score": 254,
+   "correct": 65,
+   "wrong": 4,
+   "accuracy": 94,
+   "timeSec": 9332,
+   "subjects": {
+    "Physics": 81,
+    "Chemistry": 88,
+    "Mathematics": 85
+   },
+   "attempt": 1
+  },
+  {
+   "rank": 10,
+   "name": "Diya Fernandes",
+   "score": 252,
+   "correct": 64,
+   "wrong": 5,
+   "accuracy": 93,
+   "timeSec": 9887,
+   "subjects": {
+    "Physics": 82,
+    "Chemistry": 86,
+    "Mathematics": 84
+   },
+   "attempt": 1
+  }
+ ]
+}

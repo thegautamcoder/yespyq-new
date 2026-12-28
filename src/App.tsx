@@ -1,0 +1,42 @@
+import { Route, Routes } from 'react-router-dom';
+import { Layout } from './components/Layout';
+import Home from './pages/Home';
+import ExamPage, { NotFound, PdfsPage } from './pages/Exam';
+import ChapterPage from './pages/Chapter';
+import QuestionPage from './pages/QuestionPage';
+import PapersPage, { PaperPage } from './pages/Papers';
+import { ChapterTestPage, PaperTestPage } from './pages/Test';
+import SearchPage from './pages/Search';
+import Analysis from './pages/analysis';
+import { SeriesLanding, SeriesPage } from './pages/series';
+import { Login, Room } from './pages/room';
+
+export default function App() {
+  return (
+    <Layout>
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/search" element={<SearchPage />} />
+        {/* paper-wise */}
+        <Route path="/past-years/year-wise/:group/:exam" element={<PapersPage />} />
+        <Route path="/past-years/year-wise/:group/:exam/:paper" element={<PaperPage />} />
+        <Route path="/past-years/year-wise/:group/:exam/:paper/test" element={<PaperTestPage />} />
+        {/* chapter-wise */}
+        <Route path="/past-years/:group/question/:slug" element={<QuestionPage />} />
+        <Route path="/past-years/:group/:exam" element={<ExamPage />} />
+        <Route path="/past-years/:group/:exam/pdfs" element={<PdfsPage />} />
+        <Route path="/past-years/:group/:exam/:subject" element={<ExamPage />} />
+        <Route path="/past-years/:group/:exam/:subject/:chapter" element={<ChapterPage />} />
+        <Route path="/past-years/:group/:exam/:subject/:chapter/test" element={<ChapterTestPage />} />
+        {/* stage 2: full test analysis */}
+        <Route path="/test-analysis/:attempt/:view?" element={<Analysis />} />
+        {/* stage 3: test series + practice room */}
+        <Route path="/test-series" element={<SeriesLanding />} />
+        <Route path="/test-series/:series" element={<SeriesPage />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/room/*" element={<Room />} />
+        <Route path="*" element={<NotFound />} />
+      </Routes>
+    </Layout>
+  );
+}
