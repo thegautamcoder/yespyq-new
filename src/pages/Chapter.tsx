@@ -41,7 +41,7 @@ export default function ChapterPage() {
     <div className="page with-side chapter-page">
       <ChapterSidebar exam={exam} subject={subject} activeChapter={chapter.id} />
       <div className="content">
-        <section className={`cp-hero subj-${subject.id}`} style={photoStyle(exam.group)}>
+        <section className={`cp-hero subj-${subject.id}`} style={photoStyle(exam)}>
           <Breadcrumb items={crumbs} />
           <div className="cp-hero-main">
             <div className="cp-title">
@@ -52,7 +52,7 @@ export default function ChapterPage() {
                 <div className="cp-actions">
                   <Link className="btn cp-white" to={questionUrl(nextQ)}><Icon name="play" />{cp.done ? 'Continue solving' : 'Start practice'}</Link>
                   <Link className="btn cp-ghost" to={testUrl(exam, subject.id, chapter.id, 10)}><Icon name="clock" />Take a test</Link>
-                  <PdfButton what={`${exam.name} ${chapter.name}`} className="btn cp-ghost" />
+                  <PdfButton questions={qs} what={`${exam.name} ${chapter.name}`} className="btn cp-ghost" />
                 </div>
               )}
             </div>

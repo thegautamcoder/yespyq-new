@@ -52,7 +52,6 @@ function Q(paper, subject, chapter, topic, type, difficulty, en, opts, correct, 
   else if (correct != null) q.answer = (Array.isArray(correct) ? correct : [correct]).map((i) => 'ABCD'[i]).join(',');
   if (sol) q.solution.english = sol;
   if (x.solHi) q.solution.hindi = x.solHi;
-  if (x.video) q.videoSolutionUrl = `https://videos.example.com/yespyq/solutions/${id}.mp4`;
   if (x.images) q.images = x.images;
   if (x.passage) { q.passageId = x.passage; q.passage = PASSAGE[x.passage]; }
   out.push(q);

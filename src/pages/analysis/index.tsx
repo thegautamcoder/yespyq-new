@@ -573,10 +573,10 @@ export default function Analysis() {
   };
   return (
     <div className="page an-page">
-      <div className="an-head an-hero" style={photoStyle(exam?.group ?? 'jee')}>
+      <div className="an-head an-hero" style={photoStyle(exam ?? 'jee')}>
         {exam && <ExamLogo exam={exam} size={64} className="ready an-hero-logo" />}
         <div className="grow">
-          <div className="an-crumb"><Link to="/test-series">Test series</Link><Icon name="chevron" size={12} /><span>{d.test.series}</span></div>
+          <div className="an-crumb"><Link to="/test-series">Tests</Link><Icon name="chevron" size={12} /><span>{d.test.series}</span></div>
           <h1>{d.test.name} <span className="chip warn">Sample data</span></h1>
           <p>Full analysis · attempted on {new Date(d.test.attemptedOn).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })} · {all.total} questions · {all.maxMarks} marks · {fmtMin(d.test.durationSec)}</p>
         </div>

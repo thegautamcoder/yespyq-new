@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ExamLogo } from '../components/ExamLogo';
+import { ExamLogo, photoStyle } from '../components/ExamLogo';
 import { Link, useParams } from 'react-router-dom';
 import { writeStore } from '../lib/store';
 import { chapterQuestions, chapterStats, chapterUrl, examUrl, formatDate, getChapter, getExam, getGroup, getPaper, getQuestion, getSubject, paperIdOf, paperUrl, questionIdFromSlug, questionUrl, stripHtml, subjectUrl, testUrl } from '../data';
@@ -47,14 +47,13 @@ export default function QuestionPage() {
     <div className="page with-side with-rail l2-qpage">
       <ChapterSidebar exam={exam} subject={subject} activeChapter={chapter.id} expandTypes activeType={q.type} />
       <div className="content">
-        <header className={`l2-band subj-${subject.id}`}>
+        <header className={`l2-band subj-${subject.id}`} style={photoStyle(exam)}>
           <Breadcrumb items={[{ label: getGroup(exam.group)!.name, to: `/#${exam.group}` }, { label: exam.name, to: examUrl(exam) }, { label: subject.name, to: subjectUrl(exam, subject.id) }, { label: chapter.name, to: chapterUrl(exam, subject.id, chapter.id) }, { label: `Question ${idx + 1}` }]} />
           <div className="l2-band-row">
             <Ring value={cp.right} max={cp.total} size={62} stroke={6}><b>{cp.pct}%</b></Ring>
             <div className="l2-band-title">
               <span className="band-exam"><ExamLogo exam={exam} size={28} />{exam.name} · {subject.name}</span>
               <h1>{chapter.name}</h1>
-              <span>{exam.name} · {subject.name} · PYQs with solutions</span>
             </div>
             <div className="l2-band-facts">
               <span><b>{cp.right}</b>/{cp.total}<i>mastered</i></span>
@@ -119,7 +118,7 @@ export default function QuestionPage() {
         <div className="card rail-card l2-pdf">
           <span className="l2-file" aria-hidden="true"><i /><i /><i /><b>PDF</b></span>
           <div><b>Take it offline</b><p className="muted small">All {all.length} questions of this chapter with answers.</p></div>
-          <PdfButton label="Download as PDF" what={`${exam.name} ${chapter.name}`} className="btn block" />
+          <PdfButton questions={all} label="Download as PDF" what={`${exam.name} ${chapter.name}`} className="btn block" />
         </div>
         <Link to={chapterUrl(exam, subject.id, chapter.id)} className={`card rail-card rail-link l2-overview subj-${subject.id}`}>
           <span><b>Chapter overview</b><span className="muted small">Weightage and year-wise statistics</span></span>

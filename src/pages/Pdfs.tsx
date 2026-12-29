@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { LANG_LABEL, chapterQuestions, chapterUrl, examHasContent, examQuestions, examUrl, formatDate, getExam, getGroup, getPapers, paperUrl } from '../data';
+import { LANG_LABEL, chapterQuestions, paperQuestions, chapterUrl, examHasContent, examQuestions, examUrl, formatDate, getExam, getGroup, getPapers, paperUrl } from '../data';
 import { Breadcrumb, Icon, PdfButton } from '../components/ui';
-import { ExamLogo } from '../components/ExamLogo';
+import { ExamLogo, photoStyle } from '../components/ExamLogo';
 import { CountUp } from '../components/motion';
 import { ComingSoon, NotFound } from './Exam';
 import './library2.css';
@@ -17,7 +17,7 @@ export function PdfsPage() {
   const kind = withSol ? 'with solutions' : 'questions only';
   return (
     <div className="page l2-pdfs">
-      <header className="l2-band l2-band-wide">
+      <header className="l2-band l2-band-wide" style={photoStyle(exam)}>
         <Breadcrumb items={[{ label: getGroup(exam.group)!.name, to: `/#${exam.group}` }, { label: exam.name, to: examUrl(exam) }, { label: 'PYQ PDFs' }]} />
         <div className="l2-band-row">
           <ExamLogo exam={exam} size={62} className="ready" />
@@ -50,7 +50,7 @@ export function PdfsPage() {
                     <Link to={paperUrl(exam, p.id)}>{p.paperDate ? formatDate(p.paperDate) : 'Year not tagged'}{p.shift ? ` · ${p.shift}` : ''}</Link>
                     <span className="muted small">{p.count} questions · {p.languages.map((l) => LANG_LABEL[l] ?? l).join(', ')}</span>
                   </div>
-                  <PdfButton label="PDF" what={`${p.name} (${kind})`} className="btn small" />
+                  <PdfButton questions={paperQuestions(p.id)} solutions={kind.toLowerCase().includes("solution")} label="PDF" what={`${p.name} (${kind})`} className="btn small" />
                 </div>
               ))}
             </div>
@@ -67,7 +67,7 @@ export function PdfsPage() {
                       <div key={c.id} className="l2-booklet">
                         <span className="l2-booklet-spine" aria-hidden="true" />
                         <div><Link to={chapterUrl(exam, s.id, c.id)}>{c.name}</Link><span className="muted small">{u.name} · {n} questions</span></div>
-                        <PdfButton label="PDF" what={`${exam.name} ${c.name} (${kind})`} className="btn small" />
+                        <PdfButton questions={chapterQuestions(exam.id, s.id, c.id)} solutions={kind.toLowerCase().includes("solution")} label="PDF" what={`${exam.name} ${c.name} (${kind})`} className="btn small" />
                       </div>
                     );
                   }))}

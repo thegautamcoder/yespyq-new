@@ -8,7 +8,7 @@ import { Icon, Modal } from '../components/ui';
 import { NotFound } from './Exam';
 import { CountUp, Reveal } from '../components/motion';
 import { Ring } from '../components/Momentum';
-import { ExamLogo } from '../components/ExamLogo';
+import { ExamLogo, photoStyle } from '../components/ExamLogo';
 import { recordAnswer } from '../lib/progress';
 import './test.css';
 
@@ -89,7 +89,7 @@ function Intro({ def, requested, onStart }: { def: TestDef; requested?: number; 
   ];
   return (
     <div className="t2-intro">
-      <section className="t2-launch">
+      <section className="t2-launch" style={photoStyle(exam ?? 'jee')}>
         <div className="t2-launch-in">
           <div className="t2-launch-copy">
             <Link to={def.backUrl} className="t2-back">← {def.backLabel}</Link>
@@ -118,7 +118,7 @@ function Intro({ def, requested, onStart }: { def: TestDef; requested?: number; 
         </div>
       </section>
       <div className="page narrow t2-intro-body">
-        {requested && requested > n && <p className="note">You asked for {requested} questions; this preview has {n} sample questions in the chapter, so the test uses all of them. With the real bank it will be {requested} questions in {fmtDur(requested * def.paceSec)}.</p>}
+        {requested && requested > n && <p className="note">This chapter has {n} questions so far, so the test uses all of them.</p>}
         <h2 className="t2-h">Before you start</h2>
         <div className="t2-rules">
           {rules.map(([ic, t, d], i) => (
@@ -397,9 +397,9 @@ function Result({ def, attempt, update, onRetake }: { def: TestDef; attempt: Att
         <div className="teaser-blur" aria-hidden="true"><div className="tile"><i>Predicted percentile</i><b>94.2</b></div><div className="tile"><i>Silly mistakes</i><b>−8</b></div><div className="tile"><i>Within reach</i><b>+17</b></div><div className="tile"><i>Rank range</i><b>8k–11k</b></div></div>
         <div className="teaser-over">
           <span className="lock"><Icon name="lock" size={22} /></span>
-          <h3>Full analysis is part of the test series</h3>
+          <h3>See what a full analysis looks like</h3>
           <p className="muted">Percentile and rank prediction, marks you could have saved, speed bands, your path through the paper and a comparison with toppers.</p>
-          <div className="actions center"><Link className="btn primary" to="/test-analysis/sample/overview">See a sample analysis</Link><Link className="btn" to="/test-series">Explore test series</Link></div>
+          <div className="actions center"><Link className="btn primary" to="/test-analysis/sample/overview">See a sample analysis</Link><Link className="btn" to="/test-series">More tests</Link></div>
         </div>
       </div></Reveal>
 

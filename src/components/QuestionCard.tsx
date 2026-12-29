@@ -2,7 +2,7 @@ import { useRef, useState, type KeyboardEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { LANG_LABEL, TYPE_SHORT, paperName, questionUrl, type Question } from '../data';
 import { correctIndexes, grade, hasAnswer, isGradable, type Answer } from '../lib/test';
-import { readStore, toast, useStore } from '../lib/store';
+import { readStore, toast, useStore, writeStore } from '../lib/store';
 import { XP_CORRECT, XP_TRY, recordAnswer, type Solved } from '../lib/progress';
 import { Icon, Modal } from './ui';
 import { RichHtml } from './RichHtml';
@@ -17,7 +17,7 @@ export function ReportDialog({ q, onClose }: { q: Question; onClose: () => void 
   return (
     <Modal title="Report this question" onClose={onClose} footer={<>
       <button className="btn" onClick={onClose}>Cancel</button>
-      <button className="btn primary" disabled={!reason} onClick={() => { toast('Thanks — your report was recorded.'); onClose(); }}>Send report</button>
+      <button className="btn primary" disabled={!reason} onClick={() => { const all = readStore<unknown[]>('reports', []); writeStore('reports', [...all, { id: q.id, reason, note, at: Date.now() }]); toast('Noted on this device. Thanks for spotting it.'); onClose(); }}>Save report</button>
     </>}>
       <p className="muted small">{paperName(q)} · ID {q.id}</p>
       <div className="radio-list">

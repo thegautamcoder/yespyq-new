@@ -44,8 +44,7 @@
   "solution": {
    "english": "<p>Velocity is the time derivative of position: \\[v = \\frac{dx}{dt} = 6t - 2.\\] At \\(t = 2\\ \\text{s}\\): \\(v = 12 - 2 = 10\\ \\text{m/s}\\).</p>",
    "hindi": "<p>वेग, स्थिति का समय के सापेक्ष अवकलज है: \\[v = \\frac{dx}{dt} = 6t - 2.\\] \\(t = 2\\ \\text{s}\\) पर \\(v = 10\\ \\text{m/s}\\)।</p>"
-  },
-  "videoSolutionUrl": "https://videos.example.com/yespyq/solutions/q1001.mp4"
+  }
  },
  {
   "id": "q1002",
@@ -164,8 +163,7 @@
   "answer": "A,B,D",
   "solution": {
    "english": "<p>\\(R = \\dfrac{u^2\\sin 90^\\circ}{g} = \\dfrac{u^2}{g}\\); \\(H = \\dfrac{u^2\\sin^2 45^\\circ}{2g} = \\dfrac{u^2}{4g}\\); \\(T = \\dfrac{2u\\sin45^\\circ}{g} = \\dfrac{\\sqrt2\\,u}{g}\\); at the top only the horizontal component \\(u\\cos45^\\circ = u/\\sqrt2\\) survives. So A, B and D are correct.</p>"
-  },
-  "videoSolutionUrl": "https://videos.example.com/yespyq/solutions/q1004.mp4"
+  }
  },
  {
   "id": "q1005",
@@ -393,8 +391,7 @@
   "answer": "3",
   "solution": {
    "english": "<p>Friction \\(f = \\mu_k mg = 0.2 \\times 20 = 4\\ \\text{N}\\). Net force \\(= 10 - 4 = 6\\ \\text{N}\\), so \\(a = 6/2 = 3\\ \\text{m/s}^2\\).</p>"
-  },
-  "videoSolutionUrl": "https://videos.example.com/yespyq/solutions/q1009.mp4"
+  }
  },
  {
   "id": "q1010",
@@ -665,7 +662,6 @@
   "solution": {
    "english": "<p>The parallel pair gives \\(\\dfrac{6 \\times 3}{6 + 3} = 2\\ \\Omega\\). In series with \\(2\\ \\Omega\\): \\(R_{eq} = 4\\ \\Omega\\). So \\(I = 12/4 = 3\\ \\text{A}\\).</p>"
   },
-  "videoSolutionUrl": "https://videos.example.com/yespyq/solutions/q1015.mp4",
   "images": [
    "/sample-images/circuit.svg"
   ]
@@ -966,8 +962,7 @@
   "answer": "C",
   "solution": {
    "english": "<p>\\(\\ce{O2}\\) has bond order 2. Removing one antibonding (\\(\\pi^*\\)) electron gives \\(\\ce{O2^+}\\): \\[\\text{B.O.} = \\frac{10 - 5}{2} = 2.5.\\]</p>"
-  },
-  "videoSolutionUrl": "https://videos.example.com/yespyq/solutions/q1022.mp4"
+  }
  },
  {
   "id": "q1023",
@@ -2019,8 +2014,7 @@
   "answer": "B",
   "solution": {
    "english": "<p>\\(\\left[\\tan^{-1}x\\right]_0^1 = \\dfrac{\\pi}{4}\\).</p>"
-  },
-  "videoSolutionUrl": "https://videos.example.com/yespyq/solutions/q1047.mp4"
+  }
  },
  {
   "id": "q1048",
@@ -2191,8 +2185,7 @@
   "answer": "54",
   "solution": {
    "english": "<p>For an \\(n \\times n\\) matrix \\(|kA| = k^n|A|\\). So \\(|3A| = 3^3 \\cdot 2 = 54\\).</p>"
-  },
-  "videoSolutionUrl": "https://videos.example.com/yespyq/solutions/q1051.mp4"
+  }
  },
  {
   "id": "q1052",
@@ -2370,8 +2363,7 @@
   "answer": "A,B,D",
   "solution": {
    "english": "<p>\\(\\vec a = 2\\hat i\\) is constant. At \\(t = 2\\): \\(|\\vec v| = \\sqrt{4^2 + 3^2} = 5\\ \\text{m/s}\\). \\(y = 3t\\) gives 6 m in 2 s. Since \\(x = t^2\\) and \\(y = 3t\\), the path is a parabola, not a line.</p>"
-  },
-  "videoSolutionUrl": "https://videos.example.com/yespyq/solutions/q1055.mp4"
+  }
  },
  {
   "id": "q1056",
@@ -2847,8 +2839,7 @@
   "answer": "C",
   "solution": {
    "english": "<p>It was launched on 8 August 1942 at the Bombay session of the All India Congress Committee.</p>"
-  },
-  "videoSolutionUrl": "https://videos.example.com/yespyq/solutions/q1066.mp4"
+  }
  },
  {
   "id": "q1067",
@@ -3370,8 +3361,7 @@
   "answer": "B",
   "solution": {
    "english": "<p>Combined rate \\(= \\dfrac{1}{10} + \\dfrac{1}{15} = \\dfrac{1}{6}\\) per day, so 6 days.</p>"
-  },
-  "videoSolutionUrl": "https://videos.example.com/yespyq/solutions/q1078.mp4"
+  }
  },
  {
   "id": "q1079",

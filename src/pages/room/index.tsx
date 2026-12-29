@@ -60,8 +60,8 @@ export function Login() {
         <p className="lead">Build tests from the chapters you choose, keep bookmarks and notes, and hold a daily streak.</p>
         <div className="rm-pitch-cards">
           <div className="rm-pc p0"><Ring value={11} max={15} size={54} stroke={6}><b>11</b></Ring><span><b>Today’s goal</b><i>4 more to go</i></span></div>
-          <div className="rm-pc p1"><span className="rm-pc-flame"><Icon name="fire" size={22} /></span><span><b>6-day streak</b><i>your longest yet</i></span></div>
-          <div className="rm-pc p2"><span className="rm-pc-lv">Lv 3</span><span><b>Solver</b><i>240 XP · 60 to Sharp</i></span></div>
+          <div className="rm-pc p1"><span className="rm-pc-flame"><Icon name="fire" size={22} /></span><span><b>Daily streak</b><i>one goal a day</i></span></div>
+          <div className="rm-pc p2"><span className="rm-pc-lv">Lv 3</span><span><b>Level up</b><i>+10 XP per right answer</i></span></div>
         </div>
         <div className="rm-login-logos"><span>Practise for</span>{getGroups().flatMap(examsOfGroup).filter((e, i, a) => a.findIndex((x) => x.name.split(' ')[0] === e.name.split(' ')[0]) === i).slice(0, 12).map((e) => <ExamLogo key={e.id} exam={e} size={38} className="ready" />)}</div>
         <ul className="rm-pitch-list">
@@ -73,7 +73,7 @@ export function Login() {
       <div className="rm-login-side">
         <form className="rm-login-card" onSubmit={submit}>
           <h2>Log in</h2>
-          <p className="muted small">Preview build: any name and email will work. Nothing leaves this device.</p>
+          <p className="muted small">Beta: this sets up a profile on this device only. Nothing is sent anywhere.</p>
           <label className="rm-field">Name<input className="input" value={name} onChange={(e) => setName(e.target.value)} placeholder="e.g. Aarav Sharma" autoComplete="name" /></label>
           <label className="rm-field">Email<input className="input" type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" autoComplete="email" /></label>
           <button className="btn primary big block" type="submit">Log in{name.trim() ? ` as ${name.trim().split(' ')[0]}` : ''}</button>
@@ -108,7 +108,7 @@ function Shell({ user, children }: { user: User; children: ReactNode }) {
         <div className="rm-top">
           <div className="rm-exam-pick" role="group" aria-label="Preparing for">
             <span className="muted small">Preparing for</span>
-            {contentExams().map((e) => <button key={e.id} style={photoStyle(e.group)} className={e.id === exam.id ? 'on' : ''} aria-pressed={e.id === exam.id} onClick={() => { if (e.id !== exam.id) { setExam(e.id); toast(`Room switched to ${e.name}`); } }}><ExamLogo exam={e} size={26} className="ready" />{e.name}</button>)}
+            {contentExams().map((e) => <button key={e.id} style={photoStyle(e)} className={e.id === exam.id ? 'on' : ''} aria-pressed={e.id === exam.id} onClick={() => { if (e.id !== exam.id) { setExam(e.id); toast(`Room switched to ${e.name}`); } }}><ExamLogo exam={e} size={26} className="ready" />{e.name}</button>)}
           </div>
           {user.guest ? <Link to={loginUrl} className="rm-user guest"><span className="rm-avatar"><Icon name="user" size={16} /></span><span><b>Guest</b><span className="muted small">Sign in to save progress</span></span></Link>
             : <Link to="/room/settings" className="rm-user"><span className="rm-avatar">{initials(user.name)}</span><span><b>{user.name}</b><span className="muted small">{user.email || 'Student'}</span></span></Link>}
@@ -198,16 +198,17 @@ function Dashboard({ user }: { user: User }) {
   const fix = () => { const id = quickTest(exam.id, `${weak[0].name} · 5-question fix`, [weak[0].key], 'all', 5); if (id) nav(`/room/test/${id}`); else toast('No questions available for that chapter yet.'); };
   // the single most useful thing to do right now
   const next = open ? { kicker: 'Unfinished test', title: `Resume “${open.title}”`, sub: 'The clock is still running — finish it before it submits itself.', btn: 'Resume test', go: () => nav(open.url) }
-    : left > 0 && weak[0] ? { kicker: 'Your next best step', title: `${left} question${left === 1 ? '' : 's'} keep${left === 1 ? 's' : ''} your ${days}-day streak alive`, sub: `Spend 5 of them on ${weak[0].name}, your weakest chapter at ${weak[0].accuracy}% — about ${fmtDur(5 * pace)}.`, btn: 'Start 5-question fix', go: fix }
+    : left > 0 && weak[0] ? { kicker: 'Your next best step', title: (days ? `${left} question${left === 1 ? '' : 's'} keep${left === 1 ? 's' : ''} your ${days}-day streak alive` : `${left} question${left === 1 ? '' : 's'} to start your streak today`), sub: `Spend 5 of them on ${weak[0].name}, your weakest chapter at ${weak[0].accuracy}% — about ${fmtDur(5 * pace)}.`, btn: 'Start 5-question fix', go: fix }
     : weak[0] ? { kicker: 'Goal met today', title: `Nice. Now turn ${weak[0].name} from ${weak[0].accuracy}% into a strength`, sub: `A 5-question set takes about ${fmtDur(5 * pace)}.`, btn: 'Start 5-question fix', go: fix }
+    : firstChapter ? { kicker: 'Your first step', title: `Try 5 questions from ${firstChapter.name}`, sub: `About ${fmtDur(5 * pace)}. Your weak chapters and streak build up from here.`, btn: 'Start 5 questions', go: () => { const id = quickTest(exam.id, `${firstChapter.name} · first 5`, [`${exam.subjects[0].id}/${firstChapter.id}`], 'all', 5); if (id) nav(`/room/test/${id}`); } }
     : null;
   const lv = levelOf(prog.xp);
   const taken = rows.filter((r) => !r.inProgress);
   const tone = (p: number) => (p >= 60 ? 'good' : p >= 40 ? 'warn' : 'bad');
   return (
     <>
-      <SavePrompt id="dash" title="Save your progress" sub={`You are practising as a guest. Your ${prog.xp} XP, streak and tests live only in this browser until you sign in.`} />
-      <section className="rm-cockpit" style={photoStyle(exam.group)}>
+      <SavePrompt id="dash" title="Save your progress" sub={`You are practising as a guest. Your ${prog.xp} XP, streak and tests are saved in this browser.`} />
+      <section className="rm-cockpit" style={photoStyle(exam)}>
         <div className="rm-cp-main">
           <span className="rm-cp-kicker"><ExamLogo exam={exam} size={28} className="ready" />{exam.name} · {new Date().toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'short' })}</span>
           <h1>{user.guest ? `${hello}. Ready when you are.` : `${hello}, ${user.name.split(' ')[0]}`}</h1>
@@ -220,7 +221,7 @@ function Dashboard({ user }: { user: User }) {
         </div>
         <div className="rm-cp-gauges">
           <Link to="/room/goals" className="rm-gauge"><Ring value={done} max={g.daily} size={108} stroke={11}><b><CountUp value={done} /></b><i>of {g.daily}</i></Ring><span>Today’s goal</span><em>{left > 0 ? `${left} to go` : 'Goal met'}</em></Link>
-          <Link to="/room/goals" className="rm-gauge"><span className="rm-gauge-flame"><Icon name="fire" size={44} /><b><CountUp value={days} /></b></span><span>Day streak</span><em>{left > 0 ? `${left} more keeps it` : 'Safe for today'}</em></Link>
+          <Link to="/room/goals" className="rm-gauge"><span className="rm-gauge-flame"><Icon name="fire" size={44} /><b><CountUp value={days} /></b></span><span>Day streak</span><em>{left > 0 ? (days ? `${left} more keeps it` : 'Starts with your goal') : 'Safe for today'}</em></Link>
         </div>
       </section>
 
@@ -244,10 +245,12 @@ function Dashboard({ user }: { user: User }) {
               <i>{c.subject} · {c.attempted} attempted{c.sample ? ' · sample figure' : ''}</i>
             </Link>
           ))}
+          {!weak.length && <p className="rm-none">Nothing here yet. Take one test and your weakest chapters show up here, lowest first.</p>}
           {weak[0] && <button className="btn primary block" onClick={fix}>Fix {weak[0].name} in 5 questions →</button>}
         </section>
         <section className="card rm-b-tests">
           <div className="rm-b-head"><h2>Recent tests</h2><Link to="/room/history" className="small">See all →</Link></div>
+          {!rows.length && <p className="rm-none">No tests yet. <Link to="/room/builder">Create your first one</Link></p>}
           <div className="rm-chips">
             {rows.slice(0, 5).map((r) => { const p = r.maxMarks ? Math.round((Math.max(0, r.marks) / r.maxMarks) * 100) : 0; return (
               <Link key={r.key} to={r.url} className={`rm-tchip ${r.inProgress ? 'live' : tone(p)}`}>
@@ -388,13 +391,13 @@ function Builder() {
 function History() {
   const [exam] = useRoomExam();
   const rows = history();
-  const [f, setF] = useState<'all' | 'mine' | 'series'>('all');
-  const shown = rows.filter((r) => f === 'all' || (f === 'series') === !!r.sample);
+  const shown = rows;
   const doneRows = rows.filter((r) => !r.inProgress);
   return (
     <>
       <div className="page-head"><div><h1><RoomExamLogo />My tests</h1><p className="lead">Every test taken on this device, newest first.</p></div><Link className="btn primary" to="/room/builder"><Icon name="plus" />Create a test</Link></div>
-      {(() => { const pts = [...doneRows].reverse().slice(-10).map((r) => ({ r, p: Math.max(0, Math.round((r.marks / (r.maxMarks || 1)) * 100)) })); const W = 560, H = 150; const x = (i: number) => (pts.length < 2 ? W / 2 : 16 + (i * (W - 32)) / (pts.length - 1)); const y = (v: number) => H - 16 - (v / 100) * (H - 36);
+      {!doneRows.length && <Empty title="No tests yet"><p>Take a chapter test or build your own, and your score trend starts here. <Link to="/room/builder">Create a test</Link></p></Empty>}
+      {doneRows.length > 0 && (() => { const pts = [...doneRows].reverse().slice(-10).map((r) => ({ r, p: Math.max(0, Math.round((r.marks / (r.maxMarks || 1)) * 100)) })); const W = 560, H = 150; const x = (i: number) => (pts.length < 2 ? W / 2 : 16 + (i * (W - 32)) / (pts.length - 1)); const y = (v: number) => H - 16 - (v / 100) * (H - 36);
         const line = pts.map((pt, i) => `${i ? 'L' : 'M'}${x(i)} ${y(pt.p)}`).join(' '); const avg = doneRows.length ? Math.round(doneRows.reduce((n, r) => n + (r.marks / (r.maxMarks || 1)) * 100, 0) / doneRows.length) : 0;
         const delta = pts.length > 1 ? pts[pts.length - 1].p - pts[0].p : 0; const best = [...doneRows].sort((m, n) => n.marks / (n.maxMarks || 1) - m.marks / (m.maxMarks || 1))[0];
         return (
@@ -417,7 +420,6 @@ function History() {
             </div>
           </section>
         ); })()}
-      <div className="seg rm-seg">{([['all', 'All'], ['mine', 'Chapter, paper and custom'], ['series', 'Test series']] as const).map(([k, l]) => <button key={k} className={f === k ? 'on' : ''} onClick={() => setF(k)}>{l}</button>)}</div>
       <div className="rm-hist">
         {shown.map((r, i) => { const p = r.maxMarks ? Math.max(0, Math.round((r.marks / r.maxMarks) * 100)) : 0; return (
           <Link key={r.key} to={r.url} className={`rm-hrow ${r.inProgress ? 'live' : p >= 60 ? 'good' : p >= 40 ? 'warn' : 'bad'}`} style={{ animationDelay: `${Math.min(i, 10) * 35}ms` }}>
@@ -541,7 +543,7 @@ function GoalsPage() {
       <div className="page-head"><div><h1><RoomExamLogo />Daily goals</h1><p className="lead">A small target every day beats a big one once a week.</p></div></div>
       <div className="rm-next">
         <span className="rm-next-ico"><Icon name="fire" size={24} /></span>
-        <div className="rm-next-body"><i>{left > 0 ? 'What keeps your streak alive today' : 'Streak safe'}</i>
+        <div className="rm-next-body"><i>{left > 0 ? (days ? 'What keeps your streak alive today' : 'Start your streak today') : 'Streak safe'}</i>
           <b>{left > 0 ? <>{left} more question{left === 1 ? '' : 's'} in the next <span className="rm-clock">{clock}</span></> : <>Done for today — {days} days and counting</>}</b>
           <span>{left > 0 ? `That is one ${left <= 5 ? '5' : left <= 10 ? '10' : '15'}-question chapter test. Submitted tests count automatically.` : `Tomorrow’s goal opens in ${clock}.`}</span></div>
         {left > 0 && <Link className="btn" to="/room/builder">Build a quick test →</Link>}
@@ -576,20 +578,20 @@ function Settings() {
   const [user, setUser] = useStore<User | null>('user', null);
   const [exam, setExam] = useRoomExam();
   const [lang, setLang] = useStore<string>('lang', 'english');
-  const [theme, toggleTheme] = useTheme();
+  const [, , mode, setMode] = useTheme();
   const [g, setG] = useGoals();
   const nav = useNavigate();
   const loginUrl = useLoginUrl();
   const guest = isGuest(user);
   return (
     <>
-      <div className="page-head"><div><h1><RoomExamLogo />Settings</h1><p className="lead">Saved on this device in the preview build.</p></div></div>
+      <div className="page-head"><div><h1><RoomExamLogo />Settings</h1><p className="lead">Saved on this device.</p></div></div>
       <div className="card rm-settings">
-        {guest ? <div className="rm-set-row rm-set-guest"><span><b>You are practising as a guest</b><span className="muted small rm-block">Everything works without an account. Sign in to keep your XP, streak, bookmarks and tests across devices; nothing on this device is lost.</span></span><Link className="btn primary" to={loginUrl}>Sign in</Link></div>
-          : <label className="rm-set-row"><span><b>Name</b><span className="muted small rm-block">Shown in the Room and on rank lists</span></span><input className="input" value={user!.name} onChange={(e) => setUser({ ...user!, name: e.target.value })} /></label>}
+        {guest ? <div className="rm-set-row rm-set-guest"><span><b>You are practising as a guest</b><span className="muted small rm-block">Everything works without an account. Your XP, streak, bookmarks and tests are saved in this browser. Add your name to make it yours.</span></span><Link className="btn primary" to={loginUrl}>Sign in</Link></div>
+          : <label className="rm-set-row"><span><b>Name</b><span className="muted small rm-block">How we greet you</span></span><input className="input" value={user!.name} onChange={(e) => setUser({ ...user!, name: e.target.value })} /></label>}
         <div className="rm-set-row rm-set-exam"><span><b>Target exam</b><span className="muted small rm-block">Sets what the Room shows</span></span><div className="rm-exam-pick" role="group" aria-label="Target exam">{contentExams().map((e) => <button type="button" key={e.id} className={e.id === exam.id ? 'on' : ''} aria-pressed={e.id === exam.id} onClick={() => setExam(e.id)}><ExamLogo exam={e} size={26} className="ready" />{e.name}</button>)}</div></div>
         <div className="rm-set-row"><span><b>Default language</b><span className="muted small rm-block">Used when a question has both versions</span></span><div className="seg">{Object.keys(LANG_LABEL).map((l) => <button key={l} className={lang === l ? 'on' : ''} onClick={() => setLang(l)}>{LANG_LABEL[l]}</button>)}</div></div>
-        <div className="rm-set-row"><span><b>Theme</b></span><div className="seg"><button className={theme === 'light' ? 'on' : ''} onClick={() => theme !== 'light' && toggleTheme()}>Light</button><button className={theme === 'dark' ? 'on' : ''} onClick={() => theme !== 'dark' && toggleTheme()}>Dark</button></div></div>
+        <div className="rm-set-row"><span><b>Theme</b><span className="muted small rm-block">Auto is light by day (6 am to 7 pm) and dark at night</span></span><div className="seg">{([['auto', 'Auto'], ['light', 'Light'], ['dark', 'Dark']] as const).map(([m, l]) => <button key={m} className={mode === m ? 'on' : ''} onClick={() => setMode(m)}>{l}</button>)}</div></div>
         <div className="rm-set-row"><span><b>Daily goal</b><span className="muted small rm-block">Questions per day</span></span><div className="seg">{[10, 15, 20, 30, 50].map((n) => <button key={n} className={g.daily === n ? 'on' : ''} onClick={() => setG({ ...g, daily: n })}>{n}</button>)}</div></div>
         {!guest && <div className="rm-set-row"><span><b>Log out</b><span className="muted small rm-block">Your bookmarks, notes and tests stay on this device</span></span><button className="btn" onClick={() => { setUser(null); toast('Logged out. You can keep practising as a guest.'); nav('/room'); }}>Log out</button></div>}
       </div>

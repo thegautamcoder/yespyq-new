@@ -1,254 +1,103 @@
-import { useEffect, useState } from 'react';
-import { Link, useParams, useSearchParams } from 'react-router-dom';
-import { LANG_LABEL, examsOfGroup, getExam, getGroup, getGroups } from '../../data';
-import { getFaq, getKinds, getSeries, getSeriesList, kindLabel, rupees, startsAt, totalTests, type Series, type SeriesTest, type TestKind } from '../../data/series';
-import { Breadcrumb, Empty, Icon } from '../../components/ui';
-import { toast } from '../../lib/store';
-import { CountUp, Marquee, Reveal } from '../../components/motion';
+// Test catalogue. Everything here is derived from the question data and from the visitor's own attempts: no invented tests, dates or numbers.
+import { useState } from 'react';
+import { Link, Navigate, useParams, useSearchParams } from 'react-router-dom';
+import { chapterQuestions, examHasContent, examsOfGroup, getExam, getGroup, getGroups, getPapers, paperQuestions, paperUrl, testUrl, type Exam } from '../../data';
+import { fmtDur, isGradable, loadAttempt, summarise } from '../../lib/test';
+import { Breadcrumb, Icon } from '../../components/ui';
+import { CountUp, Reveal } from '../../components/motion';
 import { ExamLogo, photoStyle } from '../../components/ExamLogo';
-
-const KIND_ICON: Record<TestKind, string> = { full: 'doc', part: 'list', chapter: 'target', pyq: 'clock', live: 'bolt' };
-const STATE_META: Record<SeriesTest['state'], { icon: string; label: string }> = { open: { icon: 'play', label: 'Ready' }, resume: { icon: 'clock', label: 'In progress' }, analysed: { icon: 'check', label: 'Done' }, locked: { icon: 'lock', label: 'Locked' }, scheduled: { icon: 'clock', label: 'Scheduled' } };
+import { Ring } from '../../components/Momentum';
 import './series.css';
 
-const STATUS: Record<Series['status'], { label: string; cls: string }> = {
-  live: { label: 'Live now', cls: 'good' }, upcoming: { label: 'Upcoming', cls: 'warn' }, completed: { label: 'Completed', cls: '' },
-};
-const langs = (s: Series) => s.languages.map((l) => LANG_LABEL[l] ?? l).join(' + ');
-
-function useNow() {
-  const [now, setNow] = useState(Date.now());
-  useEffect(() => { const t = setInterval(() => setNow(Date.now()), 1000); return () => clearInterval(t); }, []);
-  return now;
+interface RealTest { key: string; kind: 'chapter' | 'paper'; name: string; sub: string; count: number; url: string }
+const readyExams = () => getGroups().flatMap(examsOfGroup).filter(examHasContent);
+function testsOf(e: Exam): RealTest[] {
+  const chapters = e.subjects.flatMap((s) => s.units.flatMap((u) => u.chapters.map((c): RealTest => ({
+    key: `chapter:${e.id}:${s.id}:${c.id}:10`, kind: 'chapter', name: c.name, sub: s.name,
+    count: Math.min(10, chapterQuestions(e.id, s.id, c.id).filter(isGradable).length), url: testUrl(e, s.id, c.id, 10) }))));
+  const papers = getPapers(e.id).filter((p) => p.year).map((p): RealTest => ({ key: `paper:${p.id}`, kind: 'paper', name: p.short, sub: 'Past paper', count: paperQuestions(p.id).filter(isGradable).length, url: `${paperUrl(e, p.id)}/test` }));
+  return [...chapters, ...papers].filter((t) => t.count > 0);
 }
-function Countdown({ at, now }: { at: number; now: number }) {
-  const s = Math.max(0, Math.floor((at - now) / 1000));
-  const d = Math.floor(s / 86400), h = Math.floor((s % 86400) / 3600), m = Math.floor((s % 3600) / 60), sec = s % 60;
-  const parts: [number, string][] = d > 0 ? [[d, 'd'], [h, 'h'], [m, 'm']] : [[h, 'h'], [m, 'm'], [sec, 's']];
-  return <span className="ts-countdown" aria-label="Starts in">{parts.map(([v, u]) => <span key={u}><b>{String(v).padStart(2, '0')}</b>{u}</span>)}</span>;
+function stateOf(t: RealTest) {
+  const a = loadAttempt(t.key);
+  if (!a) return { s: 'new' as const, pct: 0, label: '' };
+  if (!a.submittedAt) return { s: 'open' as const, pct: 0, label: 'In progress' };
+  const r = summarise(a);
+  return { s: 'done' as const, pct: r.maxMarks ? Math.max(0, Math.round((r.marks / r.maxMarks) * 100)) : 0, label: `${r.marks}/${r.maxMarks}` };
 }
-const fmtWhen = (at: number) => new Date(at).toLocaleString('en-IN', { weekday: 'short', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' });
-
-function Price({ s }: { s: Series }) {
-  if (s.price === 0) return <span className="ts-price"><b>Free</b></span>;
-  return <span className="ts-price"><b>{rupees(s.price)}</b>{s.mrp > s.price && <><s>{rupees(s.mrp)}</s><span className="chip good">{Math.round((1 - s.price / s.mrp) * 100)}% off</span></>}</span>;
-}
-
-function SeriesCard({ s, now }: { s: Series; now: number }) {
-  const exam = getExam(s.exam);
-  const done = s.tests.filter((t) => t.state === 'analysed').length;
-  const next = s.tests.filter((t) => t.inHours != null).sort((x, y) => x.inHours! - y.inHours!)[0];
-  return (
-    <article className={`ts-card st-${s.status}`}>
-      <div className="ts-card-band" style={photoStyle(s.group)}>
-        {exam && <ExamLogo exam={exam} size={46} className="ready" />}
-        <div className="ts-card-id"><span>{exam?.name ?? s.exam} · {langs(s)}</span><Link to={`/test-series/${s.id}`} className="ts-card-name">{s.name}</Link></div>
-        <span className={`ts-status st-${s.status}`}>{s.status === 'live' && <i className="ts-live-dot" />}{STATUS[s.status].label}</span>
-      </div>
-      <p className="ts-card-tag">{s.tagline}</p>
-      {s.status === 'upcoming' && s.startsInHours ? (
-        <div className="ts-card-spot"><span>Opens in</span><Countdown at={startsAt(s.startsInHours)} now={now} /><i>{fmtWhen(startsAt(s.startsInHours))}</i></div>
-      ) : s.status === 'live' ? (
-        <div className="ts-card-spot live"><span>{next ? 'Next test' : 'Your progress'}</span>{next ? <><b>{next.name.split(' · ')[0]}</b><Countdown at={startsAt(next.inHours!)} now={now} /></> : <b>{done} of {totalTests(s)} done</b>}</div>
-      ) : (
-        <div className="ts-card-spot done"><span>Archive</span><b>All {totalTests(s)} tests open for practice, any time</b></div>
-      )}
-      <div className="ts-card-facts">
-        <span><b>{totalTests(s)}</b><i>tests</i></span>
-        <span><b>{s.questions.toLocaleString('en-IN')}</b><i>questions</i></span>
-        <span><b>{(s.students / 1000).toFixed(1)}k</b><i>students</i></span>
-      </div>
-      <div className="ts-card-kinds">{getKinds().filter((k) => s.inside[k.id]).map((k) => <span key={k.id} title={k.label}><Icon name={KIND_ICON[k.id]} size={13} />{s.inside[k.id]} {k.label.toLowerCase()}</span>)}</div>
-      {s.price > 0 && <div className="ts-pertest"><Icon name="bolt" size={14} />Works out to {rupees(Math.round((s.price / totalTests(s)) * 10) / 10)} a test{s.tests.some((t) => t.free) ? ` · ${s.tests.filter((t) => t.free).length} free to try first` : ''}</div>}
-      <div className="ts-card-foot">
-        <Price s={s} />
-        <Link className="btn primary small" to={`/test-series/${s.id}`}>{s.status === 'upcoming' ? 'See the plan' : s.status === 'completed' ? 'Open archive' : 'View series'} →</Link>
-      </div>
-    </article>
-  );
-}
+const FAQ = [
+  ['Are these tests free?', 'Yes. During the beta every test is free, with no sign-up and no payment.'],
+  ['What happens if I close the tab?', 'Your answers are saved on this device and the clock keeps running, so you can come back and carry on until time is up.'],
+  ['Can I take a test again?', 'Yes, as often as you like. The result page shows how you did against your last best score.'],
+  ['When do full mock tests arrive?', 'They open once the full question bank is in. Chapter tests and past papers work today.'],
+];
 
 export function SeriesLanding() {
-  const [sp, setSp] = useSearchParams();
-  const all = getSeriesList();
-  const examParam = sp.get('exam');
-  const exam = getExam(examParam ?? undefined);
-  const [group, setGroup] = useState<string>(sp.get('group') ?? exam?.group ?? 'all');
-  const [pay, setPay] = useState<'all' | 'free' | 'paid'>('all');
-  const groups = getGroups().filter((g) => all.some((s) => s.group === g.id));
-  const list = all.filter((s) => (group === 'all' || s.group === group) && (!exam || group !== exam.group || s.exam === exam.id || true) && (pay === 'all' || (pay === 'free') === (s.price === 0)));
-  const sorted = exam ? [...list].sort((a, b) => Number(b.exam === exam.id) - Number(a.exam === exam.id)) : list;
-  const inside = getKinds().map((k) => ({ ...k, n: all.reduce((n, s) => n + (s.inside[k.id] ?? 0), 0) }));
-  const pick = (g: string) => { setGroup(g); if (examParam) setSp({}, { replace: true }); };
-  const now = useNow();
-  const soon = all.flatMap((x) => x.tests.filter((t) => t.inHours != null).map((t) => ({ x, t }))).sort((a, b) => a.t.inHours! - b.t.inHours!);
+  const [sp] = useSearchParams();
+  const pre = getExam(sp.get('exam') ?? undefined);
+  const [open, setOpen] = useState(0);
+  if (pre && examHasContent(pre)) return <Navigate to={`/test-series/${pre.id}`} replace />;
+  const all = readyExams().map((e) => ({ e, tests: testsOf(e) }));
+  const count = (k: RealTest['kind']) => all.reduce((n, x) => n + x.tests.filter((t) => t.kind === k).length, 0);
   return (
-    <div className="ts-landing">
-      <section className="ts-hero" style={photoStyle(exam?.group ?? (group !== 'all' ? group : 'jee'))}>
-        <div className="ts-hero-in">
-          <div>
-            <span className="ts-eyebrow"><i className="ts-live-dot" />Test series 2027 · {all.filter((x) => x.status === 'live').length} live now</span>
-            <h1>Mock tests that tell you <em>exactly where the marks went.</em></h1>
-            <p className="lead">Full mocks, part tests, chapter tests and real past papers on the exam interface, each followed by a nine-view analysis of your attempt.</p>
-            <div className="actions ts-cta">
-              <a className="btn big ts-btn-white" href="#series">Browse test series</a>
-              <Link className="btn big ts-btn-ghost" to="/past-years/jee/jee-main/physics/kinematics/test?n=10"><Icon name="play" />Try a free test</Link>
-            </div>
-          </div>
-          <div className="ts-stack" aria-hidden={soon.length === 0}>
-            {soon.slice(0, 3).reverse().map(({ x, t }, i, arr) => { const front = i === arr.length - 1; const exam = getExam(x.exam); return (
-              <Link key={x.id + t.id} to={`/test-series/${x.id}`} className={`ts-ticket t${arr.length - 1 - i}`}>
-                <div className="ts-ticket-top">{exam && <ExamLogo exam={exam} size={34} className="ready" />}<span>{exam?.name}<i>{kindLabel(t.kind)}</i></span>{front && <em><i className="ts-live-dot" />Next up</em>}</div>
-                <b>{t.name.split(' · ')[0]}</b>
-                <div className="ts-ticket-meta"><span>{t.questions} questions</span><span>{t.minutes} min</span><span>{fmtWhen(startsAt(t.inHours!))}</span></div>
-                {front && <div className="ts-ticket-count"><span>Starts in</span><Countdown at={startsAt(t.inHours!)} now={now} /></div>}
-              </Link>
-            ); })}
-          </div>
+    <div className="ts-page">
+      <section className="ts2-hero" style={photoStyle('jee')}>
+        <div className="ts2-in">
+          <span className="eyebrow"><i className="live-dot" />Free during beta</span>
+          <h1>Practise under real exam time</h1>
+          <p>Pick your exam, take a chapter test or a past paper, and see exactly where your marks went.</p>
+          <div className="ts2-facts"><span><b><CountUp value={count('chapter')} /></b>chapter tests</span><span><b><CountUp value={count('paper')} /></b>past papers</span><span><b><CountUp value={all.length} /></b>exams</span></div>
         </div>
-        <div className="ts-hero-strip">
-          <span><b><CountUp value={all.reduce((n, x) => n + totalTests(x), 0)} /></b>tests</span>
-          <span><b><CountUp value={all.reduce((n, x) => n + x.questions, 0) / 1000} decimals={1} suffix="k" /></b>questions</span>
-          <span><b><CountUp value={Math.round(all.reduce((n, x) => n + x.students, 0) / 1000)} suffix="k" /></b>students enrolled</span>
-          <span><b><CountUp value={9} /></b>views in every analysis</span>
-        </div>
-        <Marquee speed={55}>
-          {all.flatMap((x) => x.tests.slice(0, 4).map((t) => <Link key={x.id + t.id} to={`/test-series/${x.id}`} className="ts-pill">{getExam(x.exam) && <ExamLogo exam={getExam(x.exam)!} size={30} className="ready" />}<span>{t.questions}Q</span>{getExam(x.exam)?.name} · {t.name.split(' · ')[0]}</Link>))}
-        </Marquee>
       </section>
       <div className="page">
-
-      <section id="series">
-        <div className="ts-sec-head"><span className="ts-kicker">{all.length} series · {all.filter((x) => x.status === 'live').length} live</span><h2>Pick your series</h2></div>
-        {exam && <p className="muted small">Showing {getGroup(exam.group)?.name} series first for {exam.name}. <button className="ts-linkbtn" onClick={() => pick('all')}>Show everything</button></p>}
-        <div className="ts-filters">
-          <div className="chip-row">
-            <button className={`chip-link ${group === 'all' ? 'on' : ''}`} onClick={() => pick('all')}>All exams<span className="count">{all.length}</span></button>
-            {groups.map((g) => <button key={g.id} className={`chip-link ${group === g.id ? 'on' : ''}`} onClick={() => pick(g.id)}>{examsOfGroup(g)[0] && <ExamLogo exam={examsOfGroup(g)[0]} size={22} className="ready" />}{g.name}<span className="count">{all.filter((s) => s.group === g.id).length}</span></button>)}
-          </div>
-          <div className="seg" role="group" aria-label="Price">
-            {(['all', 'free', 'paid'] as const).map((p) => <button key={p} className={pay === p ? 'on' : ''} onClick={() => setPay(p)}>{p === 'all' ? 'All' : p === 'free' ? 'Free' : 'Paid'}</button>)}
-          </div>
+        {pre && <p className="note">{pre.name} tests are being added. These exams are ready now.</p>}
+        <h2>Choose your exam</h2>
+        <div className="ts2-grid">
+          {all.map(({ e, tests }) => {
+            const done = tests.filter((t) => stateOf(t).s === 'done').length;
+            return (
+              <Link key={e.id} to={`/test-series/${e.id}`} className="ts2-card">
+                <span className="ts2-photo" style={photoStyle(e, true)}><ExamLogo exam={e} size={54} /></span>
+                <span className="ts2-body"><b>{e.name}</b><i>{tests.filter((t) => t.kind === 'chapter').length} chapter tests, {tests.filter((t) => t.kind === 'paper').length} past papers</i>
+                  <span className="ts2-prog"><span style={{ width: `${tests.length ? (done / tests.length) * 100 : 0}%` }} /></span>
+                  <span className="ts2-foot"><em>{done ? `${done} of ${tests.length} done` : 'Not started'}</em><strong>View tests <Icon name="chevron" size={13} /></strong></span></span>
+              </Link>
+            );
+          })}
         </div>
-        {sorted.length === 0 ? <Empty title="No series match these filters">Try another exam group, or switch back to All.</Empty> : <div className="ts-grid">{sorted.map((s) => <SeriesCard key={s.id} s={s} now={now} />)}</div>}
-      </section>
-
-      <section>
-        <div className="ts-sec-head"><span className="ts-kicker">Across all series</span><h2>What’s inside</h2></div>
-        <div className="ts-inside">
-          {inside.map((k, i) => <Reveal key={k.id} delay={i * 70} className={`ts-in-wrap w${i}`}><div className={`ts-in k-${k.id}`}><span className="ts-in-ico"><Icon name={KIND_ICON[k.id]} size={24} /></span><b><CountUp value={k.n} /></b><span className="ts-inside-label">{k.label}</span><p>{k.blurb}</p></div></Reveal>)}
-        </div>
-      </section>
-
-      <section className="ts-faq">
-        <div className="ts-faq-side"><span className="ts-kicker">Before you start</span><h2>Questions people ask</h2><p className="muted">Short answers. If yours is not here, the free chapter test is the fastest way to find out how it feels.</p><Link className="btn" to="/past-years/jee/jee-main/physics/kinematics/test?n=10"><Icon name="play" />Try a free test</Link></div>
-        <div className="ts-faq-list">
-          {getFaq().map((f, i) => <details key={i} className="ts-faq-item" open={i === 0}><summary><span className="ts-faq-n">{String(i + 1).padStart(2, '0')}</span>{f.q}<Icon name="plus" size={18} /></summary><p>{f.a}</p></details>)}
-        </div>
-      </section>
+        <Reveal><h2>Good to know</h2><div className="card list ts2-faq">{FAQ.map(([q, a], i) => <div key={q}><button onClick={() => setOpen(open === i ? -1 : i)} aria-expanded={open === i}><b>{q}</b><Icon name={open === i ? 'close' : 'plus'} size={16} /></button>{open === i && <p>{a}</p>}</div>)}</div></Reveal>
       </div>
     </div>
   );
 }
 
-function TestAction({ t, owned, onBuy }: { t: SeriesTest; owned: boolean; onBuy: () => void }) {
-  const unlocked = owned || t.free;
-  if (t.state === 'scheduled') return <span className="btn small disabled"><Icon name="clock" size={14} />Scheduled</span>;
-  if (t.state === 'locked' && !unlocked) return <button className="btn small" onClick={onBuy}><Icon name="lock" size={14} />Locked</button>;
-  if (t.state === 'analysed') return <Link className="btn small" to="/test-analysis/sample/overview"><Icon name="chart" size={14} />View analysis</Link>;
-  const go = () => toast('Full-length series tests open in the same test player as the free chapter tests. Mocked in this preview.');
-  if (t.state === 'resume') return <button className="btn small primary" onClick={go}>Resume</button>;
-  return <button className="btn small primary" onClick={go}>Attempt</button>;
-}
-
 export function SeriesPage() {
-  const { series: id } = useParams();
-  const s = getSeries(id);
-  const now = useNow();
-  const [tab, setTab] = useState<TestKind | 'all'>('all');
-  const [owned, setOwned] = useState(false);
-  if (!s) return <div className="page"><Empty title="We could not find that test series"><Link to="/test-series">See all test series</Link></Empty></div>;
-  const isOwned = owned || s.price === 0;
-  const buy = () => { setOwned(true); toast(`Payment is mocked — “${s.name}” is now unlocked for this visit.`); };
-  const kinds = getKinds().filter((k) => s.tests.some((t) => t.kind === k.id));
-  const upcoming = s.tests.filter((t) => t.inHours != null).sort((a, b) => a.inHours! - b.inHours!);
-  const tests = s.tests.filter((t) => tab === 'all' || t.kind === tab);
+  const { series } = useParams();
+  const exam = getExam(series);
+  const [tab, setTab] = useState<'chapter' | 'paper' | 'full'>('chapter');
+  if (!exam || !examHasContent(exam)) return <Navigate to="/test-series" replace />;
+  const tests = testsOf(exam); const pace = exam.secondsPerQuestion ?? 120;
+  const n = (k: string) => tests.filter((t) => t.kind === k).length;
+  const states = tests.map((t) => ({ t, st: stateOf(t) }));
+  const done = states.filter((x) => x.st.s === 'done');
+  const next = states.find((x) => x.st.s === 'open') ?? states.find((x) => x.st.s === 'new');
   return (
     <div className="page">
-      <Breadcrumb items={[{ label: 'Test Series', to: '/test-series' }, { label: s.name }]} />
-      <div className={`ts-dhero st-${s.status}`} style={photoStyle(s.group)}>
-        {getExam(s.exam) && <ExamLogo exam={getExam(s.exam)!} size={72} className="ready" />}
-        <div className="ts-dhero-main">
-          <div className="ts-dhero-chips"><span className={`ts-status st-${s.status}`}>{s.status === 'live' && <i className="ts-live-dot" />}{STATUS[s.status].label}</span><span>{getExam(s.exam)?.name ?? s.exam}</span><span>{langs(s)}</span></div>
-          <h1>{s.name}</h1>
-          <p>{s.tagline}</p>
-        </div>
-        <div className="ts-dhero-facts">
-          <span><b><CountUp value={totalTests(s)} /></b>tests</span><span><b><CountUp value={s.questions} /></b>questions</span><span><b><CountUp value={s.students / 1000} decimals={1} suffix="k" /></b>students</span><span><b>{s.price === 0 ? 'All' : s.tests.filter((t) => t.free).length}</b>free tests</span>
-        </div>
-      </div>
-      <div className="ts-detail">
-        <div>
-          <h2>Highlights</h2>
-          <ul className="ts-highlights">{s.highlights.map((h, i) => <li key={h} style={{ animationDelay: `${i * 70}ms` }}><span><Icon name="check" size={16} /></span>{h}</li>)}</ul>
-        </div>
-        <aside className="card ts-buy">
-          <div className="ts-buy-exam">{getExam(s.exam) && <ExamLogo exam={getExam(s.exam)!} size={30} className="ready" />}<span>{getExam(s.exam)?.name} · {s.name}</span></div>
-          <Price s={s} />
-          {isOwned ? <span className="verdict good"><Icon name="check" />{s.price === 0 ? 'Free for everyone' : 'Unlocked'}</span> : <button className="btn primary big block" onClick={buy}>Buy this series</button>}
-          {(() => { const done = s.tests.filter((t) => t.state === 'analysed').length; const free = s.tests.filter((t) => t.free && t.state === 'open')[0]; return (
-            <div className="ts-progress"><div className="ts-progress-head"><span>Your progress</span><b>{done} of {totalTests(s)} tests</b></div><div className="meter"><span style={{ width: `${Math.max(2, (done / totalTests(s)) * 100)}%` }} /></div>
-              {free && !isOwned && <span className="muted small">Not sure yet? “{free.name}” is free — take it and see the analysis before you pay.</span>}</div>); })()}
-          <p className="muted small">{s.status === 'upcoming' && s.startsInHours ? <>Starts {fmtWhen(startsAt(s.startsInHours))}. </> : null}Valid until the exam is over, plus 30 days. 7-day refund.</p>
-          <div className="ts-buy-inside">
-            {getKinds().filter((k) => s.inside[k.id]).map((k) => <div key={k.id}><span>{k.label}</span><b>{s.inside[k.id]}</b></div>)}
-          </div>
-        </aside>
-      </div>
-
-      {upcoming.length > 0 && (
-        <section>
-          <div className="ts-sec-head"><span className="ts-kicker">Schedule</span><h2>Coming up</h2></div>
-          <ol className="ts-timeline">
-            {upcoming.map((t, i) => { const at = startsAt(t.inHours!); const d = new Date(at); return (
-              <li key={t.id} className={i === 0 ? 'next' : ''}>
-                <span className="ts-tl-date"><b>{d.getDate()}</b>{d.toLocaleString('en-IN', { month: 'short' })}<i>{d.toLocaleString('en-IN', { weekday: 'short' })}</i></span>
-                <span className="ts-tl-dot"><Icon name={KIND_ICON[t.kind]} size={14} /></span>
-                <div className="ts-tl-card">
-                  {getExam(s.exam) && <ExamLogo exam={getExam(s.exam)!} size={34} className="ready" />}
-                  <div className="ts-up-main"><b>{t.name}</b><span className="muted small">{kindLabel(t.kind)} · {d.toLocaleString('en-IN', { hour: 'numeric', minute: '2-digit' })} · {t.questions} questions · {t.minutes} min</span></div>
-                  <Countdown at={at} now={now} />
-                  <button className="btn small" onClick={() => toast(`We’ll remind you before “${t.name}”. (Reminders are mocked.)`)}>Remind me</button>
-                </div>
-              </li>
-            ); })}
-          </ol>
-        </section>
-      )}
-
-      <section>
-        <div className="ts-sec-head"><span className="ts-kicker">{s.tests.filter((t) => t.state === 'analysed').length} done · {s.tests.filter((t) => t.state === 'resume').length} in progress</span><h2>Tests in this series</h2></div>
-        <div className="seg ts-tabs" role="tablist">
-          <button role="tab" aria-selected={tab === 'all'} className={tab === 'all' ? 'on' : ''} onClick={() => setTab('all')}>All <span className="count">{totalTests(s)}</span></button>
-          {kinds.map((k) => <button key={k.id} role="tab" aria-selected={tab === k.id} className={tab === k.id ? 'on' : ''} onClick={() => setTab(k.id)}>{k.label} <span className="count">{s.inside[k.id] ?? 0}</span></button>)}
-        </div>
-        <div className="ts-tests">
-          {tests.map((t, i) => { const locked = t.state === 'locked' && !(isOwned || t.free); const st = locked ? 'locked' : t.state === 'locked' ? 'open' : t.state; return (
-            <div key={t.id} className={`ts-test st-${st}`} style={{ animationDelay: `${Math.min(i, 10) * 35}ms` }}>
-              <span className="ts-test-state" title={STATE_META[st].label}><Icon name={STATE_META[st].icon} size={16} /></span>
-              {getExam(s.exam) && <ExamLogo exam={getExam(s.exam)!} size={30} className="ready" />}
-              <div className="ts-up-main">
-                <b>{t.name}</b>
-                <span className="muted small"><Icon name={KIND_ICON[t.kind]} size={12} /> {kindLabel(t.kind)} · {t.questions} questions · {t.minutes} min{t.inHours != null ? ` · opens ${fmtWhen(startsAt(t.inHours))}` : ''}</span>
-              </div>
-              {t.free && s.price > 0 && <span className="chip good">Free</span>}
-              <span className="ts-test-label">{STATE_META[st].label}</span>
-              <TestAction t={t} owned={isOwned} onBuy={() => toast('This test is part of the paid series. Use “Buy this series” to unlock (mocked).')} />
-            </div>
-          ); })}
-        </div>
-        <p className="muted small">Showing {tests.length} sample tests. The full list of {tab === 'all' ? totalTests(s) : s.inside[tab] ?? 0} loads from the catalogue.</p>
+      <section className="cp-hero ts2-head" style={photoStyle(exam)}>
+        <Breadcrumb items={[{ label: 'Tests', to: '/test-series' }, { label: exam.name }]} />
+        <div className="ts2-head-row"><ExamLogo exam={exam} size={60} /><div><h1>{exam.name} tests</h1><p>{getGroup(exam.group)?.name} · marked +{exam.marking?.correct ?? 4} / {exam.marking?.wrong ?? -1} · {fmtDur(pace)} per question</p></div></div>
+        <div className="ts2-facts"><span><b>{done.length}/{tests.length}</b>tests done</span><span><b>{done.length ? `${Math.round(done.reduce((m, x) => m + x.st.pct, 0) / done.length)}%` : '–'}</b>average score</span></div>
+        {next && <Link className="btn cp-white" to={next.t.url}><Icon name="play" />{next.st.s === 'open' ? 'Resume' : done.length ? 'Next' : 'Start with'} {next.t.name}</Link>}
       </section>
+      <div className="seg ts2-tabs"><button className={tab === 'chapter' ? 'on' : ''} onClick={() => setTab('chapter')}>Chapter tests <span className="count">{n('chapter')}</span></button><button className={tab === 'paper' ? 'on' : ''} onClick={() => setTab('paper')}>Past papers <span className="count">{n('paper')}</span></button><button className={tab === 'full' ? 'on' : ''} onClick={() => setTab('full')}>Full mocks</button></div>
+      {tab === 'full' ? <div className="empty"><div className="empty-mark"><Icon name="clock" size={26} /></div><h3>Full mocks are coming</h3><p className="muted">They open once the full {exam.name} question bank is in. Until then, a past paper is the closest thing.</p><button className="btn primary" onClick={() => setTab('paper')}>See past papers</button></div>
+        : <div className="ts2-rows">{states.filter((x) => x.t.kind === tab).map(({ t, st }) => (
+          <Link key={t.key} to={t.url} className={`ts2-row ${st.s}`}>
+            {st.s === 'done' ? <Ring value={st.pct} max={100} size={46} stroke={5}><b>{st.pct}</b></Ring> : <span className="ts2-ico"><Icon name={st.s === 'open' ? 'clock' : t.kind === 'paper' ? 'doc' : 'target'} size={20} /></span>}
+            <span className="ts2-row-main"><b>{t.name}</b><i>{t.sub} · {t.count} questions · {fmtDur(t.count * pace)}{st.label ? ` · ${st.label}` : ''}</i></span>
+            <span className={`btn small ${st.s === 'done' ? '' : 'primary'}`}>{st.s === 'open' ? 'Resume' : st.s === 'done' ? 'See result' : 'Start'}</span>
+          </Link>
+        ))}</div>}
     </div>
   );
 }

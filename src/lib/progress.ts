@@ -18,7 +18,9 @@ export function recordAnswer(qid: string, outcome: string) {
   writeStore('solved', solved);
   const gain = first ? (outcome === 'correct' ? XP_CORRECT : XP_TRY) : improved ? XP_CORRECT - XP_TRY : 0;
   let goalHit = false;
-  if (first) {
+  const day = readStore<{ d: string; ids: string[] }>('today', { d: '', ids: [] }); const ids = day.d === todayKey() ? day.ids : [];
+  if (!ids.includes(qid)) {
+    writeStore('today', { d: todayKey(), ids: [...ids, qid] });
     const g = loadGoals(); const t = todayKey(); const before = solvedToday(g);
     g.log[t] = (g.log[t] ?? 0) + 1; writeStore<Goals>('goals', g);
     goalHit = before < g.daily && before + 1 >= g.daily;
@@ -35,7 +37,7 @@ export function useProgress() {
     return () => { window.removeEventListener('yespyq:store', on); window.removeEventListener('yespyq:xp', on); };
   }, []);
   const g = loadGoals(); const today = solvedToday(g);
-  const st = streak(g) + (today >= g.daily && (g.log[todayKey()] ?? 0) < g.daily ? 1 : 0);
+  const st = streak(g);
   return { solved: readStore<Solved>('solved', {}), xp: readStore<number>('xp', 0), today, goal: g.daily, streak: st };
 }
 export function chapterProgress(solved: Solved, ids: string[]) {

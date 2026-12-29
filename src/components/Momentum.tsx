@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { allQuestions, chapterUrl, getChapter, getExam, getSubject, type Question } from '../data';
 import { correctIndexes, isGradable } from '../lib/test';
-import { levelOf, recordAnswer, useProgress } from '../lib/progress';
+import { LEVELS, levelOf, recordAnswer, useProgress } from '../lib/progress';
 import { RichHtml } from './RichHtml';
 import { PaperTag } from './ExamLogo';
 import { Icon } from './ui';
@@ -17,18 +17,38 @@ export function Ring({ value, max, size = 34, stroke = 4, children }: { value: n
   );
 }
 
-/** Header pill: streak, today's goal ring and XP. Bumps whenever XP is earned. */
+/** Header pill: streak, today's goal and XP. Opens a panel that explains each number and where to go next. */
 export function MomentumPill() {
   const p = useProgress();
-  const [bump, setBump] = useState(false);
+  const [bump, setBump] = useState(false); const [open, setOpen] = useState(false);
+  const box = useRef<HTMLDivElement>(null); const loc = useLocation();
   useEffect(() => { const on = () => { setBump(true); setTimeout(() => setBump(false), 600); }; window.addEventListener('yespyq:xp', on); return () => window.removeEventListener('yespyq:xp', on); }, []);
-  const lv = levelOf(p.xp);
+  useEffect(() => setOpen(false), [loc.pathname, loc.search]);
+  useEffect(() => {
+    if (!open) return;
+    const out = (e: Event) => { if (!box.current?.contains(e.target as Node)) setOpen(false); }; const esc = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
+    document.addEventListener('pointerdown', out); document.addEventListener('keydown', esc);
+    return () => { document.removeEventListener('pointerdown', out); document.removeEventListener('keydown', esc); };
+  }, [open]);
+  const lv = levelOf(p.xp), left = Math.max(0, p.goal - p.today), solved = Object.values(p.solved), right = solved.filter((x) => x === 'correct').length;
+  const top = lv.n >= LEVELS.length;
   return (
-    <Link to="/room/goals" className={`momentum ${bump ? 'bump' : ''}`} title={`Level ${lv.n} · ${lv.name} — ${p.today} of ${p.goal} questions today`}>
-      <span className="mo-streak"><Icon name="fire" size={16} /><b>{p.streak}</b></span>
-      <Ring value={p.today} max={p.goal} size={30} stroke={3.5}><b>{Math.min(p.today, 99)}</b></Ring>
-      <span className="mo-xp"><b>{p.xp}</b> XP</span>
-    </Link>
+    <div className="mo-wrap" ref={box}>
+      <button className={`momentum ${bump ? 'bump' : ''}`} onClick={() => setOpen(!open)} aria-expanded={open} aria-label={`Your progress: ${p.streak} day streak, ${p.today} of ${p.goal} questions today, ${p.xp} XP`}>
+        <span className="mo-streak"><Icon name="fire" size={16} /><b>{p.streak}</b></span>
+        <Ring value={p.today} max={p.goal} size={28} stroke={3.5}><b>{Math.min(p.today, 99)}</b></Ring>
+        <span className="mo-xp"><b>{p.xp}</b> XP</span>
+      </button>
+      {open && (
+        <div className="mo-panel" role="dialog" aria-label="Your progress">
+          <div className="mo-row"><span className="mo-i fire"><Icon name="fire" size={20} /></span><span><b>{p.streak ? `${p.streak}-day streak` : 'No streak yet'}</b><i>{left ? `Solve ${left} more today to ${p.streak ? 'keep it' : 'start one'}` : 'Safe for today'}</i></span></div>
+          <div className="mo-row"><Ring value={p.today} max={p.goal} size={40} stroke={5}><b>{p.today}</b></Ring><span><b>{p.today} of {p.goal} today</b><i>{left ? 'Your daily goal' : 'Goal done, well played'}</i></span></div>
+          <div className="mo-lv"><span><b>Level {lv.n}: {lv.name}</b><i>{top ? `${p.xp} XP` : `${lv.next - lv.into} XP to ${LEVELS[lv.n]}`}</i></span><div className="mo-bar"><span style={{ width: `${top ? 100 : lv.into}%` }} /></div></div>
+          <p className="mo-note">+10 XP for a right answer, +3 for trying. {solved.length ? `You have solved ${solved.length}, ${right} right.` : 'Answer one question to get going.'}</p>
+          <div className="mo-act"><Link className="btn small primary" to="/room">My progress</Link><Link className="btn small" to="/room/goals">Change goal</Link></div>
+        </div>
+      )}
+    </div>
   );
 }
 

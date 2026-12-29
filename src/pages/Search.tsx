@@ -1,3 +1,4 @@
+import { photoStyle } from '../components/ExamLogo';
 import { useEffect, type ReactNode } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { chapterStats, chapterUrl, examHasContent, getExam, getGroups, examsOfGroup, search, type SearchHit } from '../data';
@@ -28,7 +29,7 @@ export default function SearchPage() {
   const tries = ['Kinematics', 'projectile', 'NEET', 'bond order', 'determinant', 'GATE'];
   return (
     <div className="page narrow l2-search">
-      <header className="l2-band l2-search-band">
+      <header className="l2-band l2-search-band" style={photoStyle('cbse')}>
         <h1>{q ? <>Results for <em>“{q}”</em></> : 'Search YesPYQ'}</h1>
         <span className="l2-search-sub">{q ? `${hits.length} match${hits.length === 1 ? '' : 'es'} across exams, chapters and questions` : 'Find an exam, a chapter or the exact question you half remember.'}</span>
         <SearchBox big autoFocus initial={q} key={q} />

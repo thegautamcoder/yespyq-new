@@ -21,5 +21,7 @@ export function PaperTag({ q, className = 'paper-tag' }: { q: Question; classNam
 
 /** Photo for an exam group (IIT for JEE, AIIMS for Medical, ...). Files live in public/photos/{groupId}.jpg. */
 // Absolute URL: the value is used inside a CSS variable, where a relative path would resolve against the stylesheet.
-export const groupPhoto = (groupId: string) => new URL(`${import.meta.env.BASE_URL}photos/${groupId}.jpg`, document.baseURI).href;
-export const photoStyle = (groupId: string) => ({ '--photo': `url("${groupPhoto(groupId)}")` }) as React.CSSProperties;
+export const groupPhoto = (groupId: string, small = false) => new URL(`${import.meta.env.BASE_URL}photos/${groupId}${small && window.devicePixelRatio < 1.5 ? '-sm' : ''}.jpg`, document.baseURI).href;
+/** Exams with their own photo; every other exam uses its group's. JEE Main = an NIT, JEE Advanced = an IIT. */
+const OWN_PHOTO = new Set(['jee-main']);
+export const photoStyle = (of: string | Exam, small = false) => ({ '--photo': `url("${groupPhoto(typeof of === 'string' ? of : OWN_PHOTO.has(of.id) ? of.id : of.group, small)}")` }) as React.CSSProperties;

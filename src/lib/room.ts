@@ -46,17 +46,12 @@ export function describeAttempt(a: Attempt): { title: string; subtitle: string; 
   return { title: 'Test', subtitle: a.key, url: '/room/history' };
 }
 const DAY = 86400_000;
-const SAMPLE_HISTORY: Omit<HistoryRow, 'date'>[] = [
-  { key: 's1', title: 'Full Mock 1', subtitle: 'JEE Main Test Series · full mock', marks: 172, maxMarks: 300, accuracy: 71, timeTaken: 10380, url: '/test-analysis/sample/overview', sample: true },
-  { key: 's2', title: 'Part Test 1 · Mechanics + Physical Chemistry + Algebra', subtitle: 'JEE Main Test Series · part test', marks: 104, maxMarks: 180, accuracy: 68, timeTaken: 5210, url: '/test-analysis/sample/overview', sample: true },
-  { key: 's3', title: 'JEE Main 2025 · 22 Jan · Morning Shift', subtitle: 'PYQ paper as a test', marks: 148, maxMarks: 300, accuracy: 64, timeTaken: 10800, url: '/test-analysis/sample/overview', sample: true },
-];
 export function history(): HistoryRow[] {
   const real = savedAttempts().map((a): HistoryRow => {
     const d = describeAttempt(a); const s = summarise(a);
     return { key: a.key, ...d, date: a.submittedAt ?? a.startedAt, marks: s.marks, maxMarks: s.maxMarks, accuracy: s.accuracy, timeTaken: s.timeTaken, inProgress: !a.submittedAt };
   });
-  return [...real, ...SAMPLE_HISTORY.map((r, i) => ({ ...r, date: Date.now() - (i * 4 + 2) * DAY }))];
+  return real;
 }
 /** Question ids answered wrongly / seen at all, from every saved attempt on this device. */
 export function attemptFacts() {
@@ -82,11 +77,7 @@ export function weakChapters(examId: string) {
     const s = getSubject(exam, c.q.subject); const ch = getChapter(s, c.q.chapter);
     return { name: ch?.name ?? c.q.chapter, subject: s?.name ?? '', accuracy: Math.round((c.right / c.total) * 100), attempted: c.total, url: chapterUrl(exam, c.q.subject, c.q.chapter), key: `${c.q.subject}/${c.q.chapter}`, sample: false };
   }).sort((a, b) => a.accuracy - b.accuracy);
-  if (real.length >= 2) return real.slice(0, 4);
-  // not enough real attempts yet: show sample rows so the block is never empty in the preview
-  const sample = exam.subjects.flatMap((s) => s.units.flatMap((u) => u.chapters.map((c) => ({ s, c })))).slice(0, 3)
-    .map(({ s, c }, i) => ({ name: c.name, subject: s.name, accuracy: [38, 52, 61][i], attempted: [8, 12, 10][i], url: chapterUrl(exam, s.id, c.id), key: `${s.id}/${c.id}`, sample: true }));
-  return [...real, ...sample].slice(0, 4);
+  return real.slice(0, 4);
 }
 
 /* ── custom test builder ── */
@@ -135,13 +126,11 @@ export function quickTest(examId: string, name: string, chapters: string[], pool
 export interface Goals { daily: number; log: Record<string, number> }
 export function loadGoals(): Goals {
   const g = readStore<Goals | null>('goals', null);
-  if (g) return g;
-  // first visit: seed the last week so the streak and 7-day strip have something to show (sample activity)
-  const log: Record<string, number> = {};
-  [12, 20, 0, 16, 22, 18].forEach((n, i) => { if (n) log[todayKey(new Date(Date.now() - (6 - i) * DAY))] = n; });
-  const seeded = { daily: 15, log };
-  writeStore('goals', seeded);
-  return seeded;
+  if (!g) return { daily: 15, log: {} };
+  // early beta builds seeded an invented week; drop it so streaks are real
+  const seeded = [12, 20, 16, 22, 18], days = Object.keys(g.log).sort();
+  if (seeded.every((n, i) => g.log[days[i]] === n)) { days.slice(0, 5).forEach((d) => delete g.log[d]); writeStore('goals', g); }
+  return g;
 }
 export function last7(g: Goals) {
   return Array.from({ length: 7 }, (_, i) => {
@@ -157,9 +146,5 @@ export function streak(g: Goals) {
   }
   return n;
 }
-/** Questions solved today = sample log + questions answered in tests submitted today. */
-export function solvedToday(g: Goals) {
-  const t = todayKey();
-  const fromTests = savedAttempts().filter((a) => a.submittedAt && todayKey(new Date(a.submittedAt)) === t).reduce((n, a) => n + Object.keys(a.answers).length, 0);
-  return (g.log[t] ?? 0) + fromTests;
-}
+/** Questions solved today. Every checked or submitted answer lands in the log once, whether from practice or a test. */
+export const solvedToday = (g: Goals) => g.log[todayKey()] ?? 0;

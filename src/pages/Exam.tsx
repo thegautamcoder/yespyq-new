@@ -14,7 +14,7 @@ export function NotFound({ what = 'page' }: { what?: string }) {
   return <div className="page"><Empty title={`We could not find that ${what}`}><p>It may have moved. <Link to="/">Go to all exams</Link></p></Empty></div>;
 }
 export function ComingSoon({ exam }: { exam: Exam }) {
-  return <Empty title={`${exam.name} questions are being added`}><p>This preview has sample content for JEE Main and NEET. <Link to="/past-years/jee/jee-main">Open JEE Main</Link></p></Empty>;
+  return <Empty title={`${exam.name} questions are being added`}><p>We are adding exams one by one. JEE Main is ready to practise now. <Link to="/past-years/jee/jee-main">Open JEE Main</Link></p></Empty>;
 }
 
 type Sort = 'weight' | 'rising' | 'progress' | 'unit';
@@ -69,7 +69,7 @@ export default function ExamPage() {
   };
   return (
     <div className="exam-page">
-      <section className="ex-hero" style={photoStyle(exam.group)}>
+      <section className="ex-hero" style={photoStyle(exam)}>
         <div className="ex-hero-in">
           <Breadcrumb items={crumbs} />
           <div className="ex-hero-main">
