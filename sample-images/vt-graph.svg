@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" width="320" height="200" fill="none" stroke="#000" stroke-width="2" font-family="sans-serif" font-size="12">
+<path d="M40 20v150h260"/><path d="M40 170l80-100h80l80 100" stroke-width="2.5"/>
+<path d="M120 70v100M200 70v100M40 70h80" stroke-dasharray="4 4" stroke-width="1"/>
+<g fill="#000" stroke="none"><text x="8" y="74">4</text><text x="116" y="186">2</text><text x="196" y="186">4</text><text x="276" y="186">6</text><text x="286" y="160">t (s)</text><text x="46" y="24">v (m/s)</text><text x="28" y="186">0</text></g></svg>
