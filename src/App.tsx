@@ -1,3 +1,4 @@
+import { Credits } from './pages/Credits';
 import { Route, Routes } from 'react-router-dom';
 import { Layout } from './components/Layout';
 import Home from './pages/Home';
@@ -33,6 +34,7 @@ export default function App() {
         {/* stage 3: test series + practice room */}
         <Route path="/test-series" element={<SeriesLanding />} />
         <Route path="/test-series/:series" element={<SeriesPage />} />
+        <Route path="/credits" element={<Credits />} />
         <Route path="/login" element={<Login />} />
         <Route path="/room/*" element={<Room />} />
         <Route path="*" element={<NotFound />} />

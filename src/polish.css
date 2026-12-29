@@ -92,3 +92,5 @@ h1, h2, h3, .feat h3, .goal-text b, .exam-name { letter-spacing: -.018em !import
 .tile-exam { min-width: 0 !important; max-width: 100%; }
 @media (max-width: 860px) { :has(> .tile-exam) { grid-template-columns: minmax(0, 1fr) !important; } }
 @media (min-width: 600px) and (max-width: 860px) { :has(> .tile-exam) { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
+
+.credits a { display: flex; flex-direction: column; padding: 12px 16px; border-bottom: 1px solid var(--border); color: var(--text); } .credits span { font-size: .85rem; color: var(--muted); }

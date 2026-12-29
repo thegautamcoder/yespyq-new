@@ -113,7 +113,7 @@ export function Footer() {
         <div><Logo /><p className="muted">Previous-year questions with solutions, organised chapter by chapter and paper by paper.</p></div>
         <div><h4>Practice</h4><Link to="/">All exams</Link><Link to="/test-series">Tests</Link><Link to="/room">Practice Room</Link></div>
         <div><h4>Popular</h4><Link to="/past-years/jee/jee-main">JEE Main PYQs</Link><Link to="/past-years/medical/neet">NEET PYQs</Link><Link to="/past-years/year-wise/jee/jee-main">JEE Main papers</Link></div>
-        <div><h4>YesPYQ</h4><span className="muted">Beta. Questions are samples for now.</span></div>
+        <div><h4>YesPYQ</h4><span className="muted">Beta. Questions are samples for now.</span><Link to="/credits">Photo credits</Link></div>
       </div>
     </footer>
   );
