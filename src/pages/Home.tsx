@@ -19,7 +19,7 @@ export default function Home() {
   const ready = groups.flatMap((g) => examsOfGroup(g)).filter(examHasContent);
   return (
     <div className="home">
-      <section className="hero" style={photoStyle('cbse')}>
+      <section className="hero" style={photoStyle('home')}>
         <div className="hero-in">
           <div className="hero-copy">
             <span className="eyebrow"><i className="live-dot" />Free PYQ practice · no sign-up</span>
