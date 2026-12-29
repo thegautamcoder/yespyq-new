@@ -1,0 +1,3 @@
+# YesPYQ is in private beta: no crawling.
+User-agent: *
+Disallow: /
