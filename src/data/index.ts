@@ -17,7 +17,7 @@ type Entry = { v?: unknown; p: Promise<void>; done: boolean };
 const cache = new Map<string, Entry>();
 const known = new Map<string, Question>(); // every question downloaded so far, by id
 // The big data folders are stored compressed and lightly scrambled (see scripts/build-data.mjs): smaller downloads, and not plain text for a copy-bot.
-const PACKED = /^(ch|paper|search|exam|loc|cat)\//;
+const PACKED = /^(ch|paper|search|exam|loc|cat|book)\//;
 const KEY = [0x59, 0x50, 0x71, 0x21, 0xa7, 0x3c, 0x11, 0xe4, 0x6b, 0x92, 0x0d, 0xf5, 0x38, 0xc1, 0x7e, 0x84];
 async function fetchData(path: string): Promise<unknown> {
   if (automated) return null;
@@ -159,6 +159,10 @@ export const featuredQuestions = (): Question[] => load<Question[]>('featured.js
 /** Totals for the home page, one small file for the whole site. */
 export interface SiteSummary { total: number; exams: Record<string, { total: number; papers: number; tests?: number; chapters: number; minYear: number | null; maxYear: number | null; hot: { key: string; weightage: number }[] }> }
 export const siteSummary = (): SiteSummary => load<SiteSummary>('site.json') ?? { total: 0, exams: {} };
+
+/* ── PYQ Books: ready-made sets per exam (ids only; the questions are fetched a page at a time) ── */
+export interface Book { id: string; title: string; sub: string; color: string; ids: string[] }
+export const examBooks = (examId: string): Book[] => load<Book[]>(`book/${examId}.json`) ?? [];
 
 /* ── blog ── */
 export interface BlogMeta { slug: string; title: string; description: string; category: string; exams: string[]; minutes: number }

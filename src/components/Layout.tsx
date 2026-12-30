@@ -79,6 +79,7 @@ export function Header() {
           <button className={`nav-link ${mega ? 'on' : ''}`} onClick={() => setMega((v) => !v)} aria-expanded={mega}>Exams <Icon name="down" size={14} /></button>
           <NavLink className="nav-link" to="/tests">Tests</NavLink>
           <NavLink className="nav-link" to="/pyq-party">PYQ Party</NavLink>
+          <NavLink className="nav-link" to="/pyq-book">PYQ Book</NavLink>
           <NavLink className="nav-link" to="/print-pyq">Print PYQ</NavLink>
         </nav>
         <div className="header-search only-desktop"><SearchBox key={loc.search} /></div>
@@ -97,6 +98,7 @@ export function Header() {
             <div className="drawer-head"><Logo /><button className="icon-btn" onClick={() => setDrawer(false)} aria-label="Close menu"><Icon name="close" /></button></div>
             <Link className="drawer-link" to="/tests">Tests</Link>
             <Link className="drawer-link" to="/pyq-party">PYQ Party</Link>
+            <Link className="drawer-link" to="/pyq-book">PYQ Book</Link>
             <Link className="drawer-link" to="/print-pyq">Print PYQ</Link>
             <UserLink className="drawer-link" />
             <div className="drawer-label">Exams</div>

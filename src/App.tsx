@@ -14,6 +14,7 @@ import { SeriesLanding, SeriesPage } from './pages/series';
 import { Login, Room } from './pages/room';
 import { BlogIndex, BlogPostPage } from './pages/Blog';
 import PrintPage from './pages/Print';
+import { BookReader, BookShelf } from './pages/Book';
 
 /** The practice area used to live at /room: old links and bookmarks land on the same screen under /pyq-party. */
 function OldRoom() { const l = useLocation(); return <Navigate to={l.pathname.replace(/^\/room/, '/pyq-party') + l.search} replace />; }
@@ -53,6 +54,9 @@ export default function App() {
         <Route path="/blog" element={<BlogIndex />} />
         <Route path="/blog/:slug" element={<BlogPostPage />} />
         <Route path="/print-pyq" element={<PrintPage />} />
+        <Route path="/pyq-book" element={<BookShelf />} />
+        <Route path="/pyq-book/:exam" element={<BookShelf />} />
+        <Route path="/pyq-book/:exam/:book" element={<BookReader />} />
         <Route path="/print" element={<Navigate to={`/print-pyq${window.location.search}`} replace />} />
         <Route path="/qc" element={<QcPage />} />
         <Route path="/credits" element={<Credits />} />
