@@ -132,7 +132,11 @@ await Promise.all(Array.from({ length: WORKERS }, async () => {
   while (next < todo.length) {
     const [q, h] = todo[next++]; errs.length = 0;
     const warn = []; const issues = dataChecks(q, ids, warn);
-    if (!issues.length) for (const lang of Object.keys(q.content ?? {})) issues.push(...await renderChecks(page, q, lang, warn)); // no point drawing a question that already failed
+    if (!issues.length) for (const lang of Object.keys(q.content ?? {})) {
+      // one slow or stuck question must not stop a run of thousands: reload the preview and try once more, then record it
+      try { issues.push(...await renderChecks(page, q, lang, warn)); }
+      catch { try { await page.goto(`${base}/qc`); await page.waitForFunction(() => typeof window.__qcRender === 'function'); issues.push(...await renderChecks(page, q, lang, warn)); } catch { issues.push(`${lang}: could not be checked (the page did not finish drawing)`); await page.goto(`${base}/qc`).catch(() => {}); } }
+    } // no point drawing a question that already failed
     if (++doneCount % 1000 === 0) console.log(`  ${doneCount} of ${todo.length} checked`);
     if (errs.length) issues.push('page error: ' + errs[0].slice(0, 80));
     const rv = review[q.id];
