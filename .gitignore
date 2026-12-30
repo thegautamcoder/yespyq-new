@@ -3,3 +3,6 @@ dist
 public/data/
 content/questions.json
 content/qc.json
+public/qimg/
+content/image-map.json
+content/image-failed.json

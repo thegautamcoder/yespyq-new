@@ -5,7 +5,7 @@
 //   loc/{n}.json                   question id -> where it lives + address    search/{exam}.json          one text line per question
 //   featured.json                  a few quick questions for the home page    routes.txt                  every address the site serves
 // Also the single place a question's address (slug) is built. Run: npm run build:data
-import { readFileSync, writeFileSync, mkdirSync, rmSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, rmSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 
 const ROOT = new URL('..', import.meta.url).pathname;
@@ -55,9 +55,19 @@ const shard = (id) => { let h = 0; for (const ch of id) h = (h * 31 + ch.charCod
 
 rmSync(OUT, { recursive: true, force: true });
 const write = (path, data) => { const f = join(OUT, path); mkdirSync(dirname(f), { recursive: true }); writeFileSync(f, typeof data === 'string' ? data : JSON.stringify(data)); };
+// Images: point every <img> at our own copy (made by scripts/fetch-images.py). Anything not yet copied keeps its original address and is counted.
+const imgMap = existsSync(join(CONTENT, 'image-map.json')) ? JSON.parse(readFileSync(join(CONTENT, 'image-map.json'), 'utf8')) : {};
+let ownImg = 0, outsideImg = 0;
+const selfHost = (html) => (typeof html !== 'string' || !html.includes('<img') ? html : html.replace(/(<img[^>]+src=")([^"]+)(")/g, (m, a, u, b) => { const to = imgMap[u.replace(/&amp;/g, '&')]; if (to) { ownImg++; return a + to + b; } outsideImg++; return m; }));
+for (const q of questions) {
+  for (const l of Object.keys(q.content ?? {})) q.content[l] = selfHost(q.content[l]);
+  for (const l of Object.keys(q.solution ?? {})) q.solution[l] = selfHost(q.solution[l]);
+  for (const l of Object.keys(q.options ?? {})) for (const o of q.options[l]) o.html = selfHost(o.html);
+  for (const l of Object.keys(q.passage ?? {})) q.passage[l] = selfHost(q.passage[l]);
+}
 for (const q of questions) { q.url = questionUrl(q); q.paper = paperIdOf(q); }
 
-const site = { total: questions.length, exams: {} }; const loc = {}; const routes = new Set(['/', '/search', '/login', '/credits', '/test-series', '/test-analysis/sample', ...['overview', 'performance', 'score-booster', 'attempt', 'difficulty', 'question-type', 'time', 'movement', 'rankers'].map((v) => `/test-analysis/sample/${v}`), '/room', ...['builder', 'history', 'bookmarks', 'notes', 'goals', 'settings'].map((p) => `/room/${p}`)]);
+const site = { total: questions.length, exams: {} }; const loc = {}; const routes = new Set(['/', '/search', '/login', '/credits', '/test-series', '/test-analysis/sample', ...['overview', 'performance', 'score-booster', 'attempt', 'difficulty', 'question-type', 'time', 'movement', 'rankers'].map((v) => `/test-analysis/sample/${v}`), '/room', ...['party', 'builder', 'history', 'bookmarks', 'notes', 'goals', 'settings'].map((p) => `/room/${p}`)]);
 for (const exam of catalog.exams) {
   const base = `/past-years/${exam.group}/${exam.id}`, papersBase = `/past-years/year-wise/${exam.group}/${exam.id}`;
   routes.add(base); routes.add(papersBase); routes.add(base + '/pdfs');
@@ -102,4 +112,5 @@ write('site.json', site);
 write('featured.json', questions.filter((q) => q.type === 'mcq-single' && gradable(q) && !q.passage && !q.images?.length && q.options.english?.length === 4 && !/<img/.test(q.content.english ?? '')).slice(0, 400).filter((_, i, a) => i % Math.max(1, Math.floor(a.length / 24)) === 0).slice(0, 24));
 for (const q of questions) routes.add(q.url);
 write('routes.txt', [...routes].join('\n') + '\n');
+console.log(`images: ${ownImg} served from our own copies, ${outsideImg} still on outside addresses`);
 console.log(`data: ${questions.length} of ${everything.length} questions live, ${Object.keys(site.exams).length} exams, ${routes.size} addresses`);

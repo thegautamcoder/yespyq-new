@@ -51,7 +51,8 @@ function dataChecks(q, ids, warn) {
     if (!lenient && RESERVED.includes(v) || /^class-\d+$/.test(v ?? '')) p.push(`${what} id "${v}" clashes with a reserved address word`);
   }
   const seen = text([q.content?.english, q.solution?.english, q.topic, ...(q.options?.english ?? []).map((o) => o.html)].join(' ')).toLowerCase().match(/[a-z0-9]+/g) ?? [];
-  const brand = seen.find((w) => BRANDS.includes(w)); if (brand) p.push(`coaching or competitor name "${brand}" appears in the question`);
+  const plainAll = seen.join(' ');
+  const brand = seen.find((w) => BRANDS.includes(w) && !(w === 'allen' && /allen s (rule|law)/.test(plainAll))); // Allen's rule is biology, not a coaching name if (brand) p.push(`coaching or competitor name "${brand}" appears in the question`);
   const en = q.content?.english ?? q.content?.hindi ?? ''; const hasPic = /<img|<svg/.test(en + (q.passage?.english ?? '')) || (q.images?.length ?? 0) > 0;
   if (!hasPic && /\b(as shown|shown in the (figure|diagram|graph|circuit)|figure (below|above|shown)|in the (figure|diagram|circuit) (below|above|shown)|graph is shown|following (figure|diagram|graph))\b/i.test(text(en))) p.push('question refers to a figure but has no image');
   if ((q.images ?? []).some((src) => !en.includes(src) && !(q.passage?.english ?? '').includes(src))) p.push('image listed but not placed in the question');

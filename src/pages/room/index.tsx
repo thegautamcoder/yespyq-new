@@ -1,3 +1,4 @@
+import { Party } from './Party';
 import { useEffect, useMemo, useState, type FormEvent, type ReactNode, startTransition } from 'react';
 import { Link, NavLink, Navigate, Route, Routes, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { LANG_LABEL, ready, chapterIds, chaptersQuestions, examIndex, getQuestions, chapterUrl, examHasContent, examUrl, getExam, getGroups, examsOfGroup, getQuestion, paperName, questionUrl, stripHtml, type Difficulty, type Exam } from '../../data';
@@ -88,6 +89,7 @@ export function Login() {
 
 const NAV = [
   { to: '/room', label: 'Dashboard', short: 'Home', icon: 'home', end: true },
+  { to: '/room/party', label: 'PYQ Party', short: 'Party', icon: 'bolt' },
   { to: '/room/builder', label: 'Create a test', short: 'Create', icon: 'plus' },
   { to: '/room/history', label: 'My tests', short: 'Tests', icon: 'chart' },
   { to: '/room/bookmarks', label: 'Bookmarks', short: 'Saved', icon: 'bookmark' },
@@ -133,6 +135,7 @@ export function Room() {
             <Route path="history" element={<History />} />
             <Route path="bookmarks" element={<Bookmarks />} />
             <Route path="notes" element={<Notes />} />
+            <Route path="party" element={<Party />} />
             <Route path="goals" element={<GoalsPage />} />
             <Route path="settings" element={<Settings />} />
             <Route path="*" element={<Empty title="That Room page does not exist"><Link to="/room">Back to dashboard</Link></Empty>} />
