@@ -146,11 +146,6 @@
          "class": 11
         },
         {
-         "id": "experimental-physics",
-         "name": "Experimental Physics",
-         "class": 11
-        },
-        {
          "id": "gravitation",
          "name": "Gravitation",
          "class": 11
@@ -293,6 +288,11 @@
         {
          "id": "electrostatic-potential-and-capacitance",
          "name": "Electrostatic Potential and Capacitance",
+         "class": 12
+        },
+        {
+         "id": "experimental-physics",
+         "name": "Experimental Physics",
          "class": 12
         },
         {
@@ -938,6 +938,11 @@
          "class": 11
         },
         {
+         "id": "physical-world",
+         "name": "Physical World",
+         "class": 11
+        },
+        {
          "id": "rotational-motion",
          "name": "Rotational Motion",
          "class": 11
@@ -964,7 +969,7 @@
         },
         {
          "id": "work-energy-and-power",
-         "name": "Work Energy and Power",
+         "name": "Work, Energy and Power",
          "class": 11
         }
        ]
@@ -1110,6 +1115,11 @@
         {
          "id": "organic-chemistry-some-basic-principles-and-techniques",
          "name": "Organic Chemistry - Some Basic Principles and Techniques",
+         "class": 11
+        },
+        {
+         "id": "quadratic-equations",
+         "name": "Quadratic Equations",
          "class": 11
         },
         {
@@ -1263,6 +1273,10 @@
         {
          "id": "hydrocarbon",
          "name": "HYDROCARBON"
+        },
+        {
+         "id": "practical-organic-chemistry",
+         "name": "Practical Organic Chemistry"
         },
         {
          "id": "principles-related-to-practical-chemistry",
@@ -1442,6 +1456,15 @@
          "id": "strategies-for-enhancement-in-food-production",
          "name": "Strategies for Enhancement in Food Production",
          "class": 12
+        }
+       ]
+      },
+      {
+       "name": "More chapters",
+       "chapters": [
+        {
+         "id": "section-a-biology-zoology",
+         "name": "SECTION A BIOLOGY ZOOLOGY"
         }
        ]
       }
@@ -1779,11 +1802,6 @@
          "class": 11
         },
         {
-         "id": "experimental-physics",
-         "name": "Experimental Physics",
-         "class": 11
-        },
-        {
          "id": "gravitation",
          "name": "Gravitation",
          "class": 11
@@ -1796,6 +1814,11 @@
         {
          "id": "laws-of-motion",
          "name": "Laws of Motion",
+         "class": 11
+        },
+        {
+         "id": "mathematical-tools-vectors",
+         "name": "Mathematical Tools & Vectors",
          "class": 11
         },
         {
@@ -1901,6 +1924,11 @@
         {
          "id": "electrostatic-potential-and-capacitance",
          "name": "Electrostatic Potential and Capacitance",
+         "class": 12
+        },
+        {
+         "id": "experimental-physics",
+         "name": "Experimental Physics",
          "class": 12
         },
         {
@@ -2309,6 +2337,10 @@
         {
          "id": "maxima-and-minima",
          "name": "MAXIMA AND MINIMA"
+        },
+        {
+         "id": "theory-of-equations",
+         "name": "Theory of Equations"
         }
        ]
       }
