@@ -12,6 +12,7 @@ for q in Q:
     if qc.get(q['id'], {}).get('status') in ('pass', 'auto'):
         urls.update(u.replace('&amp;', '&') for u in re.findall(r'<img[^>]+src=\\?"([^"\\]+)', json.dumps(q, ensure_ascii=False)))
         urls.update(u.replace('&amp;', '&') for u in re.findall(r'<a[^>]+href=\\?"([^"\\]+\.(?:png|jpe?g|gif|webp|svg))', json.dumps(q, ensure_ascii=False), flags=re.I))  # links that point at an image
+if len(sys.argv) > 1: urls |= set(json.load(open(sys.argv[1])))   # extra addresses from the bulk import
 todo = [u for u in urls if u not in m or not os.path.exists(os.path.join(ROOT, 'public', m[u].lstrip('/')))]
 def one(u):
     try:
@@ -22,9 +23,9 @@ def one(u):
         im = Image.open(io.BytesIO(raw)); im.load()
         if getattr(im, 'n_frames', 1) > 1: im.seek(0)
         im = im.convert('RGBA'); bg = Image.new('RGB', im.size, 'white'); bg.paste(im, mask=im.split()[3]); im = bg
-        if im.width > 1100: im = im.resize((1100, round(im.height * 1100 / im.width)), Image.LANCZOS)
+        if im.width > 900: im = im.resize((900, round(im.height * 900 / im.width)), Image.LANCZOS)
         name = hashlib.sha1(u.encode()).hexdigest()[:16] + '.webp'
-        im.save(os.path.join(OUT, name), 'WEBP', quality=82, method=4)
+        im.save(os.path.join(OUT, name), 'WEBP', quality=68, method=5)
         return u, '/qimg/' + name, None
     except Exception as e: return u, None, str(e)[:60]
 bad = []

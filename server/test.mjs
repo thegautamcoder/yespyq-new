@@ -1,0 +1,27 @@
+// Runs the API against an in-memory database, with Google and Razorpay stubbed.
+import { DatabaseSync } from 'node:sqlite'; import { readFileSync } from 'node:fs'; import { createHmac } from 'node:crypto'; import assert from 'node:assert';
+import worker from './worker.js';
+const db = new DatabaseSync(':memory:'); db.exec(readFileSync(new URL('schema.sql', import.meta.url), 'utf8'));
+const DB = { prepare: (sql) => { let a = []; const st = db.prepare(sql); const s = { bind: (...x) => { a = x; return s; }, run: async () => ({ meta: { changes: Number(st.run(...a).changes) } }), first: async () => st.get(...a) ?? null, all: async () => ({ results: st.all(...a) }) }; return s; } };
+const env = { DB, SITE: 'https://site.test', GOOGLE_CLIENT_ID: 'cid', SESSION_KEY: 'k', RAZORPAY_KEY_ID: 'rid', RAZORPAY_KEY_SECRET: 'rs', PRICES: '49,99,149' };
+const kp = await crypto.subtle.generateKey({ name: 'RSASSA-PKCS1-v1_5', modulusLength: 2048, publicExponent: new Uint8Array([1, 0, 1]), hash: 'SHA-256' }, true, ['sign', 'verify']);
+const jwk = { ...(await crypto.subtle.exportKey('jwk', kp.publicKey)), kid: 'a' }; let amount;
+globalThis.fetch = async (u, o) => (String(u).includes('certs') ? Response.json({ keys: [jwk] }) : (amount = JSON.parse(o.body).amount, Response.json({ id: 'order_1' })));
+const enc = (o) => Buffer.from(JSON.stringify(o)).toString('base64url');
+const token = async (over = {}) => { const t = `${enc({ alg: 'RS256', kid: 'a' })}.${enc({ aud: 'cid', iss: 'https://accounts.google.com', exp: Date.now() / 1000 + 99, sub: '1', name: 'Test Person', picture: 'https://p/x', ...over })}`; return `${t}.${Buffer.from(await crypto.subtle.sign('RSASSA-PKCS1-v1_5', kp.privateKey, Buffer.from(t))).toString('base64url')}`; };
+const call = async (m, p, body, auth, origin = env.SITE) => { const r = await worker.fetch(new Request('https://api.test' + p, { method: m, headers: { origin, ...(auth && { authorization: 'Bearer ' + auth }) }, body: body && JSON.stringify(body) }), env); return { s: r.status, ...(await r.json()) }; };
+const day = new Date(Date.now() + 330 * 60000).toISOString().slice(0, 10); const visitor = 'visitor-0000000001';
+const a = await call('POST', '/login', { credential: await token() }); assert.equal(a.name, 'Test P.');
+assert.equal((await call('POST', '/login', { credential: await token({ aud: 'other' }) })).s, 401); assert.equal((await call('POST', '/login', { credential: (await token()).slice(0, -8) + 'AAAAAAAA' })).s, 401);
+const sc = { round: 'r', day, marks: 8, maxMarks: 10, time: 100 };
+assert.equal((await call('POST', '/score', sc)).s, 401); assert.equal((await call('POST', '/score', sc, a.session)).s, 200); await call('POST', '/score', { ...sc, marks: 10 }, a.session);
+assert.equal((await call('POST', '/score', { ...sc, marks: 11 }, a.session)).s, 400); assert.equal((await call('POST', '/score', { ...sc, day: '2020-01-01' }, a.session)).s, 400);
+const b = await call('POST', '/login', { credential: await token({ sub: '2', name: 'Other' }) }); await call('POST', '/score', { ...sc, marks: 9, photo: true }, b.session);
+const board = (await call('GET', `/board?round=r&day=${day}`)).board; assert.deepEqual(board.map((x) => [x.name, x.marks, x.picture]), [['Other', 9, 'https://p/x'], ['Test P.', 8, null]]);
+await call('POST', '/paper', { visitor }); assert.deepEqual(await call('POST', '/ping', { visitor }), { s: 200, online: 1, papersToday: 1, playersToday: 2 });
+const p1 = await call('GET', '/price?visitor=' + visitor); const o = await call('POST', '/order', { visitor, rupees: 1 }); assert.equal(o.rupees, p1.rupees); assert.equal(amount, p1.rupees * 100);
+assert.equal((await call('POST', '/paid', { order: 'order_1', payment: 'pay_1', signature: 'no' })).s, 403);
+assert.equal((await call('POST', '/paid', { order: 'order_1', payment: 'pay_1', signature: createHmac('sha256', 'rs').update('order_1|pay_1').digest('hex') })).s, 200);
+assert.equal((await call('POST', '/ping', { visitor }, null, 'https://evil.test')).s, 403);
+const seen = {}; for (let i = 0; i < 3000; i++) { const r = (await call('GET', `/price?visitor=visitor-${String(i).padStart(12, '0')}`)).rupees; seen[r] = (seen[r] ?? 0) + 1; } assert.ok(Object.values(seen).every((n) => n > 900 && n < 1100));
+console.log('api: all checks passed', seen);

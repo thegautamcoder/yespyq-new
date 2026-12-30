@@ -101,6 +101,8 @@ status = {}
 for f in glob.glob(os.path.join(HERE, 'bulk*/part*/qc.json')):
     for k, v in json.load(open(f)).items(): status[k] = v
 meta = {m['id']: m for m in json.load(open(HERE + '/bulk/meta.json')) + json.load(open(HERE + '/bulk2/meta.json'))}
+BLOCKED = set(json.load(open(os.path.join(REPO, 'content/image-blocked.json'))))     # another company's mark, colour pictures of unknown origin, blanks
+IMG = {k: v for k, v in json.load(open(os.path.join(REPO, 'content/image-map.json'))).items() if v not in BLOCKED}
 site = {q['id'] for q in json.load(open(os.path.join(REPO, 'content/questions.json')))}
 cat = json.load(open(os.path.join(REPO, 'src/data/catalog.json'))); have = {e['id']: e for e in cat['exams']}
 skip = collections.Counter(); by_exam = collections.defaultdict(list); info = {}; chap = collections.defaultdict(dict); changed = []; seen_text = set(); unmapped = collections.Counter(); per_cat = collections.Counter()
@@ -109,11 +111,14 @@ for f in sorted(glob.glob(os.path.join(HERE, 'bulk*/part*/questions.json'))):
         qid = q['id']; m = meta[qid]; st = status.get(qid)
         if not st or st['status'] == 'fail' or qid in REFAILED: skip['failed the check'] += 1; continue
         tags = [re.sub(r'\s+', ' ', t.replace('\xa0', ' ')).strip() for t in m['exam'].split('|')]; tags = [t for t in tags if t]
-        if qid in site or any(t in LIVE for t in tags): skip['JEE Main, JEE Advanced and NEET questions (handled by the first import)'] += 1; continue
+        if qid in site: skip['already in JEE Main, JEE Advanced or NEET'] += 1; continue
+        tags = [t for t in tags if t not in LIVE]     # what the first import left out is often tagged wrongly (English questions tagged NEET): practice sets, never the exam itself
         tags = [t for t in tags if not t.startswith('No exam') and not t.startswith('unknown')]
         tags = [t for t in tags if t not in VAGUE]; practice = not tags
         blob = json.dumps([q['content'], q['options'], q['solution'], q.get('passage')], ensure_ascii=False)
-        if '<img' in blob or '<svg' in blob: skip['has an image (left out to save space)'] += 1; continue
+        pics = {x.replace('&amp;', '&') for x in re.findall(r'<img[^>]+src=\\?"([^"\\]+)', blob)}
+        if '<svg' in blob or len(pics) > 2: skip['has more than two images (needs separate image storage)'] += 1; continue
+        if any(x not in IMG for x in pics): skip['an image did not pass the image check'] += 1; continue
         L = 'english' if 'english' in q['content'] else next(iter(q['content']), None)
         if not L: skip['question text empty'] += 1; continue
         if practice:

@@ -1,0 +1,13 @@
+name = "web-api"
+main = "worker.js"
+compatibility_date = "2025-01-01"
+[vars]
+SITE = ""             # the site's address, e.g. https://example.com
+GOOGLE_CLIENT_ID = ""
+PRICES = ""           # rupees, comma separated; each visitor is always shown the same one
+[[d1_databases]]
+binding = "DB"
+database_name = "web"
+database_id = ""      # printed by: npx wrangler d1 create web
+[triggers]
+crons = ["0 20 * * *"]

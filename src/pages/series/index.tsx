@@ -75,7 +75,7 @@ export function SeriesLanding() {
           <div className="ts3-copy">
             <span className="eyebrow"><i className="live-dot" />Free · no sign-up · result in seconds</span>
             <h1>Real exam pressure, <em>ten questions at a time.</em></h1>
-            <p>Timed tests made only from previous-year questions. Pick one, race the clock, and see exactly where your marks went.</p>
+            <p>Timed tests from previous-year and practice questions. Pick one, race the clock, and see exactly where your marks went.</p>
             <div className="ts3-for"><span>Show tests for</span><ExamSelect value={mine.id} onChange={setRoomExam} label="Show tests for" /></div>
             <div className="ts3-cta">
               {first && <Link className="btn ts3-go" to={first.url}><Icon name="play" />Start a {first.count}-question test</Link>}

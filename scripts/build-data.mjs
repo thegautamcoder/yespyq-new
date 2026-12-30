@@ -73,6 +73,9 @@ let bytes = 0, files = 0;
 const write = (path, data) => { const f = join(OUT, path); mkdirSync(dirname(f), { recursive: true }); const text = typeof data === 'string' ? data : JSON.stringify(data); const out = PACKED.test(path) ? pack(text) : text; writeFileSync(PACKED.test(path) ? f.replace(/\.json$/, '.bin') : f, out); bytes += out.length; files++; };
 // Images: point every <img> at our own copy (made by scripts/fetch-images.py). Anything not yet copied keeps its original address and is counted.
 const imgMap = existsSync(join(CONTENT, 'image-map.json')) ? JSON.parse(readFileSync(join(CONTENT, 'image-map.json'), 'utf8')) : {};
+// Images that carry another company's logo or watermark: any question using one stays off the site.
+const blocked = new Set(existsSync(join(CONTENT, 'image-blocked.json')) ? JSON.parse(readFileSync(join(CONTENT, 'image-blocked.json'), 'utf8')) : []);
+const usedImg = new Set();
 let ownImg = 0, outsideImg = 0;
 const selfHostLinks = (html) => html.replace(/(<a[^>]+href=")([^"]+\.(?:png|jpe?g|gif|webp|svg))(")/gi, (m, a, u, b) => { const to = imgMap[u.replace(/&amp;/g, '&')]; if (to) { ownImg++; return a + to + b; } outsideImg++; return m; });
 const selfHost = (html) => (typeof html !== 'string' || (!html.includes('<img') && !html.includes('<a ')) ? html : selfHostLinks(html).replace(/(<img[^>]+src=")([^"]+)(")/g, (m, a, u, b) => { const to = imgMap[u.replace(/&amp;/g, '&')]; if (to) { ownImg++; return a + to + b; } outsideImg++; return m; }));
@@ -91,7 +94,9 @@ function prepare(list) {
     for (const l of Object.keys(q.options ?? {})) for (const o of q.options[l]) o.html = selfHost(o.html);
     for (const l of Object.keys(q.passage ?? {})) q.passage[l] = selfHost(q.passage[l]);
     const flat = JSON.stringify(q).replace(/\\"/g, '"');
-    if (OUTSIDE.test(flat) || /(https?:\/\/|www\.)[^\s<"]+/.test(visible(q)) || /<a\b[^>]*href="https?:/i.test(flat)) { heldForImages++; continue; }
+    const pics = flat.match(/\/qimg\/[a-f0-9]+\.webp/g) ?? [];
+    if ((flat.match(/\/qimg\/[a-f0-9]+\.webp/g) ?? []).some((x) => blocked.has(x)) || OUTSIDE.test(flat) || /(https?:\/\/|www\.)[^\s<"]+/.test(visible(q)) || /<a\b[^>]*href="https?:/i.test(flat)) { heldForImages++; continue; }
+    for (const x of pics) usedImg.add(x);
     q.url = questionUrl(q); q.paper = paperIdOf(q); out.push(q);
   }
   return out;
@@ -200,3 +205,4 @@ write('routes.txt', [...routes].join('\n') + '\n'); write('routes-q.txt', qRoute
 console.log(`images: ${ownImg} served from our own copies; ${heldForImages} questions held back (an image could not be copied, or an outside link is still in the text)`);
 console.log(`blog: ${posts.length} articles`);
 console.log(`data: ${site.total} of ${offered} questions live, ${Object.keys(site.exams).length} exams, ${routes.size} pages + ${qRoutes.length} question addresses, ${files} files, ${(bytes / 1e6).toFixed(0)} MB`);
+writeFileSync(join(CONTENT, 'image-used.json'), JSON.stringify([...usedImg]));   // static-routes.mjs publishes only these

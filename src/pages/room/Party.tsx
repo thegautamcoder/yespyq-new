@@ -2,9 +2,11 @@
 // (every other exam). The same round for everyone that day (picked by date), so scores are comparable. Scores shown are this student's own,
 // kept on this device; a board across students needs sign-in on a server.
 import { useNavigate } from 'react-router-dom';
-import { chapterIds, examHasContent, getExam, getQuestions, liveExams, ready, siteSummary, type Exam } from '../../data';
+import { chapterIds, examHasContent, getExam, getQuestions, liveExams, ready, siteSummary, isPracticeSet, type Exam } from '../../data';
 import { ExamLogo } from '../../components/ExamLogo';
 import { PartyLogo } from '../../components/PartyLogo';
+import { apiReady } from '../../lib/live';
+import { LiveStrip, StudentBoard } from '../../components/Live';
 import { Icon } from '../../components/ui';
 import { fmtDur, isGradable } from '../../lib/test';
 import { createCustomTest, history, todayKey } from '../../lib/room';
@@ -58,7 +60,7 @@ export function Party() {
   return (
     <div className="party">
       <header className="party-hero">
-        <div className="party-hero-main"><span className="eyebrow"><i className="live-dot" />New round every day</span><h1 className="party-logo-h"><PartyLogo /></h1><h2 className="party-sub">Ten questions. One shot a day. Can you beat yesterday?</h2><p>Every day a fresh round of real {exam.name} previous-year questions, the same ten for every student. Play it in minutes, see your score, and come back tomorrow.</p>
+        <div className="party-hero-main"><span className="eyebrow"><i className="live-dot" />New round every day</span><h1 className="party-logo-h"><PartyLogo /></h1><h2 className="party-sub">Ten questions. One shot a day. Can you beat yesterday?</h2><p>Every day a fresh round of {isPracticeSet(exam) ? `${exam.name} questions` : `real ${exam.name} previous-year questions`}, the same ten for every student. Play it in minutes, see your score, and come back tomorrow.</p>
           <ul className="party-points"><li><Icon name="clock" size={15} />Done in {fmtDur(ROUND * (exam.secondsPerQuestion ?? 120))}</li><li><Icon name="check" size={15} />Worked solution for every question</li><li><Icon name="fire" size={15} />Your best score and streak saved</li></ul>
           {all[0] && <button className="btn party-play" onClick={() => start(all[0])}><Icon name="play" />{playedToday(all[0].label) ? 'Play again' : "Play today's round"}</button>}</div>
         {all.length > 0 && (
@@ -73,8 +75,10 @@ export function Party() {
       <div className="party-pick" role="group" aria-label="Rounds for"><span>Rounds for</span><div className="party-pick-list">{popular.map((e) => <button key={e.id} className={e.id === exam.id ? 'on' : ''} aria-pressed={e.id === exam.id} onClick={() => setExamId(e.id)}>{e.name}</button>)}{!popular.some((e) => e.id === exam.id) && <button className="on" aria-pressed="true">{exam.name}</button>}</div><i>More exams in the picker at the top</i></div>
       {all.length === 0 && <p className="muted party-none">{exam.name} does not have enough questions for a daily round yet. Pick another exam above.</p>}
       {all.length > 0 && <div className="party-join"><i className="live-dot" /><span><b>Today’s {exam.name} party is open.</b> Every student preparing for {exam.name} gets these same rounds today. Join in, then come back tomorrow for a new set.</span></div>}
+      <LiveStrip />
+      {all[0] && <StudentBoard key={all[0].label} round={all[0].label} label={all[0].who} day={today} mine={mine.filter((r) => r.title === `${TAG} · ${all[0].label} · ${today}`).sort((a, b) => a.date - b.date)[0]} />}
       <section className="card party-board">
-        <div className="party-board-head"><h2>Your leaderboard</h2><span className="muted small">Your own rounds on this device. A board across all students opens with sign-in.</span></div>
+        <div className="party-board-head"><h2>Your leaderboard</h2><span className="muted small">Your own rounds on this device. {apiReady ? '' : 'A board across all students is coming with sign-in.'}</span></div>
         {board.length ? (
           <table className="party-table">
             <thead><tr><th scope="col" className="c-rank">Rank</th><th scope="col" className="c-round">Round</th><th scope="col" className="c-score">Score</th><th scope="col" className="c-time">Time</th></tr></thead>

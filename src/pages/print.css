@@ -55,3 +55,5 @@
 .pr-hero-art { position: relative; height: 250px; } .pr-hero-art .trio-sheet { position: absolute; right: 26px; top: 10px; width: 250px; max-width: none; margin: 0; transform: rotate(3deg); box-shadow: 0 8px 0 #0a2f8f, 0 26px 50px rgba(3, 10, 50, .45); border: 2px solid #0a2f8f; }
 .pr-hero-art .trio-sheet.back { right: 150px; top: 46px; width: 170px; transform: rotate(-8deg); opacity: .96; } .pr-hero-art .back .ts-o i { font-size: .62rem; font-weight: 700; color: #0b1020; }
 @media (max-width: 900px) { .pr-hero { grid-template-columns: minmax(0, 1fr); } .pr-hero-art { display: none; } .pr-band { padding: 18px 16px 22px; } }
+
+.pr-more { margin-top: 12px; border-top: 1px solid var(--border); padding-top: 10px; } .pr-more summary { cursor: pointer; font-weight: 700; font-size: .92rem; color: var(--primary); }

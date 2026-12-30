@@ -7,6 +7,8 @@ import { ExamSelect } from '../components/ExamSelect';
 import { Breadcrumb, Icon } from '../components/ui';
 import { printPdf } from '../components/PrintSheet';
 import { toast, useStore } from '../lib/store';
+import { LiveStrip } from '../components/Live';
+import { countPaper } from '../lib/live';
 import './print.css';
 
 type Order = 'chapter' | 'newest' | 'shuffle';
@@ -59,6 +61,7 @@ export default function PrintPage() {
   const chosen = (list ?? []).filter((q) => !off.has(q.id));
   const print = () => {
     if (!chosen.length) return toast('Keep at least one question ticked.');
+    countPaper();
     printPdf({ title: title.trim() || autoTitle, subtitle: `${exam.name} · ${chapters.length} chapter${chapters.length === 1 ? '' : 's'} · ${chosen.length} question${chosen.length === 1 ? '' : 's'}`, questions: chosen, solutions: include === 'solutions', answerKey: include === 'key', lang, nameLine });
   };
   const hasHindi = (exam.languages ?? []).includes('hindi');
@@ -83,6 +86,7 @@ export default function PrintPage() {
           </div>
         </div>
       </header>
+      <LiveStrip papers />
       <div className="pr-grid" id="pr-start">
         <div className="pr-form">
           <section className="card pr-step">
@@ -114,15 +118,19 @@ export default function PrintPage() {
                 <label className="pr-tick"><input type="checkbox" checked={undated} onChange={(e) => change(setUndated)(e.target.checked)} />Include questions with no year tagged</label>
               </div>
             )}
+            <details className="pr-more"><summary>More choices: question types and order</summary>
             <div className="pr-row"><span className="pr-label">Types</span><div className="pr-chips">{TYPE_ORDER.map((t) => <button key={t} className={`chip-link ${types[t] ? 'on' : ''}`} aria-pressed={types[t]} onClick={() => change(setTypes)({ ...types, [t]: !types[t] })}>{TYPE_SHORT[t]}</button>)}</div></div>
             <div className="pr-row"><span className="pr-label">Order</span><div className="seg">{([['chapter', 'Chapter by chapter'], ['newest', 'Newest first'], ['shuffle', 'Shuffled']] as const).map(([k, l]) => <button key={k} className={order === k ? 'on' : ''} onClick={() => change(setOrder)(k)}>{l}</button>)}</div></div>
+            </details>
           </section>
           <section className="card pr-step">
             <h2><span>3</span>What goes on the paper</h2>
             <div className="pr-row"><span className="pr-label">After the questions</span><div className="seg">{([['solutions', 'Answers and solutions'], ['key', 'Answer key only'], ['none', 'Nothing']] as const).map(([k, l]) => <button key={k} className={include === k ? 'on' : ''} onClick={() => setInclude(k)}>{l}</button>)}</div></div>
             {hasHindi && <div className="pr-row"><span className="pr-label">Language</span><div className="seg">{['english', 'hindi'].map((l) => <button key={l} className={lang === l ? 'on' : ''} onClick={() => setLang(l)}>{LANG_LABEL[l]}</button>)}</div><span className="muted small">Questions without a Hindi version print in English.</span></div>}
+            <details className="pr-more"><summary>Paper title and name line</summary>
             <div className="pr-row"><span className="pr-label">Title</span><input className="input pr-title" value={title} onChange={(e) => setTitle(e.target.value)} placeholder={autoTitle} maxLength={90} aria-label="Title on the paper" /></div>
             <div className="pr-row"><span className="pr-label">Top line</span><label className="pr-tick"><input type="checkbox" checked={nameLine} onChange={(e) => setNameLine(e.target.checked)} />Add a line for name, date and score</label></div>
+            </details>
           </section>
           {list && list.length > 0 && (
             <section className="card pr-step pr-review" id="pr-review">
