@@ -56,4 +56,4 @@ And if you find a question you have forgotten how to solve, treat it as good new
 
 ## Try it now
 
-Make your list tonight, and put the questions you want on paper using [Print your own PYQ](/print), so that you can revise away from the screen. If you want something light to stay in rhythm, one round of [PYQ Party](/room/party) a day is enough.
+Make your list tonight, and put the questions you want on paper using [Print PYQ](/print-pyq), so that you can revise away from the screen. If you want something light to stay in rhythm, one round of [PYQ Party](/pyq-party/party) a day is enough.

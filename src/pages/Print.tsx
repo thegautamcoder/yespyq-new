@@ -1,4 +1,4 @@
-// Print your own PYQ: pick an exam and chapters, set a few filters, look through the list, untick what you do not want,
+// Print PYQ: pick an exam and chapters, set a few filters, look through the list, untick what you do not want,
 // then print it or save it as a PDF (the browser's print dialog offers "Save as PDF" on every device).
 import { useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
@@ -65,9 +65,9 @@ export default function PrintPage() {
   return (
     <div className="page pr-page">
       <header className="l2-band pr-band">
-        <Breadcrumb items={[{ label: 'Print your own PYQ' }]} />
+        <Breadcrumb items={[{ label: 'Print PYQ' }]} />
         <div className="pr-band-row">
-          <div><h1>Print your own PYQ</h1><p>Choose the chapters and questions you want, then print the set or save it as a PDF. Free, no sign-up.</p></div>
+          <div><h1>Print PYQ</h1><p>Choose the chapters and questions you want, then print the set or save it as a PDF. Free, no sign-up.</p></div>
           <ol className="pr-how"><li><b>1</b>Pick chapters</li><li><b>2</b>Set filters</li><li><b>3</b>Review the list</li><li><b>4</b>Print or save PDF</li></ol>
         </div>
       </header>

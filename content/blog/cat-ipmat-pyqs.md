@@ -61,4 +61,4 @@ Give three days to your weakest section, two to the others, one to a full or sec
 
 ## Try it now
 
-Pick one quant topic and solve a timed set in the [chapter tests](/test-series), then redo it looking only for shorter methods. When you want sectional practice, use [Create a test](/room/builder) to combine the areas you tend to avoid.
+Pick one quant topic and solve a timed set in the [chapter tests](/tests), then redo it looking only for shorter methods. When you want sectional practice, use [Create a test](/pyq-party/builder) to combine the areas you tend to avoid.

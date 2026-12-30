@@ -59,4 +59,4 @@ And do not use hard questions to judge your worth. Failing at one means very lit
 
 ## Try it now
 
-Take a chapter you know fairly well in the [chapter tests](/test-series) and note which of your mistakes were on simple questions. Fix those first. Then make a mixed set with [Create a test](/room/builder) and practise judging the level before you start solving.
+Take a chapter you know fairly well in the [chapter tests](/tests) and note which of your mistakes were on simple questions. Fix those first. Then make a mixed set with [Create a test](/pyq-party/builder) and practise judging the level before you start solving.

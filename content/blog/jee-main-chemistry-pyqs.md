@@ -52,4 +52,4 @@ Many Chemistry questions are either known or not known. If a factual question do
 
 ## Try it now
 
-Take one physical and one inorganic chapter and attempt their [chapter tests](/test-series) on the same day, so that you feel the difference in method. For a short daily habit in between, join a round of [PYQ Party](/room/party).
+Take one physical and one inorganic chapter and attempt their [chapter tests](/tests) on the same day, so that you feel the difference in method. For a short daily habit in between, join a round of [PYQ Party](/pyq-party/party).

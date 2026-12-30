@@ -31,5 +31,5 @@ export function UserLink({ className = 'btn small only-desktop' }: { className?:
   const loc = useLocation();
   if (!user || user.guest) return <Link className={className} to={loc.pathname === '/login' ? '/login' : `/login?next=${encodeURIComponent(loc.pathname + loc.search)}`}>Log in</Link>;
   const ini = user.name.split(/\s+/).map((w) => w[0]).slice(0, 2).join('').toUpperCase();
-  return <Link className={className} to="/room" title="Open PYQ Party"><span className="rm-avatar rm-avatar-sm">{ini}</span>{user.name.split(' ')[0]}</Link>;
+  return <Link className={className} to="/pyq-party" title="Open PYQ Party"><span className="rm-avatar rm-avatar-sm">{ini}</span>{user.name.split(' ')[0]}</Link>;
 }

@@ -65,4 +65,4 @@ Give history and polity two fixed days each week, even when you are busy with ec
 
 ## Try it now
 
-Take one modern history chapter in the [chapter tests](/test-series) and place every event you meet on a timeline sheet. For polity, use [search](/search) to look up one article or body and see the different ways it has been asked.
+Take one modern history chapter in the [chapter tests](/tests) and place every event you meet on a timeline sheet. For polity, use [search](/search) to look up one article or body and see the different ways it has been asked.

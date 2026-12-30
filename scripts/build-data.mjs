@@ -29,7 +29,7 @@ const moreFile = (examId) => join(CONTENT, 'more', examId + '.json');
 const questions = everything.filter((q) => ['pass', 'auto'].includes(qc[q.id]?.status));
 
 /* ── addresses ── */
-export const RESERVED = ['past-years', 'room', 'search', 'login', 'credits', 'test-series', 'test-analysis', 'qc', 'assets', 'photos', 'exam-logos', 'sample-images', 'data', 'pyq', 'practice'];
+export const RESERVED = ['past-years', 'room', 'pyq-party', 'blog', 'print', 'print-pyq', 'search', 'login', 'credits', 'test-series', 'tests', 'test-analysis', 'qc', 'assets', 'photos', 'exam-logos', 'sample-images', 'data', 'pyq', 'practice'];
 export const BRANDS = ['allen', 'pw', 'physicswallah', 'wallah', 'aakash', 'fiitjee', 'unacademy', 'byju', 'byjus', 'vedantu', 'examside', 'examgoal', 'narayana', 'chaitanya', 'embibe', 'testbook', 'doubtnut', 'toppr', 'careers360', 'mathongo', 'vidyamandir', 'bansal', 'etoos'];
 const SKIP = new Set(['a', 'an', 'the', 'of', 'is', 'are', 'in', 'on', 'to', 'and', 'that', 'its', 'which', 'following', 'such', 'as', 'with', 'for', 'by', 'at', 'if', 'then']);
 const NAME_MAX = 60;
@@ -99,7 +99,7 @@ function prepare(list) {
 const mainSet = prepare(questions); const baseByExam = new Map();
 for (const q of mainSet) { const l = baseByExam.get(q.exam); if (l) l.push(q); else baseByExam.set(q.exam, [q]); }
 
-const site = { total: 0, exams: {} }; const loc = {}; const qRoutes = []; let offered = everything.length; const routes = new Set(['/', '/search', '/login', '/credits', '/test-series', '/room', ...['party', 'builder', 'history', 'bookmarks', 'notes', 'goals', 'settings'].map((p) => `/room/${p}`), '/print']);
+const site = { total: 0, exams: {} }; const loc = {}; const qRoutes = []; let offered = everything.length; const routes = new Set(['/', '/search', '/login', '/credits', '/tests', '/pyq-party', ...['party', 'builder', 'history', 'bookmarks', 'notes', 'goals', 'settings'].map((p) => `/pyq-party/${p}`), '/print-pyq']);
 for (const exam of catalog.exams) {
   const base = `/past-years/${exam.group}/${exam.id}`, papersBase = `/past-years/year-wise/${exam.group}/${exam.id}`;
   routes.add(base); routes.add(papersBase); routes.add(base + '/pdfs');
@@ -108,7 +108,7 @@ for (const exam of catalog.exams) {
   if (existsSync(moreFile(exam.id))) { const raw = JSON.parse(readFileSync(moreFile(exam.id), 'utf8')); offered += raw.length; all = prepare(raw); }
   site.total += all.length; for (const q of all) qRoutes.push(q.url);
   if (exam.lazy) write(`cat/${exam.id}.json`, exam.subjects);
-  routes.add(`/test-series/${exam.id}`);
+  routes.add(`/tests/${exam.id}`);
   const byChapter = new Map(); for (const q of all) { const k = `${q.subject}/${q.chapter}`; const l = byChapter.get(k); if (l) l.push(q); else byChapter.set(k, [q]); }
   const examYears = [...new Set(all.map((q) => q.year).filter(Boolean))].sort((a, b) => b - a);
   const perYear = new Map(examYears.map((y) => { const inYear = all.filter((q) => q.year === y); return [y, { n: inYear.length, papers: new Set(inYear.map((q) => q.paper)).size }]; }));

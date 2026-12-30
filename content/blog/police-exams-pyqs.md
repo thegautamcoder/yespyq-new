@@ -58,4 +58,4 @@ Protect your study hours too. A useful split is running in the morning, maths or
 
 ## Try it now
 
-Start with one Hindi grammar topic or an Indian polity topic in the [chapter tests](/test-series). To practise away from the phone, make a mixed set through [Print your own PYQ](/print) and solve it with a watch beside you.
+Start with one Hindi grammar topic or an Indian polity topic in the [chapter tests](/tests). To practise away from the phone, make a mixed set through [Print PYQ](/print-pyq) and solve it with a watch beside you.

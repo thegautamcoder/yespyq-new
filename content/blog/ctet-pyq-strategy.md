@@ -53,4 +53,4 @@ Themes come back, but the exact question often does not. If you only remember th
 
 ## Try it now
 
-Pick one pedagogy topic and solve a set from the [chapter tests](/test-series), writing a reason for every wrong option. When you are ready for mixed practice, use [Create a test](/room/builder) to put pedagogy and your subject section together.
+Pick one pedagogy topic and solve a set from the [chapter tests](/tests), writing a reason for every wrong option. When you are ready for mixed practice, use [Create a test](/pyq-party/builder) to put pedagogy and your subject section together.

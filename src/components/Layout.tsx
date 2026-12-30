@@ -42,7 +42,7 @@ function MegaMenu({ onClose }: { onClose: () => void }) {
             {!examHasContent(e) ? <div className="mega-subjects muted">Being added</div> : e.lazy ? (
               <div className="mega-subjects">
                 <Link to={examUrl(e)} onClick={onClose}>{(e.count ?? 0).toLocaleString('en-IN')} questions</Link>
-                <Link to={`/test-series/${e.id}`} onClick={onClose}>Tests</Link>
+                <Link to={`/tests/${e.id}`} onClick={onClose}>Tests</Link>
               </div>
             ) : (
               <div className="mega-subjects">
@@ -77,9 +77,9 @@ export function Header() {
         <Logo />
         <nav className="nav only-desktop">
           <button className={`nav-link ${mega ? 'on' : ''}`} onClick={() => setMega((v) => !v)} aria-expanded={mega}>Exams <Icon name="down" size={14} /></button>
-          <NavLink className="nav-link" to="/test-series">Tests</NavLink>
-          <NavLink className="nav-link" to="/room">PYQ Party</NavLink>
-          <NavLink className="nav-link" to="/print">Print PYQ</NavLink>
+          <NavLink className="nav-link" to="/tests">Tests</NavLink>
+          <NavLink className="nav-link" to="/pyq-party">PYQ Party</NavLink>
+          <NavLink className="nav-link" to="/print-pyq">Print PYQ</NavLink>
         </nav>
         <div className="header-search only-desktop"><SearchBox key={loc.search} /></div>
         <div className="header-right">
@@ -95,9 +95,9 @@ export function Header() {
         <div className="drawer-back" onClick={(e) => e.target === e.currentTarget && setDrawer(false)}>
           <aside className="drawer">
             <div className="drawer-head"><Logo /><button className="icon-btn" onClick={() => setDrawer(false)} aria-label="Close menu"><Icon name="close" /></button></div>
-            <Link className="drawer-link" to="/test-series">Tests</Link>
-            <Link className="drawer-link" to="/room">PYQ Party</Link>
-            <Link className="drawer-link" to="/print">Print your own PYQ</Link>
+            <Link className="drawer-link" to="/tests">Tests</Link>
+            <Link className="drawer-link" to="/pyq-party">PYQ Party</Link>
+            <Link className="drawer-link" to="/print-pyq">Print PYQ</Link>
             <UserLink className="drawer-link" />
             <div className="drawer-label">Exams</div>
             {getGroups().map((g) => (
@@ -118,7 +118,7 @@ export function Footer() {
     <footer className="footer">
       <div className="footer-in">
         <div><Logo /><p className="muted">Previous-year questions with solutions, organised chapter by chapter and paper by paper.</p></div>
-        <div><h4>Practice</h4><Link to="/">All exams</Link><Link to="/test-series">Tests</Link><Link to="/room">PYQ Party</Link><Link to="/print">Print your own PYQ</Link></div>
+        <div><h4>Practice</h4><Link to="/">All exams</Link><Link to="/tests">Tests</Link><Link to="/pyq-party">PYQ Party</Link><Link to="/print-pyq">Print PYQ</Link></div>
         <div><h4>Popular</h4><Link to="/past-years/jee/jee-main">JEE Main PYQs</Link><Link to="/past-years/medical/neet">NEET PYQs</Link><Link to="/past-years/year-wise/jee/jee-main">JEE Main papers</Link></div>
         <div><h4>YesPYQ</h4><span className="muted">Real previous-year questions, checked one by one.</span><Link to="/blog">Blog</Link><Link to="/credits">Photo credits</Link></div>
       </div>
@@ -126,7 +126,7 @@ export function Footer() {
   );
 }
 
-const TABS = [{ to: '/', label: 'Home', icon: 'home', end: true }, { to: '/search', label: 'Search', icon: 'search' }, { to: '/test-series', label: 'Tests', icon: 'clock' }, { to: '/room', label: 'Party', icon: 'user' }];
+const TABS = [{ to: '/', label: 'Home', icon: 'home', end: true }, { to: '/search', label: 'Search', icon: 'search' }, { to: '/tests', label: 'Tests', icon: 'clock' }, { to: '/pyq-party', label: 'Party', icon: 'user' }];
 /** Phone-only bottom bar: the four places students go most, within thumb reach. */
 function TabBar() {
   return <nav className="tabbar" aria-label="Main">{TABS.map((t) => <NavLink key={t.to} to={t.to} end={t.end}><Icon name={t.icon} size={21} /><span>{t.label}</span></NavLink>)}</nav>;

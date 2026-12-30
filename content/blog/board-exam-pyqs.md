@@ -62,4 +62,4 @@ Finally, do not give up the textbook. Past papers show you the questions, but th
 
 ## Try it now
 
-Solve the objective questions of one chapter in the [chapter tests](/test-series), then write one long answer from the same chapter in your notebook. For the weekend, make a paper with [Print your own PYQ](/print) and sit with it at a table, as you would in the exam hall.
+Solve the objective questions of one chapter in the [chapter tests](/tests), then write one long answer from the same chapter in your notebook. For the weekend, make a paper with [Print PYQ](/print-pyq) and sit with it at a table, as you would in the exam hall.

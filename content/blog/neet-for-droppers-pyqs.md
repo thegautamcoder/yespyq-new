@@ -57,4 +57,4 @@ Also read this year's official information bulletin freshly. Rules, pattern and 
 
 ## Try it now
 
-Choose the weakest unit from your last paper and take its first [chapter tests](/test-series) this week, before any revision, to get an honest starting point. To stay in touch with stronger chapters, use the daily [PYQ Party](/room/party) round.
+Choose the weakest unit from your last paper and take its first [chapter tests](/tests) this week, before any revision, to get an honest starting point. To stay in touch with stronger chapters, use the daily [PYQ Party](/pyq-party/party) round.

@@ -50,4 +50,4 @@ Give four days to subject chapters with same-day PYQs. Give one day to pedagogy.
 
 ## Try it now
 
-Choose one chapter from your subject and solve its questions in the [chapter tests](/test-series), noting the class level of each question. Then use [Create a test](/room/builder) for a weekly mixed set that matches your post.
+Choose one chapter from your subject and solve its questions in the [chapter tests](/tests), noting the class level of each question. Then use [Create a test](/pyq-party/builder) for a weekly mixed set that matches your post.

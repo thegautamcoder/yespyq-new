@@ -59,4 +59,4 @@ A simple week can have objective practice on four days, drawing on all days, one
 
 ## Try it now
 
-Start with one visual reasoning set in the [chapter tests](/test-series) and check the difficult ones with a paper model. Then take a printed sheet from [Print your own PYQ](/print) and use the margins to sketch your thinking as you solve.
+Start with one visual reasoning set in the [chapter tests](/tests) and check the difficult ones with a paper model. Then take a printed sheet from [Print PYQ](/print-pyq) and use the margins to sketch your thinking as you solve.

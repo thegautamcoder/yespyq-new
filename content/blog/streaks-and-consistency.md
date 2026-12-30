@@ -58,4 +58,4 @@ Every two or three weeks, look at an old set that you found difficult. Try a few
 
 ## Try it now
 
-If you want a ready-made small target, play [PYQ Party](/room/party) once a day and explain each wrong answer to yourself. When ten questions begin to feel easy, add a short set from the [chapter tests](/test-series).
+If you want a ready-made small target, play [PYQ Party](/pyq-party/party) once a day and explain each wrong answer to yourself. When ten questions begin to feel easy, add a short set from the [chapter tests](/tests).

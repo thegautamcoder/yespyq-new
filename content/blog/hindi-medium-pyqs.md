@@ -63,4 +63,4 @@ You will sometimes find a good solution that is available only in English. Do no
 
 ## Try it now
 
-Take one chapter you have studied in Hindi and solve a set from the [chapter tests](/test-series), adding every new term to your two-column list. Then use [search](/search) with one of the English terms you have learnt and see whether you can read those questions comfortably.
+Take one chapter you have studied in Hindi and solve a set from the [chapter tests](/tests), adding every new term to your two-column list. Then use [search](/search) with one of the English terms you have learnt and see whether you can read those questions comfortably.

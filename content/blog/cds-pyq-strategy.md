@@ -53,4 +53,4 @@ The SSB interview comes after the written exam and needs separate preparation. Y
 
 ## Try it now
 
-Begin with one GK subject in the [chapter tests](/test-series) and practise judging every statement on its own. If you prefer to rehearse the exam on paper, create a mixed set with [Print your own PYQ](/print).
+Begin with one GK subject in the [chapter tests](/tests) and practise judging every statement on its own. If you prefer to rehearse the exam on paper, create a mixed set with [Print PYQ](/print-pyq).

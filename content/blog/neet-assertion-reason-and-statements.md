@@ -54,4 +54,4 @@ Finally, separate your errors into two groups: did not know the fact, or misread
 
 ## Try it now
 
-Take a Biology chapter from the [chapter tests](/test-series) and write T or F for each statement before choosing an option. To work with a pen and underline the small words, prepare a set in [Print your own PYQ](/print).
+Take a Biology chapter from the [chapter tests](/tests) and write T or F for each statement before choosing an option. To work with a pen and underline the small words, prepare a set in [Print PYQ](/print-pyq).

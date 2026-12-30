@@ -64,4 +64,4 @@ Seeing this ladder is very useful. When you meet a new and unfamiliar question i
 
 ## Try it now
 
-Pick one tag you have noticed more than once and use [search](/search) to find other past questions on it. Or complete a set in the [chapter tests](/test-series) and write a tag for every question before you move on.
+Pick one tag you have noticed more than once and use [search](/search) to find other past questions on it. Or complete a set in the [chapter tests](/tests) and write a tag for every question before you move on.

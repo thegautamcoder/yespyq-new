@@ -48,7 +48,7 @@ export function Party() {
     const qs = (await ready(() => getQuestions(r.ids))).filter(isGradable).slice(0, ROUND);
     if (qs.length < ROUND) { toast('Not enough questions for this round yet.'); return; }
     const id = createCustomTest({ id: '', name: `${TAG} · ${r.label} · ${today}`, examId: r.exam.id, chapters: r.keys, topics: [], pool: 'all', difficulty: { easy: true, moderate: true, hard: true }, yearFrom: 0, yearTo: 9999, count: ROUND, savedAt: 0 }, qs);
-    nav(`/room/test/${id}`);
+    nav(`/pyq-party/test/${id}`);
   };
   const board = [...mine].sort((a, b) => b.marks / (b.maxMarks || 1) - a.marks / (a.maxMarks || 1) || a.timeTaken - b.timeTaken).slice(0, 10);
   // Display only (no new data): today's progress for the hero, and a saved round's title split into its name and its day.
@@ -70,19 +70,7 @@ export function Party() {
       </header>
       <div className="party-pick" role="group" aria-label="Rounds for"><span>Rounds for</span><div className="party-pick-list">{popular.map((e) => <button key={e.id} className={e.id === exam.id ? 'on' : ''} aria-pressed={e.id === exam.id} onClick={() => setExamId(e.id)}>{e.name}</button>)}{!popular.some((e) => e.id === exam.id) && <button className="on" aria-pressed="true">{exam.name}</button>}</div><i>More exams in the picker at the top</i></div>
       {all.length === 0 && <p className="muted party-none">{exam.name} does not have enough questions for a daily round yet. Pick another exam above.</p>}
-      <div className="party-grid">
-        {all.map((r) => { const b = best(r.label); const done = playedToday(r.label); return (
-          <article key={r.label} className={`party-card ${done ? 'done' : ''}`}>
-            <div className="party-top"><ExamLogo exam={r.exam} size={44} className="ready" /><div><b>{r.who}</b><span>{r.exam.name}</span></div>{done && <span className="party-done"><Icon name="check" size={13} />Played today</span>}</div>
-            <div className="party-stats">
-              <span><b>{ROUND}</b><i><Icon name="list" size={12} />questions</i></span>
-              <span><b>{fmtDur(ROUND * (r.exam.secondsPerQuestion ?? 120))}</b><i><Icon name="clock" size={12} />time</i></span>
-              <span className={b ? 'best' : 'none'}><b>{b ? `${b.marks}/${b.maxMarks}` : '–'}</b><i>{b ? 'Your best' : 'No score yet'}</i></span>
-            </div>
-            <button className={`btn ${done ? '' : 'primary'}`} onClick={() => start(r)}><Icon name="play" />{done ? 'Play again' : "Play today's round"}</button>
-          </article>
-        ); })}
-      </div>
+      {all.length > 0 && <div className="party-join"><i className="live-dot" /><span><b>Today’s {exam.name} party is open.</b> Every student preparing for {exam.name} gets these same rounds today. Join in, then come back tomorrow for a new set.</span></div>}
       <section className="card party-board">
         <div className="party-board-head"><h2>Your leaderboard</h2><span className="muted small">Your own rounds on this device. A board across all students opens with sign-in.</span></div>
         {board.length ? (
@@ -103,6 +91,20 @@ export function Party() {
           <div className="party-empty"><span className="party-podium" aria-hidden="true"><i>2</i><i>1</i><i>3</i></span><p className="muted">Play a round and your score lands here.</p></div>
         )}
       </section>
+      <h2 className="party-h">Today’s rounds</h2>
+      <div className="party-grid">
+        {all.map((r) => { const b = best(r.label); const done = playedToday(r.label); return (
+          <article key={r.label} className={`party-card ${done ? 'done' : ''}`}>
+            <div className="party-top"><ExamLogo exam={r.exam} size={44} className="ready" /><div><b>{r.who}</b><span>{r.exam.name}</span></div>{done && <span className="party-done"><Icon name="check" size={13} />Played today</span>}</div>
+            <div className="party-stats">
+              <span><b>{ROUND}</b><i><Icon name="list" size={12} />questions</i></span>
+              <span><b>{fmtDur(ROUND * (r.exam.secondsPerQuestion ?? 120))}</b><i><Icon name="clock" size={12} />time</i></span>
+              <span className={b ? 'best' : 'none'}><b>{b ? `${b.marks}/${b.maxMarks}` : '–'}</b><i>{b ? 'Your best' : 'No score yet'}</i></span>
+            </div>
+            <button className={`btn ${done ? '' : 'primary'}`} onClick={() => start(r)}><Icon name="play" />{done ? 'Play again' : "Play today's round"}</button>
+          </article>
+        ); })}
+      </div>
     </div>
   );
 }

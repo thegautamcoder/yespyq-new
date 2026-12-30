@@ -56,4 +56,4 @@ If you are short of time, a handful of recent shifts with honest reviews will te
 
 ## Try it now
 
-Before your next full shift, warm up on two chapters you expect to be weak with the [chapter tests](/test-series). After reviewing a shift, use [Create a test](/room/builder) to build a short set from the chapters it exposed.
+Before your next full shift, warm up on two chapters you expect to be weak with the [chapter tests](/tests). After reviewing a shift, use [Create a test](/pyq-party/builder) to build a short set from the chapters it exposed.

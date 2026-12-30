@@ -51,4 +51,4 @@ JEE Main Physics includes questions where the physics takes a minute and the ari
 
 ## Try it now
 
-Choose one chapter from the mechanics base and attempt it under time in the [chapter tests](/test-series). Sort each mistake as recall or problem solving, then [search](/search) for more questions on the exact idea that troubled you.
+Choose one chapter from the mechanics base and attempt it under time in the [chapter tests](/tests). Sort each mistake as recall or problem solving, then [search](/search) for more questions on the exact idea that troubled you.

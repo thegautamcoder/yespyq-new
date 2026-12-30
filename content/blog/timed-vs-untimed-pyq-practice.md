@@ -61,4 +61,4 @@ So the two are not rivals. Timed work finds the problem. Untimed work repairs it
 
 ## Try it now
 
-Pick a chapter where you are already accurate and take it as a timed set in the [chapter tests](/test-series). For newer chapters, use [Print your own PYQ](/print) and work through the set on paper with no clock at all.
+Pick a chapter where you are already accurate and take it as a timed set in the [chapter tests](/tests). For newer chapters, use [Print PYQ](/print-pyq) and work through the set on paper with no clock at all.

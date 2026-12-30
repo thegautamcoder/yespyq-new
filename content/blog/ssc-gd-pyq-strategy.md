@@ -45,4 +45,4 @@ The physical and medical standards are separate and are also given in the notifi
 
 ## Try it now
 
-After today's training, solve one maths chapter from the [chapter tests](/test-series) and write down your mistakes. When you are too tired for a full test, one round of [PYQ Party](/room/party) is a fair way to keep the day from going empty.
+After today's training, solve one maths chapter from the [chapter tests](/tests) and write down your mistakes. When you are too tired for a full test, one round of [PYQ Party](/pyq-party/party) is a fair way to keep the day from going empty.

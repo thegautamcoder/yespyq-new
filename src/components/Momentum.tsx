@@ -45,7 +45,7 @@ export function MomentumPill() {
           <div className="mo-row"><Ring value={p.today} max={p.goal} size={40} stroke={5}><b>{p.today}</b></Ring><span><b>{p.today} of {p.goal} today</b><i>{left ? 'Your daily goal' : 'Goal done, well played'}</i></span></div>
           <div className="mo-lv"><span><b>Level {lv.n}: {lv.name}</b><i>{top ? `${p.xp} XP` : `${lv.next - lv.into} XP to ${LEVELS[lv.n]}`}</i></span><div className="mo-bar"><span style={{ width: `${top ? 100 : lv.into}%` }} /></div></div>
           <p className="mo-note">+10 XP for a right answer, +3 for trying. {solved.length ? `You have solved ${solved.length}, ${right} right.` : 'Answer one question to get going.'}</p>
-          <div className="mo-act"><Link className="btn small primary" to="/room">My progress</Link><Link className="btn small" to="/room/goals">Change goal</Link></div>
+          <div className="mo-act"><Link className="btn small primary" to="/pyq-party">My progress</Link><Link className="btn small" to="/pyq-party/goals">Change goal</Link></div>
         </div>
       )}
     </div>

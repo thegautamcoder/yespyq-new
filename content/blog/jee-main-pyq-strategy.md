@@ -54,4 +54,4 @@ In a busy school week, aim for PYQs from the chapter you just finished, one mixe
 
 ## Try it now
 
-Pick the chapter you finished most recently and take one of the [chapter tests](/test-series) on it today. If you want to mix two or three older chapters, use [Create a test](/room/builder), then write down the first three mistakes in your log.
+Pick the chapter you finished most recently and take one of the [chapter tests](/tests) on it today. If you want to mix two or three older chapters, use [Create a test](/pyq-party/builder), then write down the first three mistakes in your log.

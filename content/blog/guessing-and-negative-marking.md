@@ -58,4 +58,4 @@ Guessing decides a few questions at the edge. Your score is built on the questio
 
 ## Try it now
 
-Take a set from the [chapter tests](/test-series) and label every answer S, E or B before you check. After a few sets, build a mixed one with [Create a test](/room/builder) and see whether your eliminations hold up across chapters.
+Take a set from the [chapter tests](/tests) and label every answer S, E or B before you check. After a few sets, build a mixed one with [Create a test](/pyq-party/builder) and see whether your eliminations hold up across chapters.

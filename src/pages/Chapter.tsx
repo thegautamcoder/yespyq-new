@@ -22,12 +22,13 @@ export default function ChapterPage() {
   const [table, setTable] = useState(false);
   const [type, setType] = useState<string>('all');
   const [topic, setTopic] = useState<string | null>(null);
+  const [year, setYear] = useState<number | 'none' | null>(null);
   const [limit, setLimit] = useState(STEP);
   const [allTopics, setAllTopics] = useState(false);
   const prog = useProgress();
   useEffect(() => { if (exam && subject && chapter) writeStore('last', { title: chapter.name, sub: `${exam.name} · ${subject.name}`, url: `/past-years/${exam.group}/${exam.id}/${subject.id}/${chapter.id}` }); }, [exam, subject, chapter]);
-  useEffect(() => { setType('all'); setTopic(null); setLimit(STEP); setAllTopics(false); }, [chapterId]);
-  useEffect(() => { setLimit(STEP); }, [type, topic]);
+  useEffect(() => { setType('all'); setTopic(null); setYear(null); setLimit(STEP); setAllTopics(false); }, [chapterId]);
+  useEffect(() => { setLimit(STEP); }, [type, topic, year]);
   if (!exam || exam.group !== group || !subject || !chapter) return <NotFound what="chapter" />;
   const qs = chapterQuestions(exam.id, subject.id, chapter.id);
   const st = chapterStats(exam.id, subject.id, chapter.id);
@@ -44,7 +45,8 @@ export default function ChapterPage() {
   for (const q of qs) if (q.topic) { const x = byTopic.get(q.topic) ?? { n: 0, done: 0 }; x.n++; if (prog.solved[q.id] === 'correct') x.done++; byTopic.set(q.topic, x); }
   const topicsAll = [...byTopic].map(([t, x]) => ({ t, ...x })); const manyTopics = topicsAll.length > 18;
   const topics = manyTopics && !allTopics ? [...topicsAll].sort((a, b) => b.n - a.n).slice(0, 14) : topicsAll;
-  const matching = qs.filter((q) => (type === 'all' || q.type === type) && (!topic || q.topic === topic));
+  const matching = qs.filter((q) => (type === 'all' || q.type === type) && (!topic || q.topic === topic) && (year == null || (year === 'none' ? !q.year : q.year === year)));
+  const yearChips = st.years.filter((y) => y.questions > 0); const undatedCount = qs.filter((q) => !q.year).length;
   const shown = matching.slice(0, limit);       // a big chapter is drawn a screenful at a time
   const numberOf = new Map(qs.map((q, i) => [q.id, i + 1]));
   const asked = recent.filter((y) => y.questions > 0).length;
@@ -119,6 +121,7 @@ export default function ChapterPage() {
               <div className="list-head"><h2>Questions <span className="muted h-count">{matching.length}{matching.length !== qs.length ? ` of ${qs.length}` : ''}</span></h2>
                 <div className="seg"><button className={type === 'all' ? 'on' : ''} onClick={() => setType('all')}>All <span className="count">{qs.length}</span></button>{TYPE_ORDER.filter((t) => st.byType[t]).map((t) => <button key={t} id={`type-${t}`} className={type === t ? 'on' : ''} onClick={() => setType(t)}>{TYPE_LABEL[t]} <span className="count">{st.byType[t]}</span></button>)}</div>
               </div>
+              <div className="topic-row year-row"><span className="muted small">Year</span><button className={`topic ${year == null ? 'on' : ''}`} onClick={() => setYear(null)}>All years</button>{yearChips.map((y) => <button key={y.year} className={`topic ${year === y.year ? 'on' : ''}`} onClick={() => setYear(year === y.year ? null : y.year)}>{y.year}<span>{y.questions}</span></button>)}{undatedCount > 0 && <button className={`topic ${year === 'none' ? 'on' : ''}`} onClick={() => setYear(year === 'none' ? null : 'none')}>Year not tagged<span>{undatedCount}</span></button>}</div>
               <div className="topic-row"><span className="muted small">Topics</span>{topics.map(({ t, n, done }) => <button key={t} className={`topic ${topic === t ? 'on' : ''} ${done === n ? 'done' : ''}`} onClick={() => setTopic(topic === t ? null : t)}>{done === n && <Icon name="check" size={12} />}{t}<span>{n}</span></button>)}{manyTopics && <button className="topic topic-more" onClick={() => setAllTopics(!allTopics)}>{allTopics ? 'Fewer topics' : `All ${topicsAll.length} topics`}</button>}</div>
             </div>
             {shown.length === 0 && <div className="empty small"><div className="muted">No questions match this filter.</div></div>}

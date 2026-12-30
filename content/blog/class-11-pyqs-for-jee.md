@@ -51,4 +51,4 @@ Do not compare your numbers with a friend's. Some students will say they have fi
 
 ## Try it now
 
-Take the last chapter you finished in school and try it in the [chapter tests](/test-series) this week. For a light daily habit, a round of [PYQ Party](/room/party) is short enough to fit after homework.
+Take the last chapter you finished in school and try it in the [chapter tests](/tests) this week. For a light daily habit, a round of [PYQ Party](/pyq-party/party) is short enough to fit after homework.

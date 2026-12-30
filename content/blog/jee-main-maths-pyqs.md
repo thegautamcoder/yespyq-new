@@ -48,4 +48,4 @@ At the end of each week, count how many errors came from concept and how many fr
 
 ## Try it now
 
-Use [Create a test](/room/builder) to mix one calculus chapter with one algebra chapter, and practise the skip rule on it. If you prefer working on paper, make a sheet with [Print your own PYQ](/print) and solve it with neat, numbered rough work.
+Use [Create a test](/pyq-party/builder) to mix one calculus chapter with one algebra chapter, and practise the skip rule on it. If you prefer working on paper, make a sheet with [Print PYQ](/print-pyq) and solve it with neat, numbered rough work.

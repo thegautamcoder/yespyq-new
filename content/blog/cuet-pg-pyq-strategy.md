@@ -53,4 +53,4 @@ If you have already graduated and are working, choose fewer resources and more r
 
 ## Try it now
 
-Match five questions from the [chapter tests](/test-series) to lines in your official syllabus and see which lines you had forgotten. Once you have covered three units, use [Create a test](/room/builder) for your first timed mixed set.
+Match five questions from the [chapter tests](/tests) to lines in your official syllabus and see which lines you had forgotten. Once you have covered three units, use [Create a test](/pyq-party/builder) for your first timed mixed set.

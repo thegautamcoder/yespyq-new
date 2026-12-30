@@ -51,4 +51,4 @@ The physical efficiency test comes after the computer-based test and has its own
 
 ## Try it now
 
-Pick one science chapter, such as electricity or acids and bases, and solve it in the [chapter tests](/test-series) soon after reading it. To practise during a break from the phone, make a small paper set with [Print your own PYQ](/print).
+Pick one science chapter, such as electricity or acids and bases, and solve it in the [chapter tests](/tests) soon after reading it. To practise during a break from the phone, make a small paper set with [Print PYQ](/print-pyq).

@@ -60,4 +60,4 @@ Finally, check this year's official syllabus before you act on any table, includ
 
 ## Try it now
 
-Pick one chapter that is asked regularly and where you feel weak, and take a set from the [chapter tests](/test-series). To see what kind of questions a topic brings, look it up with [search](/search) and read a few before you solve.
+Pick one chapter that is asked regularly and where you feel weak, and take a set from the [chapter tests](/tests). To see what kind of questions a topic brings, look it up with [search](/search) and read a few before you solve.

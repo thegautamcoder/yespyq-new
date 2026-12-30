@@ -54,4 +54,4 @@ For JEE Main, aim to make each type quick and clean. For JEE Advanced, spend tim
 
 ## Try it now
 
-Begin at the first link where you feel unsure and take its [chapter tests](/test-series) this week. When two chapters are steady on their own, combine them in [Create a test](/room/builder) and check whether you can still name the method.
+Begin at the first link where you feel unsure and take its [chapter tests](/tests) this week. When two chapters are steady on their own, combine them in [Create a test](/pyq-party/builder) and check whether you can still name the method.

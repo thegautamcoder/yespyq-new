@@ -51,4 +51,4 @@ Every weekend, make a mixed set from all finished topics. Within a chapter you a
 
 ## Try it now
 
-Take one arithmetic chapter in the [chapter tests](/test-series) and solve the whole set by a single method. Then use [Create a test](/room/builder) to mix it with two older topics and see whether you choose the method without a hint.
+Take one arithmetic chapter in the [chapter tests](/tests) and solve the whole set by a single method. Then use [Create a test](/pyq-party/builder) to mix it with two older topics and see whether you choose the method without a hint.

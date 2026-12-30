@@ -66,4 +66,4 @@ Many students from UP, MP, Bihar and Rajasthan prepare for national entrances al
 
 ## Try it now
 
-Choose a chapter you finished recently and solve its objective set in the [chapter tests](/test-series), finding the textbook line for each mistake. If your internet is limited or you prefer paper, prepare a sheet with [Print your own PYQ](/print) and use it through the week.
+Choose a chapter you finished recently and solve its objective set in the [chapter tests](/tests), finding the textbook line for each mistake. If your internet is limited or you prefer paper, prepare a sheet with [Print PYQ](/print-pyq) and use it through the week.

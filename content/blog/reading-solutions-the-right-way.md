@@ -60,4 +60,4 @@ If your own method is different but correct, keep it if it is quick and you trus
 
 ## Try it now
 
-Attempt a set from the [chapter tests](/test-series) and use cover-and-retry on the worked solution of each question you missed. You can practise the same habit on a smaller scale with today's [PYQ Party](/room/party) round.
+Attempt a set from the [chapter tests](/tests) and use cover-and-retry on the worked solution of each question you missed. You can practise the same habit on a smaller scale with today's [PYQ Party](/pyq-party/party) round.

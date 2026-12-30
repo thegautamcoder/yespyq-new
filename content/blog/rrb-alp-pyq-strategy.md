@@ -51,4 +51,4 @@ The post has strict medical and vision standards. Check them in the notification
 
 ## Try it now
 
-Solve one maths and one general science chapter in the [chapter tests](/test-series) and use the K, S, F and N letters while reviewing. Then bring your weak topics together with [Create a test](/room/builder) for this week's timed practice.
+Solve one maths and one general science chapter in the [chapter tests](/tests) and use the K, S, F and N letters while reviewing. Then bring your weak topics together with [Create a test](/pyq-party/builder) for this week's timed practice.

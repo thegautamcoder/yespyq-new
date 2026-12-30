@@ -53,4 +53,4 @@ If you are also preparing for JEE, keep BITSAT practice light until your main ex
 
 ## Try it now
 
-Use [Create a test](/room/builder) to make a short timed set that mixes Physics, Chemistry and Maths, and try to finish it in one pass. On busy days, a round of [PYQ Party](/room/party) will keep your recall quick.
+Use [Create a test](/pyq-party/builder) to make a short timed set that mixes Physics, Chemistry and Maths, and try to finish it in one pass. On busy days, a round of [PYQ Party](/pyq-party/party) will keep your recall quick.

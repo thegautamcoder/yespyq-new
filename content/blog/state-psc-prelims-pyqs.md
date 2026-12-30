@@ -61,4 +61,4 @@ Prelims may include another paper, such as an aptitude or comprehension paper, d
 
 ## Try it now
 
-Take one mixed general studies set from the [chapter tests](/test-series) and use the three marks (sure, two left, guess) on every answer. To keep all subjects in touch, add the daily ten questions in [PYQ Party](/room/party) to your morning.
+Take one mixed general studies set from the [chapter tests](/tests) and use the three marks (sure, two left, guess) on every answer. To keep all subjects in touch, add the daily ten questions in [PYQ Party](/pyq-party/party) to your morning.

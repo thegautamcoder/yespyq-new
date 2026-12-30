@@ -57,4 +57,4 @@ If you have many months, spread the work. Solve chapter-wise questions as you st
 
 ## Try it now
 
-Pick one chapter, solve its recent questions in the [chapter tests](/test-series), and note honestly whether they still feel new. If you need more variety on one narrow idea, use [search](/search) to look for past questions on that topic.
+Pick one chapter, solve its recent questions in the [chapter tests](/tests), and note honestly whether they still feel new. If you need more variety on one narrow idea, use [search](/search) to look for past questions on that topic.

@@ -50,4 +50,4 @@ Start with simple tables and bar graphs, then line and pie charts, then mixed ch
 
 ## Try it now
 
-Solve two DI sets from the [chapter tests](/test-series) today and grade each as green, yellow or red. For the next practice, [Print your own PYQ](/print) can give you sets on paper, which is useful for learning to build caselet tables by hand.
+Solve two DI sets from the [chapter tests](/tests) today and grade each as green, yellow or red. For the next practice, [Print PYQ](/print-pyq) can give you sets on paper, which is useful for learning to build caselet tables by hand.

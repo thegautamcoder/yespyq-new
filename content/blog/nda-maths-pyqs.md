@@ -50,4 +50,4 @@ Note how long your slowest five questions took in each practice paper. Usually t
 
 ## Try it now
 
-Choose matrices or statistics in the [chapter tests](/test-series) and write one useful property after every question. When you have finished four or five chapters, mix them through [Create a test](/room/builder) and practise the three rounds.
+Choose matrices or statistics in the [chapter tests](/tests) and write one useful property after every question. When you have finished four or five chapters, mix them through [Create a test](/pyq-party/builder) and practise the three rounds.

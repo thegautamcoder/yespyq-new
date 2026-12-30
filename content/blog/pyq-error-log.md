@@ -69,4 +69,4 @@ In the final weeks before the exam, stop adding much and mostly read. By then, y
 
 ## Try it now
 
-Take one set from the [chapter tests](/test-series) today and write no more than five entries from it. When you want fresh questions on a lesson that keeps returning, look for that topic with [search](/search).
+Take one set from the [chapter tests](/tests) today and write no more than five entries from it. When you want fresh questions on a lesson that keeps returning, look for that topic with [search](/search).

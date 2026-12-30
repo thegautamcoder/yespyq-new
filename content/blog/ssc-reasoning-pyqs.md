@@ -54,4 +54,4 @@ Set a personal exit rule too. If you have run all your checks and see no pattern
 
 ## Try it now
 
-Choose one type, such as coding-decoding, from the [chapter tests](/test-series) and complete all three rounds on it this week. For a short daily warm-up with mixed questions, join a round of [PYQ Party](/room/party).
+Choose one type, such as coding-decoding, from the [chapter tests](/tests) and complete all three rounds on it this week. For a short daily warm-up with mixed questions, join a round of [PYQ Party](/pyq-party/party).

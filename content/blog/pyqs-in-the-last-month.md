@@ -56,4 +56,4 @@ Protect your sleep, meals and a little movement through the month. A tired mind 
 
 ## Try it now
 
-Start with one honest measurement. Take a full-length or mixed set through [Create a test](/room/builder), then repair the weakest area with the [chapter tests](/test-series) tomorrow.
+Start with one honest measurement. Take a full-length or mixed set through [Create a test](/pyq-party/builder), then repair the weakest area with the [chapter tests](/tests) tomorrow.

@@ -62,4 +62,4 @@ If you are in internship or duty, do not copy the timetable of someone who is st
 
 ## Try it now
 
-Pick one recently revised subject and solve a set from the [chapter tests](/test-series), writing one line for each wrong option. When a condition keeps confusing you, use [search](/search) to see it across different questions and note the clue that decides it.
+Pick one recently revised subject and solve a set from the [chapter tests](/tests), writing one line for each wrong option. When a condition keeps confusing you, use [search](/search) to see it across different questions and note the clue that decides it.

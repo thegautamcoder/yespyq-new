@@ -63,4 +63,4 @@ Pharmacognosy is often left out because it looks like endless names. Take one gr
 
 ## Try it now
 
-Choose one calculation topic and one drug class, and solve both sets from the [chapter tests](/test-series) on the same day. You will notice how different the two feel, and you can then build a balanced weekly paper using [Create a test](/room/builder).
+Choose one calculation topic and one drug class, and solve both sets from the [chapter tests](/tests) on the same day. You will notice how different the two feel, and you can then build a balanced weekly paper using [Create a test](/pyq-party/builder).

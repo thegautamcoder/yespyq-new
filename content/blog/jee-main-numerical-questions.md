@@ -55,4 +55,4 @@ Marking for this section has changed over the years, so check this year's offici
 
 ## Try it now
 
-Pick a calculation-heavy chapter such as Electrochemistry or Current Electricity from the [chapter tests](/test-series) and write your answer before looking at any option. You can also use [Print your own PYQ](/print) to make a paper set and cover the options with a ruler.
+Pick a calculation-heavy chapter such as Electrochemistry or Current Electricity from the [chapter tests](/tests) and write your answer before looking at any option. You can also use [Print PYQ](/print-pyq) to make a paper set and cover the options with a ruler.

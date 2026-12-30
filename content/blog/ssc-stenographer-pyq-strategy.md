@@ -49,4 +49,4 @@ Once a week, solve a timed paper following the latest pattern. Review it the sam
 
 ## Try it now
 
-Start with an English grammar chapter in the [chapter tests](/test-series) and note the rule behind every mistake. If you like working away from the screen after long typing sessions, [Print your own PYQ](/print) lets you carry a small set on paper.
+Start with an English grammar chapter in the [chapter tests](/tests) and note the rule behind every mistake. If you like working away from the screen after long typing sessions, [Print PYQ](/print-pyq) lets you carry a small set on paper.

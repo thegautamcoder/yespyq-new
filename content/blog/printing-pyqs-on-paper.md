@@ -60,4 +60,4 @@ After review, circle the questions to redo and file the sheets by subject. A wee
 
 ## Try it now
 
-Choose one chapter and make a set with [Print your own PYQ](/print), then solve it at your desk with your phone away. If your exam is computer-based, take a similar set on screen in the [chapter tests](/test-series) and compare how the two felt.
+Choose one chapter and make a set with [Print PYQ](/print-pyq), then solve it at your desk with your phone away. If your exam is computer-based, take a similar set on screen in the [chapter tests](/tests) and compare how the two felt.

@@ -58,4 +58,4 @@ Practise on a computer screen as well, since the test is computer-based in its r
 
 ## Try it now
 
-Choose the chapter you studied last in your main domain subject and solve its set in the [chapter tests](/test-series) today. When you have three or four chapters ready, use [Create a test](/room/builder) to make a timed mixed paper for yourself.
+Choose the chapter you studied last in your main domain subject and solve its set in the [chapter tests](/tests) today. When you have three or four chapters ready, use [Create a test](/pyq-party/builder) to make a timed mixed paper for yourself.

@@ -31,7 +31,7 @@ h3 { letter-spacing: -.012em; }
 .player-bar, .rm-nav, .rm-cockpit, .party-hero, .rm-next, .rm-login-pitch, .sec-dark { --ring: #fff; }
 .quickfire, .t2-pad, .rm-cp-next, .party-today, .l2-band-next, .hero .search-big, .l2-band .search-big { --ring: #2649e6; }
 .search-big:focus-within { box-shadow: 0 0 0 3px rgba(127, 155, 255, .7), 0 14px 40px rgba(5, 10, 40, .3); }
-.search input { align-self: stretch; text-overflow: ellipsis; } .logo { min-height: 40px; }
+.search input { align-self: stretch; text-overflow: ellipsis; } .search-big input::placeholder { font-size: .94em; } .logo { min-height: 40px; }
 
 /* ───────── 3. buttons: a solid edge, and they press down ───────── */
 .btn { border-radius: 12px; box-shadow: 0 2px 0 var(--edge-quiet); transition: transform .12s var(--ease), box-shadow .12s, background .15s, border-color .15s, color .15s; }
@@ -53,12 +53,13 @@ h3 { letter-spacing: -.012em; }
 .search-big .btn.primary, [data-theme='dark'] .search-big .btn.primary { background: #05070f; border-color: #05070f; color: #fff; box-shadow: 0 3px 0 #2649e6; } .search-big .btn.primary:hover, [data-theme='dark'] .search-big .btn.primary:hover { background: #111a3d; color: #fff; box-shadow: 0 4px 0 #2649e6; }
 .btn.ex-ghost, .btn.cp-ghost, .l2-band .btn.l2-band-btn, .header .btn:not(.primary), .btn.t2-ghost, .player-bar .btn:not(.primary), .t2-teaser .btn:not(.primary) { box-shadow: none; }
 .icon-btn { border-radius: 12px; transition: background .15s, color .15s, transform .12s var(--ease); } .icon-btn:active { transform: translateY(1px); }
+.btn, .icon-btn, .chip-link, .option, .tabs button, .seg button, .topic, .tabbar a, .rm-nav-link, .party-pick button { -webkit-tap-highlight-color: transparent; }   /* the pressed state replaces the grey tap flash */
 .qf-next { box-shadow: 0 3px 0 #2649e6; transition: transform .12s var(--ease), box-shadow .12s, background .15s; } .qf-next:hover { background: #05070f; transform: translateY(-1px); box-shadow: 0 4px 0 #2649e6; } .qf-next:active { transform: translateY(2px); box-shadow: 0 1px 0 #2649e6; }
 
 /* ───────── 4. cards, rows, chips and labels ───────── */
 /* one hover for cards (lift) and one for rows (slide); nothing tilts outside PYQ Party */
-.feature:hover, .step:hover, .more-card:hover, .tile-exam:hover, .spot:hover, .ts2-card:hover, .l2-hit:hover, .l2-bp:hover, .l2-filecard:hover, .t2-rule:hover, .chapter-card:hover, .exam-card:hover { transform: translateY(-3px); box-shadow: var(--lift); }
-.more-card, .spot, .step, .ts2-card, .l2-paper, .launch, .l2-nextup, .l2-filecard, .t2-rule { border-radius: var(--radius); }
+.feature:hover, .step:hover, .more-card:hover, .tile-exam:hover, .spot:hover, .ts2-card:hover, .l2-hit:hover, .l2-bp:hover, .l2-filecard:hover, .t2-rule:hover, .blog-card:hover, .chapter-card:hover, .exam-card:hover { transform: translateY(-3px); box-shadow: var(--lift); }
+.more-card, .spot, .step, .ts2-card, .l2-paper, .launch, .l2-nextup, .l2-filecard, .t2-rule, .blog-card { border-radius: var(--radius); }
 .ch-row, .q-row, .l2-hit, .l2-hit-q, .ts2-row, .tile-exam, .l2-bp, .rm-hrow, .rm-tchip { border-radius: var(--r-row); }
 .cp-hero, .l2-band, .feat, .t2-hero, .quickfire { border-radius: var(--r-panel); }
 .l2-paper:hover { box-shadow: var(--lift); }
@@ -78,7 +79,8 @@ h3 { letter-spacing: -.012em; }
 .empty { border-radius: var(--radius); border-width: 2px; } .empty-mark { border-radius: 16px; box-shadow: 0 3px 0 color-mix(in srgb, var(--primary) 30%, transparent); }
 .toast { border-radius: 14px; }
 .goal-hit { background: #05070f; border: 2px solid #7f9bff; box-shadow: 0 4px 0 #2649e6, var(--shadow-lg); }
-.confetti i:nth-child(6n+3) { background: #9db1ff; } .confetti i:nth-child(6n+5) { background: #c9d6ff; }
+.confetti i:nth-child(6n+4) { background: #9db1ff; } .confetti i:nth-child(6n+5) { background: #c9d6ff; }   /* a right answer bursts in blue, white and green */
+.mo-streak { color: #ffc531; } .mo-i.fire { background: rgba(255, 197, 49, .16); color: #ffc531; }                 /* the streak flame is PYQ Party's: same amber as the wordmark */
 
 /* ───────── 5. home ───────── */
 /* hero and the other abstract headers: blue-led, no amber or violet wash */
@@ -138,11 +140,12 @@ h3 { letter-spacing: -.012em; }
 .launch-size { border-radius: 14px; }
 /* question previews end on a whole line with an ellipsis, never on half a line */
 .rich.qrow-text { max-height: none; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; }
-.rich.qrow-text p { margin: 0; } .rich.qrow-text br { display: none; }
+.rich.qrow-text p { margin: 0; }
 .l2-hit-q .qrow-text { max-height: none; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; }
+.l2-search mark, .l2-hit mark { background: #dbe5ff; color: #0f2a9e; font-weight: 700; border-radius: 4px; padding: 0 3px; } [data-theme='dark'] .l2-search mark, [data-theme='dark'] .l2-hit mark { background: #26397c; color: #e3ebff; }
 .l2-hit i { white-space: normal; } .rm-tchip > span > b { white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; }
 .q-go { border-radius: 10px; }
-.l2-side-name, .ch-name b, .hot-name, .tile-main b, .more-text b { overflow-wrap: anywhere; hyphens: auto; hyphenate-limit-chars: 15 5 5; }
+.l2-side-name { overflow-wrap: anywhere; -webkit-hyphens: auto; hyphens: auto; hyphenate-limit-chars: 15 5 5; }   /* "Homophone/Homonym" in a narrow menu breaks at a syllable, not mid-letter */
 .banner-ico, .insight-ico { animation: none; }
 .l2-nextup.ready .btn.primary { animation: none; }
 .qnum.l2-qnum { border-radius: 14px; }
@@ -154,6 +157,7 @@ h3 { letter-spacing: -.012em; }
 .ts2-prog { border-radius: 99px; } .ts2-foot strong { display: inline-flex; align-items: center; gap: 3px; }
 .ts2-row.open { border-color: var(--primary); } .ts2-ico { border-radius: 13px; }
 .ts2-faq button { min-height: 52px; }
+.t2-plan .icon { color: #2649e6; }
 /* before-you-start cards on the test launch screen: blue and ink, like the steps on the home page */
 .t2-rule-ico { border-radius: 12px; box-shadow: 0 3px 0 var(--edge); } .t2-rule-0 .t2-rule-ico, .t2-rule-2 .t2-rule-ico { background: #2a4de8; color: #fff; }
 .t2-rule-1 .t2-rule-ico, .t2-rule-3 .t2-rule-ico { background: #05070f; color: #fff; box-shadow: 0 3px 0 #2649e6; }
@@ -164,7 +168,6 @@ h3 { letter-spacing: -.012em; }
 .l2-shift.morn { background: var(--primary-soft); color: var(--primary); } .l2-shift.eve { background: var(--ink); color: #fff; }
 [data-theme='dark'] .l2-shift.eve { background: var(--surface-2); color: var(--text); box-shadow: inset 0 0 0 1px var(--border-strong); }
 .l2-date { border-radius: 14px; box-shadow: 0 3px 0 #2649e6; } .l2-date.undated { box-shadow: none; } .l2-band .l2-date:not(.undated) { box-shadow: 0 3px 0 rgba(157, 177, 255, .8); }
-.l2-year-num { background: none; -webkit-background-clip: border-box; background-clip: border-box; color: var(--text); }
 
 /* ───────── 9. PYQ Party: a polished game lobby ─────────
    Mid-blue panels, one thick dark-blue line with a solid edge under it, amber for the wordmark and first place only. */
@@ -266,7 +269,7 @@ h3 { letter-spacing: -.012em; }
 .party-table tbody tr:last-child td { border-bottom: 0; }
 .party-table .c-rank { width: 64px; } .party-table .c-score { width: 150px; } .party-table .c-time { width: 96px; text-align: right; white-space: nowrap; }
 .party-table td.c-time { color: var(--muted); font-weight: 600; }
-.party-board .rank, .party-board li:first-child .rank { display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 10px; border: 2px solid transparent; background: transparent; color: var(--muted); font: 800 .98rem var(--display); box-shadow: none; }
+.party-board .rank { display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 10px; border: 2px solid transparent; background: transparent; color: var(--muted); font: 800 .98rem var(--display); box-shadow: none; }
 .party-board .top .rank { border-color: var(--pedge); box-shadow: 0 2px 0 var(--pedge); }
 .party-board .top-1 .rank { background: var(--pamber); color: var(--pedge); } .party-board .top-2 .rank { background: var(--pb2); color: #fff; } .party-board .top-3 .rank { background: #fff; color: var(--pb3); }
 .party-board .who { display: block; white-space: normal; font-weight: 700; line-height: 1.3; } .party-board .top-1 .who { font-weight: 800; }
@@ -290,6 +293,7 @@ h3 { letter-spacing: -.012em; }
 .rm-gauge:hover { background: rgba(6, 24, 96, .55) !important; transform: translateY(-3px); }
 .rm-gauge-flame { background: var(--pamber); border: 3px solid var(--pedge); box-shadow: 0 4px 0 var(--pedge); animation: none; } .rm-gauge-flame .icon { color: #e8a400; opacity: .5; } .rm-gauge-flame b { color: var(--pedge); }
 .rm-b-head { flex-wrap: wrap; } .rm-b-head h2 { white-space: nowrap; }
+.rm-b-weak .btn.block, .rm-cp-next .btn { white-space: normal; text-align: center; line-height: 1.25; padding-top: 10px; padding-bottom: 10px; }   /* long chapter names wrap inside the button */
 .rm-b-stat { border: var(--pline) solid var(--pedge); border-radius: 20px; box-shadow: 0 var(--pdrop) 0 var(--pedge); transition: transform .16s var(--ease), box-shadow .16s; }
 .rm-b-stat:hover { transform: translateY(-2px); box-shadow: 0 7px 0 var(--pedge); }
 .rm-b-stat.s0, [data-theme='dark'] .rm-b-stat.s0 { background: #0a1640; border: var(--pline) solid var(--pedge); } .rm-b-stat.s1 { background: var(--pface); } .rm-b-stat.s2 { background: #fff; color: var(--pedge); } .rm-b-stat.s2 span { opacity: 1; color: #33416b; } .rm-b-stat.s2 .icon { box-sizing: content-box; padding: 4px; margin-bottom: 4px; border-radius: 9px; background: var(--pamber); border: 2px solid var(--pedge); }
@@ -326,7 +330,9 @@ h3 { letter-spacing: -.012em; }
   .ex-hero-main { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 10px 12px; }
   .ex-hero-title { display: contents; } .ex-hero-main > .exam-logo { grid-row: 1; } .ex-hero h1 { grid-column: 2; } .ex-hero-title > p { grid-column: 1 / -1; margin: 0; } .ex-cta { grid-column: 1 / -1; margin-top: 6px; }
   .ex-cta .btn, .cp-actions .btn { min-height: 44px; padding-left: 10px; padding-right: 10px; gap: 6px; font-size: .86rem; }
-  .share-bar { height: auto; min-height: 30px; } .share-bar span { padding: 5px 4px; white-space: normal; text-align: center; line-height: 1.15; overflow-wrap: anywhere; }
+  .ex-cta .btn.ex-white, .cp-actions .btn.cp-white, .ts2-head .btn { white-space: normal; text-align: center; line-height: 1.25; padding-top: 9px; padding-bottom: 9px; }   /* a long chapter name wraps inside the button */
+  /* paper split: a label may take two lines inside its segment; a sliver too thin for a word keeps the bar's height and just shows its colour */
+  .share-bar { height: 36px; } .share-bar span { display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; padding: 0 3px; white-space: normal; text-align: center; line-height: 1.12; }
   .ex-hero.ex-hero { background: linear-gradient(180deg, rgba(9, 20, 78, .82) 0%, rgba(6, 10, 34, .92) 70%), var(--photo) center/cover; }
   /* chapter header: the mastery ring keeps only its number at this size */
   .cp-ring .ring-in i { display: none; }
@@ -352,7 +358,7 @@ h3 { letter-spacing: -.012em; }
   .party-today-day { grid-column: 3; grid-row: 1; justify-self: end; padding: 0; margin: 0; border: 0; letter-spacing: .08em; } .party-today-n { grid-column: 1; grid-row: 1; } .party-today-n b { font-size: 1.7rem; } .party-today-n i { font-size: 1rem; }
   .party-today-label { grid-column: 2; grid-row: 1; margin: 0; } .party-today-pips { display: none; }
   .party-pick { display: block; overflow: visible; margin: 0 0 18px; padding: 0; } .party-pick > span { display: block; line-height: 1.2; margin-bottom: 8px; }
-  .party-pick-list { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: -4px -14px 0; padding: 4px 14px 6px; scroll-snap-type: x proximity; scroll-padding-left: 14px; -webkit-overflow-scrolling: touch; mask-image: linear-gradient(90deg, #000 calc(100% - 34px), transparent); -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 34px), transparent); } .party-pick-list::-webkit-scrollbar { display: none; }
+  .party-pick-list { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: -4px -14px 0; padding: 4px 44px 6px 14px; scroll-snap-type: x proximity; scroll-padding-left: 14px; -webkit-overflow-scrolling: touch; mask-image: linear-gradient(90deg, #000 calc(100% - 34px), transparent); -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 34px), transparent); } .party-pick-list::-webkit-scrollbar { display: none; }
   .party-pick-list button { flex: none; scroll-snap-align: start; } .party-pick > i { display: none; }
   .party-pick button { min-height: 40px; padding: 0 15px; }
   .party-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; margin-bottom: 26px; } .party-card { max-width: none; gap: 12px; padding: 14px; } .party-stats > span { padding: 7px 10px 6px; } .party-card .btn { min-height: 44px; }
@@ -368,9 +374,10 @@ h3 { letter-spacing: -.012em; }
 }
 @media (max-width: 600px) {
   .l2-qhead-main { order: 3; flex: 1 0 100%; } .l2-q .qtools { order: 2; }
+  .ts2-photo { height: auto; }                                              /* the photo is the card's left edge here: full height */
 }
 @media (max-width: 480px) {
-  .tile-main i { font-size: .72rem; }
+  .tile-main i { font-size: .72rem; } .tile-exam { padding: 7px 2px 7px 8px; } .tile-main { gap: 9px; }
   .party-today-label { font-size: .8rem; }
 }
 
@@ -431,3 +438,18 @@ h3 { letter-spacing: -.012em; }
 .ts-o { display: grid; grid-template-columns: 1fr 1fr; gap: 3px 10px; padding-left: 18px; } .ts-o i { font-style: normal; font-size: .52rem; color: #5b6890; }
 .trio-sheet em { position: absolute; right: -10px; top: -10px; font-style: normal; font-size: .62rem; font-weight: 800; padding: 4px 8px; border-radius: 8px; background: #e5484d; color: #fff; box-shadow: 0 2px 0 #a52a2e; }
 .trio-card.t-print > b { font-size: 1.25rem; line-height: 1.2; }
+
+/* the year is the heart of a PYQ: a year filter on chapter pages and a bolder paper tag */
+.year-row { margin-bottom: 8px; } .year-row .topic.on { background: var(--primary); border-color: var(--primary); color: var(--primary-ink, #fff); }
+.paper-tag { font-weight: 800; }
+@media (max-width: 640px) { .year-row { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } .year-row > * { flex: none; } }
+
+.party-join { display: flex; align-items: center; gap: 12px; padding: 12px 16px; margin: 0 0 16px; border-radius: 16px; border: 2px solid var(--pedge, #0a2f8f); background: #fff7dc; color: #0b1437; box-shadow: 0 4px 0 var(--pedge, #0a2f8f); font-size: .94rem; } .party-join .live-dot { flex: none; } [data-theme='dark'] .party-join { background: #1b2450; color: #fff; }
+
+/* exam picker: say out loud that it can be changed */
+.exam-select { position: relative; padding-right: 6px; }
+.exam-select select { background-image: none; padding-right: 96px; }
+.exam-select::after { content: 'Change ▾'; position: absolute; right: 6px; top: 50%; transform: translateY(-50%); padding: 5px 10px; border-radius: 99px; background: var(--primary); color: #fff; font-size: .72rem; font-weight: 800; letter-spacing: .02em; pointer-events: none; box-shadow: 0 2px 0 var(--edge, #1b37b8); }
+@media (max-width: 640px) { .exam-select select { max-width: 230px; } }
+
+.party-h { font-size: 1.25rem; margin: 6px 0 12px; } .party .party-board { margin-bottom: 20px; }

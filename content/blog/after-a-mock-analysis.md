@@ -60,4 +60,4 @@ Over several mocks, watch the size of the buckets. A should grow, and C should s
 
 ## Try it now
 
-Take your last mock and sort its questions into the four buckets today, even if a few days have passed. Then pick one topic from bucket D and begin the repair with the [chapter tests](/test-series), or find questions on that exact topic using [search](/search).
+Take your last mock and sort its questions into the four buckets today, even if a few days have passed. Then pick one topic from bucket D and begin the repair with the [chapter tests](/tests), or find questions on that exact topic using [search](/search).

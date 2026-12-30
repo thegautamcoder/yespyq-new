@@ -53,4 +53,4 @@ Keep a list of confusing pairs as you go, such as spermatogenesis and oogenesis,
 
 ## Try it now
 
-Choose one Botany and one Zoology chapter and take their [chapter tests](/test-series), then trace every miss back to NCERT. If a single term keeps confusing you, use [search](/search) to find questions on it and compare how it has been asked.
+Choose one Botany and one Zoology chapter and take their [chapter tests](/tests), then trace every miss back to NCERT. If a single term keeps confusing you, use [search](/search) to find questions on it and compare how it has been asked.

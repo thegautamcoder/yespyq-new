@@ -58,4 +58,4 @@ Some candidates move to English material midway because they feel more content i
 
 ## Try it now
 
-Open a pedagogy set in the [chapter tests](/test-series) and add five terms to your glossary from it. For quick daily reading practice, play one round of [PYQ Party](/room/party) and look up any word that slowed you down.
+Open a pedagogy set in the [chapter tests](/tests) and add five terms to your glossary from it. For quick daily reading practice, play one round of [PYQ Party](/pyq-party/party) and look up any word that slowed you down.

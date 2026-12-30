@@ -52,4 +52,4 @@ If you are short of time, protect Laws of Motion and Work, Energy and Power firs
 
 ## Try it now
 
-Start with Laws of Motion in the [chapter tests](/test-series) and draw a free-body diagram for each question, even the easy ones. After that, use [Create a test](/room/builder) to mix it with Work, Energy and Power, so that you have to choose the method yourself.
+Start with Laws of Motion in the [chapter tests](/tests) and draw a free-body diagram for each question, even the easy ones. After that, use [Create a test](/pyq-party/builder) to mix it with Work, Energy and Power, so that you have to choose the method yourself.

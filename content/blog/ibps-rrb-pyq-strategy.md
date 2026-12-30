@@ -53,4 +53,4 @@ Keep five days for topic practice, one day for a timed paper and one for review.
 
 ## Try it now
 
-Begin with a puzzle topic and an arithmetic topic from the [chapter tests](/test-series). Later in the week, combine both in [Create a test](/room/builder) and find out which subject you should open first.
+Begin with a puzzle topic and an arithmetic topic from the [chapter tests](/tests). Later in the week, combine both in [Create a test](/pyq-party/builder) and find out which subject you should open first.

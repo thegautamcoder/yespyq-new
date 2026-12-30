@@ -49,4 +49,4 @@ After each puzzle, note the clue that opened it. In a few weeks, you will be rea
 
 ## Try it now
 
-Pick seating arrangement from the [chapter tests](/test-series) and solve two puzzles with a proper frame and sorted clues. Then make a short timed set with [Create a test](/room/builder) and practise your exit rule honestly.
+Pick seating arrangement from the [chapter tests](/tests) and solve two puzzles with a proper frame and sorted clues. Then make a short timed set with [Create a test](/pyq-party/builder) and practise your exit rule honestly.

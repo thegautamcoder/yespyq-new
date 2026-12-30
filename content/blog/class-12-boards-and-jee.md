@@ -51,4 +51,4 @@ Practical files, internal assessment and school attendance take time, and they c
 
 ## Try it now
 
-Choose the chapter being taught in school this week and take its [chapter tests](/test-series) in the evening. For written practice away from the screen, make a sheet in [Print your own PYQ](/print) and solve it with full steps, as you would in a board paper.
+Choose the chapter being taught in school this week and take its [chapter tests](/tests) in the evening. For written practice away from the screen, make a sheet in [Print PYQ](/print-pyq) and solve it with full steps, as you would in a board paper.

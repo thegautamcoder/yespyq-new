@@ -58,4 +58,4 @@ At the end of the week, count your causes. If most are concept gaps, spend more 
 
 ## Try it now
 
-Take one set from the [chapter tests](/test-series), and before reading any solution, retry every question you missed. If you want a shorter exercise, play [PYQ Party](/room/party) and name the cause of each wrong answer.
+Take one set from the [chapter tests](/tests), and before reading any solution, retry every question you missed. If you want a shorter exercise, play [PYQ Party](/pyq-party/party) and name the cause of each wrong answer.

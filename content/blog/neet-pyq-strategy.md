@@ -58,4 +58,4 @@ And do not keep Physics for the end because it feels hard. Give it a regular pla
 
 ## Try it now
 
-Choose one chapter you have read recently, keep NCERT beside you, and work through its [chapter tests](/test-series). If you prefer to mark lines and notes on paper, prepare the same chapter with [Print your own PYQ](/print).
+Choose one chapter you have read recently, keep NCERT beside you, and work through its [chapter tests](/tests). If you prefer to mark lines and notes on paper, prepare the same chapter with [Print PYQ](/print-pyq).

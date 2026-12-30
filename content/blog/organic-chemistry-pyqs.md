@@ -53,4 +53,4 @@ Repeat the same question a week later. Organic improves through short, frequent 
 
 ## Try it now
 
-Start with haloalkanes or aldehydes and ketones in the [chapter tests](/test-series), and write the key intermediate for every reaction question. When you meet an unfamiliar reagent, [search](/search) for it and add one clear line to your sheet.
+Start with haloalkanes or aldehydes and ketones in the [chapter tests](/tests), and write the key intermediate for every reaction question. When you meet an unfamiliar reagent, [search](/search) for it and add one clear line to your sheet.

@@ -23,7 +23,7 @@ const refail = process.argv.includes('--recheck-failed'); // re-run questions th
 const hash = (q) => createHash('sha1').update(JSON.stringify(q)).digest('hex').slice(0, 12);
 const text = (h = '') => h.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
 const LETTERS = 'ABCDEFGH';
-const RESERVED = ['past-years', 'room', 'search', 'login', 'credits', 'test-series', 'test-analysis', 'qc', 'assets', 'photos', 'exam-logos', 'sample-images', 'pyq', 'practice'];
+const RESERVED = ['past-years', 'room', 'pyq-party', 'blog', 'print', 'search', 'login', 'credits', 'test-series', 'test-analysis', 'qc', 'assets', 'photos', 'exam-logos', 'sample-images', 'pyq', 'practice'];
 // Science papers: any coaching name is a leak. General-knowledge papers (bulk runs) also use Narayana, Chaitanya, Bansal, Aakash as people's names, so only real brand names count there.
 const BRANDS = lenient ? ['allen', 'pw', 'physicswallah', 'wallah', 'fiitjee', 'unacademy', 'byju', 'byjus', 'vedantu', 'examside', 'examgoal', 'embibe', 'testbook', 'doubtnut', 'toppr', 'careers360', 'mathongo', 'gradeup', 'oliveboard', 'adda247']
   : ['allen', 'pw', 'physicswallah', 'wallah', 'aakash', 'fiitjee', 'unacademy', 'byju', 'byjus', 'vedantu', 'examside', 'examgoal', 'narayana', 'chaitanya', 'embibe', 'testbook', 'doubtnut', 'toppr', 'careers360', 'mathongo', 'vidyamandir', 'bansal', 'etoos'];

@@ -80,7 +80,7 @@ export function BlogPostPage() {
         </section>
       )}
       {related.length > 0 && <section className="blog-related"><h2>Read next</h2><div className="blog-grid">{related.map((p) => <BlogCard key={p.slug} p={p} />)}</div></section>}
-      <div className="blog-back"><Link className="btn" to="/blog">All guides</Link><Link className="btn primary" to="/test-series">Take a chapter test</Link></div>
+      <div className="blog-back"><Link className="btn" to="/blog">All guides</Link><Link className="btn primary" to="/tests">Take a chapter test</Link></div>
     </div>
   );
 }

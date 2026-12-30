@@ -61,4 +61,4 @@ Medical preparation is long, and people lose rhythm after one bad mock. Fix a da
 
 ## Try it now
 
-Attempt a set from your weakest subject in the [chapter tests](/test-series) and make one recall sheet from it. If you revise better away from the screen, prepare a mixed sheet through [Print your own PYQ](/print).
+Attempt a set from your weakest subject in the [chapter tests](/tests) and make one recall sheet from it. If you revise better away from the screen, prepare a mixed sheet through [Print PYQ](/print-pyq).

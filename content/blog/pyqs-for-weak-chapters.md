@@ -52,4 +52,4 @@ Then choose the next weak chapter. Do not run two repair plans together. It is t
 
 ## Try it now
 
-Choose your chapter and do the Day 1 diagnosis today with the [chapter tests](/test-series). For Day 6 or Day 7, make your own mixed set with [Create a test](/room/builder).
+Choose your chapter and do the Day 1 diagnosis today with the [chapter tests](/tests). For Day 6 or Day 7, make your own mixed set with [Create a test](/pyq-party/builder).

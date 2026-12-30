@@ -60,4 +60,4 @@ And do not take the next mock until you have reviewed this one. A test without a
 
 ## Try it now
 
-Fix a date and time for your next full sitting and write it down. For a pen-and-paper exam, prepare your sheets with [Print your own PYQ](/print). For a timed sitting on screen, set one up with [Create a test](/room/builder).
+Fix a date and time for your next full sitting and write it down. For a pen-and-paper exam, prepare your sheets with [Print PYQ](/print-pyq). For a timed sitting on screen, set one up with [Create a test](/pyq-party/builder).

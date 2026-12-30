@@ -46,4 +46,4 @@ Keep one number in view, your accuracy in each section, and write it down every 
 
 ## Try it now
 
-Begin with an English chapter in the [chapter tests](/test-series) and write the rule behind each answer. At the end of the week, use [Create a test](/room/builder) to combine English and reasoning topics into one timed set.
+Begin with an English chapter in the [chapter tests](/tests) and write the rule behind each answer. At the end of the week, use [Create a test](/pyq-party/builder) to combine English and reasoning topics into one timed set.

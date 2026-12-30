@@ -52,4 +52,4 @@ The process also includes a language proficiency test in the official or local l
 
 ## Try it now
 
-Take a topic you consider easy and complete it in the [chapter tests](/test-series) with a target of zero careless errors. Use [search](/search) to look up terms such as repo rate or CRR and see how past questions have framed them.
+Take a topic you consider easy and complete it in the [chapter tests](/tests) with a target of zero careless errors. Use [search](/search) to look up terms such as repo rate or CRR and see how past questions have framed them.

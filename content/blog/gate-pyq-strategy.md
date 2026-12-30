@@ -61,4 +61,4 @@ You will have two or three weak subjects. Do not drop them blindly. Solve their 
 
 ## Try it now
 
-Take the subject you finished most recently and attempt its questions in the [chapter tests](/test-series), sorting them into the three groups above. For the weekly timed set, use [Create a test](/room/builder) to mix a new subject with an old one.
+Take the subject you finished most recently and attempt its questions in the [chapter tests](/tests), sorting them into the three groups above. For the weekly timed set, use [Create a test](/pyq-party/builder) to mix a new subject with an old one.

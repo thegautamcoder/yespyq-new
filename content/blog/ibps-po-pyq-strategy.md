@@ -48,4 +48,4 @@ Also rework one wrong puzzle daily without seeing the solution. Being able to co
 
 ## Try it now
 
-Take one reasoning or quant topic in the [chapter tests](/test-series) and practise it until your opening order feels natural. Then use [Create a test](/room/builder) to combine a few topics into a timed section of your own.
+Take one reasoning or quant topic in the [chapter tests](/tests) and practise it until your opening order feels natural. Then use [Create a test](/pyq-party/builder) to combine a few topics into a timed section of your own.

@@ -49,7 +49,7 @@ export function SeriesLanding() {
   const [tab, setTab] = useState('all');
   const [showAll, setShowAll] = useState(false);
   const [roomExam, setRoomExam] = useStore<string>('room:exam', 'jee-main');
-  if (pre && examHasContent(pre)) return <Navigate to={`/test-series/${pre.id}`} replace />;
+  if (pre && examHasContent(pre)) return <Navigate to={`/tests/${pre.id}`} replace />;
   // Counts come from the one-file site summary and from this device's saved attempts; only the visitor's own exam is opened in full.
   const site = siteSummary(); const sum = (id: string) => { const x = site.exams[id] ?? { total: 0, papers: 0, chapters: 0 }; return { ...x, chapters: x.tests ?? x.chapters }; };
   const all = liveExams().sort((a, b) => sum(b.id).total - sum(a.id).total);
@@ -79,7 +79,7 @@ export function SeriesLanding() {
             <div className="ts3-for"><span>Show tests for</span><ExamSelect value={mine.id} onChange={setRoomExam} label="Show tests for" /></div>
             <div className="ts3-cta">
               {first && <Link className="btn ts3-go" to={first.url}><Icon name="play" />Start a {first.count}-question test</Link>}
-              <Link className="btn ts3-ghost" to={`/test-series/${mine.id}`}>All {mine.name} tests<Icon name="chevron" size={14} /></Link>
+              <Link className="btn ts3-ghost" to={`/tests/${mine.id}`}>All {mine.name} tests<Icon name="chevron" size={14} /></Link>
             </div>
             <div className="ts2-facts"><span><b><CountUp value={total('chapters')} /></b>chapter tests</span><span><b><CountUp value={total('papers')} /></b>past papers</span><span><b><CountUp value={all.length} /></b>exams</span></div>
           </div>
@@ -108,8 +108,8 @@ export function SeriesLanding() {
           <div className="ts3-quick">
             {picks.slice(1).map((t) => <Link key={t.key} to={t.url} className="ts3-q"><span className="ts3-q-ico"><Icon name="target" size={20} /></span><span className="ts3-q-main"><b>{t.name}</b><i>{t.sub} · {t.count} questions · {fmtDur(t.count * pace)}</i></span><strong>Start</strong></Link>)}
             {paper && <Link to={paper.url} className="ts3-q"><span className="ts3-q-ico"><Icon name="doc" size={20} /></span><span className="ts3-q-main"><b>{paper.name}</b><i>Past paper as a test · {paper.count} questions · {fmtDur(paper.count * pace)}</i></span><strong>Start</strong></Link>}
-            <Link to="/room/party" className="ts3-q party"><span className="ts3-q-ico"><Icon name="bolt" size={20} /></span><span className="ts3-q-main"><b>Today’s PYQ Party round</b><i>10 questions, new every day, same for everyone</i></span><strong>Play</strong></Link>
-            <Link to="/room/builder" className="ts3-q"><span className="ts3-q-ico"><Icon name="plus" size={20} /></span><span className="ts3-q-main"><b>Build your own test</b><i>Choose the chapters, the years and the length</i></span><strong>Create</strong></Link>
+            <Link to="/pyq-party/party" className="ts3-q party"><span className="ts3-q-ico"><Icon name="bolt" size={20} /></span><span className="ts3-q-main"><b>Today’s PYQ Party round</b><i>10 questions, new every day, same for everyone</i></span><strong>Play</strong></Link>
+            <Link to="/pyq-party/builder" className="ts3-q"><span className="ts3-q-ico"><Icon name="plus" size={20} /></span><span className="ts3-q-main"><b>Build your own test</b><i>Choose the chapters, the years and the length</i></span><strong>Create</strong></Link>
           </div>
         </section>
         <section className="ts3-sec">
@@ -122,15 +122,14 @@ export function SeriesLanding() {
             <button role="tab" aria-selected={tab === 'all'} className={tab === 'all' ? 'on' : ''} onClick={() => setTab('all')}>All<span>{all.length}</span></button>
             {groups.map((g) => <button key={g.id} role="tab" aria-selected={tab === g.id} className={tab === g.id ? 'on' : ''} onClick={() => setTab(g.id)}>{g.name}<span>{examsOfGroup(g).filter(examHasContent).length}</span></button>)}
           </div>
-          <div className="ts2-grid" key={tab}>
+          <div className="finder-grid" key={tab}>
             {shown.map((e) => {
               const x = sum(e.id); const n = x.chapters + x.papers; const done = Math.min(doneBy.get(e.id) ?? 0, n);
               return (
-                <Link key={e.id} to={`/test-series/${e.id}`} className="ts2-card">
-                  <span className="ts2-photo" style={photoStyle(e, true)}><ExamLogo exam={e} size={54} /></span>
-                  <span className="ts2-body"><b>{e.name}</b><i>{x.chapters.toLocaleString('en-IN')} chapter tests{x.papers ? `, ${x.papers} past papers` : ''}</i>
-                    <span className="ts2-prog"><span style={{ width: `${n ? (done / n) * 100 : 0}%` }} /></span>
-                    <span className="ts2-foot"><em>{done ? `${done} of ${n} done` : 'Not started'}</em><strong>View tests <Icon name="chevron" size={13} /></strong></span></span>
+                <Link key={e.id} to={`/tests/${e.id}`} className={`finder-card ${e.id === mine.id ? 'mine' : ''}`} style={photoStyle(e, true)}>
+                  <span className="finder-top"><ExamLogo exam={e} size={48} className="ready" /><span className="finder-text"><b>{e.name}</b><i>{getGroup(e.group)?.name}</i></span>{e.id === mine.id && <em>Your exam</em>}</span>
+                  <span className="finder-stats"><span><b>{x.chapters.toLocaleString('en-IN')}</b>chapter tests</span><span><b>{x.papers || '—'}</b>past papers</span><span><b>{fmtDur(10 * (e.secondsPerQuestion ?? 120))}</b>per test</span></span>
+                  <span className="finder-foot"><span>{done ? `${done} of ${n} done` : 'Free · 10 questions each'}</span><strong>{done ? 'Continue' : 'Start a test'}<Icon name="chevron" size={14} /></strong></span>
                 </Link>
               );
             })}
@@ -139,7 +138,7 @@ export function SeriesLanding() {
         </section>
         {recent.length > 0 && (
           <section className="ts3-sec">
-            <div className="ts3-head"><h2>Your recent results</h2><Link className="pr-link" to="/room/history">All my tests</Link></div>
+            <div className="ts3-head"><h2>Your recent results</h2><Link className="pr-link" to="/pyq-party/history">All my tests</Link></div>
             <div className="ts3-quick">{recent.map(({ a, d, best }) => <Link key={a.key} to={d.url} className="ts3-q done"><span className="ts3-q-ico"><Icon name="check" size={20} /></span><span className="ts3-q-main"><b>{d.title}</b><i>{d.subtitle}</i></span><strong>{best ? `Best ${best.marks}/${best.maxMarks}` : 'See result'}</strong></Link>)}</div>
           </section>
         )}
@@ -153,7 +152,7 @@ export function SeriesPage() {
   const { series } = useParams();
   const exam = getExam(series);
   const [tab, setTab] = useState<'chapter' | 'paper' | 'full'>('chapter');
-  if (!exam || !examHasContent(exam)) return <Navigate to="/test-series" replace />;
+  if (!exam || !examHasContent(exam)) return <Navigate to="/tests" replace />;
   const tests = testsOf(exam); const pace = exam.secondsPerQuestion ?? 120;
   const n = (k: string) => tests.filter((t) => t.kind === k).length;
   const states = tests.map((t) => ({ t, st: stateOf(t) }));
@@ -162,7 +161,7 @@ export function SeriesPage() {
   return (
     <div className="page">
       <section className="cp-hero ts2-head" style={photoStyle(exam)}>
-        <Breadcrumb items={[{ label: 'Tests', to: '/test-series' }, { label: exam.name }]} />
+        <Breadcrumb items={[{ label: 'Tests', to: '/tests' }, { label: exam.name }]} />
         <div className="ts2-head-row"><ExamLogo exam={exam} size={60} /><div><h1>{exam.name} tests</h1><p>{getGroup(exam.group)?.name} · {exam.practiceMarking ? 'practice marking +1, no negative marks' : `marked +${exam.marking?.correct ?? 4} / ${exam.marking?.wrong ?? -1}`} · {fmtDur(pace)} per question</p></div></div>
         <div className="ts2-facts"><span><b>{done.length}/{tests.length}</b>tests done</span><span><b>{done.length ? `${Math.round(done.reduce((m, x) => m + x.st.pct, 0) / done.length)}%` : '–'}</b>average score</span></div>
         {next && <Link className="btn cp-white" to={next.t.url}><Icon name="play" />{next.st.s === 'open' ? 'Resume' : done.length ? 'Next' : 'Start with'} {next.t.name}</Link>}

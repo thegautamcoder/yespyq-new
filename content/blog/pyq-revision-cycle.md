@@ -59,4 +59,4 @@ It will happen. Do not try to clear the whole pile in one sitting. Pick the olde
 
 ## Try it now
 
-Choose a chapter you practised about a week ago and redo the questions that troubled you, starting from a blank page. When you reach the monthly round, use [Create a test](/room/builder) to mix that chapter with others, or save a set on paper with [Print your own PYQ](/print).
+Choose a chapter you practised about a week ago and redo the questions that troubled you, starting from a blank page. When you reach the monthly round, use [Create a test](/pyq-party/builder) to mix that chapter with others, or save a set on paper with [Print PYQ](/print-pyq).

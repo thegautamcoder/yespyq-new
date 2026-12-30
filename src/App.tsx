@@ -1,7 +1,7 @@
 import { Suspense } from 'react';
 import { QcPage } from './pages/Qc';
 import { Credits } from './pages/Credits';
-import { Route, Routes } from 'react-router-dom';
+import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { Layout } from './components/Layout';
 import Home from './pages/Home';
 import ExamPage, { NotFound, PdfsPage } from './pages/Exam';
@@ -14,6 +14,11 @@ import { SeriesLanding, SeriesPage } from './pages/series';
 import { Login, Room } from './pages/room';
 import { BlogIndex, BlogPostPage } from './pages/Blog';
 import PrintPage from './pages/Print';
+
+/** The practice area used to live at /room: old links and bookmarks land on the same screen under /pyq-party. */
+function OldRoom() { const l = useLocation(); return <Navigate to={l.pathname.replace(/^\/room/, '/pyq-party') + l.search} replace />; }
+
+function OldTests() { const l = useLocation(); return <Navigate to={l.pathname.replace(/^\/test-series/, '/tests') + l.search} replace />; }
 
 export default function App() {
   return (
@@ -42,15 +47,18 @@ export default function App() {
         <Route path="/past-years/:group/:exam/:subject/:chapter" element={<ChapterPage />} />
         <Route path="/past-years/:group/:exam/:subject/:chapter/test" element={<ChapterTestPage />} />
         {/* stage 3: test series + practice room */}
-        <Route path="/test-series" element={<SeriesLanding />} />
-        <Route path="/test-series/:series" element={<SeriesPage />} />
+        <Route path="/tests" element={<SeriesLanding />} />
+        <Route path="/tests/:series" element={<SeriesPage />} />
+        <Route path="/test-series/*" element={<OldTests />} />
         <Route path="/blog" element={<BlogIndex />} />
         <Route path="/blog/:slug" element={<BlogPostPage />} />
-        <Route path="/print" element={<PrintPage />} />
+        <Route path="/print-pyq" element={<PrintPage />} />
+        <Route path="/print" element={<Navigate to={`/print-pyq${window.location.search}`} replace />} />
         <Route path="/qc" element={<QcPage />} />
         <Route path="/credits" element={<Credits />} />
         <Route path="/login" element={<Login />} />
-        <Route path="/room/*" element={<Room />} />
+        <Route path="/pyq-party/*" element={<Room />} />
+        <Route path="/room/*" element={<OldRoom />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
       </Suspense>

@@ -54,4 +54,4 @@ If you are writing Paper 2 as well, keep Paper 1 to a fixed daily slot. It shoul
 
 ## Try it now
 
-Start with a research aptitude set from the [chapter tests](/test-series) and begin your "pairs" page from the questions you miss. If a term keeps confusing you, use [search](/search) to see how it has been asked in different years.
+Start with a research aptitude set from the [chapter tests](/tests) and begin your "pairs" page from the questions you miss. If a term keeps confusing you, use [search](/search) to see how it has been asked in different years.

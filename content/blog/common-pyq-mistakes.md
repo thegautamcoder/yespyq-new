@@ -73,4 +73,4 @@ Remember too that doing PYQs imperfectly is still much better than not doing the
 
 ## Try it now
 
-Take one set from the [chapter tests](/test-series), finish it completely before checking a single answer, and spend an equal amount of time on the review. If you tend to stay with your favourite chapters, use [Create a test](/room/builder) to make a set only from the ones you have been avoiding.
+Take one set from the [chapter tests](/tests), finish it completely before checking a single answer, and spend an equal amount of time on the review. If you tend to stay with your favourite chapters, use [Create a test](/pyq-party/builder) to make a set only from the ones you have been avoiding.

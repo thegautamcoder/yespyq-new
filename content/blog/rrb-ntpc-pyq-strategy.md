@@ -51,4 +51,4 @@ NTPC covers different posts, and some have extra tests after the computer-based 
 
 ## Try it now
 
-Choose one general science or arithmetic chapter from the [chapter tests](/test-series) and solve it today. In the evening, a round of [PYQ Party](/room/party) gives you a quick mixed check without needing a full paper.
+Choose one general science or arithmetic chapter from the [chapter tests](/tests) and solve it today. In the evening, a round of [PYQ Party](/pyq-party/party) gives you a quick mixed check without needing a full paper.

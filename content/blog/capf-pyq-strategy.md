@@ -53,4 +53,4 @@ Physical standards, efficiency tests, medical examination and interview follow t
 
 ## Try it now
 
-Choose polity or geography in the [chapter tests](/test-series) and use the R and G marks for each answer. When you come across a confusing term in your reading, look for it in [search](/search) and study how it has been asked before.
+Choose polity or geography in the [chapter tests](/tests) and use the R and G marks for each answer. When you come across a confusing term in your reading, look for it in [search](/search) and study how it has been asked before.

@@ -47,4 +47,4 @@ Attempt full papers once you have covered most of the chapters above. Use the pr
 
 ## Try it now
 
-Open the [chapter tests](/test-series), choose percentage or number series, and aim to get every answer right even if you are slow. If you prefer to work on paper, use [Print your own PYQ](/print) to make a small set and solve it with a pen tonight.
+Open the [chapter tests](/tests), choose percentage or number series, and aim to get every answer right even if you are slow. If you prefer to work on paper, use [Print PYQ](/print-pyq) to make a small set and solve it with a pen tonight.

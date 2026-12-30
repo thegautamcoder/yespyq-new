@@ -62,4 +62,4 @@ Speed matters less at the start and more near the end. In the last several weeks
 
 ## Try it now
 
-Take a sheet from [Print your own PYQ](/print), keep your phone away, and work on just three problems this evening. If you need to rebuild a concept first, solve a set on that topic in the [chapter tests](/test-series) and then return to the hard one.
+Take a sheet from [Print PYQ](/print-pyq), keep your phone away, and work on just three problems this evening. If you need to rebuild a concept first, solve a set on that topic in the [chapter tests](/tests) and then return to the hard one.

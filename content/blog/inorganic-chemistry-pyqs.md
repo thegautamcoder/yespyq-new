@@ -56,4 +56,4 @@ Keep a single sheet for each block with only the facts you have missed at least 
 
 ## Try it now
 
-Take Coordination Compounds or a p-block chapter from the [chapter tests](/test-series) without revising first, and mark the NCERT line behind every miss. For the repeated doses after that, print a short mixed sheet with [Print your own PYQ](/print) and keep it in your bag.
+Take Coordination Compounds or a p-block chapter from the [chapter tests](/tests) without revising first, and mark the NCERT line behind every miss. For the repeated doses after that, print a short mixed sheet with [Print PYQ](/print-pyq) and keep it in your bag.

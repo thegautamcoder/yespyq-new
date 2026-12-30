@@ -54,4 +54,4 @@ Pay special attention to options where your verdict was right but your reason wa
 
 ## Try it now
 
-Take a JEE Advanced chapter from the [chapter tests](/test-series) and write T, F or a question mark for every option before you submit. If you want questions on one narrow idea, [search](/search) for it and practise writing reasons for each verdict.
+Take a JEE Advanced chapter from the [chapter tests](/tests) and write T, F or a question mark for every option before you submit. If you want questions on one narrow idea, [search](/search) for it and practise writing reasons for each verdict.

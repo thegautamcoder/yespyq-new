@@ -53,4 +53,4 @@ Keep sleep and meals regular in these weeks. Two papers in a day is a long effor
 
 ## Try it now
 
-Pick one strong chapter and attempt its JEE Advanced questions in the [chapter tests](/test-series) without hurrying. Then use [Create a test](/room/builder) to set up a mixed set from the chapters you have chosen for depth.
+Pick one strong chapter and attempt its JEE Advanced questions in the [chapter tests](/tests) without hurrying. Then use [Create a test](/pyq-party/builder) to set up a mixed set from the chapters you have chosen for depth.

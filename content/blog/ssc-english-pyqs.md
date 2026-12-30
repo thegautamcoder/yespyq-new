@@ -48,4 +48,4 @@ If passages tire you, build stamina outside the test. Read one article daily and
 
 ## Try it now
 
-Open an English chapter in the [chapter tests](/test-series) and start your rule page from the mistakes you make today. If you remember a word or idiom from an old question, look it up through [search](/search) and see how it was asked.
+Open an English chapter in the [chapter tests](/tests) and start your rule page from the mistakes you make today. If you remember a word or idiom from an old question, look it up through [search](/search) and see how it was asked.

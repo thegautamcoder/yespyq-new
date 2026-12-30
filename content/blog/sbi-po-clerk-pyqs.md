@@ -49,4 +49,4 @@ Then set your practice timer accordingly. A correct pattern in practice removes 
 
 ## Try it now
 
-Choose one topic, solve it at the clerk level and then at the PO level through the [chapter tests](/test-series). If you want to compare your performance on paper, use [Print your own PYQ](/print) to make a set and time yourself with a watch.
+Choose one topic, solve it at the clerk level and then at the PO level through the [chapter tests](/tests). If you want to compare your performance on paper, use [Print PYQ](/print-pyq) to make a set and time yourself with a watch.

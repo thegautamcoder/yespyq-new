@@ -41,9 +41,9 @@ export function describeAttempt(a: Attempt): { title: string; subtitle: string; 
   }
   if (kind === 'custom') {
     const def = customDef(rest[0]);
-    return { title: def?.title ?? 'Custom test', subtitle: def?.subtitle ?? 'Custom test', url: `/room/test/${rest[0]}` };
+    return { title: def?.title ?? 'Custom test', subtitle: def?.subtitle ?? 'Custom test', url: `/pyq-party/test/${rest[0]}` };
   }
-  return { title: 'Test', subtitle: a.key, url: '/room/history' };
+  return { title: 'Test', subtitle: a.key, url: '/pyq-party/history' };
 }
 const DAY = 86400_000;
 export function history(): HistoryRow[] {
@@ -109,7 +109,7 @@ export function createCustomTest(cfg: BuilderConfig, pool: Question[]): string {
   const def: TestDef = {
     key: `custom:${id}`, title: cfg.name || 'Custom test', subtitle: `${exam.name} · custom test · ${cfg.chapters.length} chapter${cfg.chapters.length === 1 ? '' : 's'}`,
     examId: exam.id, questionIds: picked.map((q) => q.id), durationSec: picked.length * pace, paceSec: pace,
-    yearRange: years.length ? `${Math.min(...years)}–${Math.max(...years)}` : 'mixed years', backUrl: '/room/history', backLabel: 'My tests',
+    yearRange: years.length ? `${Math.min(...years)}–${Math.max(...years)}` : 'mixed years', backUrl: '/pyq-party/history', backLabel: 'My tests',
   };
   writeStore(`customdef:${id}`, def);
   return id;

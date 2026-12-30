@@ -53,4 +53,4 @@ Study Physics when your mind is fresh. If it always comes at eleven at night aft
 
 ## Try it now
 
-Pick the chapter you find least frightening and take one of its [chapter tests](/test-series) today without a calculator. Tomorrow, repeat with a second chapter, then combine both using [Create a test](/room/builder).
+Pick the chapter you find least frightening and take one of its [chapter tests](/tests) today without a calculator. Tomorrow, repeat with a second chapter, then combine both using [Create a test](/pyq-party/builder).

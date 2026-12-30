@@ -51,7 +51,7 @@ export function Login() {
   const [name, setName] = useState(''); const [email, setEmail] = useState('');
   const nav = useNavigate();
   const [sp] = useSearchParams();
-  const next = sp.get('next') && sp.get('next')!.startsWith('/') ? sp.get('next')! : '/room';
+  const next = sp.get('next') && sp.get('next')!.startsWith('/') ? sp.get('next')! : '/pyq-party';
   if (user && !user.guest) return <Navigate to={next} replace />;
   const enter = (u: User) => { setUser(u); toast(`Welcome, ${u.name.split(' ')[0]}! Your progress on this device is now yours.`); nav(next); };
   const submit = (e: FormEvent) => { e.preventDefault(); enter({ name: name.trim() || 'Student', email: email.trim() }); };
@@ -90,14 +90,14 @@ export function Login() {
 }
 
 const NAV = [
-  { to: '/room', label: 'Dashboard', short: 'Home', icon: 'home', end: true },
-  { to: '/room/party', label: 'Daily rounds', short: 'Rounds', icon: 'bolt' },
-  { to: '/room/builder', label: 'Create a test', short: 'Create', icon: 'plus' },
-  { to: '/room/history', label: 'My tests', short: 'Tests', icon: 'chart' },
-  { to: '/room/bookmarks', label: 'Bookmarks', short: 'Saved', icon: 'bookmark' },
-  { to: '/room/notes', label: 'Notes', short: 'Notes', icon: 'note' },
-  { to: '/room/goals', label: 'Daily goals', short: 'Goals', icon: 'target' },
-  { to: '/room/settings', label: 'Settings', short: 'Settings', icon: 'gear' },
+  { to: '/pyq-party', label: 'Dashboard', short: 'Home', icon: 'home', end: true },
+  { to: '/pyq-party/party', label: 'Daily rounds', short: 'Rounds', icon: 'bolt' },
+  { to: '/pyq-party/builder', label: 'Create a test', short: 'Create', icon: 'plus' },
+  { to: '/pyq-party/history', label: 'My tests', short: 'Tests', icon: 'chart' },
+  { to: '/pyq-party/bookmarks', label: 'Bookmarks', short: 'Saved', icon: 'bookmark' },
+  { to: '/pyq-party/notes', label: 'Notes', short: 'Notes', icon: 'note' },
+  { to: '/pyq-party/goals', label: 'Daily goals', short: 'Goals', icon: 'target' },
+  { to: '/pyq-party/settings', label: 'Settings', short: 'Settings', icon: 'gear' },
 ];
 function Shell({ user, children }: { user: User; children: ReactNode }) {
   const [exam, setExam] = useRoomExam();
@@ -115,7 +115,7 @@ function Shell({ user, children }: { user: User; children: ReactNode }) {
             <ExamSelect value={exam.id} onChange={(id) => { if (id !== exam.id) { setExam(id); toast(`Switched to ${getExam(id)?.name}`); } }} label="Preparing for" />
           </div>
           {user.guest ? <Link to={loginUrl} className="rm-user guest"><span className="rm-avatar"><Icon name="user" size={16} /></span><span><b>Guest</b><span className="muted small">Sign in to save progress</span></span></Link>
-            : <Link to="/room/settings" className="rm-user"><span className="rm-avatar">{initials(user.name)}</span><span><b>{user.name}</b><span className="muted small">{user.email || 'Student'}</span></span></Link>}
+            : <Link to="/pyq-party/settings" className="rm-user"><span className="rm-avatar">{initials(user.name)}</span><span><b>{user.name}</b><span className="muted small">{user.email || 'Student'}</span></span></Link>}
         </div>
         {children}
       </div>
@@ -140,7 +140,7 @@ export function Room() {
             <Route path="party" element={<Party />} />
             <Route path="goals" element={<GoalsPage />} />
             <Route path="settings" element={<Settings />} />
-            <Route path="*" element={<Empty title="That Room page does not exist"><Link to="/room">Back to dashboard</Link></Empty>} />
+            <Route path="*" element={<Empty title="That Room page does not exist"><Link to="/pyq-party">Back to dashboard</Link></Empty>} />
           </Routes>
         </Shell>} />
     </Routes>
@@ -150,7 +150,7 @@ export function Room() {
 function CustomTest() {
   const { id } = useParams();
   const def = customDef(id ?? '');
-  if (!def) return <div className="page narrow"><Empty title="This custom test is no longer saved on this device"><Link to="/room/builder">Create a new test</Link></Empty></div>;
+  if (!def) return <div className="page narrow"><Empty title="This custom test is no longer saved on this device"><Link to="/pyq-party/builder">Create a new test</Link></Empty></div>;
   return <CustomTestRun def={def} />;
 }
 function CustomTestRun({ def }: { def: NonNullable<ReturnType<typeof customDef>> }) {
@@ -200,12 +200,12 @@ function Dashboard({ user }: { user: User }) {
   const days = streak({ ...g, log: { ...g.log, [todayKey()]: done } });
   const hour = new Date().getHours();
   const hello = hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening';
-  const fix = async () => { const id = await ready(() => quickTest(exam.id, `${weak[0].name} · 5-question fix`, [weak[0].key], 'all', 5)); if (id) nav(`/room/test/${id}`); else toast('No questions available for that chapter yet.'); };
+  const fix = async () => { const id = await ready(() => quickTest(exam.id, `${weak[0].name} · 5-question fix`, [weak[0].key], 'all', 5)); if (id) nav(`/pyq-party/test/${id}`); else toast('No questions available for that chapter yet.'); };
   // the single most useful thing to do right now
   const next = open ? { kicker: 'Unfinished test', title: `Resume “${open.title}”`, sub: 'The clock is still running — finish it before it submits itself.', btn: 'Resume test', go: () => nav(open.url) }
     : left > 0 && weak[0] ? { kicker: 'Your next best step', title: (days ? `${left} question${left === 1 ? '' : 's'} keep${left === 1 ? 's' : ''} your ${days}-day streak alive` : `${left} question${left === 1 ? '' : 's'} to start your streak today`), sub: `Spend 5 of them on ${weak[0].name}, your weakest chapter at ${weak[0].accuracy}% — about ${fmtDur(5 * pace)}.`, btn: 'Start 5-question fix', go: fix }
     : weak[0] ? { kicker: 'Goal met today', title: `Nice. Now turn ${weak[0].name} from ${weak[0].accuracy}% into a strength`, sub: `A 5-question set takes about ${fmtDur(5 * pace)}.`, btn: 'Start 5-question fix', go: fix }
-    : firstChapter ? { kicker: 'Your first step', title: `Try 5 questions from ${firstChapter.name}`, sub: `About ${fmtDur(5 * pace)}. Your weak chapters and streak build up from here.`, btn: 'Start 5 questions', go: async () => { const id = await ready(() => quickTest(exam.id, `${firstChapter.name} · first 5`, [`${exam.subjects[0].id}/${firstChapter.id}`], 'all', 5)); if (id) nav(`/room/test/${id}`); } }
+    : firstChapter ? { kicker: 'Your first step', title: `Try 5 questions from ${firstChapter.name}`, sub: `About ${fmtDur(5 * pace)}. Your weak chapters and streak build up from here.`, btn: 'Start 5 questions', go: async () => { const id = await ready(() => quickTest(exam.id, `${firstChapter.name} · first 5`, [`${exam.subjects[0].id}/${firstChapter.id}`], 'all', 5)); if (id) nav(`/pyq-party/test/${id}`); } }
     : null;
   const lv = levelOf(prog.xp);
   const taken = rows.filter((r) => !r.inProgress);
@@ -225,13 +225,13 @@ function Dashboard({ user }: { user: User }) {
           {next && <div className="rm-cp-next"><span className="rm-next-ico"><Icon name="target" size={22} /></span><div className="rm-next-body"><i>{next.kicker}</i><b>{next.title}</b><span>{next.sub}</span></div><button className="btn" onClick={next.go}>{next.btn} →</button></div>}
         </div>
         <div className="rm-cp-gauges">
-          <Link to="/room/goals" className="rm-gauge"><Ring value={done} max={g.daily} size={108} stroke={11}><b><CountUp value={done} /></b><i>of {g.daily}</i></Ring><span>Today’s goal</span><em>{left > 0 ? `${left} to go` : 'Goal met'}</em></Link>
-          <Link to="/room/goals" className="rm-gauge"><span className="rm-gauge-flame"><Icon name="fire" size={44} /><b><CountUp value={days} /></b></span><span>Day streak</span><em>{left > 0 ? (days ? `${left} more keeps it` : 'Starts with your goal') : 'Safe for today'}</em></Link>
+          <Link to="/pyq-party/goals" className="rm-gauge"><Ring value={done} max={g.daily} size={108} stroke={11}><b><CountUp value={done} /></b><i>of {g.daily}</i></Ring><span>Today’s goal</span><em>{left > 0 ? `${left} to go` : 'Goal met'}</em></Link>
+          <Link to="/pyq-party/goals" className="rm-gauge"><span className="rm-gauge-flame"><Icon name="fire" size={44} /><b><CountUp value={days} /></b></span><span>Day streak</span><em>{left > 0 ? (days ? `${left} more keeps it` : 'Starts with your goal') : 'Safe for today'}</em></Link>
         </div>
       </section>
 
       <section className="card rm-activity">
-        <div className="rm-activity-head"><h2>Your last 7 days</h2><span className="muted small">Bars are questions solved. The line is your daily goal of {g.daily}.</span><Link to="/room/goals" className="small">Change goal</Link></div>
+        <div className="rm-activity-head"><h2>Your last 7 days</h2><span className="muted small">Bars are questions solved. The line is your daily goal of {g.daily}.</span><Link to="/pyq-party/goals" className="small">Change goal</Link></div>
         {(() => { const week = last7(g).map((d) => ({ ...d, n: d.today ? done : d.done })); const max = Math.max(g.daily * 1.3, ...week.map((d) => d.n), 1); return (
           <div className="rm-act-bars">
             <div className="rm-act-goal" style={{ bottom: `calc(26px + ${(g.daily / max) * 100}% * 0.78)` }} />
@@ -254,8 +254,8 @@ function Dashboard({ user }: { user: User }) {
           {weak[0] && <button className="btn primary block" onClick={fix}>Fix {weak[0].name} in 5 questions →</button>}
         </section>
         <section className="card rm-b-tests">
-          <div className="rm-b-head"><h2>Recent tests</h2><Link to="/room/history" className="small">See all →</Link></div>
-          {!rows.length && <p className="rm-none">No tests yet. <Link to="/room/builder">Create your first one</Link></p>}
+          <div className="rm-b-head"><h2>Recent tests</h2><Link to="/pyq-party/history" className="small">See all →</Link></div>
+          {!rows.length && <p className="rm-none">No tests yet. <Link to="/pyq-party/builder">Create your first one</Link></p>}
           <div className="rm-chips">
             {rows.slice(0, 5).map((r) => { const p = r.maxMarks ? Math.round((Math.max(0, r.marks) / r.maxMarks) * 100) : 0; return (
               <Link key={r.key} to={r.url} className={`rm-tchip ${r.inProgress ? 'live' : tone(p)}`}>
@@ -272,9 +272,9 @@ function Dashboard({ user }: { user: User }) {
           {firstChapter && <Link to={chapterUrl(exam, exam.subjects[0].id, firstChapter.id)} className="rm-cont"><span className="rm-cont-ico"><Icon name="list" /></span><span><b>{firstChapter.name}</b><i>{exam.name} · {exam.subjects[0].name} · chapter practice</i></span><Icon name="chevron" /></Link>}
           <Link to={examUrl(exam)} className="rm-cont"><ExamLogo exam={exam} size={38} className="ready" /><span><b>All {exam.name} chapters</b><i>{exam.paperwise === false ? 'biggest chapters first' : 'ranked by weightage'}</i></span><Icon name="chevron" /></Link>
         </section>
-        <Link to="/room/bookmarks" className="rm-b-stat s0"><Icon name="bookmark" size={22} /><b><CountUp value={bookmarks.length} /></b><span>bookmarks</span></Link>
-        <Link to="/room/history" className="rm-b-stat s1"><Icon name="chart" size={22} /><b><CountUp value={taken.length} /></b><span>tests taken</span></Link>
-        <Link to="/room/builder" className="rm-b-stat s2"><Icon name="plus" size={22} /><b>New</b><span>custom test</span></Link>
+        <Link to="/pyq-party/bookmarks" className="rm-b-stat s0"><Icon name="bookmark" size={22} /><b><CountUp value={bookmarks.length} /></b><span>bookmarks</span></Link>
+        <Link to="/pyq-party/history" className="rm-b-stat s1"><Icon name="chart" size={22} /><b><CountUp value={taken.length} /></b><span>tests taken</span></Link>
+        <Link to="/pyq-party/builder" className="rm-b-stat s2"><Icon name="plus" size={22} /><b>New</b><span>custom test</span></Link>
       </div>
     </>
   );
@@ -308,7 +308,7 @@ function Builder() {
   const pace = exam.secondsPerQuestion ?? 120;
   const start = (c = cfg, p = pool) => {
     if (!p.length) return toast('No questions match this selection. Widen the chapters or the pool.');
-    nav(`/room/test/${createCustomTest({ ...c, name: c.name || 'Custom test' }, p)}`);
+    nav(`/pyq-party/test/${createCustomTest({ ...c, name: c.name || 'Custom test' }, p)}`);
   };
   const save = () => {
     if (!cfg.chapters.length) return toast('Choose at least one chapter first.');
@@ -400,8 +400,8 @@ function History() {
   const doneRows = rows.filter((r) => !r.inProgress);
   return (
     <>
-      <div className="page-head"><div><h1><RoomExamLogo />My tests</h1><p className="lead">Every test taken on this device, newest first.</p></div><Link className="btn primary" to="/room/builder"><Icon name="plus" />Create a test</Link></div>
-      {!doneRows.length && <Empty title="No tests yet"><p>Take a chapter test or build your own, and your score trend starts here. <Link to="/room/builder">Create a test</Link></p></Empty>}
+      <div className="page-head"><div><h1><RoomExamLogo />My tests</h1><p className="lead">Every test taken on this device, newest first.</p></div><Link className="btn primary" to="/pyq-party/builder"><Icon name="plus" />Create a test</Link></div>
+      {!doneRows.length && <Empty title="No tests yet"><p>Take a chapter test or build your own, and your score trend starts here. <Link to="/pyq-party/builder">Create a test</Link></p></Empty>}
       {doneRows.length > 0 && (() => { const pts = [...doneRows].reverse().slice(-10).map((r) => ({ r, p: Math.max(0, Math.round((r.marks / (r.maxMarks || 1)) * 100)) })); const W = 560, H = 150; const x = (i: number) => (pts.length < 2 ? W / 2 : 16 + (i * (W - 32)) / (pts.length - 1)); const y = (v: number) => H - 16 - (v / 100) * (H - 36);
         const line = pts.map((pt, i) => `${i ? 'L' : 'M'}${x(i)} ${y(pt.p)}`).join(' '); const avg = doneRows.length ? Math.round(doneRows.reduce((n, r) => n + (r.marks / (r.maxMarks || 1)) * 100, 0) / doneRows.length) : 0;
         const delta = pts.length > 1 ? pts[pts.length - 1].p - pts[0].p : 0; const best = [...doneRows].sort((m, n) => n.marks / (n.maxMarks || 1) - m.marks / (m.maxMarks || 1))[0];
@@ -473,7 +473,7 @@ function Bookmarks() {
         <div className="rm-next">
           <span className="rm-next-ico"><Icon name="bookmark" size={22} /></span>
           <div className="rm-next-body"><i>Before your next test</i><b>Revise {mine.length === 1 ? 'this 1 saved question' : `these ${Math.min(3, mine.length)} saved questions`} as a quick timed set</b><span>You saved them for a reason. About {fmtDur(Math.min(3, mine.length) * (exam.secondsPerQuestion ?? 120))}, drawn only from your bookmarks.</span></div>
-          <button className="btn" onClick={async () => { const id = await ready(() => quickTest(exam.id, 'Bookmark revision', [], 'bookmarks', 3)); if (id) nav(`/room/test/${id}`); else toast('These bookmarks have no answer key yet, so they cannot be timed.'); }}>Revise now →</button>
+          <button className="btn" onClick={async () => { const id = await ready(() => quickTest(exam.id, 'Bookmark revision', [], 'bookmarks', 3)); if (id) nav(`/pyq-party/test/${id}`); else toast('These bookmarks have no answer key yet, so they cannot be timed.'); }}>Revise now →</button>
         </div>
       )}
       {groups.some((g) => g.id === active) && <p className="small"><button className="rm-linkbtn" onClick={() => { setGroups(groups.filter((g) => g.id !== active)); setActive('all'); }}>Delete this group</button> <span className="muted">(questions stay bookmarked)</span></p>}
@@ -552,7 +552,7 @@ function GoalsPage() {
         <div className="rm-next-body"><i>{left > 0 ? (days ? 'What keeps your streak alive today' : 'Start your streak today') : 'Streak safe'}</i>
           <b>{left > 0 ? <>{left} more question{left === 1 ? '' : 's'} in the next <span className="rm-clock">{clock}</span></> : <>Done for today — {days} days and counting</>}</b>
           <span>{left > 0 ? `That is one ${left <= 5 ? '5' : left <= 10 ? '10' : '15'}-question chapter test. Submitted tests count automatically.` : `Tomorrow’s goal opens in ${clock}.`}</span></div>
-        {left > 0 && <Link className="btn" to="/room/builder">Build a quick test →</Link>}
+        {left > 0 && <Link className="btn" to="/pyq-party/builder">Build a quick test →</Link>}
       </div>
       <div className="rm-dash-top">
         <div className="card rm-goal-card big"><Ring value={done} max={g.daily} size={132} stroke={13}><b>{Math.round(Math.min(1, done / Math.max(1, g.daily)) * 100)}%</b></Ring><div><i className="rm-kicker">Today</i><b className="rm-big"><CountUp value={done} /> / {g.daily}</b><span className="muted small">questions solved</span></div></div>
@@ -599,7 +599,7 @@ function Settings() {
         <div className="rm-set-row"><span><b>Default language</b><span className="muted small rm-block">Used when a question has both versions</span></span><div className="seg">{Object.keys(LANG_LABEL).map((l) => <button key={l} className={lang === l ? 'on' : ''} onClick={() => setLang(l)}>{LANG_LABEL[l]}</button>)}</div></div>
         <div className="rm-set-row"><span><b>Theme</b><span className="muted small rm-block">Auto is light by day (6 am to 7 pm) and dark at night</span></span><div className="seg">{([['auto', 'Auto'], ['light', 'Light'], ['dark', 'Dark']] as const).map(([m, l]) => <button key={m} className={mode === m ? 'on' : ''} onClick={() => setMode(m)}>{l}</button>)}</div></div>
         <div className="rm-set-row"><span><b>Daily goal</b><span className="muted small rm-block">Questions per day</span></span><div className="seg">{[10, 15, 20, 30, 50].map((n) => <button key={n} className={g.daily === n ? 'on' : ''} onClick={() => setG({ ...g, daily: n })}>{n}</button>)}</div></div>
-        {!guest && <div className="rm-set-row"><span><b>Log out</b><span className="muted small rm-block">Your bookmarks, notes and tests stay on this device</span></span><button className="btn" onClick={() => { setUser(null); toast('Logged out. You can keep practising as a guest.'); nav('/room'); }}>Log out</button></div>}
+        {!guest && <div className="rm-set-row"><span><b>Log out</b><span className="muted small rm-block">Your bookmarks, notes and tests stay on this device</span></span><button className="btn" onClick={() => { setUser(null); toast('Logged out. You can keep practising as a guest.'); nav('/pyq-party'); }}>Log out</button></div>}
       </div>
     </>
   );

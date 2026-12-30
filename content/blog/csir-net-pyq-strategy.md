@@ -56,4 +56,4 @@ In the last month, stop adding new units. Revise your summaries and solve full p
 
 ## Try it now
 
-Choose one strong unit and attempt its set in the [chapter tests](/test-series), sorting questions into "now, later, leave" before solving. For slow work on harder questions, take a sheet from [Print your own PYQ](/print) and solve it fully in writing.
+Choose one strong unit and attempt its set in the [chapter tests](/tests), sorting questions into "now, later, leave" before solving. For slow work on harder questions, take a sheet from [Print PYQ](/print-pyq) and solve it fully in writing.

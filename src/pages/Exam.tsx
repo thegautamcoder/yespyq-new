@@ -83,8 +83,8 @@ export default function ExamPage() {
               <p>{papersOn ? `Chapter-wise PYQs with solutions, ranked by how much each chapter counted in ${latestYear ?? 'the latest year'}.` : 'Chapter-wise PYQs with worked solutions. The chapters with the most questions come first.'}</p>
               <div className="ex-cta">
                 <Link className="btn ex-white" to={top ? chapterUrl(exam, top.s.id, top.c.id) : examUrl(exam)}><Icon name="bolt" />Start with {top?.c.name ?? 'a chapter'}</Link>
-                {hasPapers(exam) ? <Link className="btn ex-ghost" to={papersUrl(exam)}><Icon name="doc" />Paper-wise</Link> : <Link className="btn ex-ghost" to={`/test-series/${exam.id}`}><Icon name="clock" />Chapter tests</Link>}
-                <Link className="btn ex-ghost" to={`/print?exam=${exam.id}`}><Icon name="pdf" />Print your own PYQ</Link>
+                {hasPapers(exam) ? <Link className="btn ex-ghost" to={papersUrl(exam)}><Icon name="doc" />Paper-wise</Link> : <Link className="btn ex-ghost" to={`/tests/${exam.id}`}><Icon name="clock" />Chapter tests</Link>}
+                <Link className="btn ex-ghost" to={`/print-pyq?exam=${exam.id}`}><Icon name="pdf" />Print PYQ</Link>
               </div>
             </div>
             <div className="ex-ring"><Ring value={right} max={totalQ} size={112} stroke={10}><b><CountUp value={totalQ ? Math.round((right / totalQ) * 100) : 0} suffix="%" /></b></Ring><span>{right} of {totalQ} mastered</span></div>

@@ -50,4 +50,4 @@ There is also a typing or skill component after the written exam for CHSL posts.
 
 ## Try it now
 
-Choose one chapter that you have already covered in school or college and attempt it in the [chapter tests](/test-series) without hurrying. On a busy day, play a round of [PYQ Party](/room/party) instead, so that the habit does not break.
+Choose one chapter that you have already covered in school or college and attempt it in the [chapter tests](/tests) without hurrying. On a busy day, play a round of [PYQ Party](/pyq-party/party) instead, so that the habit does not break.

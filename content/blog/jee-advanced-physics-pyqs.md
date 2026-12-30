@@ -56,4 +56,4 @@ Do not worry if this feels slow. Unfamiliar problems become less unfamiliar when
 
 ## Try it now
 
-Choose Rotational Motion or Electromagnetic Induction in the [chapter tests](/test-series) and write the stages of each problem before solving. For a paper copy with space for large diagrams, make a short set in [Print your own PYQ](/print).
+Choose Rotational Motion or Electromagnetic Induction in the [chapter tests](/tests) and write the stages of each problem before solving. For a paper copy with space for large diagrams, make a short set in [Print PYQ](/print-pyq).

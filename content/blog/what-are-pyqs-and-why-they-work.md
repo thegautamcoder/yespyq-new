@@ -49,4 +49,4 @@ Repeat this for the next chapter. After a few chapters, you will start reading t
 
 ## Try it now
 
-Choose one chapter you finished recently and attempt it through the [chapter tests](/test-series). If you would rather begin with something small, play today's [PYQ Party](/room/party) and practise explaining each answer to yourself before you check it.
+Choose one chapter you finished recently and attempt it through the [chapter tests](/tests). If you would rather begin with something small, play today's [PYQ Party](/pyq-party/party) and practise explaining each answer to yourself before you check it.

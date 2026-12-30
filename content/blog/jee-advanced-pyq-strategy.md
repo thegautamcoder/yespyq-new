@@ -50,4 +50,4 @@ Expect low scores at the start. These papers are designed to separate strong stu
 
 ## Try it now
 
-Pick one chapter you believe is strong and attempt its JEE Advanced questions slowly through the [chapter tests](/test-series). If you think better on paper, use [Print your own PYQ](/print) and leave wide space for a second method.
+Pick one chapter you believe is strong and attempt its JEE Advanced questions slowly through the [chapter tests](/tests). If you think better on paper, use [Print PYQ](/print-pyq) and leave wide space for a second method.

@@ -47,4 +47,4 @@ Every Sunday, read the week's lines and count the labels. If most are careless, 
 
 ## Try it now
 
-Pick one quant chapter you studied recently and solve its past questions in the [chapter tests](/test-series) today. Once a few chapters are done, use [Create a test](/room/builder) to mix them and see whether you still recognise the right method without the chapter name to help you.
+Pick one quant chapter you studied recently and solve its past questions in the [chapter tests](/tests) today. Once a few chapters are done, use [Create a test](/pyq-party/builder) to mix them and see whether you still recognise the right method without the chapter name to help you.

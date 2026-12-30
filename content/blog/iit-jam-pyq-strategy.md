@@ -52,4 +52,4 @@ During a full paper, make a first round for questions you can finish directly. U
 
 ## Try it now
 
-Choose the topic your college is teaching this week and solve its set in the [chapter tests](/test-series), noting the question type each time. When two or three topics are ready, combine them through [Create a test](/room/builder) and attempt them against the clock.
+Choose the topic your college is teaching this week and solve its set in the [chapter tests](/tests), noting the question type each time. When two or three topics are ready, combine them through [Create a test](/pyq-party/builder) and attempt them against the clock.

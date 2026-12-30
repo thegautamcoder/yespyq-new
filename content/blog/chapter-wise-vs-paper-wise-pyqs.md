@@ -61,4 +61,4 @@ Also notice questions you could solve chapter-wise but missed in a paper. That u
 
 ## Try it now
 
-If you are still learning, open the [chapter tests](/test-series) and finish one chapter today. If you have several chapters behind you, use [Create a test](/room/builder) to mix three or four of them into one short set.
+If you are still learning, open the [chapter tests](/tests) and finish one chapter today. If you have several chapters behind you, use [Create a test](/pyq-party/builder) to mix three or four of them into one short set.

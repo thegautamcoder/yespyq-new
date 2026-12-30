@@ -50,4 +50,4 @@ Also check the language requirement for the state you apply to, as clerical post
 
 ## Try it now
 
-Do one simplification set and one inequality set from the [chapter tests](/test-series), and note the time for each. On days when you have only a few minutes, one round of [PYQ Party](/room/party) keeps your speed in practice.
+Do one simplification set and one inequality set from the [chapter tests](/tests), and note the time for each. On days when you have only a few minutes, one round of [PYQ Party](/pyq-party/party) keeps your speed in practice.

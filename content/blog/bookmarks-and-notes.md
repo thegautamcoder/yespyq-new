@@ -61,4 +61,4 @@ An error log is about you: what went wrong and why. Bookmarks are about question
 
 ## Try it now
 
-Solve one set from the [chapter tests](/test-series) and choose only three questions to keep, with one line for each. When you have enough from a subject, gather similar questions with [Print your own PYQ](/print) and keep the sheets with your notes.
+Solve one set from the [chapter tests](/tests) and choose only three questions to keep, with one line for each. When you have enough from a subject, gather similar questions with [Print PYQ](/print-pyq) and keep the sheets with your notes.

@@ -63,4 +63,4 @@ If you are also preparing for CUET UG, the objective practice supports both. The
 
 ## Try it now
 
-Take one chapter each from Business Studies and Economics in the [chapter tests](/test-series) and mark the textbook line behind every mistake. For Accountancy, get a paper sheet from [Print your own PYQ](/print) and solve it with complete formats and working notes.
+Take one chapter each from Business Studies and Economics in the [chapter tests](/tests) and mark the textbook line behind every mistake. For Accountancy, get a paper sheet from [Print PYQ](/print-pyq) and solve it with complete formats and working notes.

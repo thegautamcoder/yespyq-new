@@ -51,4 +51,4 @@ Do not count on eligibility rules, validity or qualifying marks from what a frie
 
 ## Try it now
 
-Do the "C" and "S" sorting on one past paper of your state today. Then use [Create a test](/room/builder) to practise the common part, or take a printed set from [Print your own PYQ](/print) if you prefer working on paper.
+Do the "C" and "S" sorting on one past paper of your state today. Then use [Create a test](/pyq-party/builder) to practise the common part, or take a printed set from [Print PYQ](/print-pyq) if you prefer working on paper.

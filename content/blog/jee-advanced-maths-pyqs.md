@@ -53,4 +53,4 @@ And be patient with difficult days. Some problems will take you half an hour, an
 
 ## Try it now
 
-Take one Maths chapter from the [chapter tests](/test-series) and write two possible approaches before you start each problem. When a topic keeps troubling you, use [Create a test](/room/builder) to combine it with the chapter it is usually mixed with.
+Take one Maths chapter from the [chapter tests](/tests) and write two possible approaches before you start each problem. When a topic keeps troubling you, use [Create a test](/pyq-party/builder) to combine it with the chapter it is usually mixed with.

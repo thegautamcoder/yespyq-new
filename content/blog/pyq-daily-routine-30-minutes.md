@@ -63,4 +63,4 @@ As the exam comes close, you will need longer sittings and full papers. A half h
 
 ## Try it now
 
-On days when you do not want to plan anything, use today's [PYQ Party](/room/party) as your main set, since it is a short round of ten questions. On other days, take one chapter from the [chapter tests](/test-series) and keep the last ten minutes for review.
+On days when you do not want to plan anything, use today's [PYQ Party](/pyq-party/party) as your main set, since it is a short round of ten questions. On other days, take one chapter from the [chapter tests](/tests) and keep the last ten minutes for review.

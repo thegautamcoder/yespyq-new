@@ -62,4 +62,4 @@ A repeat year can be lonely. Friends move on and relatives ask questions. Keep o
 
 ## Try it now
 
-Pick three chapters you believe you know well and test that belief with the [chapter tests](/test-series), with no revision before. Then build a mixed set from chapters you skipped last time using [Create a test](/room/builder).
+Pick three chapters you believe you know well and test that belief with the [chapter tests](/tests), with no revision before. Then build a mixed set from chapters you skipped last time using [Create a test](/pyq-party/builder).

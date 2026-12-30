@@ -57,4 +57,4 @@ Change one thing in the next paper and see what happens. Small, tested changes a
 
 ## Try it now
 
-Practise the two-pass method on a smaller scale with one of the [chapter tests](/test-series), marking lengthy and unsure questions differently. Then build a mixed set in [Create a test](/room/builder) and try your preferred section order.
+Practise the two-pass method on a smaller scale with one of the [chapter tests](/tests), marking lengthy and unsure questions differently. Then build a mixed set in [Create a test](/pyq-party/builder) and try your preferred section order.

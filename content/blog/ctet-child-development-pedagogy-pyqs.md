@@ -55,4 +55,4 @@ Keep a page titled "I chose between two". Every time you were stuck between two 
 
 ## Try it now
 
-Take a set on one thinker from the [chapter tests](/test-series) and name the term behind every situation before you look at the options. If a term still feels vague, look it up through [search](/search) and see how different questions have used it.
+Take a set on one thinker from the [chapter tests](/tests) and name the term behind every situation before you look at the options. If a term still feels vague, look it up through [search](/search) and see how different questions have used it.

@@ -56,4 +56,4 @@ In the final weeks, shift to full papers. Sit for Paper 1 and Paper 2 together a
 
 ## Try it now
 
-Choose the unit you have been avoiding and attempt one set in the [chapter tests](/test-series) before you read anything. If you study better on paper, make a unit-wise sheet with [Print your own PYQ](/print) and write your notes around the questions.
+Choose the unit you have been avoiding and attempt one set in the [chapter tests](/tests) before you read anything. If you study better on paper, make a unit-wise sheet with [Print PYQ](/print-pyq) and write your notes around the questions.

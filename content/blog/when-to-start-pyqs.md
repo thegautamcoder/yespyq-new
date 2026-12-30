@@ -54,4 +54,4 @@ Either way, the principle is the same. Questions should follow learning closely,
 
 ## Try it now
 
-Think of the last chapter you completed and take its [chapter tests](/test-series) set today, without a second round of reading first. If you want to look before you learn, use [search](/search) to see a few past questions from the chapter you will start next.
+Think of the last chapter you completed and take its [chapter tests](/tests) set today, without a second round of reading first. If you want to look before you learn, use [search](/search) to see a few past questions from the chapter you will start next.

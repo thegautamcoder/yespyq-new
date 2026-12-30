@@ -57,4 +57,4 @@ While practising, put a small mark on every elimination-based answer. After some
 
 ## Try it now
 
-Pick one static subject, perhaps polity or biology, in the [chapter tests](/test-series) and turn every wrong answer into a small fact group. You can also type a topic into [search](/search) to see the past questions around it before you revise.
+Pick one static subject, perhaps polity or biology, in the [chapter tests](/tests) and turn every wrong answer into a small fact group. You can also type a topic into [search](/search) to see the past questions around it before you revise.
