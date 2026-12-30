@@ -411,3 +411,13 @@ h3 { letter-spacing: -.012em; }
 [data-theme='dark'] .finder-card { border-color: #3350c8; box-shadow: 0 5px 0 #3350c8; }
 .finder-none, .finder-soon { margin: 14px 0 0; }
 @media (max-width: 640px) { .finder-grid { grid-template-columns: minmax(0, 1fr); } .finder-search { max-width: none; } }
+
+/* ───────── home: tests, party, print ───────── */
+.trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.trio-card { display: flex; flex-direction: column; gap: 8px; padding: 22px; border-radius: 22px; color: #fff; text-decoration: none !important; border: 2px solid #0a2f8f; box-shadow: 0 6px 0 #0a2f8f; transition: transform .18s var(--ease), box-shadow .18s; background: linear-gradient(140deg, #0b1437, #14308f 60%, #2356e8); }
+.trio-card.t-party { background: linear-gradient(140deg, #2f86ff, #1a5fe8 55%, #0f3fb8); } .trio-card.t-print { background: #fff; color: #0b1020; } [data-theme='dark'] .trio-card.t-print { background: #101733; color: #fff; }
+.trio-card:hover { transform: translateY(-4px); box-shadow: 0 10px 0 #0a2f8f; } .trio-card:active { transform: translateY(3px); box-shadow: 0 2px 0 #0a2f8f; }
+.trio-ico { display: grid; place-items: center; width: 50px; height: 50px; border-radius: 15px; background: rgba(255, 255, 255, .16); } .t-party .trio-ico { background: #ffc531; color: #0a2f8f; } .t-print .trio-ico { background: var(--primary); color: #fff; }
+.trio-card b { font-family: var(--display); font-size: 1.4rem; margin-top: 6px; } .trio-card p { margin: 0; font-size: .95rem; line-height: 1.55; opacity: .88; flex: 1; }
+.trio-go { display: inline-flex; align-items: center; gap: 6px; align-self: flex-start; margin-top: 8px; padding: 10px 16px; border-radius: 12px; background: #fff; color: #0b1437; font-weight: 800; font-size: .9rem; box-shadow: 0 3px 0 #b9c8f5; } .t-print .trio-go { background: var(--primary); color: #fff; box-shadow: 0 3px 0 var(--edge); }
+@media (max-width: 860px) { .trio { grid-template-columns: minmax(0, 1fr); } }

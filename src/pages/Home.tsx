@@ -77,6 +77,15 @@ export default function Home() {
         {soon.length > 0 && (tab !== 'all' || showAll) && !find && <p className="muted small finder-soon">Coming soon: {soon.map((e) => e.name).join(', ')}.</p>}
       </section>
 
+      <section className="home-sec sec-soft trio-sec">
+        <div className="sec-head"><div><span className="kicker">More than a question bank</span><h2>Three ways to use your PYQs</h2><p>Test yourself, play a daily round, or take the questions to paper.</p></div></div>
+        <div className="trio">
+          <Link to="/test-series" className="trio-card t-tests"><span className="trio-ico"><Icon name="clock" size={24} /></span><b>Tests</b><p>Timed chapter tests and past papers at real exam pace. See your marks, your time per question and every worked solution.</p><span className="trio-go">Start a test<Icon name="chevron" size={14} /></span></Link>
+          <Link to="/room/party" className="trio-card t-party"><span className="trio-ico"><Icon name="bolt" size={24} /></span><b>PYQ Party</b><p>Ten previous-year questions a round, new every day, the same round for everyone. Beat your own best and keep a streak.</p><span className="trio-go">Play today’s round<Icon name="chevron" size={14} /></span></Link>
+          <Link to="/print" className="trio-card t-print"><span className="trio-ico"><Icon name="pdf" size={24} /></span><b>Print your own PYQ</b><p>Pick the chapters and questions you want, then print the set or save it as a PDF, with solutions or just an answer key.</p><span className="trio-go">Make a PDF<Icon name="chevron" size={14} /></span></Link>
+        </div>
+      </section>
+
       {reads.length > 0 && (
         <section className="home-sec sec-white home-blog">
           <div className="sec-head"><div><span className="kicker">Study smarter</span><h2>Short guides on using PYQs well</h2><p>What to solve, in what order, and what to do after you get one wrong. Three to five minutes each.</p></div><Link to="/blog" className="btn small">All {posts.length} guides</Link></div>
