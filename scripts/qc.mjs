@@ -9,11 +9,13 @@ import { createRequire } from 'node:module';
 const { chromium } = createRequire(import.meta.url)('playwright');
 
 const ROOT = new URL('..', import.meta.url).pathname;
-const questions = JSON.parse(readFileSync(ROOT + 'content/questions.json', 'utf8'));
+const CONTENT = process.env.QC_CONTENT ?? ROOT + 'content';   // another folder = a bulk pass/fail run
+const lenient = !!process.env.QC_CONTENT;                      // bulk runs judge the question itself, not where it sits in the catalogue
+const questions = JSON.parse(readFileSync(CONTENT + '/questions.json', 'utf8'));
 const catalog = JSON.parse(readFileSync(ROOT + 'src/data/catalog.json', 'utf8'));
-const qcPath = ROOT + 'content/qc.json';
+const qcPath = CONTENT + '/qc.json';
 const old = JSON.parse(readFileSync(qcPath, 'utf8'));
-const reviewPath = ROOT + 'content/qc-review.json';
+const reviewPath = CONTENT + '/qc-review.json';
 const review = JSON.parse(readFileSync(reviewPath, 'utf8'));   // human read-through: { id: { ok: true } | { ok: false, note } }
 const all = process.argv.includes('--all');
 const refail = process.argv.includes('--recheck-failed'); // re-run questions that failed for a reason other than a missing solution
@@ -36,8 +38,9 @@ function mathErrors(html = '') {
 }
 function dataChecks(q, ids, warn) {
   const p = [];
+  if (q.preFail) return [q.preFail];
   const exam = catalog.exams.find((e) => e.id === q.exam);
-  if (!exam) p.push('unknown exam'); else {
+  if (lenient) { /* no catalogue checks */ } else if (!exam) p.push('unknown exam'); else {
     const subj = exam.subjects.find((s) => s.id === q.subject);
     if (!subj) p.push('subject not in exam'); else if (!subj.units.some((u) => u.chapters.some((c) => c.id === q.chapter))) p.push('chapter not in subject');
     if (exam.group !== q.category) p.push('category does not match exam group');
@@ -45,11 +48,11 @@ function dataChecks(q, ids, warn) {
   if (idCount.get(q.id) > 1) p.push('duplicate id');
   for (const [what, v] of [['exam', q.exam], ['subject', q.subject], ['chapter', q.chapter]]) {
     if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(v ?? '')) p.push(`${what} id "${v}" is not address-safe (lowercase letters, digits, hyphens)`);
-    if (RESERVED.includes(v) || /^class-\d+$/.test(v ?? '')) p.push(`${what} id "${v}" clashes with a reserved address word`);
+    if (!lenient && RESERVED.includes(v) || /^class-\d+$/.test(v ?? '')) p.push(`${what} id "${v}" clashes with a reserved address word`);
   }
   const seen = text([q.content?.english, q.solution?.english, q.topic, ...(q.options?.english ?? []).map((o) => o.html)].join(' ')).toLowerCase().match(/[a-z0-9]+/g) ?? [];
   const brand = seen.find((w) => BRANDS.includes(w)); if (brand) p.push(`coaching or competitor name "${brand}" appears in the question`);
-  const en = q.content?.english ?? ''; const hasPic = /<img|<svg/.test(en + (q.passage?.english ?? '')) || (q.images?.length ?? 0) > 0;
+  const en = q.content?.english ?? q.content?.hindi ?? ''; const hasPic = /<img|<svg/.test(en + (q.passage?.english ?? '')) || (q.images?.length ?? 0) > 0;
   if (!hasPic && /\b(as shown|shown in the (figure|diagram|graph|circuit)|figure (below|above|shown)|in the (figure|diagram|circuit) (below|above|shown)|graph is shown|following (figure|diagram|graph))\b/i.test(text(en))) p.push('question refers to a figure but has no image');
   if ((q.images ?? []).some((src) => !en.includes(src) && !(q.passage?.english ?? '').includes(src))) p.push('image listed but not placed in the question');
   for (const [where, h] of [['question', en], ['solution', q.solution?.english ?? '']]) { if (/<[a-zA-Z=0-9\\-]/.test(h.replace(/<\/?(p|b|i|u|s|a|br|hr|sub|sup|img|span|div|ul|ol|li|table|tr|td|th|tbody|thead|tfoot|caption|blockquote|pre|code|small|h[1-6]|strong|em|math|m[a-z]+|none|semantics|annotation|svg|path|g|line|rect|circle|text|polyline|polygon)\b[^>]*>/gi, ''))) p.push(`${where}: a "<" sign may be read as code and hide the text after it (write "< " with a space or \\lt)`); }
@@ -60,8 +63,8 @@ function dataChecks(q, ids, warn) {
   if (exam && ['jee', 'medical', 'cbse'].includes(exam.group) && !exam.class && !exam.subjects.flatMap((s) => s.units.flatMap((u) => u.chapters)).find((c) => c.id === q.chapter)?.class) warn.push('chapter has no class set, so the address has no class part');
   if (q.year && (q.year < 1950 || q.year > new Date().getFullYear() + 1)) p.push('year out of range');
   if (!/^[a-z0-9]{2,16}$/.test(q.id)) p.push('id must be 2 to 16 lowercase letters or digits, no hyphen (it ends the page address)');
-  if (text(q.content?.english).length < 15) p.push('question text missing or too short');
-  if (text(q.solution?.english).length < 15) p.push('text solution missing or too short');
+  if (text(q.content?.english ?? q.content?.hindi).length < 15 && !/<img|<math|\\\(/.test(q.content?.english ?? q.content?.hindi ?? '')) p.push('question text missing or too short');
+  if (text(q.solution?.english ?? q.solution?.hindi).length < 15 && !/<img|<math|\\\(/.test(q.solution?.english ?? q.solution?.hindi ?? '')) p.push('text solution missing');
   if (q.videoSolutionUrl) p.push('video solution present (text solutions only)');
   if (q.paperDate && !/^\d{4}-\d{2}-\d{2}$/.test(q.paperDate)) p.push('bad paper date');
   if (q.paperDate && q.year && +q.paperDate.slice(0, 4) !== q.year) p.push('year and paper date disagree');
@@ -122,7 +125,7 @@ async function renderChecks(page, q, lang, warn) {
 const ids = questions.map((q) => q.id); const out = {}; const todo = [];
 for (const q of questions) { const h = hash(q); if (!all && old[q.id]?.hash === h && (old[q.id].status === 'pass') === (review[q.id]?.ok === true)) out[q.id] = old[q.id]; else todo.push([q, h]); }
 if (refail) for (const q of questions) { const o = out[q.id]; if (o?.status === 'fail' && !o.issues.some((i) => i.includes('solution missing'))) { delete out[q.id]; todo.push([q, hash(q)]); } }
-const WORKERS = 6; let next = 0; let doneCount = 0; const today = new Date().toISOString().slice(0, 10);
+const WORKERS = Number(process.env.QC_WORKERS ?? 6); let next = 0; let doneCount = 0; const today = new Date().toISOString().slice(0, 10);
 await Promise.all(Array.from({ length: WORKERS }, async () => {
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } }); const page = await ctx.newPage(); const errs = []; page.on('pageerror', (e) => errs.push(e.message));
   await page.goto(`${base}/qc`); await page.waitForFunction(() => typeof window.__qcRender === 'function');
