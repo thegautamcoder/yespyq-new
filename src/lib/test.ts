@@ -50,7 +50,10 @@ export function correctIndexes(q: Question) {
 export function grade(q: Question, v: Answer | undefined): Outcome {
   if (!isGradable(q)) return 'ungraded';
   if (!hasAnswer(v)) return 'skipped';
-  if (q.type === 'numerical') return Math.abs(parseFloat(String(v)) - parseFloat(q.answer!)) < 1e-6 ? 'correct' : 'wrong';
+  if (q.type === 'numerical') {
+    const x = parseFloat(String(v)); const [lo, hi = lo] = String(q.answer).split(' to ').map(parseFloat);     // "74.1 to 74.3" accepts anything in between
+    return x >= lo - 1e-6 && x <= hi + 1e-6 ? 'correct' : 'wrong';
+  }
   const right = correctIndexes(q);
   const given = (Array.isArray(v) ? v : [v as number]).slice().sort();
   return given.length === right.length && given.every((x, i) => x === right[i]) ? 'correct' : 'wrong';

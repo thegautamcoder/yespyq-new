@@ -98,7 +98,7 @@ def unlink(h):
 
 REFAILED = set(json.load(open(HERE + '/recheck-failed.json'))) if os.path.exists(HERE + '/recheck-failed.json') else set()   # failed the re-check after link removal
 status = {}
-for f in glob.glob(os.path.join(HERE, 'bulk*/part*/qc.json')):
+for f in sorted(glob.glob(os.path.join(HERE, 'bulk*/part*/qc.json'))):
     for k, v in json.load(open(f)).items(): status[k] = v
 meta = {m['id']: m for m in json.load(open(HERE + '/bulk/meta.json')) + json.load(open(HERE + '/bulk2/meta.json'))}
 BLOCKED = set(json.load(open(os.path.join(REPO, 'content/image-blocked.json'))))     # another company's mark, colour pictures of unknown origin, blanks
@@ -106,9 +106,11 @@ IMG = {k: v for k, v in json.load(open(os.path.join(REPO, 'content/image-map.jso
 site = {q['id'] for q in json.load(open(os.path.join(REPO, 'content/questions.json')))}
 cat = json.load(open(os.path.join(REPO, 'src/data/catalog.json'))); have = {e['id']: e for e in cat['exams']}
 skip = collections.Counter(); by_exam = collections.defaultdict(list); info = {}; chap = collections.defaultdict(dict); changed = []; seen_text = set(); unmapped = collections.Counter(); per_cat = collections.Counter()
+FIXED = {k for f in glob.glob(HERE + '/bulk3/part*/qc.json') for k in json.load(open(f))}     # corrected copies replace the rejected originals
 for f in sorted(glob.glob(os.path.join(HERE, 'bulk*/part*/questions.json'))):
     for q in json.load(open(f)):
         qid = q['id']; m = meta[qid]; st = status.get(qid)
+        if qid in FIXED and '/bulk3/' not in f: continue
         if not st or st['status'] == 'fail' or qid in REFAILED: skip['failed the check'] += 1; continue
         tags = [re.sub(r'\s+', ' ', t.replace('\xa0', ' ')).strip() for t in m['exam'].split('|')]; tags = [t for t in tags if t]
         if qid in site: skip['already in JEE Main, JEE Advanced or NEET'] += 1; continue

@@ -90,7 +90,7 @@ function dataChecks(q, ids, warn) {
     for (const [where, h] of [['question', q.content[l]], ['solution', q.solution?.[l]], ...(o ?? []).map((x, i) => [`option ${LETTERS[i]}`, x.html])]) for (const e of mathErrors(h ?? '')) p.push(`${l} ${where}: ${e}`);
     if (l !== 'english' && q.solution && !q.solution[l]) warn.push(`${l}: solution not translated, English shown`);
   }
-  if (q.type === 'numerical' && !/^-?\d+(\.\d+)?$/.test(String(q.answer ?? ''))) p.push('numerical answer must be a number');
+  if (q.type === 'numerical' && !/^-?\d+(\.\d+)?( to -?\d+(\.\d+)?)?$/.test(String(q.answer ?? ''))) p.push('numerical answer must be a number');
   if (!q.marking && q.type !== 'other') p.push('marking scheme missing');
   return p;
 }
