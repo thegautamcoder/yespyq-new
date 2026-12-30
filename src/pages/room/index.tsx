@@ -14,6 +14,7 @@ import { toast, useStore, useTheme } from '../../lib/store';
 import { builderPool, createCustomTest, customDef, history, last7, loadGoals, quickTest, solvedToday, streak, todayKey, weakChapters, type BookmarkGroup, type BuilderConfig, type Goals, type User } from '../../lib/room';
 import { ExamSelect } from '../../components/ExamSelect';
 import { PartyLogo } from '../../components/PartyLogo';
+import { GoogleButton, googleReady } from '../../components/GoogleButton';
 import './room.css';
 
 const contentExams = () => getGroups().flatMap(examsOfGroup).filter(examHasContent);
@@ -74,7 +75,7 @@ export function Login() {
         </ul>
       </div>
       <div className="rm-login-side">
-        <form className="rm-login-card" onSubmit={submit}>
+        {googleReady && <><GoogleButton onProfile={(p) => enter({ name: p.name, email: p.email, picture: p.picture })} /><div className="rm-or"><span>or</span></div></>}<form className="rm-login-card" onSubmit={submit}>
           <h2>Log in</h2>
           <p className="muted small">This sets up a profile on this device only. Nothing is sent anywhere.</p>
           <label className="rm-field">Name<input className="input" value={name} onChange={(e) => setName(e.target.value)} placeholder="e.g. Aarav Sharma" autoComplete="name" /></label>
@@ -115,7 +116,7 @@ function Shell({ user, children }: { user: User; children: ReactNode }) {
             <ExamSelect value={exam.id} onChange={(id) => { if (id !== exam.id) { setExam(id); toast(`Switched to ${getExam(id)?.name}`); } }} label="Preparing for" />
           </div>
           {user.guest ? <Link to={loginUrl} className="rm-user guest"><span className="rm-avatar"><Icon name="user" size={16} /></span><span><b>Guest</b><span className="muted small">Sign in to save progress</span></span></Link>
-            : <Link to="/pyq-party/settings" className="rm-user"><span className="rm-avatar">{initials(user.name)}</span><span><b>{user.name}</b><span className="muted small">{user.email || 'Student'}</span></span></Link>}
+            : <Link to="/pyq-party/settings" className="rm-user"><span className="rm-avatar">{user.picture ? <img src={user.picture} alt="" referrerPolicy="no-referrer" /> : initials(user.name)}</span><span><b>{user.name}</b><span className="muted small">{user.email || 'Student'}</span></span></Link>}
         </div>
         {children}
       </div>

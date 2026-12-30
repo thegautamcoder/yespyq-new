@@ -3,7 +3,7 @@ import { chaptersQuestions, getQuestions, chapterUrl, getExam, getPaper, getQues
 import { grade, isGradable, summarise, type Attempt, type TestDef } from './test';
 import { readStore, writeStore } from './store';
 
-export interface User { name: string; email: string; guest?: boolean }
+export interface User { name: string; email: string; guest?: boolean; picture?: string }
 export interface BuilderConfig {
   id: string; name: string; examId: string; chapters: string[]; // "subject/chapter"
   topics: string[]; pool: 'all' | 'bookmarks' | 'mistakes' | 'unseen';
