@@ -44,7 +44,8 @@ export default function QuestionPage() {
   const papers = (hasPapers(exam) ? [...byPaper].map(([pid, n]) => ({ p: getPaper(pid), pid, n })) : []).filter((x): x is { p: NonNullable<ReturnType<typeof getPaper>>; pid: string; n: number } => !!x.p).sort((a, b) => (b.p.paperDate ?? '').localeCompare(a.p.paperDate ?? ''));
   const maxN = Math.max(...papers.map((x) => x.n), 1);
   const years = chapterStats(exam.id, subject.id, chapter.id).years.slice(0, 6).reverse();
-  const maxW = Math.max(...years.map((y) => y.weightage), 1);
+  const paperStats = hasPapers(exam); const barOf = (y: typeof years[number]) => (paperStats ? y.weightage : y.questions);
+  const maxW = Math.max(...years.map(barOf), 1);
   return (
     <div className="page with-side with-rail l2-qpage">
       <ChapterSidebar exam={exam} subject={subject} activeChapter={chapter.id} expandTypes activeType={q.type} />
@@ -123,8 +124,8 @@ export default function QuestionPage() {
           <PdfButton questions={() => all} label="Download as PDF" what={`${exam.name} ${chapter.name}`} className="btn block" />
         </div>
         <Link to={chapterUrl(exam, subject.id, chapter.id)} className={`card rail-card rail-link l2-overview subj-${subject.id}`}>
-          <span><b>Chapter overview</b><span className="muted small">Weightage and year-wise statistics</span></span>
-          <span className="l2-spark" aria-hidden="true">{years.map((y) => <i key={y.year} style={{ height: `${Math.max(8, (y.weightage / maxW) * 100)}%` }} title={`${y.year}: ${y.weightage.toFixed(1)}%`}><u>{String(y.year).slice(2)}</u></i>)}</span>
+          <span><b>Chapter overview</b><span className="muted small">{paperStats ? 'Weightage and year-wise statistics' : 'Questions year by year'}</span></span>
+          <span className="l2-spark" aria-hidden="true">{years.map((y) => <i key={y.year} style={{ height: `${Math.max(8, (barOf(y) / maxW) * 100)}%` }} title={paperStats ? `${y.year}: ${y.weightage.toFixed(1)}%` : `${y.year}: ${y.questions} questions`}><u>{String(y.year).slice(2)}</u></i>)}</span>
         </Link>
         <div className="l2-shortcuts"><b>Keyboard</b><span><kbd>A</kbd><kbd>B</kbd><kbd>C</kbd><kbd>D</kbd> pick an option</span><span><kbd>Enter</kbd> check the answer</span><span className="muted">Click a question first to focus it.</span></div>
       </aside>

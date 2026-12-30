@@ -226,3 +226,8 @@ h1, h2, h3, .feat h3, .goal-text b, .exam-name { letter-spacing: -.018em !import
   .print-sheet .ps-foot { margin-top: 18px; padding-top: 6px; border-top: 1px solid #999; font-size: 8pt; color: #555; text-align: right; } }
 
 .sec-head > .btn { margin-left: auto; align-self: flex-end; }
+
+/* exam page: two spotlight cards share the row when there is no third */
+.spot-grid:has(> :nth-child(2):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 760px) { .spot-grid:has(> :nth-child(2):last-child) { grid-template-columns: minmax(0, 1fr); } }
+.share-bar span { overflow: hidden; white-space: nowrap; }

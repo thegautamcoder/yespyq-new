@@ -41,7 +41,8 @@ const chapterOf = (exam, s, c) => exam?.subjects.find((x) => x.id === s)?.units.
 function questionName(q) {
   const plain = (q.content.english ?? '').replace(/\\\([\s\S]*?\\\)|\\\[[\s\S]*?\\\]|\$\$[\s\S]*?\$\$|<math[\s\S]*?<\/math>/g, ' ');
   let words = slugify(stripHtml(plain)).split('-').filter((w) => w && !SKIP.has(w) && !BRANDS.includes(w));
-  if (words.filter((w) => /[a-z]{3}/.test(w)).length < 2) words = slugify(q.topic || q.chapter).split('-').filter((w) => !BRANDS.includes(w)).concat('question');
+  // too few English words (a formula, or a question written in Hindi): name it after its topic, or its chapter when the topic is not in Latin letters
+  if (words.filter((w) => /[a-z]{3}/.test(w)).length < 2) words = (slugify(q.topic || '') || q.chapter).split('-').filter((w) => w && !BRANDS.includes(w)).concat('question');
   const out = [];
   for (const w of words.slice(0, 7)) { if ([...out, w].join('-').length > NAME_MAX) break; out.push(w); }
   return out.join('-') || 'question';
@@ -140,7 +141,10 @@ for (const exam of catalog.exams) {
   write(`exam/${exam.id}.json`, index);
   // one line per question: text, topic, paper (a bare year where there is no paper name, to keep the file small), address
   write(`search/${exam.id}.json`, all.map((q) => [stripHtml(q.content.english ?? Object.values(q.content)[0] ?? '').slice(0, exam.lazy ? 160 : 220), q.topic ?? '', exam.paperwise === false ? q.year ?? 0 : paperName(q), q.url]));
-  const hot = Object.entries(index.chapters).filter(([, c]) => c.stats.latest).sort((a, b) => b[1].stats.latest.weightage - a[1].stats.latest.weightage).slice(0, 3).map(([k, c]) => ({ key: k, weightage: c.stats.latest.weightage }));
+  // "hot" chapters: biggest share of the latest paper; for exams without dated papers, simply the chapters holding the most questions (share of the whole bank)
+  const hot = exam.paperwise === false
+    ? Object.entries(index.chapters).sort((a, b) => b[1].ids.length - a[1].ids.length).slice(0, 3).map(([k, c]) => ({ key: k, weightage: all.length ? (c.ids.length / all.length) * 100 : 0 }))
+    : Object.entries(index.chapters).filter(([, c]) => c.stats.latest).sort((a, b) => b[1].stats.latest.weightage - a[1].stats.latest.weightage).slice(0, 3).map(([k, c]) => ({ key: k, weightage: c.stats.latest.weightage }));
   const ys = all.map((q) => q.year).filter(Boolean);
   site.exams[exam.id] = { total: all.length, papers: index.papers.length, chapters: Object.values(index.chapters).filter((c) => c.ids.length).length, minYear: ys.length ? Math.min(...ys) : null, maxYear: ys.length ? Math.max(...ys) : null, hot };
 }

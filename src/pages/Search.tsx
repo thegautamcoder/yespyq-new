@@ -1,7 +1,7 @@
 import { photoStyle } from '../components/ExamLogo';
 import { useEffect, type ReactNode } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { chapterUrl, examHasContent, getChapter, getExam, getSubject, liveExams, search, siteSummary, type SearchHit } from '../data';
+import { chapterUrl, examHasContent, getChapter, getExam, getSubject, hasPapers, liveExams, search, siteSummary, type SearchHit } from '../data';
 import { ExamSelect } from '../components/ExamSelect';
 import { useStore } from '../lib/store';
 import { SearchBox } from '../components/Layout';
@@ -83,12 +83,12 @@ export default function SearchPage() {
       {(!q || hits.length < 4) && (
         <section className="l2-res l2-empty">
           {q && hits.length === 0 && <div className="l2-nohit"><span className="l2-hit-ico"><Icon name="search" size={20} /></span><div><b>Nothing matched “{q}”</b><p className="muted">Check the spelling, or search a shorter word such as a chapter name. Questions are matched on their text and topic.</p></div></div>}
-          {topChapters.length > 0 && <h2>{q && hits.length ? `While you are here: top ${scopeExam.name} chapters` : q ? 'Students usually start here' : `Highest-weightage ${scopeExam.name} chapters right now`}</h2>}
+          {topChapters.length > 0 && <h2>{q && hits.length ? `While you are here: top ${scopeExam.name} chapters` : q ? 'Students usually start here' : hasPapers(scopeExam) ? `Highest-weightage ${scopeExam.name} chapters right now` : `Biggest ${scopeExam.name} chapters`}</h2>}
           <div className="l2-res-grid">
             {topChapters.map(({ e, s, c, w }) => (
               <Link key={e.id + s.id + c.id} to={chapterUrl(e, s.id, c.id)} className={`l2-hit chapter subj-${s.id}`}>
                 <span className="l2-hit-ico"><Icon name="fire" size={18} /></span>
-                <span><b>{c.name}</b><i>{e.name} · {s.name} · {w.toFixed(1)}% weightage</i></span>
+                <span><b>{c.name}</b><i>{e.name} · {s.name} · {hasPapers(e) ? `${w.toFixed(1)}% weightage` : `${w.toFixed(1)}% of its questions`}</i></span>
                 <Icon name="chevron" size={14} />
               </Link>
             ))}

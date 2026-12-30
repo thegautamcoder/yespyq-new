@@ -269,7 +269,7 @@ function Dashboard({ user }: { user: User }) {
           {open && <Link to={open.url} className="rm-cont"><span className="rm-cont-ico live"><Icon name="clock" /></span><span><b>{open.title}</b><i>Test in progress · the clock is still running</i></span><span className="btn small primary">Resume</span></Link>}
           {lastQ && <Link to={questionUrl(lastQ)} className="rm-cont"><span className="rm-cont-ico"><Icon name="bookmark" /></span><span><b>Last bookmarked question</b><i>{stripHtml(lastQ.content.english ?? '').slice(0, 70)}…</i></span><Icon name="chevron" /></Link>}
           {firstChapter && <Link to={chapterUrl(exam, exam.subjects[0].id, firstChapter.id)} className="rm-cont"><span className="rm-cont-ico"><Icon name="list" /></span><span><b>{firstChapter.name}</b><i>{exam.name} · {exam.subjects[0].name} · chapter practice</i></span><Icon name="chevron" /></Link>}
-          <Link to={examUrl(exam)} className="rm-cont"><ExamLogo exam={exam} size={38} className="ready" /><span><b>All {exam.name} chapters</b><i>ranked by weightage</i></span><Icon name="chevron" /></Link>
+          <Link to={examUrl(exam)} className="rm-cont"><ExamLogo exam={exam} size={38} className="ready" /><span><b>All {exam.name} chapters</b><i>{exam.paperwise === false ? 'biggest chapters first' : 'ranked by weightage'}</i></span><Icon name="chevron" /></Link>
         </section>
         <Link to="/room/bookmarks" className="rm-b-stat s0"><Icon name="bookmark" size={22} /><b><CountUp value={bookmarks.length} /></b><span>bookmarks</span></Link>
         <Link to="/room/history" className="rm-b-stat s1"><Icon name="chart" size={22} /><b><CountUp value={taken.length} /></b><span>tests taken</span></Link>

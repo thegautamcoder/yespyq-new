@@ -37,7 +37,9 @@ export default function ChapterPage() {
   const crumbs = [{ label: getGroup(exam.group)!.name, to: `/#${exam.group}` }, { label: exam.name, to: examUrl(exam) }, { label: subject.name, to: subjectUrl(exam, subject.id) }, { label: chapter.name }];
   const recent = st.years.slice(0, 8); // charts and the summary look at the latest 8 years; the table below lists every year
   const years = [...recent].reverse();
-  const maxW = Math.max(...years.map((y) => y.weightage), 1);
+  const papersOn = hasPapers(exam);   // without dated papers there is no "share of the paper": the chart shows plain question counts
+  const height = (y: typeof years[number]) => (papersOn ? y.weightage : y.questions);
+  const maxW = Math.max(...years.map(height), 1);
   const byTopic = new Map<string, { n: number; done: number }>();
   for (const q of qs) if (q.topic) { const x = byTopic.get(q.topic) ?? { n: 0, done: 0 }; x.n++; if (prog.solved[q.id] === 'correct') x.done++; byTopic.set(q.topic, x); }
   const topicsAll = [...byTopic].map(([t, x]) => ({ t, ...x })); const manyTopics = topicsAll.length > 18;
@@ -45,7 +47,6 @@ export default function ChapterPage() {
   const matching = qs.filter((q) => (type === 'all' || q.type === type) && (!topic || q.topic === topic));
   const shown = matching.slice(0, limit);       // a big chapter is drawn a screenful at a time
   const numberOf = new Map(qs.map((q, i) => [q.id, i + 1]));
-  const papersOn = hasPapers(exam);
   const asked = recent.filter((y) => y.questions > 0).length;
   const per = st.latest?.avgPerPaper ?? 0;
   return (
@@ -73,7 +74,7 @@ export default function ChapterPage() {
             <div className="cp-stats">
               <div><b><CountUp value={st.total} /></b><i>total questions</i></div>
               {papersOn ? <div><b><CountUp value={st.papers} /></b><i>papers covered</i></div> : <div><b><CountUp value={topicsAll.length} /></b><i>topics</i></div>}
-              <div><b>{st.latest ? <CountUp value={st.latest.weightage} decimals={1} suffix="%" /> : '—'}</b><i>weightage in {st.latest?.year ?? '—'} {st.latest && <Trend change={st.latest.change} />}</i></div>
+              {papersOn ? <div><b>{st.latest ? <CountUp value={st.latest.weightage} decimals={1} suffix="%" /> : '—'}</b><i>weightage in {st.latest?.year ?? '—'} {st.latest && <Trend change={st.latest.change} />}</i></div> : <div><b>{st.maxYear ?? '—'}</b><i>latest year tagged</i></div>}
               <div><b><CountUp value={st.yearsCovered} /></b><i>years covered{st.minYear ? ` · ${st.minYear}–${st.maxYear}` : ''}</i></div>
             </div>
           )}
@@ -82,21 +83,21 @@ export default function ChapterPage() {
           <>
             <div className="cp-duo">
               <div className="card trend-card">
-                <div className="trend-head"><div><b>How often it is asked</b><span className="muted small">{papersOn ? 'share of the paper, year by year' : "share of each year's questions"}</span></div><button className="btn small" onClick={() => setTable(!table)} aria-expanded={table}><Icon name="chart" />{table ? 'Hide' : 'Year-wise'} statistics</button></div>
-                <div className="trend-chart" role="img" aria-label="Weightage by year">
+                <div className="trend-head"><div><b>How often it is asked</b><span className="muted small">{papersOn ? 'share of the paper, year by year' : 'questions here, year by year'}</span></div><button className="btn small" onClick={() => setTable(!table)} aria-expanded={table}><Icon name="chart" />{table ? 'Hide' : 'Year-wise'} statistics</button></div>
+                <div className="trend-chart" role="img" aria-label={papersOn ? 'Weightage by year' : 'Questions by year'}>
                   {years.map((y, i) => (
-                    <div key={y.year} className={`tc-col ${y === st.latest ? 'latest' : ''}`} title={`${y.year}: ${y.questions} questions, ${y.weightage.toFixed(1)}%`}>
-                      <span className="tc-val">{y.weightage.toFixed(1)}%</span>
-                      <div className="tc-bar" style={{ height: `${Math.max(3, (y.weightage / maxW) * 100)}%`, animationDelay: `${i * 90}ms` }} />
-                      <span className="tc-year">{y.year}</span><span className="tc-q">{y.questions} Q</span>
+                    <div key={y.year} className={`tc-col ${y === st.latest ? 'latest' : ''}`} title={papersOn ? `${y.year}: ${y.questions} questions, ${y.weightage.toFixed(1)}%` : `${y.year}: ${y.questions} questions`}>
+                      <span className="tc-val">{papersOn ? `${y.weightage.toFixed(1)}%` : y.questions}</span>
+                      <div className="tc-bar" style={{ height: `${Math.max(3, (height(y) / maxW) * 100)}%`, animationDelay: `${i * 90}ms` }} />
+                      <span className="tc-year">{y.year}</span>{papersOn && <span className="tc-q">{y.questions} Q</span>}
                     </div>
                   ))}
                 </div>
                 {table && (
                   <div className="table-wrap">
                     <table className="table">
-                      <thead><tr><th>Year</th><th>Questions</th><th>Papers</th><th>Avg per paper</th><th>Weightage</th><th>Trend</th></tr></thead>
-                      <tbody>{st.years.map((y) => <tr key={y.year}><td><b>{y.year}</b></td><td>{y.questions}</td><td>{y.papers}</td><td>{y.avgPerPaper.toFixed(1)}</td><td>{y.weightage.toFixed(1)}%</td><td><Trend change={y.change} /></td></tr>)}</tbody>
+                      <thead>{papersOn ? <tr><th>Year</th><th>Questions</th><th>Papers</th><th>Avg per paper</th><th>Weightage</th><th>Trend</th></tr> : <tr><th>Year</th><th>Questions</th></tr>}</thead>
+                      <tbody>{st.years.filter((y) => papersOn || y.questions > 0).map((y) => papersOn ? <tr key={y.year}><td><b>{y.year}</b></td><td>{y.questions}</td><td>{y.papers}</td><td>{y.avgPerPaper.toFixed(1)}</td><td>{y.weightage.toFixed(1)}%</td><td><Trend change={y.change} /></td></tr> : <tr key={y.year}><td><b>{y.year}</b></td><td>{y.questions}</td></tr>)}</tbody>
                     </table>
                   </div>
                 )}
@@ -104,7 +105,7 @@ export default function ChapterPage() {
               <div className="read-card">
                 <span className="read-tag"><Icon name="target" size={14} />What this means for you</span>
                 <p>Asked in <b>{asked} of the last {recent.length} years</b>{per > 0 && papersOn ? <>, about <b>{per >= 1 ? `${per.toFixed(1)} questions per paper` : `1 question in every ${Math.round(1 / per)} papers`}</b></> : ''}.</p>
-                <p>{(st.latest?.change ?? 0) > 0 ? 'Its share is growing, so do not skip it.' : (st.latest?.change ?? 0) < 0 ? 'Its share dipped this year, but it still shows up regularly.' : 'Its share is steady.'}{st.byType.numerical ? ' Expect at least one numerical-type question.' : ''}</p>
+                <p>{!papersOn ? `These questions come from ${st.yearsCovered} different year${st.yearsCovered === 1 ? '' : 's'}${st.minYear && st.minYear !== st.maxYear ? ` (${st.minYear} to ${st.maxYear})` : ''}. Start with the newest.` : (st.latest?.change ?? 0) > 0 ? 'Its share is growing, so do not skip it.' : (st.latest?.change ?? 0) < 0 ? 'Its share dipped this year, but it still shows up regularly.' : 'Its share is steady.'}{papersOn && st.byType.numerical ? ' Expect at least one numerical-type question.' : ''}</p>
                 <div className="read-types">{TYPE_ORDER.filter((t) => st.byType[t]).map((t) => <span key={t}><b>{st.byType[t]}</b>{TYPE_SHORT[t]}</span>)}</div>
               </div>
             </div>

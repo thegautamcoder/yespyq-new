@@ -44,7 +44,7 @@ export default function Home() {
       </section>
       <div className="page">
       <section className="feature-strip">
-        {[['list', 'Chapter-wise', 'Every chapter with its weightage and trend'], ['doc', 'Paper-wise', 'Each paper and shift, in order'], ['clock', 'Timed tests', '10, 15 or 25 questions at exam pace'], ['check', 'Solutions', 'Worked steps, right after you answer']].map(([ic, t, d], i) => (
+        {[['list', 'Chapter-wise', 'Every chapter, the most-asked ones first'], ['doc', 'Paper-wise', 'Each paper and shift, in order'], ['clock', 'Timed tests', '10, 15 or 25 questions at exam pace'], ['check', 'Solutions', 'Worked steps, right after you answer']].map(([ic, t, d], i) => (
           <Reveal key={t} delay={i * 70}><div className="feature"><span className="feature-ico"><Icon name={ic} size={20} /></span><b>{t}</b><span>{d}</span></div></Reveal>
         ))}
       </section>
