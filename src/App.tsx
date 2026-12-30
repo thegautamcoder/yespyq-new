@@ -25,6 +25,10 @@ export default function App() {
         <Route path="/past-years/year-wise/:group/:exam/:paper/test" element={<PaperTestPage />} />
         {/* chapter-wise */}
         <Route path="/past-years/:group/question/:slug" element={<QuestionPage />} />
+        <Route path="/:cls/:subject/:chapter/:exam/pyq/:slug" element={<QuestionPage />} />
+        <Route path="/:cls/:subject/:chapter/:exam/practice/:slug" element={<QuestionPage />} />
+        <Route path="/:subject/:chapter/:exam/pyq/:slug" element={<QuestionPage />} />
+        <Route path="/:subject/:chapter/:exam/practice/:slug" element={<QuestionPage />} />
         <Route path="/:cls/:exam/pyq/:slug" element={<QuestionPage />} />
         <Route path="/:cls/:exam/practice/:slug" element={<QuestionPage />} />
         <Route path="/:exam/pyq/:slug" element={<QuestionPage />} />

@@ -51,12 +51,12 @@ export function questionClass(q: Question): number | undefined {
   return exam?.class ?? getChapter(getSubject(exam, q.subject), q.chapter)?.class;
 }
 export const isPyq = (q: Question) => q.kind !== 'practice';
-/** One address per question: /class-11/jee-main/pyq/2025-first-words-of-question-q1001 (no class part for exams without one; no year for practice questions). Only the id at the end is used to find it. */
+/** One address per question: /class-11/physics/kinematics/jee-main/pyq/2025-first-words-of-question-q1001 (no class part for exams without one; no year for practice questions). Only the id at the end is used to find it. */
 export function questionUrl(q: Question) {
   const SKIP = new Set(['a', 'an', 'the', 'of', 'is', 'are', 'in', 'on', 'to', 'and', 'that', 'its', 'which', 'following', 'such', 'as', 'with', 'for', 'by', 'at', 'if', 'then']);
   const words = slugify(stripHtml(q.content.english ?? Object.values(q.content)[0] ?? '')).split('-').filter((w) => w && !SKIP.has(w)).slice(0, 7).join('-') || 'question';
   const cls = questionClass(q); const pyq = isPyq(q);
-  return `${cls ? `/class-${cls}` : ''}/${q.exam}/${pyq ? 'pyq' : 'practice'}/${pyq && q.year ? q.year + '-' : ''}${words}-${q.id}`;
+  return `${cls ? `/class-${cls}` : ''}/${q.subject}/${q.chapter}/${q.exam}/${pyq ? 'pyq' : 'practice'}/${pyq && q.year ? q.year + '-' : ''}${words}-${q.id}`;
 }
 export const questionIdFromSlug = (slug = '') => slug.slice(slug.lastIndexOf('-') + 1);
 
