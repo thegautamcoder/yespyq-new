@@ -47,6 +47,12 @@ function dataChecks(q, ids, warn) {
   }
   const seen = text([q.content?.english, q.solution?.english, q.topic, ...(q.options?.english ?? []).map((o) => o.html)].join(' ')).toLowerCase().match(/[a-z0-9]+/g) ?? [];
   const brand = seen.find((w) => BRANDS.includes(w)); if (brand) p.push(`coaching or competitor name "${brand}" appears in the question`);
+  const en = q.content?.english ?? ''; const hasPic = /<img|<svg/.test(en + (q.passage?.english ?? '')) || (q.images?.length ?? 0) > 0;
+  if (!hasPic && /\b(as shown|shown in the (figure|diagram|graph|circuit)|figure (below|above|shown)|in the (figure|diagram|circuit) (below|above|shown)|graph is shown|following (figure|diagram|graph))\b/i.test(text(en))) p.push('question refers to a figure but has no image');
+  if ((q.images ?? []).some((src) => !en.includes(src) && !(q.passage?.english ?? '').includes(src))) p.push('image listed but not placed in the question');
+  for (const [where, h] of [['question', en], ['solution', q.solution?.english ?? '']]) { if (/<[a-zA-Z=0-9\\-]/.test(h.replace(/<\/?(p|b|i|u|br|sub|sup|img|span|div|ul|ol|li|table|tr|td|th|tbody|thead|strong|em|math|m[a-z]+|semantics|annotation|svg|path|g|line|rect|circle|text|polyline|polygon)\b[^>]*>/gi, ''))) p.push(`${where}: a "<" sign may be read as code and hide the text after it (write "< " with a space or \\lt)`); }
+  if (/\b(lorem ipsum|todo|tbd|xxx)\b/i.test(text(en + ' ' + (q.solution?.english ?? '')))) p.push('placeholder text left in');
+  if (/[\uFFFD]|â€|Ã©|Ã /.test(en + (q.solution?.english ?? ''))) p.push('broken characters (bad encoding)');
   if (q.kind && !['pyq', 'practice'].includes(q.kind)) p.push('kind must be pyq or practice');
   if (q.kind === 'practice' && (q.year || q.paperDate)) p.push('practice question carries a paper year');
   if (exam && ['jee', 'medical', 'cbse'].includes(exam.group) && !exam.class && !exam.subjects.flatMap((s) => s.units.flatMap((u) => u.chapters)).find((c) => c.id === q.chapter)?.class) warn.push('chapter has no class set, so the address has no class part');
