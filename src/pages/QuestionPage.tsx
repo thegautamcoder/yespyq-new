@@ -42,7 +42,7 @@ export default function QuestionPage() {
   for (const x of all) byPaper.set(paperIdOf(x), (byPaper.get(paperIdOf(x)) ?? 0) + 1);
   const papers = [...byPaper].map(([pid, n]) => ({ p: getPaper(pid)!, pid, n })).sort((a, b) => (b.p.paperDate ?? '').localeCompare(a.p.paperDate ?? ''));
   const maxN = Math.max(...papers.map((x) => x.n), 1);
-  const years = chapterStats(exam.id, subject.id, chapter.id).years.slice().reverse();
+  const years = chapterStats(exam.id, subject.id, chapter.id).years.slice(0, 6).reverse();
   const maxW = Math.max(...years.map((y) => y.weightage), 1);
   return (
     <div className="page with-side with-rail l2-qpage">

@@ -90,8 +90,9 @@ function dataChecks(q, ids, warn) {
 }
 
 // ── real render ──
-const server = spawn('npx', ['vite', '--host', '127.0.0.1', '--port', '5179', '--strictPort'], { cwd: ROOT, stdio: 'ignore', detached: true });
-const base = 'http://127.0.0.1:5179';
+// QC_BASE = an already running copy of the site (a static build is steadier than a dev server when several checks run at once)
+const server = process.env.QC_BASE ? null : spawn('npx', ['vite', '--host', '127.0.0.1', '--port', PORT, '--strictPort', ...(process.env.QC_PORT ? ['--bypass-lock'] : [])], { cwd: ROOT, stdio: 'ignore', detached: true });
+const base = process.env.QC_BASE ?? `http://127.0.0.1:${PORT}`;
 for (let i = 0; i < 60; i++) { try { if ((await fetch(base)).ok) break; } catch { /* not up yet */ } await new Promise((r) => setTimeout(r, 250)); }
 const browser = await chromium.launch();
 async function renderChecks(page, q, lang, warn) {
@@ -124,7 +125,7 @@ async function renderChecks(page, q, lang, warn) {
 }
 const ids = questions.map((q) => q.id); const out = {}; const todo = [];
 for (const q of questions) { const h = hash(q); if (!all && old[q.id]?.hash === h && (old[q.id].status === 'pass') === (review[q.id]?.ok === true)) out[q.id] = old[q.id]; else todo.push([q, h]); }
-if (refail) for (const q of questions) { const o = out[q.id]; if (o?.status === 'fail' && !o.issues.some((i) => i.includes('solution missing'))) { delete out[q.id]; todo.push([q, hash(q)]); } }
+if (refail) for (const q of questions) { const o = out[q.id]; if (o?.status === 'fail' && !o.issues.some((i) => i.includes('solution missing')) && (!process.argv.includes('--only-unchecked') || o.issues.some((i) => i.includes('could not be checked')))) { delete out[q.id]; todo.push([q, hash(q)]); } }
 const WORKERS = Number(process.env.QC_WORKERS ?? 6); let next = 0; let doneCount = 0; const today = new Date().toISOString().slice(0, 10);
 await Promise.all(Array.from({ length: WORKERS }, async () => {
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } }); const page = await ctx.newPage(); const errs = []; page.on('pageerror', (e) => errs.push(e.message));
@@ -145,7 +146,7 @@ await Promise.all(Array.from({ length: WORKERS }, async () => {
   }
   await ctx.close();
 }));
-await browser.close(); try { process.kill(-server.pid); } catch { /* already gone */ }
+await browser.close(); if (server) try { process.kill(-server.pid); } catch { /* already gone */ }
 const ordered = Object.fromEntries(ids.map((i) => [i, out[i]]));
 writeFileSync(qcPath, JSON.stringify(ordered) + '\n');
 const n = (s) => Object.values(ordered).filter((x) => x.status === s).length;

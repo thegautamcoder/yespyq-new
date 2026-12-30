@@ -108,7 +108,6 @@ export function QuestionMeta({ q, linkPaper = true }: { q: Question; linkPaper?:
       {linkPaper ? <Link to={questionUrl(q)} className="paper-tag-link"><PaperTag q={q} /></Link> : <PaperTag q={q} />}
       <span className="chip">{TYPE_SHORT[q.type]}</span>
       <MarkingChips q={q} />
-      {!q.verified && <span className="chip warn" title="Not yet checked by our team">Unverified</span>}
     </div>
   );
 }

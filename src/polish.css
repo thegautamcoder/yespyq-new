@@ -107,3 +107,7 @@ h1, h2, h3, .feat h3, .goal-text b, .exam-name { letter-spacing: -.018em !import
 .rich { max-width: 100%; overflow-x: auto; overflow-y: hidden; }
 .rich table { border-collapse: collapse; margin: 8px 0; } .rich td, .rich th { border: 1px solid var(--border); padding: 6px 10px; vertical-align: top; }
 .rich img { height: auto !important; }
+
+.trend-card, .l2-spark { max-width: 100%; overflow-x: auto; }
+
+.q-meta { flex-wrap: wrap; min-width: 0; } .q-meta .chip, .l2-topic { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

@@ -31,11 +31,12 @@ export default function ChapterPage() {
   const cp = chapterProgress(prog.solved, qs.map((q) => q.id));
   const nextQ = qs.find((q) => !(q.id in prog.solved)) ?? qs[0];
   const crumbs = [{ label: getGroup(exam.group)!.name, to: `/#${exam.group}` }, { label: exam.name, to: examUrl(exam) }, { label: subject.name, to: subjectUrl(exam, subject.id) }, { label: chapter.name }];
-  const years = [...st.years].reverse();
+  const recent = st.years.slice(0, 8); // charts and the summary look at the latest 8 years; the table below lists every year
+  const years = [...recent].reverse();
   const maxW = Math.max(...years.map((y) => y.weightage), 1);
   const topics = [...new Set(qs.map((q) => q.topic).filter(Boolean))].map((t) => ({ t, n: qs.filter((q) => q.topic === t).length, done: qs.filter((q) => q.topic === t && prog.solved[q.id] === 'correct').length }));
   const shown = qs.filter((q) => (type === 'all' || q.type === type) && (!topic || q.topic === topic));
-  const asked = st.years.filter((y) => y.questions > 0).length;
+  const asked = recent.filter((y) => y.questions > 0).length;
   const per = st.latest?.avgPerPaper ?? 0;
   return (
     <div className="page with-side chapter-page">
@@ -92,7 +93,7 @@ export default function ChapterPage() {
               </div>
               <div className="read-card">
                 <span className="read-tag"><Icon name="target" size={14} />What this means for you</span>
-                <p>Asked in <b>{asked} of the last {st.years.length} years</b>{per > 0 ? <>, about <b>{per >= 1 ? `${per.toFixed(1)} questions per paper` : `1 question in every ${Math.round(1 / per)} papers`}</b></> : ''}.</p>
+                <p>Asked in <b>{asked} of the last {recent.length} years</b>{per > 0 ? <>, about <b>{per >= 1 ? `${per.toFixed(1)} questions per paper` : `1 question in every ${Math.round(1 / per)} papers`}</b></> : ''}.</p>
                 <p>{(st.latest?.change ?? 0) > 0 ? 'Its share is growing, so do not skip it.' : (st.latest?.change ?? 0) < 0 ? 'Its share dipped this year, but it still shows up regularly.' : 'Its share is steady.'}{st.byType.numerical ? ' Expect at least one numerical-type question.' : ''}</p>
                 <div className="read-types">{TYPE_ORDER.filter((t) => st.byType[t]).map((t) => <span key={t}><b>{st.byType[t]}</b>{TYPE_SHORT[t]}</span>)}</div>
               </div>
