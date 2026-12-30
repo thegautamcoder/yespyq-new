@@ -80,7 +80,6 @@ export function Header() {
           <NavLink className="nav-link" to="/test-series">Tests</NavLink>
           <NavLink className="nav-link" to="/room">PYQ Party</NavLink>
           <NavLink className="nav-link" to="/print">Print PYQ</NavLink>
-          <NavLink className="nav-link" to="/blog">Blog</NavLink>
         </nav>
         <div className="header-search only-desktop"><SearchBox key={loc.search} /></div>
         <div className="header-right">
@@ -99,7 +98,6 @@ export function Header() {
             <Link className="drawer-link" to="/test-series">Tests</Link>
             <Link className="drawer-link" to="/room">PYQ Party</Link>
             <Link className="drawer-link" to="/print">Print your own PYQ</Link>
-            <Link className="drawer-link" to="/blog">Blog</Link>
             <UserLink className="drawer-link" />
             <div className="drawer-label">Exams</div>
             {getGroups().map((g) => (
