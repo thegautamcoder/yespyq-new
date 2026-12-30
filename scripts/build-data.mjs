@@ -109,7 +109,7 @@ for (const exam of catalog.exams) {
 }
 for (const [n, m] of Object.entries(loc)) write(`loc/${n}.json`, m);
 write('site.json', site);
-write('featured.json', questions.filter((q) => q.type === 'mcq-single' && gradable(q) && !q.passage && !q.images?.length && q.options.english?.length === 4 && !/<img/.test(q.content.english ?? '')).slice(0, 400).filter((_, i, a) => i % Math.max(1, Math.floor(a.length / 24)) === 0).slice(0, 24));
+write('featured.json', questions.filter((q) => q.year >= 2019 && q.type === 'mcq-single' && gradable(q) && !q.passage && !q.images?.length && q.options.english?.length === 4 && !/<img/.test(q.content.english ?? '')).slice(0, 400).filter((_, i, a) => i % Math.max(1, Math.floor(a.length / 24)) === 0).slice(0, 24));
 for (const q of questions) routes.add(q.url);
 write('routes.txt', [...routes].join('\n') + '\n');
 console.log(`images: ${ownImg} served from our own copies, ${outsideImg} still on outside addresses`);

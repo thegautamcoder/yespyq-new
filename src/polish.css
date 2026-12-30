@@ -139,3 +139,4 @@ h1, h2, h3, .feat h3, .goal-text b, .exam-name { letter-spacing: -.018em !import
 .hero.hero::after, .ts2-hero.ts2-hero::after { content: ''; display: block; position: absolute; z-index: -1; pointer-events: none; right: 6%; top: 12%; width: 22rem; height: 22rem; border-radius: 50%;
   border: 1px solid rgba(255, 255, 255, .14); box-shadow: 0 0 0 3.2rem rgba(255, 255, 255, .03), 0 0 0 7rem rgba(255, 255, 255, .02); animation: floaty 12s ease-in-out infinite; }
 @media (max-width: 860px) { .hero.hero::after, .ts2-hero.ts2-hero::after { width: 12rem; height: 12rem; right: -3rem; } }
+.hero.hero, .ts2-hero.ts2-hero { overflow: hidden; }
