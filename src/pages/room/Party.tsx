@@ -58,7 +58,9 @@ export function Party() {
   return (
     <div className="party">
       <header className="party-hero">
-        <div className="party-hero-main"><span className="eyebrow"><i className="live-dot" />New round every day</span><h1 className="party-logo-h"><PartyLogo /></h1><h2 className="party-sub">Daily rounds</h2><p>Ten previous-year questions a round, new every day. Same round for everyone, so beat your own best and bring a friend.</p></div>
+        <div className="party-hero-main"><span className="eyebrow"><i className="live-dot" />New round every day</span><h1 className="party-logo-h"><PartyLogo /></h1><h2 className="party-sub">Ten questions. One shot a day. Can you beat yesterday?</h2><p>Every day a fresh round of real {exam.name} previous-year questions, the same ten for every student. Play it in minutes, see your score, and come back tomorrow.</p>
+          <ul className="party-points"><li><Icon name="clock" size={15} />Done in {fmtDur(ROUND * (exam.secondsPerQuestion ?? 120))}</li><li><Icon name="check" size={15} />Worked solution for every question</li><li><Icon name="fire" size={15} />Your best score and streak saved</li></ul>
+          {all[0] && <button className="btn party-play" onClick={() => start(all[0])}><Icon name="play" />{playedToday(all[0].label) ? 'Play again' : "Play today's round"}</button>}</div>
         {all.length > 0 && (
           <div className="party-today">
             <span className="party-today-day">{dayLabel}</span>

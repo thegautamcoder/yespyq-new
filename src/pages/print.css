@@ -44,3 +44,14 @@
 /* the form column must be able to shrink on a phone */
 .pr-form { grid-template-columns: minmax(0, 1fr); } .pr-step { min-width: 0; } .pr-row > * { min-width: 0; } .pr-row .exam-select { max-width: 100%; }
 @media (max-width: 640px) { .pr-row .seg { display: flex; } .pr-chips { width: 100%; } }
+
+/* a hero that shows the paper you get */
+.pr-band { padding: 26px 28px 30px; overflow: visible; }
+.pr-hero { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(260px, .8fr); gap: 30px; align-items: center; margin-top: 8px; }
+.pr-hero h1 { font-size: clamp(1.8rem, 1.2rem + 2.6vw, 3rem); line-height: 1.08; margin: 0; } .pr-hero h1 em { font-style: normal; color: #b9ccff; display: block; }
+.pr-hero p { margin: 14px 0 0; max-width: 54ch; font-size: 1.05rem; color: rgba(255, 255, 255, .88); }
+.pr-points { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 8px; } .pr-points li { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: .95rem; } .pr-points svg { flex: none; padding: 3px; width: 22px; height: 22px; border-radius: 50%; background: #ffc531; color: #0a2f8f; }
+.pr-hero-cta { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-top: 20px; } .pr-hero-cta span { font-size: .84rem; color: rgba(255, 255, 255, .8); } .pr-hero-cta .btn { text-decoration: none; }
+.pr-hero-art { position: relative; height: 250px; } .pr-hero-art .trio-sheet { position: absolute; right: 26px; top: 10px; width: 250px; max-width: none; margin: 0; transform: rotate(3deg); box-shadow: 0 8px 0 #0a2f8f, 0 26px 50px rgba(3, 10, 50, .45); border: 2px solid #0a2f8f; }
+.pr-hero-art .trio-sheet.back { right: 150px; top: 46px; width: 170px; transform: rotate(-8deg); opacity: .96; } .pr-hero-art .back .ts-o i { font-size: .62rem; font-weight: 700; color: #0b1020; }
+@media (max-width: 900px) { .pr-hero { grid-template-columns: minmax(0, 1fr); } .pr-hero-art { display: none; } .pr-band { padding: 18px 16px 22px; } }

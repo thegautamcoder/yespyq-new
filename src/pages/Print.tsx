@@ -66,12 +66,24 @@ export default function PrintPage() {
     <div className="page pr-page">
       <header className="l2-band pr-band">
         <Breadcrumb items={[{ label: 'Print PYQ' }]} />
-        <div className="pr-band-row">
-          <div><h1>Print PYQ</h1><p>Choose the chapters and questions you want, then print the set or save it as a PDF. Free, no sign-up.</p></div>
-          <ol className="pr-how"><li><b>1</b>Pick chapters</li><li><b>2</b>Set filters</li><li><b>3</b>Review the list</li><li><b>4</b>Print or save PDF</li></ol>
+        <div className="pr-hero">
+          <div className="pr-hero-copy">
+            <h1>Your own question paper, <em>ready in 30 seconds.</em></h1>
+            <p>Pick the chapters, choose the years and how many questions, and get a clean paper to print or save as a PDF. Real previous-year questions from {exam.name}, free, no sign-up.</p>
+            <ul className="pr-points">
+              <li><Icon name="check" size={16} />Only the chapters and years you want</li>
+              <li><Icon name="check" size={16} />Worked solutions, or just an answer key for a real self-test</li>
+              <li><Icon name="check" size={16} />Name, date and score line on top, like a class test</li>
+            </ul>
+            <div className="pr-hero-cta"><a className="btn ts3-go" href="#pr-start"><Icon name="pdf" />Make my paper</a><span>{Object.values(index.chapters).filter((c) => c.ids.length).length.toLocaleString('en-IN')} chapters · {index.total.toLocaleString('en-IN')} questions to choose from</span></div>
+          </div>
+          <div className="pr-hero-art" aria-hidden="true">
+            <span className="trio-sheet back"><span className="ts-h"><b>Answer key</b></span><span className="ts-o"><i>1. B</i><i>2. D</i><i>3. A</i><i>4. C</i><i>5. B</i><i>6. A</i></span></span>
+            <span className="trio-sheet"><span className="ts-h"><b>YesPYQ</b><i>{exam.name} · 25 questions</i></span><span className="ts-n"><i>Name</i><i>Date</i><i>Score __ / 25</i></span><span className="ts-q"><b>1.</b><u /><u /></span><span className="ts-o"><i>A</i><i>B</i><i>C</i><i>D</i></span><span className="ts-q"><b>2.</b><u /><u /></span><span className="ts-o"><i>A</i><i>B</i><i>C</i><i>D</i></span><span className="ts-q"><b>3.</b><u /><u /></span><em>PDF</em></span>
+          </div>
         </div>
       </header>
-      <div className="pr-grid">
+      <div className="pr-grid" id="pr-start">
         <div className="pr-form">
           <section className="card pr-step">
             <h2><span>1</span>Exam and chapters<i>{chapters.length} chosen</i></h2>
