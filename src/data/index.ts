@@ -157,7 +157,7 @@ export const getQuestion = (id?: string): Question | undefined => (id ? getQuest
 /** A handful of quick single-answer questions for the home page. */
 export const featuredQuestions = (): Question[] => load<Question[]>('featured.json') ?? [];
 /** Totals for the home page, one small file for the whole site. */
-export interface SiteSummary { total: number; exams: Record<string, { total: number; papers: number; chapters: number; minYear: number | null; maxYear: number | null; hot: { key: string; weightage: number }[] }> }
+export interface SiteSummary { total: number; exams: Record<string, { total: number; papers: number; tests?: number; chapters: number; minYear: number | null; maxYear: number | null; hot: { key: string; weightage: number }[] }> }
 export const siteSummary = (): SiteSummary => load<SiteSummary>('site.json') ?? { total: 0, exams: {} };
 
 /* ── blog ── */

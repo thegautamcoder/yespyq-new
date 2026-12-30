@@ -231,3 +231,5 @@ h1, h2, h3, .feat h3, .goal-text b, .exam-name { letter-spacing: -.018em !import
 .spot-grid:has(> :nth-child(2):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 @media (max-width: 760px) { .spot-grid:has(> :nth-child(2):last-child) { grid-template-columns: minmax(0, 1fr); } }
 .share-bar span { overflow: hidden; white-space: nowrap; }
+/* printed options read across (A B / C D) instead of down two columns; the answer-key list keeps its own columns */
+@media print { .print-sheet section ol { columns: auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 28px; padding-left: 26px; } .print-sheet section ol li { display: list-item; min-width: 0; } }

@@ -80,11 +80,13 @@ const selfHost = (html) => (typeof html !== 'string' || (!html.includes('<img') 
 const OUTSIDE = /<(?:img[^>]+src|a[^>]+href)="https?:\/\/[^"]+\.(?:png|jpe?g|gif|webp|svg)|<img[^>]+src="(?:https?:|data:)/i;
 const visible = (q) => [...Object.values(q.content ?? {}), ...Object.values(q.solution ?? {}), ...Object.values(q.options ?? {}).flat().map((o) => o.html)].join(' ').replace(/<[^>]+>/g, ' ');
 let heldForImages = 0;
+const TAIL_TAG = /(?:<br\s*\/?>|&nbsp;|\s)*\[\s*(?:JEE\s*Mains?|JEE\s*Advanced|JEE\s*Adv\.?|NEET(?:\s*\(?UG\)?)?|AIEEE|IIT[- ]?JEE|AIPMT)[\s,-]*(?:19|20)\d\d[^\]<]{0,50}\]/gi;
 /** Point images at our own copies, hold back anything that still leans on another site, and give every question its address and paper id. */
 function prepare(list) {
   const out = [];
   for (const q of list) {
-    for (const l of Object.keys(q.content ?? {})) q.content[l] = selfHost(q.content[l]);
+    // the paper name typed at the end of the question ("[JEE Main 2019, 9 Jan (Shift 1)]") is already shown as a tag: drop the repeat
+    for (const l of Object.keys(q.content ?? {})) q.content[l] = selfHost(q.content[l]).replace(TAIL_TAG, '');
     for (const l of Object.keys(q.solution ?? {})) q.solution[l] = selfHost(q.solution[l]);
     for (const l of Object.keys(q.options ?? {})) for (const o of q.options[l]) o.html = selfHost(o.html);
     for (const l of Object.keys(q.passage ?? {})) q.passage[l] = selfHost(q.passage[l]);
@@ -146,7 +148,7 @@ for (const exam of catalog.exams) {
     ? Object.entries(index.chapters).sort((a, b) => b[1].ids.length - a[1].ids.length).slice(0, 3).map(([k, c]) => ({ key: k, weightage: all.length ? (c.ids.length / all.length) * 100 : 0 }))
     : Object.entries(index.chapters).filter(([, c]) => c.stats.latest).sort((a, b) => b[1].stats.latest.weightage - a[1].stats.latest.weightage).slice(0, 3).map(([k, c]) => ({ key: k, weightage: c.stats.latest.weightage }));
   const ys = all.map((q) => q.year).filter(Boolean);
-  site.exams[exam.id] = { total: all.length, papers: index.papers.length, chapters: Object.values(index.chapters).filter((c) => c.ids.length).length, minYear: ys.length ? Math.min(...ys) : null, maxYear: ys.length ? Math.max(...ys) : null, hot };
+  site.exams[exam.id] = { total: all.length, papers: index.papers.length, tests: Object.values(index.chapters).filter((c) => c.gradable >= 5).length, chapters: Object.values(index.chapters).filter((c) => c.ids.length).length, minYear: ys.length ? Math.min(...ys) : null, maxYear: ys.length ? Math.max(...ys) : null, hot };
 }
 for (const [n, m] of Object.entries(loc)) write(`loc/${n}.json`, m);
 write('site.json', site);

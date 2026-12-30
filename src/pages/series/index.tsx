@@ -41,7 +41,7 @@ export function SeriesLanding() {
   const [showAll, setShowAll] = useState(false);
   if (pre && examHasContent(pre)) return <Navigate to={`/test-series/${pre.id}`} replace />;
   // Counts come from the one-file site summary and from this device's saved attempts: the page never downloads every exam.
-  const site = siteSummary(); const sum = (id: string) => site.exams[id] ?? { total: 0, papers: 0, chapters: 0 };
+  const site = siteSummary(); const sum = (id: string) => { const x = site.exams[id] ?? { total: 0, papers: 0, chapters: 0 }; return { ...x, chapters: x.tests ?? x.chapters }; };
   const all = liveExams().sort((a, b) => sum(b.id).total - sum(a.id).total);
   const doneBy = new Map<string, number>();
   for (const a of savedAttempts()) { if (!a.submittedAt) continue; const [kind, rest = ''] = [a.key.split(':')[0], a.key.split(':').slice(1).join(':')]; const e = kind === 'chapter' ? rest.split(':')[0] : kind === 'paper' ? all.filter((x) => rest.startsWith(x.id + '-')).sort((x, y) => y.id.length - x.id.length)[0]?.id : undefined; if (e) doneBy.set(e, (doneBy.get(e) ?? 0) + 1); }

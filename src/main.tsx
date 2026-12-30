@@ -4,6 +4,7 @@ import { BrowserRouter, HashRouter, MemoryRouter } from 'react-router-dom';
 import './styles.css';
 import App from './App';
 import './polish.css';
+import './refine.css';
 
 // Hosted preview builds (VITE_PREVIEW=1) cannot use URL paths, so they route in memory. Normal builds use real URLs.
 // In-page anchors (<a href="#section">) scroll instead of changing the address, so they work under every router.

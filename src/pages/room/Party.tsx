@@ -50,25 +50,57 @@ export function Party() {
     nav(`/room/test/${id}`);
   };
   const board = [...mine].sort((a, b) => b.marks / (b.maxMarks || 1) - a.marks / (a.maxMarks || 1) || a.timeTaken - b.timeTaken).slice(0, 10);
+  // Display only (no new data): today's progress for the hero, and a saved round's title split into its name and its day.
+  const playedCount = all.filter((r) => playedToday(r.label)).length;
+  const dayLabel = new Date().toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short' });
+  const parts = (title: string) => { const t = title.replace(`${TAG} · `, ''); const cut = t.lastIndexOf(' · '); const day = cut > 0 ? t.slice(cut + 3) : ''; const d = /^\d{4}-\d{2}-\d{2}$/.test(day) ? new Date(`${day}T00:00:00`) : null; return { name: cut > 0 ? t.slice(0, cut) : t, day: d ? d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) : day }; };
   return (
     <div className="party">
-      <header className="party-hero"><span className="eyebrow"><i className="live-dot" />New round every day</span><h1 className="party-logo" aria-label="PYQ Party"><b>PYQ</b><i>Party</i></h1><h2 className="party-sub">Daily rounds</h2><p>Ten previous-year questions a round, new every day. Same round for everyone, so beat your own best and bring a friend.</p></header>
-      <div className="party-pick" role="group" aria-label="Rounds for"><span>Rounds for</span>{popular.map((e) => <button key={e.id} className={e.id === exam.id ? 'on' : ''} aria-pressed={e.id === exam.id} onClick={() => setExamId(e.id)}>{e.name}</button>)}{!popular.some((e) => e.id === exam.id) && <button className="on" aria-pressed="true">{exam.name}</button>}<i>More exams in the picker at the top</i></div>
+      <header className="party-hero">
+        <div className="party-hero-main"><span className="eyebrow"><i className="live-dot" />New round every day</span><h1 className="party-logo" aria-label="PYQ Party"><b>PYQ</b><i>Party</i></h1><h2 className="party-sub">Daily rounds</h2><p>Ten previous-year questions a round, new every day. Same round for everyone, so beat your own best and bring a friend.</p></div>
+        {all.length > 0 && (
+          <div className="party-today">
+            <span className="party-today-day">{dayLabel}</span>
+            <span className="party-today-n"><b>{playedCount}</b><i>/{all.length}</i></span>
+            <span className="party-today-label">rounds played today</span>
+            <span className="party-today-pips" aria-hidden="true">{all.map((r) => <i key={r.label} className={playedToday(r.label) ? 'on' : ''} />)}</span>
+          </div>
+        )}
+      </header>
+      <div className="party-pick" role="group" aria-label="Rounds for"><span>Rounds for</span><div className="party-pick-list">{popular.map((e) => <button key={e.id} className={e.id === exam.id ? 'on' : ''} aria-pressed={e.id === exam.id} onClick={() => setExamId(e.id)}>{e.name}</button>)}{!popular.some((e) => e.id === exam.id) && <button className="on" aria-pressed="true">{exam.name}</button>}</div><i>More exams in the picker at the top</i></div>
       {all.length === 0 && <p className="muted party-none">{exam.name} does not have enough questions for a daily round yet. Pick another exam above.</p>}
       <div className="party-grid">
         {all.map((r) => { const b = best(r.label); const done = playedToday(r.label); return (
           <article key={r.label} className={`party-card ${done ? 'done' : ''}`}>
-            <div className="party-top"><ExamLogo exam={r.exam} size={44} className="ready" /><div><b>{r.who}</b><span>{r.exam.name}</span></div></div>
-            <div className="party-meta"><span><Icon name="list" size={14} />{ROUND} questions</span><span><Icon name="clock" size={14} />{fmtDur(ROUND * (r.exam.secondsPerQuestion ?? 120))}</span></div>
-            <div className="party-best">{b ? <>Your best <b>{b.marks}/{b.maxMarks}</b></> : 'No score yet'}</div>
+            <div className="party-top"><ExamLogo exam={r.exam} size={44} className="ready" /><div><b>{r.who}</b><span>{r.exam.name}</span></div>{done && <span className="party-done"><Icon name="check" size={13} />Played today</span>}</div>
+            <div className="party-stats">
+              <span><b>{ROUND}</b><i><Icon name="list" size={12} />questions</i></span>
+              <span><b>{fmtDur(ROUND * (r.exam.secondsPerQuestion ?? 120))}</b><i><Icon name="clock" size={12} />time</i></span>
+              <span className={b ? 'best' : 'none'}><b>{b ? `${b.marks}/${b.maxMarks}` : '–'}</b><i>{b ? 'Your best' : 'No score yet'}</i></span>
+            </div>
             <button className={`btn ${done ? '' : 'primary'}`} onClick={() => start(r)}><Icon name="play" />{done ? 'Play again' : "Play today's round"}</button>
           </article>
         ); })}
       </div>
       <section className="card party-board">
         <div className="party-board-head"><h2>Your leaderboard</h2><span className="muted small">Your own rounds on this device. A board across all students opens with sign-in.</span></div>
-        {board.length ? <ol>{board.map((r, i) => <li key={r.key}><b className="rank">{i + 1}</b><span className="who">{r.title.replace(`${TAG} · `, '')}</span><span className="score">{r.marks}/{r.maxMarks}</span><span className="muted small">{fmtDur(r.timeTaken)}</span></li>)}</ol>
-          : <p className="muted">Play a round and your score lands here.</p>}
+        {board.length ? (
+          <table className="party-table">
+            <thead><tr><th scope="col" className="c-rank">Rank</th><th scope="col" className="c-round">Round</th><th scope="col" className="c-score">Score</th><th scope="col" className="c-time">Time</th></tr></thead>
+            <tbody>
+              {board.map((r, i) => { const t = parts(r.title); return (
+                <tr key={r.key} className={i < 3 ? `top top-${i + 1}` : ''}>
+                  <td className="c-rank"><b className="rank">{i + 1}</b></td>
+                  <td className="c-round"><span className="who">{t.name}</span><span className="when">{t.day}<span className="t-inline">{t.day ? ' · ' : ''}{fmtDur(r.timeTaken)}</span></span></td>
+                  <td className="c-score"><span className="score">{r.marks}/{r.maxMarks}</span><span className="party-bar" aria-hidden="true"><span style={{ width: `${Math.max(0, Math.min(100, Math.round((r.marks / (r.maxMarks || 1)) * 100)))}%` }} /></span></td>
+                  <td className="c-time">{fmtDur(r.timeTaken)}</td>
+                </tr>
+              ); })}
+            </tbody>
+          </table>
+        ) : (
+          <div className="party-empty"><span className="party-podium" aria-hidden="true"><i>2</i><i>1</i><i>3</i></span><p className="muted">Play a round and your score lands here.</p></div>
+        )}
       </section>
     </div>
   );
