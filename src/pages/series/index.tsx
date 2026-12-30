@@ -128,8 +128,8 @@ export function SeriesLanding() {
               return (
                 <Link key={e.id} to={`/tests/${e.id}`} className={`finder-card ${e.id === mine.id ? 'mine' : ''}`} style={photoStyle(e, true)}>
                   <span className="finder-top"><ExamLogo exam={e} size={48} className="ready" /><span className="finder-text"><b>{e.name}</b><i>{getGroup(e.group)?.name}</i></span>{e.id === mine.id && <em>Your exam</em>}</span>
-                  <span className="finder-stats"><span><b>{x.chapters.toLocaleString('en-IN')}</b>chapter tests</span><span><b>{x.papers || '—'}</b>past papers</span><span><b>{fmtDur(10 * (e.secondsPerQuestion ?? 120))}</b>per test</span></span>
-                  <span className="finder-foot"><span>{done ? `${done} of ${n} done` : 'Free · 10 questions each'}</span><strong>{done ? 'Continue' : 'Start a test'}<Icon name="chevron" size={14} /></strong></span>
+                  <span className="finder-stats two"><span><b>{x.chapters.toLocaleString('en-IN')}</b>chapter tests</span>{x.papers ? <span><b>{x.papers}</b>past papers</span> : <span><b>{fmtDur(10 * (e.secondsPerQuestion ?? 120))}</b>for 10 questions</span>}</span>
+                  <span className="finder-foot wide"><strong>{done ? `Continue · ${done} done` : 'Start a test'}<Icon name="chevron" size={14} /></strong></span>
                 </Link>
               );
             })}

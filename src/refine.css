@@ -453,3 +453,5 @@ h3 { letter-spacing: -.012em; }
 @media (max-width: 640px) { .exam-select select { max-width: 230px; } }
 
 .party-h { font-size: 1.25rem; margin: 6px 0 12px; } .party .party-board { margin-bottom: 20px; }
+
+.finder-stats.two { grid-template-columns: 1fr 1fr; } .finder-foot.wide strong { flex: 1; justify-content: center; padding: 11px 14px; font-size: .92rem; } .finder-foot strong { white-space: nowrap; } .finder-foot > span { min-width: 0; }
