@@ -11,6 +11,7 @@ urls = set()
 for q in Q:
     if qc.get(q['id'], {}).get('status') in ('pass', 'auto'):
         urls.update(u.replace('&amp;', '&') for u in re.findall(r'<img[^>]+src=\\?"([^"\\]+)', json.dumps(q, ensure_ascii=False)))
+        urls.update(u.replace('&amp;', '&') for u in re.findall(r'<a[^>]+href=\\?"([^"\\]+\.(?:png|jpe?g|gif|webp|svg))', json.dumps(q, ensure_ascii=False), flags=re.I))  # links that point at an image
 todo = [u for u in urls if u not in m or not os.path.exists(os.path.join(ROOT, 'public', m[u].lstrip('/')))]
 def one(u):
     try:

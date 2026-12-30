@@ -161,3 +161,31 @@ h1, h2, h3, .feat h3, .goal-text b, .exam-name { letter-spacing: -.018em !import
 .l2-band.l2-band, .cp-hero.cp-hero, .an-hero.an-hero, .cp-hero.ts2-head {
   background: radial-gradient(26rem 16rem at 100% 0%, color-mix(in srgb, var(--subj, #7f9bff) 42%, transparent), transparent 64%), radial-gradient(22rem 16rem at 0% 120%, rgba(47, 85, 224, .5), transparent 62%), linear-gradient(135deg, #070b22 0%, #0e1a4d 60%, #172a78 100%);
 }
+/* PYQ Party v2: bright sticker look. Vivid blue, chunky white lettering with a dark-blue edge, amber ribbon, paper-cut confetti. */
+.rm-shell { --pb1: #2f86ff; --pb2: #1a5fe8; --pb3: #0f3fb8; --pedge: #0a2f8f; --pamber: #ffc531; }
+.rm-nav { background: linear-gradient(170deg, var(--pb1) 0%, var(--pb2) 55%, var(--pb3) 100%) !important; border: 2px solid rgba(255, 255, 255, .28) !important; box-shadow: 0 14px 0 -6px rgba(10, 47, 143, .35), 0 20px 44px rgba(26, 95, 232, .35) !important; }
+.rm-nav-title { padding: 12px 10px 10px !important; } .rm-nav-title::before { content: none !important; }
+.rm-nav-link { color: rgba(255, 255, 255, .92) !important; font-weight: 700; } .rm-nav-link:hover { background: rgba(255, 255, 255, .16) !important; }
+.rm-nav-link.active { background: #fff !important; color: var(--pb3) !important; box-shadow: 0 4px 0 rgba(10, 47, 143, .35) !important; }
+.party-logo { display: inline-flex; flex-direction: column; align-items: flex-start; line-height: .92; font-family: var(--display); margin: 8px 0 6px; transform: rotate(-3deg); }
+.party-logo b { font-size: clamp(2.6rem, 1.6rem + 4vw, 4.4rem); font-weight: 900; color: #fff; letter-spacing: -.01em; -webkit-text-stroke: 3px var(--pedge); paint-order: stroke fill; text-shadow: 0 5px 0 var(--pedge), 0 10px 18px rgba(4, 20, 80, .45); }
+.party-logo i { font-style: normal; font-weight: 900; font-size: clamp(1.5rem, 1rem + 2.2vw, 2.5rem); color: var(--pedge); background: var(--pamber); padding: .08em .6em .12em; margin: -.06em 0 0 .5em; border-radius: .22em; border: 3px solid var(--pedge); box-shadow: 0 5px 0 var(--pedge); transform: rotate(-2deg); position: relative; }
+.party-logo i::before, .party-logo i::after { content: ''; position: absolute; top: 28%; width: .5em; height: 62%; background: #e8a400; border: 3px solid var(--pedge); z-index: -1; } .party-logo i::before { left: -.36em; transform: skewY(18deg); } .party-logo i::after { right: -.36em; transform: skewY(-18deg); }
+.party-logo.small { margin: 0; transform: rotate(-3deg); } .party-logo.small b { font-size: 1.5rem; -webkit-text-stroke: 2px var(--pedge); text-shadow: 0 3px 0 var(--pedge); } .party-logo.small i { font-size: .82rem; border-width: 2px; box-shadow: 0 3px 0 var(--pedge); margin-left: .9em; } .party-logo.small i::before, .party-logo.small i::after { border-width: 2px; }
+.party-sub { color: #fff; font-size: 1.15rem; margin: 14px 0 4px; font-family: var(--display); }
+.rm-cockpit.rm-cockpit, .party-hero {
+  background: radial-gradient(circle at 12% 18%, rgba(255, 255, 255, .22) 0 14%, transparent 15%), radial-gradient(circle at 88% 86%, rgba(255, 255, 255, .14) 0 18%, transparent 19%), radial-gradient(rgba(255, 255, 255, .16) 1.6px, transparent 2px) 0 0 / 18px 18px, linear-gradient(150deg, var(--pb1) 0%, var(--pb2) 55%, var(--pb3) 100%) !important;
+  border: 3px solid var(--pedge); box-shadow: 0 8px 0 var(--pedge), 0 22px 40px rgba(26, 95, 232, .3); border-radius: 26px; }
+.rm-cockpit.rm-cockpit::before, .party-hero::before { opacity: 1; mask-image: none; -webkit-mask-image: none;
+  background-image: linear-gradient(45deg, #ffc531 0 100%), linear-gradient(-30deg, #ff6b9a 0 100%), linear-gradient(20deg, #fff 0 100%), linear-gradient(60deg, #7ef0c2 0 100%), radial-gradient(circle, #ffc531 0 5px, transparent 6px), radial-gradient(circle, #fff 0 4px, transparent 5px);
+  background-size: 14px 6px, 12px 6px, 10px 5px, 12px 5px, 12px 12px, 10px 10px; background-repeat: no-repeat;
+  background-position: 62% 14%, 78% 30%, 90% 12%, 70% 78%, 96% 60%, 56% 88%; animation: partyBob 5s ease-in-out infinite alternate; }
+@keyframes partyBob { to { background-position: 63% 18%, 77% 26%, 91% 16%, 71% 74%, 95% 64%, 57% 84%; } }
+.party-hero p { color: #fff; } .party-hero .eyebrow { background: #fff; color: var(--pb3); border: 2px solid var(--pedge); font-weight: 800; }
+.party-card { border: 2.5px solid var(--pedge); border-radius: 22px; box-shadow: 0 6px 0 var(--pedge); } .party-card:hover { transform: translateY(-4px) rotate(-.6deg); box-shadow: 0 10px 0 var(--pedge); border-color: var(--pedge); }
+[data-theme='dark'] .party-card { border-color: #7fb0ff; box-shadow: 0 6px 0 #1a5fe8; }
+.rm-main .btn.primary { background: var(--pb2); border: 2px solid var(--pedge); box-shadow: 0 4px 0 var(--pedge); font-weight: 800; } .rm-main .btn.primary:hover { transform: translateY(1px); box-shadow: 0 3px 0 var(--pedge); } .rm-main .btn.primary:active { transform: translateY(4px); box-shadow: none; }
+.party-board { border: 2.5px solid var(--pedge); border-radius: 22px; box-shadow: 0 6px 0 var(--pedge); } .party-board li:first-child .rank { background: var(--pamber); color: var(--pedge); border: 2px solid var(--pedge); box-shadow: none; }
+@media (max-width: 860px) { .rm-nav { border-radius: 0 !important; border-width: 0 0 2px !important; box-shadow: none !important; } .rm-nav-link.active { box-shadow: none !important; } .rm-cockpit.rm-cockpit, .party-hero { border-radius: 20px; } }
+.party-hero .eyebrow { display: flex; width: fit-content; } .party-hero .party-logo { display: flex; width: fit-content; margin-top: 14px; }
+@media (max-width: 860px) { .rm-cockpit.rm-cockpit::before, .party-hero::before { background-position: 70% 6%, 86% 10%, 94% 4%, 90% 96%, 97% 90%, 80% 97%; animation: none; } }

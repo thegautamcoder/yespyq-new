@@ -57,6 +57,7 @@ function dataChecks(q, ids, warn) {
   if (!hasPic && /\b(as shown|shown in the (figure|diagram|graph|circuit)|figure (below|above|shown)|in the (figure|diagram|circuit) (below|above|shown)|graph is shown|following (figure|diagram|graph))\b/i.test(text(en))) p.push('question refers to a figure but has no image');
   if ((q.images ?? []).some((src) => !en.includes(src) && !(q.passage?.english ?? '').includes(src))) p.push('image listed but not placed in the question');
   for (const [where, h] of [['question', en], ['solution', q.solution?.english ?? '']]) { if (/<[a-zA-Z=0-9\\-]/.test(h.replace(/<\/?(p|b|i|u|s|a|br|hr|sub|sup|img|span|div|ul|ol|li|table|tr|td|th|tbody|thead|tfoot|caption|blockquote|pre|code|small|h[1-6]|strong|em|math|m[a-z]+|none|semantics|annotation|svg|path|g|line|rect|circle|text|polyline|polygon)\b[^>]*>/gi, ''))) p.push(`${where}: a "<" sign may be read as code and hide the text after it (write "< " with a space or \\lt)`); }
+  if (/(https?:\/\/|www\.)[^\s<"]+/.test(text([en, q.solution?.english ?? '', ...(q.options?.english ?? []).map((o) => o.html)].join(' ')))) p.push('web address visible in the text');
   if (/\b(lorem ipsum|todo|tbd|xxx)\b/i.test(text(en + ' ' + (q.solution?.english ?? '')))) p.push('placeholder text left in');
   if (/[\uFFFD]|â€|Ã©|Ã /.test(en + (q.solution?.english ?? ''))) p.push('broken characters (bad encoding)');
   if (q.kind && !['pyq', 'practice'].includes(q.kind)) p.push('kind must be pyq or practice');

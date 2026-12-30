@@ -58,13 +58,20 @@ const write = (path, data) => { const f = join(OUT, path); mkdirSync(dirname(f),
 // Images: point every <img> at our own copy (made by scripts/fetch-images.py). Anything not yet copied keeps its original address and is counted.
 const imgMap = existsSync(join(CONTENT, 'image-map.json')) ? JSON.parse(readFileSync(join(CONTENT, 'image-map.json'), 'utf8')) : {};
 let ownImg = 0, outsideImg = 0;
-const selfHost = (html) => (typeof html !== 'string' || !html.includes('<img') ? html : html.replace(/(<img[^>]+src=")([^"]+)(")/g, (m, a, u, b) => { const to = imgMap[u.replace(/&amp;/g, '&')]; if (to) { ownImg++; return a + to + b; } outsideImg++; return m; }));
+const selfHostLinks = (html) => html.replace(/(<a[^>]+href=")([^"]+\.(?:png|jpe?g|gif|webp|svg))(")/gi, (m, a, u, b) => { const to = imgMap[u.replace(/&amp;/g, '&')]; if (to) { ownImg++; return a + to + b; } outsideImg++; return m; });
+const selfHost = (html) => (typeof html !== 'string' || (!html.includes('<img') && !html.includes('<a ')) ? html : selfHostLinks(html).replace(/(<img[^>]+src=")([^"]+)(")/g, (m, a, u, b) => { const to = imgMap[u.replace(/&amp;/g, '&')]; if (to) { ownImg++; return a + to + b; } outsideImg++; return m; }));
 for (const q of questions) {
   for (const l of Object.keys(q.content ?? {})) q.content[l] = selfHost(q.content[l]);
   for (const l of Object.keys(q.solution ?? {})) q.solution[l] = selfHost(q.solution[l]);
   for (const l of Object.keys(q.options ?? {})) for (const o of q.options[l]) o.html = selfHost(o.html);
   for (const l of Object.keys(q.passage ?? {})) q.passage[l] = selfHost(q.passage[l]);
 }
+// A question that would still pull an image from someone else's server is held back until that image is copied.
+const OUTSIDE = /<(?:img[^>]+src|a[^>]+href)="https?:\/\/[^"]+\.(?:png|jpe?g|gif|webp|svg)|<img[^>]+src="(?:https?:|data:)/i;
+const before = questions.length;
+const visible = (q) => [...Object.values(q.content ?? {}), ...Object.values(q.solution ?? {}), ...Object.values(q.options ?? {}).flat().map((o) => o.html)].join(' ').replace(/<[^>]+>/g, ' ');
+for (let i = questions.length - 1; i >= 0; i--) { const q = questions[i]; if (OUTSIDE.test(JSON.stringify(q).replace(/\\"/g, '"')) || /(https?:\/\/|www\.)[^\s<"]+/.test(visible(q)) || /<a\b[^>]*href="https?:/i.test(JSON.stringify(q).replace(/\\"/g, '"'))) questions.splice(i, 1); }
+const heldForImages = before - questions.length;
 for (const q of questions) { q.url = questionUrl(q); q.paper = paperIdOf(q); }
 
 const site = { total: questions.length, exams: {} }; const loc = {}; const routes = new Set(['/', '/search', '/login', '/credits', '/test-series', '/test-analysis/sample', ...['overview', 'performance', 'score-booster', 'attempt', 'difficulty', 'question-type', 'time', 'movement', 'rankers'].map((v) => `/test-analysis/sample/${v}`), '/room', ...['party', 'builder', 'history', 'bookmarks', 'notes', 'goals', 'settings'].map((p) => `/room/${p}`)]);
@@ -112,5 +119,5 @@ write('site.json', site);
 write('featured.json', questions.filter((q) => q.year >= 2019 && q.type === 'mcq-single' && gradable(q) && !q.passage && !q.images?.length && q.options.english?.length === 4 && !/<img/.test(q.content.english ?? '')).slice(0, 400).filter((_, i, a) => i % Math.max(1, Math.floor(a.length / 24)) === 0).slice(0, 24));
 for (const q of questions) routes.add(q.url);
 write('routes.txt', [...routes].join('\n') + '\n');
-console.log(`images: ${ownImg} served from our own copies, ${outsideImg} still on outside addresses`);
+console.log(`images: ${ownImg} served from our own copies; ${heldForImages} questions held back (an image could not be copied, or an outside link is still in the text)`);
 console.log(`data: ${questions.length} of ${everything.length} questions live, ${Object.keys(site.exams).length} exams, ${routes.size} addresses`);

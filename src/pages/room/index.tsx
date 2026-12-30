@@ -103,7 +103,7 @@ function Shell({ user, children }: { user: User; children: ReactNode }) {
   return (
     <div className="rm-shell">
       <nav className="rm-nav" aria-label="PYQ Party">
-        <div className="rm-nav-title">PYQ Party</div>
+        <div className="rm-nav-title"><span className="party-logo small" aria-label="PYQ Party"><b>PYQ</b><i>Party</i></span></div>
         {NAV.map((n) => <NavLink key={n.to} to={n.to} end={n.end} className="rm-nav-link"><Icon name={n.icon} /><span className="rm-nav-full">{n.label}</span><span className="rm-nav-short">{n.short}</span></NavLink>)}
       </nav>
       <div className="rm-main">
