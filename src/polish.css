@@ -111,3 +111,4 @@ h1, h2, h3, .feat h3, .goal-text b, .exam-name { letter-spacing: -.018em !import
 .trend-card, .l2-spark { max-width: 100%; overflow-x: auto; }
 
 .q-meta { flex-wrap: wrap; min-width: 0; } .q-meta .chip, .l2-topic { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (max-width: 600px) { .q-meta > * { max-width: calc(100vw - 120px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } }
