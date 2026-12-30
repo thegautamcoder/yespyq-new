@@ -15,3 +15,44 @@
 @media (max-width: 1000px) { .ts2-grid { grid-template-columns: 1fr 1fr; } .ts2-rows { grid-template-columns: 1fr; } }
 @media (max-width: 860px) { .ts2-in { padding: 28px 16px 26px; } .ts2-facts { gap: 22px; margin-top: 16px; } .ts2-facts b, .ts2-facts .countup { font-size: 1.35rem; } }
 @media (max-width: 600px) { .ts2-grid { grid-template-columns: 1fr; gap: 12px; } .ts2-card { flex-direction: row; } .ts2-photo { flex: 0 0 104px; height: auto; } .ts2-photo .exam-logo { left: 50%; top: 50%; bottom: auto; transform: translate(-50%, -50%); } .ts2-body { flex: 1; min-width: 0; padding: 14px; } }
+
+/* ── Tests landing: a hero that starts a test, quick starts, what you get, then every exam ── */
+.ts3-hero { position: relative; overflow: hidden; color: #fff; background: radial-gradient(46rem 28rem at 88% -10%, rgba(120, 160, 255, .5), transparent 62%), radial-gradient(34rem 26rem at -6% 110%, rgba(47, 107, 255, .45), transparent 60%), linear-gradient(120deg, #070d26 0%, #0f2a86 55%, #2356e8 100%); }
+.ts3-hero::before { content: ''; position: absolute; inset: 0; background-image: radial-gradient(rgba(255, 255, 255, .13) 1.2px, transparent 1.3px); background-size: 22px 22px; mask-image: linear-gradient(100deg, transparent 30%, #000 75%); -webkit-mask-image: linear-gradient(100deg, transparent 30%, #000 75%); pointer-events: none; }
+.ts3-in { position: relative; max-width: 1240px; margin: 0 auto; padding: 52px 20px 48px; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(300px, .85fr); gap: 40px; align-items: center; }
+.ts3-copy h1 { font-size: clamp(2rem, 1.3rem + 2.8vw, 3.3rem); line-height: 1.06; margin: 14px 0 0; font-weight: 800; } .ts3-copy h1 em { font-style: normal; color: #b9ccff; display: block; }
+.ts3-copy p { max-width: 52ch; font-size: 1.08rem; color: rgba(255, 255, 255, .86); margin: 14px 0 0; }
+.ts3-for { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 20px; font-size: .86rem; font-weight: 700; color: rgba(255, 255, 255, .8); }
+.ts3-for .exam-select { background: #fff; border-color: transparent; } .ts3-for .exam-select select { color: #0b1020; }
+.ts3-cta { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+.ts3-go { background: #fff; color: #0b1437; border: 0; font-weight: 800; padding: 13px 22px; box-shadow: 0 4px 0 #b9c8f5; } .ts3-go:hover { transform: translateY(-1px); box-shadow: 0 5px 0 #b9c8f5; } .ts3-go:active { transform: translateY(3px); box-shadow: 0 1px 0 #b9c8f5; }
+.ts3-ghost { background: rgba(255, 255, 255, .1); border: 1.5px solid rgba(255, 255, 255, .3); color: #fff; padding: 12px 18px; } .ts3-ghost:hover { background: rgba(255, 255, 255, .18); }
+.ts3-hero .ts2-facts { margin-top: 26px; }
+.ts3-ticket { position: relative; display: grid; gap: 6px; padding: 22px 22px 18px; border-radius: 24px; background: #fff; color: #0b1020; text-decoration: none !important; border: 2px solid #0a2f8f; box-shadow: 0 8px 0 #0a2f8f, 0 30px 60px rgba(3, 10, 50, .45); transform: rotate(1.5deg); transition: transform .25s var(--ease), box-shadow .25s; }
+.ts3-ticket:hover { transform: rotate(0deg) translateY(-4px); box-shadow: 0 12px 0 #0a2f8f, 0 36px 70px rgba(3, 10, 50, .5); }
+.ts3-ticket-top { display: flex; align-items: center; gap: 12px; } .ts3-ticket-top > span { display: grid; flex: 1; min-width: 0; } .ts3-ticket-top i { font-style: normal; font-size: .68rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #5b6890; } .ts3-ticket-top b { font-size: .98rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ts3-ticket-top em { font-style: normal; font-size: .7rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; padding: 4px 10px; border-radius: 99px; background: #e7f8ee; color: #0a7a3d; }
+.ts3-ticket-name { font-family: var(--display); font-size: clamp(1.35rem, 1rem + 1.2vw, 1.8rem); font-weight: 800; line-height: 1.15; margin-top: 10px; overflow-wrap: anywhere; }
+.ts3-ticket-sub { font-size: .9rem; color: #5b6890; }
+.ts3-ticket-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 12px; } .ts3-ticket-stats span { display: grid; gap: 2px; padding: 10px 12px; border-radius: 14px; background: #f1f5ff; font-size: .74rem; color: #5b6890; } .ts3-ticket-stats b { font-family: var(--display); font-size: 1.12rem; color: #0b1020; white-space: nowrap; }
+.ts3-ticket-cut { position: relative; height: 0; margin: 16px -22px 2px; border-top: 2px dashed #c9d4f2; } .ts3-ticket-cut::before, .ts3-ticket-cut::after { content: ''; position: absolute; top: -12px; width: 22px; height: 22px; border-radius: 50%; background: #1438a6; border: 2px solid #0a2f8f; } .ts3-ticket-cut::before { left: -13px; } .ts3-ticket-cut::after { right: -13px; }
+.ts3-ticket-go { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: .8rem; color: #5b6890; } .ts3-ticket-go strong { display: inline-flex; align-items: center; gap: 6px; padding: 10px 16px; border-radius: 12px; background: #2649e6; color: #fff; font-size: .92rem; box-shadow: 0 3px 0 #1b37b8; white-space: nowrap; }
+.ts3-sec { margin: 34px 0 0; } .ts3 .page > .ts3-sec:first-child { margin-top: 8px; }
+.ts3-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; } .ts3-head h2 { margin: 0; font-size: clamp(1.3rem, 1.05rem + 1vw, 1.7rem); } .ts3-head p { margin: 0; color: var(--muted); font-size: .95rem; }
+.ts3-quick { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.ts3-q { display: flex; align-items: center; gap: 14px; min-width: 0; padding: 14px 16px; border-radius: 18px; border: 1px solid var(--border); background: var(--surface); color: var(--text); text-decoration: none !important; transition: transform .2s var(--ease), border-color .2s, box-shadow .2s; }
+.ts3-q:hover { transform: translateY(-2px); border-color: var(--primary); box-shadow: var(--glow); }
+.ts3-q-ico { flex: none; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 14px; background: var(--primary-soft); color: var(--primary); }
+.ts3-q-main { flex: 1; min-width: 0; display: grid; gap: 2px; } .ts3-q-main b { font-family: var(--display); font-size: 1.02rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .ts3-q-main i { font-style: normal; font-size: .82rem; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ts3-q > strong { flex: none; padding: 8px 14px; border-radius: 11px; background: var(--primary); color: var(--primary-ink, #fff); font-size: .86rem; box-shadow: 0 3px 0 var(--edge, #1b37b8); }
+.ts3-q.party .ts3-q-ico { background: #fff3cf; color: #b97700; } .ts3-q.resume { border-color: #ffb020; } .ts3-q.resume .ts3-q-ico { background: #fff3cf; color: #b97700; }
+.ts3-q.done > strong { background: var(--surface-2); color: var(--text); box-shadow: 0 3px 0 var(--edge-quiet, #cfd7ea); }
+.ts3-gains { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.ts3-gain { height: 100%; padding: 18px; border-radius: 18px; border: 1px solid var(--border); background: var(--surface); } .ts3-gain b { display: block; font-family: var(--display); font-size: 1.02rem; margin: 12px 0 4px; } .ts3-gain p { margin: 0; font-size: .88rem; color: var(--muted); line-height: 1.5; }
+.ts3-gain-ico { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 13px; background: var(--primary); color: var(--primary-ink, #fff); box-shadow: 0 3px 0 var(--edge, #1b37b8); }
+[data-theme='dark'] .ts3-q.party .ts3-q-ico, [data-theme='dark'] .ts3-q.resume .ts3-q-ico { background: rgba(255, 197, 49, .16); color: #ffc531; }
+@media (max-width: 1000px) { .ts3-in { grid-template-columns: minmax(0, 1fr); gap: 28px; padding: 32px 16px 34px; } .ts3-ticket { transform: none; max-width: 460px; } .ts3-gains { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .ts3-quick { grid-template-columns: minmax(0, 1fr); } .ts3-gains { grid-template-columns: minmax(0, 1fr); } .ts3-cta .btn { flex: 1; justify-content: center; } .ts3-ticket-stats span { padding: 8px 9px; } .ts3-ticket-stats b { font-size: .98rem; } .ts3-q { padding: 12px; gap: 10px; } .ts3-sec { margin-top: 28px; } }
+@media (prefers-reduced-motion: reduce) { .ts3-ticket, .ts3-q { transition: none; } }
+
+.ts3-ticket-top .exam-logo { flex: none; }

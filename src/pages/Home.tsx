@@ -18,19 +18,20 @@ export default function Home() {
   const [tab, setTab] = useState('all');
   useProgress(); const site = siteSummary();
   const n = (id: string) => site.exams[id]?.total ?? 0;
-  const live = liveExams().sort((a, b) => n(b.id) - n(a.id));
-  const ready = live.filter((e) => !e.lazy);                        // full cards: exams with papers, weightage and hot chapters
-  const more = live.filter((e) => e.lazy).slice(0, 12);            // the biggest of the rest, as compact cards
-  const [showAll, setShowAll] = useState(false);
+  const [myExam] = useStore<string>('room:exam', '');
+  const [find, setFind] = useState(''); const [showAll, setShowAll] = useState(false);
+  // one finder: the visitor's own exam first, then the biggest banks; goal chips and the search box narrow it
+  const live = liveExams().sort((a, b) => Number(b.id === myExam) - Number(a.id === myExam) || n(b.id) - n(a.id));
+  const q = find.trim().toLowerCase();
+  const matches = live.filter((e) => (tab === 'all' || e.group === tab) && (!q || e.name.toLowerCase().includes(q)));
+  const shown = showAll || tab !== 'all' ? matches : matches.slice(0, 12);
+  const soon = groups.filter((g) => tab === 'all' || g.id === tab).flatMap(examsOfGroup).filter((e) => !examHasContent(e));
   const posts = blogIndex(); const reads = ['how-to-analyse-a-wrong-pyq', 'chapter-wise-vs-paper-wise-pyqs', 'pyq-daily-routine-30-minutes'].map((x) => posts.find((p) => p.slug === x)).filter((p): p is NonNullable<typeof p> => !!p);
-  const tiles = groups.filter((g) => tab === 'all' || g.id === tab).flatMap((g) => examsOfGroup(g).map((e) => ({ g, e }))).sort((a, b) => (tab === 'all' ? n(b.e.id) - n(a.e.id) : 0));
-  const shown = tab === 'all' && !showAll ? tiles.slice(0, 24) : tiles;
   return (
     <div className="home">
       <section className="hero" style={photoStyle('home')}>
         <div className="hero-in">
           <div className="hero-copy">
-            <span className="eyebrow"><i className="live-dot" />Free PYQ practice · no sign-up</span>
             <h1>Previous year questions, <em>sorted the way you study.</em></h1>
             <p className="lead">Chapter-wise and paper-wise PYQs with worked solutions. Check an answer, read the explanation, or take a timed chapter test.</p>
             <SearchBox big />
@@ -50,113 +51,30 @@ export default function Home() {
       </section>
       {last && <Link to={last.url} className="resume"><span className="resume-ico"><Icon name="play" size={18} /></span><span><i>Pick up where you left off</i><b>{last.title}</b><span className="muted small">{last.sub}</span></span><span className="btn small">Continue</span></Link>}
 
-      <section className="home-sec sec-white">
-        <div className="sec-head"><div><span className="kicker">Ready to practise</span><h2>Start with these exams</h2><p>Open to practise today, with worked solutions. Pick one and solve your first question in under a minute.</p></div></div>
-        <div className="feat-grid">
-          {ready.map((e, k) => {
-            const sum = site.exams[e.id] ?? { total: 0, papers: 0, chapters: 0, minYear: null, maxYear: null, hot: [] };
-            const chapters = e.subjects.flatMap((s) => s.units.flatMap((u) => u.chapters));
-            const hot = sum.hot.map((h) => { const [sid, cid] = h.key.split('/'); const s = getSubject(e, sid)!; return { s, c: getChapter(s, cid)!, w: h.weightage }; }).filter((h) => h.s && h.c);
-            const maxW = Math.max(...hot.map((h) => h.w), 1);
-            const cp = examProgress(e.id, sum.total);
-            const years = [sum.minYear, sum.maxYear].filter((y): y is number => !!y);
+      <section className="home-sec sec-white finder" id="all-exams">
+        <div className="sec-head"><div><span className="kicker">{live.length} exams live</span><h2>Find your exam</h2><p>Tap your goal, pick your exam, and solve your first question in under a minute.</p></div></div>
+        <div className="finder-bar">
+          <label className="finder-search"><Icon name="search" size={18} /><input value={find} onChange={(e) => { setFind(e.target.value); setShowAll(true); }} placeholder="Type your exam: SSC CGL, CTET, NDA…" aria-label="Find your exam" /></label>
+        </div>
+        <div className="tabs" role="tablist" aria-label="Goals">
+          <button role="tab" aria-selected={tab === 'all'} className={tab === 'all' ? 'on' : ''} onClick={() => setTab('all')}>All<span>{live.length}</span></button>
+          {groups.filter((g) => examsOfGroup(g).some(examHasContent)).map((g) => <button key={g.id} id={g.id} role="tab" aria-selected={tab === g.id} className={tab === g.id ? 'on' : ''} onClick={() => { setTab(g.id); setShowAll(false); }}>{g.name}<span>{examsOfGroup(g).filter(examHasContent).length}</span></button>)}
+        </div>
+        <div className="finder-grid" key={tab}>
+          {shown.map((e) => {
+            const cp = examProgress(e.id, n(e.id)); const x = site.exams[e.id] ?? { chapters: 0, minYear: null, maxYear: null };
             return (
-              <article key={e.id} className={`feat feat-${k % 3}`} style={photoStyle(e, true)}>
-                <Link to={examUrl(e)} className="feat-photo" aria-hidden="true" tabIndex={-1} />
-                <div className="feat-top">
-                  <ExamLogo exam={e} size={58} className="ready" />
-                  <div className="feat-title"><span className="feat-group">{groups.find((g) => g.id === e.group)?.name}</span><h3>{e.name}</h3></div>
-                  <Ring value={cp.right} max={cp.total} size={58} stroke={6}><b>{cp.pct}%</b></Ring>
-                </div>
-                <div className="feat-stats">
-                  <div><b><CountUp value={sum.total} /></b><i>questions</i></div>
-                  <div><b><CountUp value={chapters.length} /></b><i>chapters</i></div>
-                  <div><b><CountUp value={sum.papers} /></b><i>papers</i></div>
-                  <div><b>{years.length ? `${Math.min(...years)}–${String(Math.max(...years)).slice(2)}` : '—'}</b><i>years</i></div>
-                </div>
-                <div className="feat-subjects">{e.subjects.map((s) => <Link key={s.id} to={subjectUrl(e, s.id)} className={`subj-pill subj-${s.id}`}><i />{s.name}</Link>)}</div>
-                <div className="feat-hot">
-                  <span className="feat-label"><Icon name="fire" size={14} />Highest weightage right now</span>
-                  {hot.map((h) => (
-                    <Link key={h.s.id + h.c.id} to={chapterUrl(e, h.s.id, h.c.id)} className={`hot-row subj-${h.s.id}`}>
-                      <span className="hot-name">{h.c.name}</span>
-                      <span className="hot-bar"><span style={{ width: `${(h.w / maxW) * 100}%` }} /></span>
-                      <b>{h.w.toFixed(1)}%</b>
-                    </Link>
-                  ))}
-                </div>
-                <div className="feat-actions">
-                  <Link to={examUrl(e)} className="btn feat-main">{cp.done ? 'Continue chapter-wise' : 'Start chapter-wise'} →</Link>
-                  <Link to={papersUrl(e)} className="feat-link"><Icon name="doc" />Papers</Link>
-                  <Link to={`/test-series?exam=${e.id}`} className="feat-link"><Icon name="clock" />Tests</Link>
-                  <Link to={`${examUrl(e)}/pdfs`} className="feat-link"><Icon name="pdf" />PDFs</Link>
-                </div>
-              </article>
+              <Link key={e.id} to={examUrl(e)} className={`finder-card ${e.id === myExam ? 'mine' : ''}`} style={photoStyle(e, true)}>
+                <span className="finder-top"><ExamLogo exam={e} size={48} className="ready" /><span className="finder-text"><b>{e.name}</b><i>{groups.find((g) => g.id === e.group)?.name}</i></span>{e.id === myExam && <em>Your exam</em>}</span>
+                <span className="finder-stats"><span><b>{n(e.id).toLocaleString('en-IN')}</b>questions</span><span><b>{x.chapters}</b>chapters</span><span><b>{x.minYear && x.maxYear ? `${x.minYear}–${String(x.maxYear).slice(2)}` : '—'}</b>years</span></span>
+                <span className="finder-foot"><span>{cp.done ? `${cp.right} mastered` : 'With worked solutions'}</span><strong>{cp.done ? 'Continue' : 'Start'}<Icon name="chevron" size={14} /></strong></span>
+              </Link>
             );
           })}
         </div>
-      </section>
-
-      {more.length > 0 && (
-        <section className="home-sec sec-soft">
-          <div className="sec-head"><div><span className="kicker">{live.length} exams live</span><h2>Many more exams, ready now</h2><p>SSC, teaching, defence, banking, state exams, boards and more. Chapter-wise PYQs with worked solutions, in English and Hindi where the paper had both.</p></div><a href="#all-exams" className="btn small" onClick={() => { setTab('all'); setShowAll(true); }}>See all {live.length} exams</a></div>
-          <div className="more-grid">
-            {more.map((e, i) => (
-              <Reveal key={e.id} delay={Math.min(i, 8) * 40}>
-                <Link to={examUrl(e)} className="more-card">
-                  <ExamLogo exam={e} size={46} className="ready" />
-                  <span className="more-text"><b>{e.name}</b><i>{groups.find((g) => g.id === e.group)?.name}</i></span>
-                  <span className="more-n"><b>{n(e.id).toLocaleString('en-IN')}</b><i>questions</i></span>
-                </Link>
-              </Reveal>
-            ))}
-          </div>
-        </section>
-      )}
-
-      <section className="home-sec sec-white">
-        <div className="sec-head"><div><span className="kicker">Where are you headed?</span><h2>Pick your goal</h2><p>Engineering, medicine, a government job, a bank job, teaching. Tap a goal to see every exam for it.</p></div></div>
-        <div className="goal-grid">
-          {groups.map((g) => {
-            const exams = examsOfGroup(g); const logos = exams.filter((e, i) => exams.findIndex((x) => examLogo(x.id) === examLogo(e.id)) === i).slice(0, 3);
-            return (
-              <a key={g.id} href="#all-exams" onClick={() => setTab(g.id)} className="goal" style={photoStyle(g.id, true)}>
-                <span className="goal-logos">{logos.map((e) => <ExamLogo key={e.id} exam={e} size={38} />)}</span>
-                <span className="goal-text"><b>{g.name}</b><i>{exams.map((e) => e.name).slice(0, 3).join(', ')}{exams.length > 3 ? ` +${exams.length - 3} more` : ''}</i></span>
-                <span className="goal-go" aria-hidden="true"><Icon name="chevron" size={16} /></span>
-              </a>
-            );
-          })}
-        </div>
-      </section>
-
-      <section className="home-sec sec-soft" id="all-exams">
-        <div className="sec-head"><div><span className="kicker">{total} exams</span><h2>Every exam, one tap away</h2><p>Filter by group. Each exam opens chapter-wise, paper-wise, timed tests and PDFs.</p></div></div>
-        <div className="tabs" role="tablist" aria-label="Exam groups">
-          <button role="tab" aria-selected={tab === 'all'} className={tab === 'all' ? 'on' : ''} onClick={() => setTab('all')}>All<span>{total}</span></button>
-          {groups.map((g) => <button key={g.id} id={g.id} role="tab" aria-selected={tab === g.id} className={tab === g.id ? 'on' : ''} onClick={() => setTab(g.id)}>{g.name}<span>{g.exams.length}</span></button>)}
-        </div>
-        {tab !== 'all' && <div className="group-banner" style={photoStyle(tab)}><b>{groups.find((g) => g.id === tab)?.name}</b><span>{groups.find((g) => g.id === tab)?.exams.length} exams · chapter-wise, paper-wise, timed tests and PDFs</span></div>}
-        <div className="tile-grid" key={tab}>
-          {shown.map(({ g, e }, i) => {
-            const on = examHasContent(e);
-            return (
-              <div key={e.id} className={`tile-exam ${on ? 'on' : ''}`} style={{ animationDelay: `${Math.min(i, 14) * 25}ms` }}>
-                <Link to={examUrl(e)} className="tile-main">
-                  <ExamLogo exam={e} size={44} className={on ? 'ready' : ''} />
-                  <span><b>{e.name}</b><i>{on ? `${n(e.id).toLocaleString('en-IN')} questions live` : `${g.name} · coming soon`}</i></span>
-                </Link>
-                <div className="tile-quick">
-                  <Link to={examUrl(e)} title="Chapter-wise" aria-label={`${e.name} chapter-wise`}><Icon name="list" size={16} /></Link>
-                  {hasPapers(e) && <Link to={papersUrl(e)} title="Paper-wise" aria-label={`${e.name} paper-wise`}><Icon name="doc" size={16} /></Link>}
-                  <Link to={`/test-series?exam=${e.id}`} title="Mock tests and practice" aria-label={`${e.name} mock tests and practice`}><Icon name="clock" size={16} /></Link>
-                  <Link to={`${examUrl(e)}/pdfs`} title="PYQ PDFs" aria-label={`${e.name} PYQ PDFs`}><Icon name="pdf" size={16} /></Link>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-        {tab === 'all' && tiles.length > shown.length && <div className="tile-more"><button className="btn" onClick={() => setShowAll(true)}>Show all {tiles.length} exams</button></div>}
+        {matches.length === 0 && <p className="muted finder-none">No exam matches “{find}”. Try a shorter name.</p>}
+        {matches.length > shown.length && <div className="tile-more"><button className="btn" onClick={() => setShowAll(true)}>Show all {matches.length} exams</button></div>}
+        {soon.length > 0 && (tab !== 'all' || showAll) && !find && <p className="muted small finder-soon">Coming soon: {soon.map((e) => e.name).join(', ')}.</p>}
       </section>
 
       {reads.length > 0 && (

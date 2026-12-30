@@ -4,6 +4,7 @@
 import { useNavigate } from 'react-router-dom';
 import { chapterIds, examHasContent, getExam, getQuestions, liveExams, ready, siteSummary, type Exam } from '../../data';
 import { ExamLogo } from '../../components/ExamLogo';
+import { PartyLogo } from '../../components/PartyLogo';
 import { Icon } from '../../components/ui';
 import { fmtDur, isGradable } from '../../lib/test';
 import { createCustomTest, history, todayKey } from '../../lib/room';
@@ -57,7 +58,7 @@ export function Party() {
   return (
     <div className="party">
       <header className="party-hero">
-        <div className="party-hero-main"><span className="eyebrow"><i className="live-dot" />New round every day</span><h1 className="party-logo" aria-label="PYQ Party"><b>PYQ</b><i>Party</i></h1><h2 className="party-sub">Daily rounds</h2><p>Ten previous-year questions a round, new every day. Same round for everyone, so beat your own best and bring a friend.</p></div>
+        <div className="party-hero-main"><span className="eyebrow"><i className="live-dot" />New round every day</span><h1 className="party-logo-h"><PartyLogo /></h1><h2 className="party-sub">Daily rounds</h2><p>Ten previous-year questions a round, new every day. Same round for everyone, so beat your own best and bring a friend.</p></div>
         {all.length > 0 && (
           <div className="party-today">
             <span className="party-today-day">{dayLabel}</span>

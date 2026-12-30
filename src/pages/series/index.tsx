@@ -2,8 +2,10 @@
 import { useState } from 'react';
 import { Link, Navigate, useParams, useSearchParams } from 'react-router-dom';
 import { PAPER_TEST_MAX, chapterGradable, examHasContent, examsOfGroup, getExam, getGroup, getGroups, getPapers, hasPapers, liveExams, paperUrl, siteSummary, testUrl, type Exam } from '../../data';
-import { savedAttempts } from '../../lib/room';
-import { fmtDur, loadAttempt, summarise } from '../../lib/test';
+import { describeAttempt, savedAttempts } from '../../lib/room';
+import { ExamSelect } from '../../components/ExamSelect';
+import { useStore } from '../../lib/store';
+import { fmtDur, loadAttempt, loadBest, remainingSec, summarise } from '../../lib/test';
 import { Breadcrumb, Icon } from '../../components/ui';
 import { CountUp, Reveal } from '../../components/motion';
 import { ExamLogo, photoStyle } from '../../components/ExamLogo';
@@ -33,53 +35,115 @@ const FAQ = [
   ['When do full mock tests arrive?', 'They open once the full question bank is in. Chapter tests and past papers work today.'],
 ];
 
+const GAINS: [string, string, string][] = [
+  ['target', 'Your marks, the real way', 'Scored with the exam’s own marking wherever we know it, so the number means something.'],
+  ['clock', 'Where the time went', 'Time on every question against exam pace: you see which ones ate your minutes.'],
+  ['check', 'Every solution, worked', 'Each question opens with its worked solution right after you submit.'],
+  ['chart', 'A best score to beat', 'Take the test again and it is measured against your own last best.'],
+];
+
 export function SeriesLanding() {
   const [sp] = useSearchParams();
   const pre = getExam(sp.get('exam') ?? undefined);
   const [open, setOpen] = useState(0);
   const [tab, setTab] = useState('all');
   const [showAll, setShowAll] = useState(false);
+  const [roomExam, setRoomExam] = useStore<string>('room:exam', 'jee-main');
   if (pre && examHasContent(pre)) return <Navigate to={`/test-series/${pre.id}`} replace />;
-  // Counts come from the one-file site summary and from this device's saved attempts: the page never downloads every exam.
+  // Counts come from the one-file site summary and from this device's saved attempts; only the visitor's own exam is opened in full.
   const site = siteSummary(); const sum = (id: string) => { const x = site.exams[id] ?? { total: 0, papers: 0, chapters: 0 }; return { ...x, chapters: x.tests ?? x.chapters }; };
   const all = liveExams().sort((a, b) => sum(b.id).total - sum(a.id).total);
+  const mine = (getExam(roomExam) && examHasContent(getExam(roomExam)!) ? getExam(roomExam) : getExam('jee-main'))!;
+  const tests = testsOf(mine); const pace = mine.secondsPerQuestion ?? 120;
+  const chapterTests = tests.filter((t) => t.kind === 'chapter');
+  const hot = (site.exams[mine.id]?.hot ?? []).map((h) => chapterTests.find((t) => t.key === `chapter:${mine.id}:${h.key.replace('/', ':')}:10`)).filter((t): t is RealTest => !!t && t.count >= 10);
+  const picks = [...new Set([...hot, ...chapterTests.filter((t) => t.count >= 10), ...chapterTests])].slice(0, 3);
+  const first = picks[0]; const paper = tests.find((t) => t.kind === 'paper' && t.name.includes('·'));   // a real dated paper, not a year-wide set
+  const marking = mine.practiceMarking ? '+1 / 0' : `+${mine.marking?.correct ?? 4} / ${mine.marking?.wrong ?? -1}`;
+  const attempts = savedAttempts();
+  const resume = attempts.filter((a) => !a.submittedAt && remainingSec(a) > 0).slice(0, 2).map((a) => ({ a, d: describeAttempt(a) }));
+  const recent = attempts.filter((a) => a.submittedAt).slice(0, 3).map((a) => ({ a, d: describeAttempt(a), best: loadBest(a.key) }));
   const doneBy = new Map<string, number>();
-  for (const a of savedAttempts()) { if (!a.submittedAt) continue; const [kind, rest = ''] = [a.key.split(':')[0], a.key.split(':').slice(1).join(':')]; const e = kind === 'chapter' ? rest.split(':')[0] : kind === 'paper' ? all.filter((x) => rest.startsWith(x.id + '-')).sort((x, y) => y.id.length - x.id.length)[0]?.id : undefined; if (e) doneBy.set(e, (doneBy.get(e) ?? 0) + 1); }
+  for (const a of attempts) { if (!a.submittedAt) continue; const [kind, rest = ''] = [a.key.split(':')[0], a.key.split(':').slice(1).join(':')]; const e = kind === 'chapter' ? rest.split(':')[0] : kind === 'paper' ? all.filter((x) => rest.startsWith(x.id + '-')).sort((x, y) => y.id.length - x.id.length)[0]?.id : undefined; if (e) doneBy.set(e, (doneBy.get(e) ?? 0) + 1); }
   const groups = getGroups().filter((g) => examsOfGroup(g).some(examHasContent));
-  const list = all.filter((e) => tab === 'all' || e.group === tab); const shown = tab === 'all' && !showAll ? list.slice(0, 12) : list;
+  const list = all.filter((e) => tab === 'all' || e.group === tab); const shown = tab === 'all' && !showAll ? list.slice(0, 9) : list;
   const total = (k: 'chapters' | 'papers') => all.reduce((n, e) => n + sum(e.id)[k], 0);
   return (
-    <div className="ts-page">
-      <section className="ts2-hero" style={photoStyle('jee')}>
-        <div className="ts2-in">
-          <span className="eyebrow"><i className="live-dot" />Free, no sign-up</span>
-          <h1>Practise under real exam time</h1>
-          <p>Pick your exam, take a chapter test or a past paper, and see exactly where your marks went.</p>
-          <div className="ts2-facts"><span><b><CountUp value={total('chapters')} /></b>chapter tests</span><span><b><CountUp value={total('papers')} /></b>past papers</span><span><b><CountUp value={all.length} /></b>exams</span></div>
+    <div className="ts-page ts3">
+      <section className="ts3-hero">
+        <div className="ts3-in">
+          <div className="ts3-copy">
+            <span className="eyebrow"><i className="live-dot" />Free · no sign-up · result in seconds</span>
+            <h1>Real exam pressure, <em>ten questions at a time.</em></h1>
+            <p>Timed tests made only from previous-year questions. Pick one, race the clock, and see exactly where your marks went.</p>
+            <div className="ts3-for"><span>Show tests for</span><ExamSelect value={mine.id} onChange={setRoomExam} label="Show tests for" /></div>
+            <div className="ts3-cta">
+              {first && <Link className="btn ts3-go" to={first.url}><Icon name="play" />Start a {first.count}-question test</Link>}
+              <Link className="btn ts3-ghost" to={`/test-series/${mine.id}`}>All {mine.name} tests<Icon name="chevron" size={14} /></Link>
+            </div>
+            <div className="ts2-facts"><span><b><CountUp value={total('chapters')} /></b>chapter tests</span><span><b><CountUp value={total('papers')} /></b>past papers</span><span><b><CountUp value={all.length} /></b>exams</span></div>
+          </div>
+          {first && (
+            <Link to={first.url} className="ts3-ticket" aria-label={`Start ${first.name} test`}>
+              <span className="ts3-ticket-top"><ExamLogo exam={mine} size={40} className="ready" /><span><i>Up next for you</i><b>{mine.name}</b></span><em>Free</em></span>
+              <span className="ts3-ticket-name">{first.name}</span>
+              <span className="ts3-ticket-sub">{first.sub} · chapter test</span>
+              <span className="ts3-ticket-stats"><span><b>{first.count}</b>questions</span><span><b>{fmtDur(first.count * pace)}</b>on the clock</span><span><b>{marking}</b>marking</span></span>
+              <span className="ts3-ticket-cut" aria-hidden="true" />
+              <span className="ts3-ticket-go"><span>Answers saved on this device</span><strong>Start now <Icon name="chevron" size={14} /></strong></span>
+            </Link>
+          )}
         </div>
       </section>
       <div className="page">
         {pre && <p className="note">{pre.name} tests are being added. These exams are ready now.</p>}
-        <h2>Choose your exam</h2>
-        <div className="tabs ts2-groups" role="tablist" aria-label="Exam groups">
-          <button role="tab" aria-selected={tab === 'all'} className={tab === 'all' ? 'on' : ''} onClick={() => setTab('all')}>All<span>{all.length}</span></button>
-          {groups.map((g) => <button key={g.id} role="tab" aria-selected={tab === g.id} className={tab === g.id ? 'on' : ''} onClick={() => setTab(g.id)}>{g.name}<span>{examsOfGroup(g).filter(examHasContent).length}</span></button>)}
-        </div>
-        <div className="ts2-grid" key={tab}>
-          {shown.map((e) => {
-            const x = sum(e.id); const tests = x.chapters + x.papers; const done = Math.min(doneBy.get(e.id) ?? 0, tests);
-            return (
-              <Link key={e.id} to={`/test-series/${e.id}`} className="ts2-card">
-                <span className="ts2-photo" style={photoStyle(e, true)}><ExamLogo exam={e} size={54} /></span>
-                <span className="ts2-body"><b>{e.name}</b><i>{x.chapters.toLocaleString('en-IN')} chapter tests{x.papers ? `, ${x.papers} past papers` : ''}</i>
-                  <span className="ts2-prog"><span style={{ width: `${tests ? (done / tests) * 100 : 0}%` }} /></span>
-                  <span className="ts2-foot"><em>{done ? `${done} of ${tests} done` : 'Not started'}</em><strong>View tests <Icon name="chevron" size={13} /></strong></span></span>
-              </Link>
-            );
-          })}
-        </div>
-        {list.length > shown.length && <div className="tile-more"><button className="btn" onClick={() => setShowAll(true)}>Show all {list.length} exams</button></div>}
-        <Reveal><h2>Good to know</h2><div className="card list ts2-faq">{FAQ.map(([q, a], i) => <div key={q}><button onClick={() => setOpen(open === i ? -1 : i)} aria-expanded={open === i}><b>{q}</b><Icon name={open === i ? 'close' : 'plus'} size={16} /></button>{open === i && <p>{a}</p>}</div>)}</div></Reveal>
+        {resume.length > 0 && (
+          <section className="ts3-sec">
+            <div className="ts3-head"><h2>Pick up where you left off</h2></div>
+            <div className="ts3-quick">{resume.map(({ a, d }) => <Link key={a.key} to={d.url} className="ts3-q resume"><span className="ts3-q-ico"><Icon name="clock" size={20} /></span><span className="ts3-q-main"><b>{d.title}</b><i>{d.subtitle} · {fmtDur(remainingSec(a))} left</i></span><strong>Resume</strong></Link>)}</div>
+          </section>
+        )}
+        <section className="ts3-sec">
+          <div className="ts3-head"><h2>Start in one tap</h2><p>Ready-made for {mine.name}. No setup, no account.</p></div>
+          <div className="ts3-quick">
+            {picks.slice(1).map((t) => <Link key={t.key} to={t.url} className="ts3-q"><span className="ts3-q-ico"><Icon name="target" size={20} /></span><span className="ts3-q-main"><b>{t.name}</b><i>{t.sub} · {t.count} questions · {fmtDur(t.count * pace)}</i></span><strong>Start</strong></Link>)}
+            {paper && <Link to={paper.url} className="ts3-q"><span className="ts3-q-ico"><Icon name="doc" size={20} /></span><span className="ts3-q-main"><b>{paper.name}</b><i>Past paper as a test · {paper.count} questions · {fmtDur(paper.count * pace)}</i></span><strong>Start</strong></Link>}
+            <Link to="/room/party" className="ts3-q party"><span className="ts3-q-ico"><Icon name="bolt" size={20} /></span><span className="ts3-q-main"><b>Today’s PYQ Party round</b><i>10 questions, new every day, same for everyone</i></span><strong>Play</strong></Link>
+            <Link to="/room/builder" className="ts3-q"><span className="ts3-q-ico"><Icon name="plus" size={20} /></span><span className="ts3-q-main"><b>Build your own test</b><i>Choose the chapters, the years and the length</i></span><strong>Create</strong></Link>
+          </div>
+        </section>
+        <section className="ts3-sec">
+          <div className="ts3-head"><h2>What you get after every test</h2></div>
+          <div className="ts3-gains">{GAINS.map(([ic, t, d], i) => <Reveal key={t} delay={i * 60}><div className="ts3-gain"><span className="ts3-gain-ico"><Icon name={ic} size={20} /></span><b>{t}</b><p>{d}</p></div></Reveal>)}</div>
+        </section>
+        <section className="ts3-sec">
+          <div className="ts3-head"><h2>Choose your exam</h2><p>{all.length} exams have tests today.</p></div>
+          <div className="tabs ts2-groups" role="tablist" aria-label="Exam groups">
+            <button role="tab" aria-selected={tab === 'all'} className={tab === 'all' ? 'on' : ''} onClick={() => setTab('all')}>All<span>{all.length}</span></button>
+            {groups.map((g) => <button key={g.id} role="tab" aria-selected={tab === g.id} className={tab === g.id ? 'on' : ''} onClick={() => setTab(g.id)}>{g.name}<span>{examsOfGroup(g).filter(examHasContent).length}</span></button>)}
+          </div>
+          <div className="ts2-grid" key={tab}>
+            {shown.map((e) => {
+              const x = sum(e.id); const n = x.chapters + x.papers; const done = Math.min(doneBy.get(e.id) ?? 0, n);
+              return (
+                <Link key={e.id} to={`/test-series/${e.id}`} className="ts2-card">
+                  <span className="ts2-photo" style={photoStyle(e, true)}><ExamLogo exam={e} size={54} /></span>
+                  <span className="ts2-body"><b>{e.name}</b><i>{x.chapters.toLocaleString('en-IN')} chapter tests{x.papers ? `, ${x.papers} past papers` : ''}</i>
+                    <span className="ts2-prog"><span style={{ width: `${n ? (done / n) * 100 : 0}%` }} /></span>
+                    <span className="ts2-foot"><em>{done ? `${done} of ${n} done` : 'Not started'}</em><strong>View tests <Icon name="chevron" size={13} /></strong></span></span>
+                </Link>
+              );
+            })}
+          </div>
+          {list.length > shown.length && <div className="tile-more"><button className="btn" onClick={() => setShowAll(true)}>Show all {list.length} exams</button></div>}
+        </section>
+        {recent.length > 0 && (
+          <section className="ts3-sec">
+            <div className="ts3-head"><h2>Your recent results</h2><Link className="pr-link" to="/room/history">All my tests</Link></div>
+            <div className="ts3-quick">{recent.map(({ a, d, best }) => <Link key={a.key} to={d.url} className="ts3-q done"><span className="ts3-q-ico"><Icon name="check" size={20} /></span><span className="ts3-q-main"><b>{d.title}</b><i>{d.subtitle}</i></span><strong>{best ? `Best ${best.marks}/${best.maxMarks}` : 'See result'}</strong></Link>)}</div>
+          </section>
+        )}
+        <Reveal><section className="ts3-sec"><div className="ts3-head"><h2>Good to know</h2></div><div className="card list ts2-faq">{FAQ.map(([q, a], i) => <div key={q}><button onClick={() => setOpen(open === i ? -1 : i)} aria-expanded={open === i}><b>{q}</b><Icon name={open === i ? 'close' : 'plus'} size={16} /></button>{open === i && <p>{a}</p>}</div>)}</div></section></Reveal>
       </div>
     </div>
   );

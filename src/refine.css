@@ -383,3 +383,31 @@ h3 { letter-spacing: -.012em; }
   .rm-cockpit.rm-cockpit::before, .party-hero::before { animation: none; }
   .btn:active, .btn.primary:hover, .party-card:hover, .party-pick button:hover, .rm-b-stat:hover { transform: none; }
 }
+
+/* ───────── PYQ Party wordmark (SVG) ───────── */
+.party-mark { display: block; overflow: visible; width: clamp(210px, 11rem + 9vw, 300px); height: auto; filter: drop-shadow(0 10px 14px rgba(4, 20, 80, .28)); }
+.party-mark.small { width: 128px; filter: none; }
+.pm-pyq { font-family: var(--display), 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 98px; letter-spacing: -2px; }
+.pm-party { font-family: var(--display), 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 50px; letter-spacing: .5px; }
+.party-logo-h { margin: 12px 0 2px -6px; line-height: 0; }
+.rm-nav-title .party-mark { margin: -2px 0 2px -4px; }
+@media (max-width: 640px) { .party-mark { width: 190px; } .party-logo-h { margin-top: 10px; } }
+
+/* ───────── home: one exam finder ───────── */
+.finder .sec-head { margin-bottom: 18px; }
+.finder-bar { margin-bottom: 12px; }
+.finder-search { display: flex; align-items: center; gap: 10px; max-width: 520px; padding: 12px 16px; border-radius: 16px; border: 1.5px solid var(--border); background: var(--surface); color: var(--muted); box-shadow: 0 3px 0 var(--edge-quiet); }
+.finder-search:focus-within { border-color: var(--primary); } .finder-search input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--text); font: inherit; font-weight: 600; }
+.finder-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+.finder-card { position: relative; display: grid; gap: 12px; min-width: 0; padding: 16px; border-radius: 20px; border: 2px solid var(--pedge, #0a2f8f); background: var(--surface); color: var(--text); text-decoration: none !important; box-shadow: 0 5px 0 var(--pedge, #0a2f8f); overflow: hidden; transition: transform .18s var(--ease), box-shadow .18s; animation: popIn .3s var(--ease) both; }
+.finder-card::before { content: ''; position: absolute; inset: 0 0 auto 0; height: 58px; background: linear-gradient(180deg, rgba(10, 30, 110, .25), rgba(10, 30, 110, .7)), var(--photo) center/cover; }
+.finder-card:hover { transform: translateY(-4px); box-shadow: 0 9px 0 var(--pedge, #0a2f8f); } .finder-card:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--pedge, #0a2f8f); }
+.finder-top { position: relative; display: flex; align-items: flex-end; gap: 12px; padding-top: 22px; } .finder-top .exam-logo { box-shadow: 0 0 0 3px var(--surface); border-radius: 50%; }
+.finder-top em { margin-left: auto; align-self: flex-start; margin-top: -14px; font-style: normal; font-size: .66rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; padding: 4px 9px; border-radius: 99px; background: #ffc531; color: #0a2f8f; }
+.finder-text { flex: 1; min-width: 0; display: grid; gap: 1px; padding-top: 30px; } .finder-text b { font-family: var(--display); font-size: 1.12rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .finder-text i { font-style: normal; font-size: .76rem; color: var(--muted); }
+.finder-stats { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 6px; } .finder-stats span { display: grid; padding: 8px 10px; border-radius: 12px; background: var(--surface-2); font-size: .7rem; color: var(--muted); } .finder-stats b { font-family: var(--display); font-size: 1rem; color: var(--text); white-space: nowrap; }
+.finder-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: .78rem; color: var(--muted); } .finder-foot strong { display: inline-flex; align-items: center; gap: 4px; padding: 8px 14px; border-radius: 11px; background: var(--primary); color: var(--primary-ink, #fff); font-size: .86rem; box-shadow: 0 3px 0 var(--edge); }
+.finder-card.mine { box-shadow: 0 5px 0 var(--pedge, #0a2f8f), 0 0 0 4px rgba(255, 197, 49, .55); }
+[data-theme='dark'] .finder-card { border-color: #3350c8; box-shadow: 0 5px 0 #3350c8; }
+.finder-none, .finder-soon { margin: 14px 0 0; }
+@media (max-width: 640px) { .finder-grid { grid-template-columns: minmax(0, 1fr); } .finder-search { max-width: none; } }
