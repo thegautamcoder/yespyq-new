@@ -45,9 +45,18 @@ export const paperUrl = (e: Exam, paperId: string) => `${papersUrl(e)}/${paperId
 export const stripHtml = (html: string) =>
   html.replace(/<math[\s\S]*?<\/math>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/\\[()[\]]|\$\$/g, ' ').replace(/\\[a-zA-Z]+/g, ' ').replace(/[{}^_&]/g, ' ').replace(/\s+/g, ' ').trim();
 const slugify = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+/** School class for a question: the board exam's class, else the class its chapter is taught in. Undefined for exams with no class (UPSC, SSC, GATE). */
+export function questionClass(q: Question): number | undefined {
+  const exam = getExam(q.exam);
+  return exam?.class ?? getChapter(getSubject(exam, q.subject), q.chapter)?.class;
+}
+export const isPyq = (q: Question) => q.kind !== 'practice';
+/** One address per question: /class-11/jee-main/pyq/2025-first-words-of-question-q1001 (no class part for exams without one; no year for practice questions). Only the id at the end is used to find it. */
 export function questionUrl(q: Question) {
-  const slug = slugify(stripHtml(q.content.english ?? Object.values(q.content)[0] ?? '').split(' ').slice(0, 9).join(' ')) || 'question';
-  return `/past-years/${q.category}/question/${slug}-${q.id}`;
+  const SKIP = new Set(['a', 'an', 'the', 'of', 'is', 'are', 'in', 'on', 'to', 'and', 'that', 'its', 'which', 'following', 'such', 'as', 'with', 'for', 'by', 'at', 'if', 'then']);
+  const words = slugify(stripHtml(q.content.english ?? Object.values(q.content)[0] ?? '')).split('-').filter((w) => w && !SKIP.has(w)).slice(0, 7).join('-') || 'question';
+  const cls = questionClass(q); const pyq = isPyq(q);
+  return `${cls ? `/class-${cls}` : ''}/${q.exam}/${pyq ? 'pyq' : 'practice'}/${pyq && q.year ? q.year + '-' : ''}${words}-${q.id}`;
 }
 export const questionIdFromSlug = (slug = '') => slug.slice(slug.lastIndexOf('-') + 1);
 
@@ -143,4 +152,18 @@ export function search(query: string, limit = 30): SearchHit[] {
     if (text.toLowerCase().includes(q)) hits.push({ kind: 'question', title: qu.topic, sub: paperName(qu), url: questionUrl(qu), html: qu.content.english, examId: qu.exam });
   }
   return hits.slice(0, limit);
+}
+
+/** Every address the site serves. The build writes a real page file for each (scripts/static-routes.mjs), so a static host answers 200 for deep links. */
+export function allRoutes(): string[] {
+  const r = ['/', '/search', '/login', '/credits', '/test-series', '/test-analysis/sample', '/test-analysis/sample/overview', '/test-analysis/sample/performance', '/test-analysis/sample/score-booster', '/test-analysis/sample/attempt', '/test-analysis/sample/difficulty', '/test-analysis/sample/question-type', '/test-analysis/sample/time', '/test-analysis/sample/movement', '/test-analysis/sample/rankers', '/room', ...['builder', 'history', 'bookmarks', 'notes', 'goals', 'settings'].map((p) => `/room/${p}`)];
+  for (const e of catalog.exams) {
+    r.push(examUrl(e), papersUrl(e), `${examUrl(e)}/pdfs`);
+    if (!examHasContent(e)) continue;
+    r.push(`/test-series/${e.id}`);
+    for (const s of e.subjects) { r.push(subjectUrl(e, s.id)); for (const u of s.units) for (const c of u.chapters) r.push(chapterUrl(e, s.id, c.id), `${chapterUrl(e, s.id, c.id)}/test`); }
+    for (const p of getPapers(e.id)) r.push(paperUrl(e, p.id), `${paperUrl(e, p.id)}/test`);
+  }
+  for (const q of questions) r.push(questionUrl(q));
+  return [...new Set(r)];
 }

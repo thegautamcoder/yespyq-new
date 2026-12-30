@@ -7,6 +7,8 @@ export interface Option { html: string; isCorrect: boolean }
 export interface Marking { correct: number; wrong: number }
 
 export interface Question {
+  /** 'practice' for questions that never appeared in an exam paper. Anything else is a previous-year question. */
+  kind?: 'pyq' | 'practice';
   id: string;
   exam: string;            // exam id, e.g. "jee-main"
   category: string;        // exam group id, e.g. "jee"
@@ -29,10 +31,12 @@ export interface Question {
   images?: string[];
 }
 
-export interface Chapter { id: string; name: string; syllabusReduced?: boolean }
+export interface Chapter { id: string; name: string; syllabusReduced?: boolean; /** School class the chapter is taught in (11 or 12). Decides the class part of a question's address. */ class?: number }
 export interface Unit { name: string; chapters: Chapter[] }
 export interface Subject { id: string; name: string; units: Unit[] }
 export interface Exam {
+  /** Set for board exams that belong to one class (CBSE Class 10 = 10). */
+  class?: number;
   id: string; group: string; name: string; subjects: Subject[];
   secondsPerQuestion?: number; marking?: Marking; languages?: string[];
 }

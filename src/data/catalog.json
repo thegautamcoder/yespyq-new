@@ -132,11 +132,13 @@
        "chapters": [
         {
          "id": "kinematics",
-         "name": "Kinematics"
+         "name": "Kinematics",
+         "class": 11
         },
         {
          "id": "laws-of-motion",
-         "name": "Laws of Motion"
+         "name": "Laws of Motion",
+         "class": 11
         }
        ]
       },
@@ -145,7 +147,8 @@
        "chapters": [
         {
          "id": "current-electricity",
-         "name": "Current Electricity"
+         "name": "Current Electricity",
+         "class": 12
         }
        ]
       }
@@ -160,7 +163,8 @@
        "chapters": [
         {
          "id": "chemical-bonding",
-         "name": "Chemical Bonding and Molecular Structure"
+         "name": "Chemical Bonding and Molecular Structure",
+         "class": 11
         }
        ]
       },
@@ -169,7 +173,8 @@
        "chapters": [
         {
          "id": "thermodynamics",
-         "name": "Thermodynamics"
+         "name": "Thermodynamics",
+         "class": 11
         }
        ]
       },
@@ -178,7 +183,8 @@
        "chapters": [
         {
          "id": "hydrocarbons",
-         "name": "Hydrocarbons"
+         "name": "Hydrocarbons",
+         "class": 11
         }
        ]
       }
@@ -193,12 +199,14 @@
        "chapters": [
         {
          "id": "quadratic-equations",
-         "name": "Quadratic Equations"
+         "name": "Quadratic Equations",
+         "class": 11
         },
         {
          "id": "matrices-and-determinants",
          "name": "Matrices and Determinants",
-         "syllabusReduced": true
+         "syllabusReduced": true,
+         "class": 12
         }
        ]
       },
@@ -207,7 +215,8 @@
        "chapters": [
         {
          "id": "definite-integration",
-         "name": "Definite Integration"
+         "name": "Definite Integration",
+         "class": 12
         }
        ]
       }
@@ -238,11 +247,13 @@
        "chapters": [
         {
          "id": "kinematics",
-         "name": "Kinematics"
+         "name": "Kinematics",
+         "class": 11
         },
         {
          "id": "laws-of-motion",
-         "name": "Laws of Motion"
+         "name": "Laws of Motion",
+         "class": 11
         }
        ]
       },
@@ -251,7 +262,8 @@
        "chapters": [
         {
          "id": "current-electricity",
-         "name": "Current Electricity"
+         "name": "Current Electricity",
+         "class": 12
         }
        ]
       }
@@ -266,7 +278,8 @@
        "chapters": [
         {
          "id": "chemical-bonding",
-         "name": "Chemical Bonding and Molecular Structure"
+         "name": "Chemical Bonding and Molecular Structure",
+         "class": 11
         }
        ]
       },
@@ -275,7 +288,8 @@
        "chapters": [
         {
          "id": "thermodynamics",
-         "name": "Thermodynamics"
+         "name": "Thermodynamics",
+         "class": 11
         }
        ]
       },
@@ -285,7 +299,8 @@
         {
          "id": "hydrocarbons",
          "name": "Hydrocarbons",
-         "syllabusReduced": true
+         "syllabusReduced": true,
+         "class": 11
         }
        ]
       }
@@ -307,11 +322,13 @@
        "chapters": [
         {
          "id": "kinematics",
-         "name": "Kinematics"
+         "name": "Kinematics",
+         "class": 11
         },
         {
          "id": "laws-of-motion",
-         "name": "Laws of Motion"
+         "name": "Laws of Motion",
+         "class": 11
         }
        ]
       },
@@ -320,7 +337,8 @@
        "chapters": [
         {
          "id": "current-electricity",
-         "name": "Current Electricity"
+         "name": "Current Electricity",
+         "class": 12
         }
        ]
       }
@@ -335,7 +353,8 @@
        "chapters": [
         {
          "id": "chemical-bonding",
-         "name": "Chemical Bonding and Molecular Structure"
+         "name": "Chemical Bonding and Molecular Structure",
+         "class": 11
         }
        ]
       },
@@ -344,7 +363,8 @@
        "chapters": [
         {
          "id": "thermodynamics",
-         "name": "Thermodynamics"
+         "name": "Thermodynamics",
+         "class": 11
         }
        ]
       },
@@ -353,7 +373,8 @@
        "chapters": [
         {
          "id": "hydrocarbons",
-         "name": "Hydrocarbons"
+         "name": "Hydrocarbons",
+         "class": 11
         }
        ]
       }
@@ -368,12 +389,14 @@
        "chapters": [
         {
          "id": "quadratic-equations",
-         "name": "Quadratic Equations"
+         "name": "Quadratic Equations",
+         "class": 11
         },
         {
          "id": "matrices-and-determinants",
          "name": "Matrices and Determinants",
-         "syllabusReduced": true
+         "syllabusReduced": true,
+         "class": 12
         }
        ]
       },
@@ -382,7 +405,8 @@
        "chapters": [
         {
          "id": "definite-integration",
-         "name": "Definite Integration"
+         "name": "Definite Integration",
+         "class": 12
         }
        ]
       }
@@ -673,25 +697,29 @@
    "id": "cbse-12",
    "group": "cbse",
    "name": "CBSE Class 12",
-   "subjects": []
+   "subjects": [],
+   "class": 12
   },
   {
    "id": "cbse-10",
    "group": "cbse",
    "name": "CBSE Class 10",
-   "subjects": []
+   "subjects": [],
+   "class": 10
   },
   {
    "id": "cbse-9",
    "group": "cbse",
    "name": "CBSE Class 9",
-   "subjects": []
+   "subjects": [],
+   "class": 9
   },
   {
    "id": "cbse-11",
    "group": "cbse",
    "name": "CBSE Class 11",
-   "subjects": []
+   "subjects": [],
+   "class": 11
   },
   {
    "id": "rrb-ntpc",

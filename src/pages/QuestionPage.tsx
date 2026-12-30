@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { ExamLogo, photoStyle } from '../components/ExamLogo';
-import { Link, useParams } from 'react-router-dom';
+import { Link, Navigate, useLocation, useParams } from 'react-router-dom';
 import { writeStore } from '../lib/store';
 import { chapterQuestions, chapterStats, chapterUrl, examUrl, formatDate, getChapter, getExam, getGroup, getPaper, getQuestion, getSubject, paperIdOf, paperUrl, questionIdFromSlug, questionUrl, stripHtml, subjectUrl, testUrl } from '../data';
 import { chapterProgress, useProgress } from '../lib/progress';
@@ -14,7 +14,7 @@ import './library2.css';
 const PER_PAGE = 4;
 
 export default function QuestionPage() {
-  const { slug } = useParams();
+  const { slug } = useParams(); const loc = useLocation();
   const q = getQuestion(questionIdFromSlug(slug));
   const exam = getExam(q?.exam);
   const subject = getSubject(exam, q?.subject);
@@ -25,6 +25,7 @@ export default function QuestionPage() {
   useEffect(() => { if (q && exam && chapter) writeStore('last', { title: chapter.name, sub: `${exam.name} · question ${chapterQuestions(exam.id, q.subject, chapter.id).findIndex((x) => x.id === q.id) + 1}`, url: questionUrl(q) }); }, [q, exam, chapter]);
   useEffect(() => { const el = navRef.current?.querySelector('.here') as HTMLElement | null; if (el && navRef.current) navRef.current.scrollLeft = Math.max(0, el.offsetLeft - 60); }, [q?.id]);
   if (!q || !exam || !subject || !chapter) return <NotFound what="question" />;
+  if (loc.pathname !== questionUrl(q)) return <Navigate to={questionUrl(q) + loc.search} replace />; // one address per question; old links land here
   const all = chapterQuestions(exam.id, subject.id, chapter.id);
   const idx = all.findIndex((x) => x.id === q.id);
   const page = Math.floor(idx / PER_PAGE);
