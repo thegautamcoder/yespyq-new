@@ -4500,8 +4500,6 @@
 /class-11/physics/rotational-motion/jee-main/pyq/2022-radius-gyration-cylindrical-rod-about-axis-rotation-q13828036
 /class-11/physics/rotational-motion/jee-main/pyq/2022-moment-inertia-m-i-four-bodies-having-q13522169
 /class-11/physics/rotational-motion/jee-main/pyq/2022-match-list-i-list-ii-choose-correct-q13469205
-/class-11/physics/rotational-motion/jee-main/pyq/2022-radius-gyration-cylindrical-rod-about-axis-rotation-q13671068
-/class-11/physics/rotational-motion/jee-main/pyq/2022-radius-gyration-cylindrical-rod-about-axis-rotation-q15178807
 /class-11/physics/rotational-motion/jee-main/pyq/2022-solid-cylinder-length-suspended-symmetrically-through-two-q13546622
 /class-11/physics/rotational-motion/jee-main/pyq/2022-rolling-wheel-inclined-plane-position-connected-mass-q13585024
 /class-11/physics/rotational-motion/jee-main/pyq/2022-solid-cylinder-length-suspended-symmetrically-through-two-q13557313
@@ -7742,7 +7740,6 @@
 /class-12/physics/electric-charges-and-fields/jee-main/pyq/2025-consider-two-infinitely-large-plane-parallel-conducting-q13438228
 /class-12/physics/electric-charges-and-fields/jee-main/pyq/2025-line-charge-length-charge-density-placed-along-q13423926
 /class-12/physics/electric-charges-and-fields/jee-main/pyq/2025-point-charge-causes-electric-flux-pass-through-q13560902
-/class-12/physics/electric-charges-and-fields/jee-main/pyq/2025-electric-flux-where-linear-surface-charge-density-q13732242
 /class-12/physics/electric-charges-and-fields/jee-main/pyq/2025-point-charge-causes-electric-flux-pass-through-q13550213
 /class-12/physics/electric-charges-and-fields/jee-main/pyq/2025-simple-pendulum-length-l-bob-mass-m-q13391102
 /class-12/physics/electric-charges-and-fields/jee-main/pyq/2025-electron-made-enter-symmetrically-between-two-parallel-q13766491
@@ -7828,7 +7825,6 @@
 /class-11/physics/mechanical-properties-of-fluids/jee-main/pyq/2025-water-flows-horizontal-pipe-whose-one-end-q13745638
 /class-11/physics/mechanical-properties-of-fluids/jee-main/pyq/2025-horizontal-pipe-variable-cross-section-has-fluid-q13678214
 /class-11/physics/mechanical-properties-of-fluids/jee-main/pyq/2025-sphere-mass-dropped-into-glycerin-density-glycerin-q13676305
-/class-11/physics/mechanical-properties-of-fluids/jee-main/pyq/2025-light-hollow-cube-side-length-10-cm-q13780762
 /class-11/physics/mechanical-properties-of-fluids/jee-main/pyq/2025-vessel-square-cross-section-height-m-vertically-q13809466
 /class-11/physics/mechanical-properties-of-fluids/jee-main/pyq/2025-hydraulic-lift-two-sides-have-areas-1-q13354726
 /class-11/physics/mechanical-properties-of-fluids/jee-main/pyq/2025-hydraulic-lift-surface-area-input-piston-output-q13595230
@@ -10648,7 +10644,6 @@
 /class-12/physics/wave-optics/jee-main/pyq/2009-column-i-shows-four-situations-standard-young-q8124386
 /class-12/chemistry/amines/jee-main/pyq/2010-reaction-structure-major-product-q17305
 /class-11/chemistry/chemical-bonding-and-molecular-structure/jee-main/pyq/2010-species-having-pyramidal-shape-q17304
-/class-12/chemistry/haloalkanes-and-haloarenes/jee-main/pyq/2010-consider-bromides-i-ii-iii-correct-order-q15921990
 /class-12/physics/dual-nature-of-radiation-and-matter/jee-main/pyq/2010-source-producing-photons-per-second-wavelength-another-q19705
 /class-12/physics/dual-nature-of-radiation-and-matter/jee-main/pyq/2010-particle-proton-accelerated-from-rest-potential-difference-q19054
 /class-12/physics/nuclei/jee-main/pyq/2010-binding-energy-per-nucleon-deuterium-helium-nuclei-q19825
@@ -15685,7 +15680,6 @@
 /class-11/physics/rotational-motion/jee-main/pyq/2022-pulley-radius-rotated-about-axis-force-applied-q6925885
 /class-11/physics/rotational-motion/jee-main/pyq/2022-uniform-disc-mass-radius-mounted-fixed-horizontal-q6926018
 /class-11/physics/rotational-motion/jee-main/pyq/2022-match-list-i-list-ii-choose-correct-q6925853
-/class-11/physics/rotational-motion/jee-main/pyq/2022-radius-gyration-cylindrical-rod-about-axis-rotation-q6878876
 /class-11/physics/rotational-motion/jee-main/pyq/2022-rolling-wheel-inclined-plane-position-connected-mass-q6926062
 /class-11/physics/rotational-motion/jee-main/pyq/2022-disc-mass-radius-free-rotate-about-horizontal-q6926069
 /class-11/physics/rotational-motion/jee-main/pyq/2022-solid-cylinder-solid-sphere-having-same-mass-q3655689
@@ -20488,7 +20482,6 @@
 /class-12/chemistry/chemical-kinetics/jee-advanced/pyq/2019-reaction-products-when-concentrations-both-were-doubled-q14325420
 /class-11/chemistry/classification-of-elements-and-periodicity-in-properties/jee-advanced/pyq/2019-successive-ionisation-energy-element-x-given-data-q14519893
 /class-11/chemistry/equilibrium/jee-advanced/pyq/2019-reaction-equilibrium-constant-when-equal-volumes-solutions-q14536347
-/class-12/chemistry/haloalkanes-and-haloarenes/jee-advanced/pyq/2019-reactions-produce-s-propane-major-product-jee-q14583882
 /class-11/chemistry/quadratic-equations/jee-advanced/pyq/2019-let-be-roots-all-positive-integers-define-q14198703
 /class-11/chemistry/quadratic-equations/jee-advanced/pyq/2019-let-be-roots-all-positive-integers-define-q15045081
 /mathematics/maxima-and-minima/jee-advanced/pyq/2019-let-let-be-all-points-local-maximum-q14960216
@@ -22452,7 +22445,6 @@
 /class-12/chemistry/the-p-block-elements/jee-advanced/pyq/2024-evaluate-statements-related-group-14-elements-their-q9327778
 /class-12/chemistry/the-p-block-elements-xii/jee-advanced/pyq/2024-room-temperature-disproportionation-aqueous-solution-situ-q8070201
 /class-12/chemistry/the-p-block-elements-xii/jee-advanced/pyq/2024-compound-s-having-peroxide-linkage-q8070176
-/class-12/chemistry/the-p-block-elements-xii/jee-advanced/pyq/2024-product-formed-reaction-white-phosphorus-q22924
 /class-12/chemistry/the-p-block-elements-xii/jee-advanced/pyq/2024-species-formed-fluorination-phosphorus-pentachloride-polar-q8070139
 /class-12/chemistry/the-solid-state/jee-advanced/pyq/2024-metal-deficient-oxide-sample-metals-present-both-q8070121
 /class-11/chemistry/thermodynamics/jee-advanced/pyq/2024-double-strand-dna-one-strand-given-below-q8070219
@@ -22679,7 +22671,6 @@
 /class-11/botany/plant-growth-and-development/neet/pyq/1991-hormone-responsible-apical-dominance-q11543121
 /class-11/botany/plant-growth-and-development/neet/pyq/1991-hormone-primarily-connected-cell-division-q11709592
 /class-12/botany/principles-of-inheritance-and-variation/neet/pyq/1991-allele-unable-express-effect-presence-another-called-q11557475
-/class-11/chemistry/organic-chemistry-some-basic-principles-and-techniques/neet/pyq/1991-isomers-substance-must-have-same-q13042237
 /class-12/chemistry/solutions/neet/pyq/1991-aqueous-solution-has-minimum-freezing-point-q12721460
 /class-11/chemistry/structure-of-atom/neet/pyq/1991-given-atom-no-two-electrons-can-have-q13067763
 /class-11/chemistry/structure-of-atom/neet/pyq/1991-order-filling-electrons-orbitals-atom-will-be-q13096620
@@ -23001,7 +22992,6 @@
 /class-12/chemistry/haloalkanes-and-haloarenes/neet/pyq/2006-not-chiral-q12703585
 /class-12/chemistry/solutions/neet/pyq/2006-solution-acetone-ethanol-q12967314
 /class-12/chemistry/the-solid-state/neet/pyq/2006-appearance-colour-solid-alkali-metal-halides-generally-q12811639
-/class-12/chemistry/the-d-and-f-block-elements/neet/pyq/2006-pairs-both-ions-coloured-aqueous-solution-no-q12987430
 /class-12/physics/current-electricity/neet/pyq/2006-power-dissipated-across-8-resistor-circuit-shown-q12204716
 /class-12/physics/current-electricity/neet/pyq/2006-power-dissipated-across-8-resistor-circuit-shown-q12195288
 /class-12/physics/current-electricity/neet/pyq/2006-power-dissipated-across-8-resistor-circuit-shown-q11770900
@@ -23054,7 +23044,6 @@
 /class-12/botany/molecular-basis-of-inheritance/neet/pyq/2009-semi-conservative-replication-dna-was-first-demonstrated-q11524337
 /class-12/botany/molecular-basis-of-inheritance/neet/pyq/2009-segment-dna-acts-instrument-synthesis-protein-q11750822
 /class-11/botany/morphology-of-flowering-plants/neet/pyq/2009-floral-formula-q11495281
-/class-12/chemistry/alcohols-phenols-and-ether/neet/pyq/2009-consider-reaction-product-q12873264
 /class-12/chemistry/chemical-kinetics/neet/pyq/2009-reaction-rate-appearance-bromine-related-rate-disappearance-q12929872
 /class-12/chemistry/coordination-compounds/neet/pyq/2009-out-colourless-species-q12909684
 /class-12/chemistry/haloalkanes-and-haloarenes/neet/pyq/2009-write-equation-any-one-nucleophilic-substitution-reaction-q12979919
@@ -23062,7 +23051,6 @@
 /class-11/chemistry/organic-chemistry-some-basic-principles-and-techniques/neet/pyq/2009-iupac-name-compound-having-formula-q12936361
 /class-12/chemistry/solutions/neet/pyq/2009-aqueous-solution-ionic-compound-freezes-number-moles-q12925889
 /class-11/chemistry/some-basic-concepts-of-chemistry/neet/pyq/2009-given-abundances-isotopes-fe-fe-fe-5-q11062540
-/class-11/chemistry/states-of-matter/neet/pyq/2009-energy-absorbed-each-molecule-substance-bond-energy-q12791437
 /class-11/physics/laws-of-motion/neet/pyq/2009-body-under-action-force-acquires-acceleration-mass-q11798800
 /class-11/physics/laws-of-motion/neet/pyq/2009-body-under-action-force-acquires-acceleration-mass-q12232571
 /class-12/physics/nuclei/neet/pyq/2009-nuclear-decay-given-below-particles-emitted-sequence-q12277286
@@ -23097,7 +23085,6 @@
 /class-12/chemistry/electrochemistry/neet/pyq/2010-reduction-silver-ions-copper-metal-standard-cell-q12872158
 /class-12/chemistry/haloalkanes-and-haloarenes/neet/pyq/2010-reaction-product-q12709980
 /class-11/chemistry/organic-chemistry-some-basic-principles-and-techniques/neet/pyq/2010-iupac-name-compound-q12800619
-/class-12/chemistry/the-d-and-f-block-elements/neet/pyq/2010-ions-will-exhibit-colour-aqueous-solutions-q13149362
 /class-12/zoology/biotechnology-principles-and-processes/neet/pyq/2010-used-gene-cloning-q11921719
 /class-12/zoology/biotechnology-principles-and-processes/neet/pyq/2010-used-gene-cloning-q11951689
 /class-11/zoology/breathing-and-exchange-of-gases/neet/pyq/2010-listed-below-four-respiratory-capacities-i-iv-q12149865
@@ -23171,7 +23158,6 @@
 /class-11/botany/plant-growth-and-development/neet/pyq/2012-one-generally-acts-antagonist-gibberellins-q11446183
 /class-12/chemistry/alcohols-phenols-and-ether/neet/pyq/2012-sequence-reactions-ch-3-br-end-product-q12939234
 /class-11/chemistry/chemical-bonding-and-molecular-structure/neet/pyq/2012-during-change-ion-electron-adds-one-orbitals-q12717480
-/class-11/chemistry/chemical-bonding-and-molecular-structure/neet/pyq/2012-species-contains-three-bond-pairs-one-lone-q12919100
 /class-12/chemistry/coordination-compounds/neet/pyq/2012-low-spin-complex-cation-octahedral-field-will-q12732042
 /class-12/chemistry/the-d-and-f-block-elements/neet/pyq/2012-catalytic-activity-transition-metals-their-compounds-q12865235
 /class-12/chemistry/the-p-block-elements/neet/pyq/2012-when-gas-reacts-hot-concentrated-sodium-hydroxide-q12772391
@@ -23242,7 +23228,6 @@
 /class-11/botany/plant-growth-and-development/neet/pyq/2014-one-growth-regulators-known-stress-hormone-q11443544
 /class-11/botany/plant-growth-and-development/neet/pyq/2014-dr-f-went-noted-coleoptile-tips-were-q11741950
 /class-12/chemistry/aldehydes-ketones-and-carboxylic-acids/neet/pyq/2014-one-most-reactive-towards-nucleophilic-addition-reaction-q12978086
-/class-12/chemistry/coordination-compounds/neet/pyq/2014-among-complexes-one-shows-zero-crystal-field-q12997412
 /class-12/chemistry/the-p-block-elements/neet/pyq/2014-one-orders-correct-bond-dissociation-enthalpy-halogen-q12910836
 /class-11/physics/center-of-mass/neet/pyq/2014-ratio-accelerations-solid-sphere-mass-radius-rolling-q12395128
 /class-12/physics/current-electricity/neet/pyq/2014-what-will-be-equivalent-resistance-between-two-q12503602
@@ -23899,7 +23884,6 @@
 /class-12/chemistry/amines/neet/pyq/2019-correct-order-basic-strength-methyl-substituted-amines-q12717929
 /class-12/chemistry/biomolecules/neet/pyq/2019-non-essential-amino-acid-among-neet-2019-q13131646
 /class-11/chemistry/chemical-bonding-and-molecular-structure/neet/pyq/2019-diatomic-molecular-species-has-only-bonds-according-q13056549
-/class-11/chemistry/chemical-bonding-and-molecular-structure/neet/pyq/2019-diatomic-molecular-species-has-only-bonds-according-q12770523
 /class-12/chemistry/chemical-kinetics/neet/pyq/2019-rate-constant-first-order-reaction-k-time-q13041429
 /class-11/chemistry/classification-of-elements-and-periodicity-in-properties/neet/pyq/2019-second-period-elements-correct-increasing-order-first-q12846161
 /class-12/chemistry/electrochemistry/neet/pyq/2019-cell-involving-one-electron-equilibrium-constant-cell-q12842281
@@ -23922,7 +23906,6 @@
 /class-11/chemistry/some-basic-concepts-of-chemistry/neet/pyq/2019-density-aqueous-solution-molality-solution-given-molecular-q12934755
 /class-11/chemistry/structure-of-atom/neet/pyq/2019-series-transitions-spectrum-hydrogen-atom-falls-visible-q13136839
 /class-11/chemistry/structure-of-atom/neet/pyq/2019-orbitals-arranged-order-decreasing-energy-correct-option-q12878274
-/class-11/chemistry/structure-of-atom/neet/pyq/2019-hydrogen-atom-de-broglie-wavelength-electron-second-q13071171
 /class-12/chemistry/the-p-block-elements-xii/neet/pyq/2019-correct-thermal-stability-order-neet-2019-q12794324
 /class-12/chemistry/the-p-block-elements-xii/neet/pyq/2019-match-neet-2019-q12937336
 /class-12/chemistry/the-p-block-elements-xii/neet/pyq/2019-identify-incorrect-statement-related-from-q12753408
@@ -24183,7 +24166,6 @@
 /class-12/chemistry/the-solid-state/neet/pyq/2020-one-compounds-shows-both-frenkel-well-schottky-q12888599
 /class-12/chemistry/the-p-block-elements/neet/pyq/2020-oxide-amphoteric-nature-q12714925
 /class-12/chemistry/the-p-block-elements/neet/pyq/2020-reaction-concentrated-sulphuric-acid-carbohydrates-example-q12888603
-/class-11/chemistry/the-s-block-elements/neet/pyq/2020-was-passed-through-solution-compound-s-crystallise-q12864693
 /class-11/chemistry/thermodynamics/neet/pyq/2020-standard-conditions-change-enthalpy-reaction-given-bond-q12750994
 /class-11/chemistry/thermodynamics/neet/pyq/2020-reaction-correct-option-neet-2020-q12774357
 /class-11/chemistry/thermodynamics/neet/pyq/2020-correct-option-free-expansion-ideal-gas-under-q12828659
@@ -25327,7 +25309,6 @@
 /class-11/botany/plant-growth-and-development/neet/pyq/1991-hormone-primarily-connected-cell-division-q8074266
 /class-11/botany/plant-growth-and-development/neet/pyq/1991-chemical-believed-be-involved-flowering-q8074263
 /class-12/botany/principles-of-inheritance-and-variation/neet/pyq/1991-allele-unable-express-effect-presence-another-called-q8075029
-/class-11/chemistry/organic-chemistry-some-basic-principles-and-techniques/neet/pyq/1991-isomers-substance-must-have-same-q17685
 /class-12/chemistry/solutions/neet/pyq/1991-aqueous-solution-has-minimum-freezing-point-q17799
 /class-11/chemistry/structure-of-atom/neet/pyq/1991-given-atom-no-two-electrons-can-have-q23435
 /class-11/chemistry/structure-of-atom/neet/pyq/1991-order-filling-electrons-orbitals-atom-will-be-q23437
@@ -25656,7 +25637,6 @@
 /class-12/chemistry/haloalkanes-and-haloarenes/neet/pyq/2006-not-chiral-q18067
 /class-12/chemistry/solutions/neet/pyq/2006-solution-acetone-ethanol-q17760
 /class-12/chemistry/the-solid-state/neet/pyq/2006-appearance-colour-solid-alkali-metal-halides-generally-q23860
-/class-12/chemistry/the-d-and-f-block-elements/neet/pyq/2006-pairs-both-ions-coloured-aqueous-solution-no-q17951
 /class-12/physics/current-electricity/neet/pyq/2006-power-dissipated-across-8-resistor-circuit-shown-q11748
 /class-12/physics/current-electricity/neet/pyq/2006-kirchhoff-s-first-second-laws-electrical-circuits-q11789
 /class-11/physics/waves/neet/pyq/2006-two-vibrating-tuning-forks-produce-waves-given-q19393
@@ -25718,7 +25698,6 @@
 /class-12/chemistry/haloalkanes-and-haloarenes/neet/pyq/2009-write-equation-any-one-nucleophilic-substitution-reaction-q1093199
 /class-11/chemistry/organic-chemistry-some-basic-principles-and-techniques/neet/pyq/2009-iupac-name-compound-having-formula-q17668
 /class-12/chemistry/solutions/neet/pyq/2009-aqueous-solution-ionic-compound-freezes-number-moles-q17794
-/class-11/chemistry/states-of-matter/neet/pyq/2009-energy-absorbed-each-molecule-substance-bond-energy-q23551
 /class-11/physics/laws-of-motion/neet/pyq/2009-bullet-mass-20-g-has-initial-speed-q18262
 /class-11/physics/laws-of-motion/neet/pyq/2009-body-under-action-force-acquires-acceleration-mass-q19228
 /class-12/physics/nuclei/neet/pyq/2009-scientists-working-hard-develop-nuclear-fusion-reactor-q19081
@@ -25759,7 +25738,6 @@
 /class-11/chemistry/organic-chemistry-some-basic-principles-and-techniques/neet/pyq/2010-iupac-name-compound-q17667
 /class-11/chemistry/states-of-matter/neet/pyq/2010-pressure-exerted-methane-gas-vessel-atomic-masses-q17622
 /class-12/chemistry/the-d-and-f-block-elements/neet/pyq/2010-transition-element-but-not-because-q17930
-/class-12/chemistry/the-d-and-f-block-elements/neet/pyq/2010-ions-will-exhibit-colour-aqueous-solutions-q17947
 /class-12/physics/alternating-current/neet/pyq/2010-ac-voltage-source-variable-angular-frequency-fixed-q18888
 /class-12/physics/dual-nature-of-radiation-and-matter/neet/pyq/2010-magnitude-potential-difference-must-be-applied-stop-q19690
 /class-12/physics/electric-charges-and-fields/neet/pyq/2010-electric-field-distance-from-centre-charged-conducting-q11697
@@ -25843,7 +25821,6 @@
 /class-11/botany/plant-growth-and-development/neet/pyq/2012-one-generally-acts-antagonist-gibberellins-q8074141
 /class-12/chemistry/alcohols-phenols-and-ether/neet/pyq/2012-sequence-reactions-ch-3-br-end-product-q18082
 /class-11/chemistry/chemical-bonding-and-molecular-structure/neet/pyq/2012-during-change-ion-electron-adds-one-orbitals-q23517
-/class-11/chemistry/chemical-bonding-and-molecular-structure/neet/pyq/2012-species-contains-three-bond-pairs-one-lone-q23472
 /class-11/chemistry/hydrocarbons/neet/pyq/2012-among-compounds-one-most-reactive-towards-electrophilic-q23820
 /class-12/chemistry/organic-chemistry-general-principles-and-processes-of-isolation-of-elements/neet/pyq/2012-extraction-copper-from-sulphide-ore-metal-finally-q17865
 /class-12/chemistry/the-p-block-elements/neet/pyq/2012-when-gas-reacts-hot-concentrated-sodium-hydroxide-q17918
@@ -25932,7 +25909,6 @@
 /class-12/botany/strategies-for-enhancement-in-food-production/neet/pyq/2014-alga-can-be-employed-food-human-being-q22216
 /class-12/chemistry/aldehydes-ketones-and-carboxylic-acids/neet/pyq/2014-one-most-reactive-towards-nucleophilic-addition-reaction-q18133
 /class-12/chemistry/chemical-kinetics/neet/pyq/2014-non-stoichiometric-reaction-kinetic-data-were-obtained-q22772
-/class-12/chemistry/coordination-compounds/neet/pyq/2014-among-complexes-one-shows-zero-crystal-field-q23937
 /class-12/physics/alternating-current/neet/pyq/2014-time-terminal-circuit-shown-figure-connected-key-q348134
 /class-11/physics/center-of-mass/neet/pyq/2014-ratio-accelerations-solid-sphere-mass-radius-rolling-q11489
 /class-12/physics/current-electricity/neet/pyq/2014-what-will-be-equivalent-resistance-between-two-q11757
@@ -26580,7 +26556,6 @@
 /class-12/chemistry/biomolecules/neet/pyq/2019-non-essential-amino-acid-among-neet-2019-q183386
 /class-11/chemistry/chemical-bonding-and-molecular-structure/neet/pyq/2019-each-options-contains-set-four-molecules-identify-q6936091
 /class-11/chemistry/chemical-bonding-and-molecular-structure/neet/pyq/2019-diatomic-molecular-species-has-only-bonds-according-q254419
-/class-11/chemistry/chemical-bonding-and-molecular-structure/neet/pyq/2019-diatomic-molecular-species-has-only-bonds-according-q23523
 /class-12/chemistry/chemical-kinetics/neet/pyq/2019-reaction-consider-plot-versus-given-figure-rate-q22758
 /class-12/chemistry/chemical-kinetics/neet/pyq/2019-rate-constant-first-order-reaction-k-time-q45927
 /class-12/chemistry/chemical-kinetics/neet/pyq/2019-chemical-reaction-correct-option-q6923461
@@ -26628,7 +26603,6 @@
 /class-11/chemistry/structure-of-atom/neet/pyq/2019-series-transitions-spectrum-hydrogen-atom-falls-visible-q123215
 /class-11/chemistry/structure-of-atom/neet/pyq/2019-orbitals-arranged-order-decreasing-energy-correct-option-q962349
 /class-11/chemistry/structure-of-atom/neet/pyq/2019-orbitals-arranged-order-decreasing-energy-correct-option-q23411
-/class-11/chemistry/structure-of-atom/neet/pyq/2019-hydrogen-atom-de-broglie-wavelength-electron-second-q23404
 /class-12/chemistry/the-p-block-elements/neet/pyq/2019-species-not-stable-q254420
 /class-12/chemistry/the-p-block-elements/neet/pyq/2019-incorrect-statement-neet-2019-q248445
 /class-12/chemistry/the-p-block-elements/neet/pyq/2019-electronegativity-aluminium-similar-q346167
@@ -26975,7 +26949,6 @@
 /class-12/chemistry/the-p-block-elements/neet/pyq/2020-oxide-amphoteric-nature-re-neet-2020-q33424
 /class-12/chemistry/the-p-block-elements/neet/pyq/2020-identify-correct-statements-from-used-refrigerant-ice-q23750
 /class-12/chemistry/the-p-block-elements/neet/pyq/2020-reaction-concentrated-sulphuric-acid-carbohydrates-example-q46463
-/class-11/chemistry/the-s-block-elements/neet/pyq/2020-was-passed-through-solution-compound-s-crystallise-q23707
 /class-11/chemistry/thermodynamics/neet/pyq/2020-standard-conditions-change-enthalpy-reaction-given-bond-q32524
 /class-11/chemistry/thermodynamics/neet/pyq/2020-reaction-correct-option-neet-2020-q32521
 /class-11/chemistry/thermodynamics/neet/pyq/2020-correct-option-free-expansion-ideal-gas-under-q32522
@@ -29536,7 +29509,6 @@
 /class-11/physics/oscillations/neet/pyq/2025-oscillating-spring-mass-system-spring-connected-box-q9746878
 /class-11/physics/oscillations/neet/pyq/2025-given-below-two-statements-one-labelled-assertion-q9323103
 /class-11/physics/oscillations/neet/pyq/2025-given-below-two-statements-one-labelled-assertion-q9343139
-/class-11/physics/oscillations/neet/pyq/2025-light-hollow-cube-side-length-10-cm-q9323163
 /class-12/physics/ray-optics-and-optical-instruments/neet/pyq/2025-interface-between-two-materials-having-refractive-indices-q9343120
 /class-12/physics/ray-optics-and-optical-instruments/neet/pyq/2025-slanted-object-ab-placed-one-side-convex-q9655646
 /class-12/physics/ray-optics-and-optical-instruments/neet/pyq/2025-photograph-landscape-captured-drone-camera-height-18-q9333008
