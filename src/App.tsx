@@ -10,9 +10,10 @@ import QuestionPage from './pages/QuestionPage';
 import PapersPage, { PaperPage } from './pages/Papers';
 import { ChapterTestPage, PaperTestPage } from './pages/Test';
 import SearchPage from './pages/Search';
-import Analysis from './pages/analysis';
 import { SeriesLanding, SeriesPage } from './pages/series';
 import { Login, Room } from './pages/room';
+import { BlogIndex, BlogPostPage } from './pages/Blog';
+import PrintPage from './pages/Print';
 
 export default function App() {
   return (
@@ -40,11 +41,12 @@ export default function App() {
         <Route path="/past-years/:group/:exam/:subject" element={<ExamPage />} />
         <Route path="/past-years/:group/:exam/:subject/:chapter" element={<ChapterPage />} />
         <Route path="/past-years/:group/:exam/:subject/:chapter/test" element={<ChapterTestPage />} />
-        {/* stage 2: full test analysis */}
-        <Route path="/test-analysis/:attempt/:view?" element={<Analysis />} />
         {/* stage 3: test series + practice room */}
         <Route path="/test-series" element={<SeriesLanding />} />
         <Route path="/test-series/:series" element={<SeriesPage />} />
+        <Route path="/blog" element={<BlogIndex />} />
+        <Route path="/blog/:slug" element={<BlogPostPage />} />
+        <Route path="/print" element={<PrintPage />} />
         <Route path="/qc" element={<QcPage />} />
         <Route path="/credits" element={<Credits />} />
         <Route path="/login" element={<Login />} />

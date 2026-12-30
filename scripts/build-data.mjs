@@ -3,17 +3,28 @@
 //   site.json                     per-exam totals for the home page          exam/{exam}.json            chapter stats, question ids, paper list
 //   ch/{exam}/{subject}/{ch}.json  full questions of one chapter              paper/{paperId}.json        full questions of one paper
 //   loc/{n}.json                   question id -> where it lives + address    search/{exam}.json          one text line per question
-//   featured.json                  a few quick questions for the home page    routes.txt                  every address the site serves
+//   cat/{exam}.json                subjects and chapters of a "lazy" exam     featured.json               a few quick questions for the home page
+//   blog/index.json, blog/{slug}   articles written in content/blog/*.md (plain files: they are meant to be read)
+//   routes.txt, routes-q.txt       every page / every question address (used by static-routes.mjs, then removed from the build)
+// The big folders (ch, paper, search, exam, loc, cat) are written compressed and lightly scrambled as .bin files: a fifth of the size on the
+// host, and not readable as plain text by a copy-bot. src/data/index.ts unpacks them in the browser.
 // Also the single place a question's address (slug) is built. Run: npm run build:data
-import { readFileSync, writeFileSync, mkdirSync, rmSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, rmSync, existsSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
+import { gzipSync } from 'node:zlib';
+import { marked } from 'marked';
 
 const ROOT = new URL('..', import.meta.url).pathname;
 const OUT = process.env.DATA_OUT ?? join(ROOT, 'public/data');           // overrides are for the scale test only
 const CONTENT = process.env.CONTENT_DIR ?? join(ROOT, 'content');
 const catalog = JSON.parse(readFileSync(ROOT + 'src/data/catalog.json', 'utf8'));
+// Exams marked "lazy" keep their subjects and chapters out of the app bundle: the list lives in content/catalog-more.json.
+const moreCat = existsSync(join(CONTENT, 'catalog-more.json')) ? JSON.parse(readFileSync(join(CONTENT, 'catalog-more.json'), 'utf8')) : {};
+for (const e of catalog.exams) e.subjects ??= moreCat[e.id] ?? [];
 const qc = JSON.parse(readFileSync(join(CONTENT, 'qc.json'), 'utf8'));
 const everything = JSON.parse(readFileSync(join(CONTENT, 'questions.json'), 'utf8'));
+// Every other exam arrives as one file (content/more/{exam}.json): checked in bulk, only passing questions inside. Read one exam at a time so memory stays flat.
+const moreFile = (examId) => join(CONTENT, 'more', examId + '.json');
 // 'pass' = automatic checks plus a person's read-through; 'auto' = automatic checks only. Both are published; 'fail' never is.
 const questions = everything.filter((q) => ['pass', 'auto'].includes(qc[q.id]?.status));
 
@@ -51,36 +62,51 @@ const sortKey = (q) => `${q.year ?? '0000'}|${q.paperDate ?? ''}|${q.shift}`;
 const newestFirst = (a, b) => (sortKey(a) < sortKey(b) ? 1 : sortKey(a) > sortKey(b) ? -1 : 0);
 const TYPE_ORDER = ['mcq-single', 'mcq-multi', 'numerical', 'other'];
 const gradable = (q) => q.answer != null && q.type !== 'other';
-const shard = (id) => { let h = 0; for (const ch of id) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return h % 64; };
+const shard = (id) => { let h = 0; for (const ch of id) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return h % 256; };
 
 rmSync(OUT, { recursive: true, force: true });
-const write = (path, data) => { const f = join(OUT, path); mkdirSync(dirname(f), { recursive: true }); writeFileSync(f, typeof data === 'string' ? data : JSON.stringify(data)); };
+const PACKED = /^(ch|paper|search|exam|loc|cat)\//;
+const KEY = [0x59, 0x50, 0x71, 0x21, 0xa7, 0x3c, 0x11, 0xe4, 0x6b, 0x92, 0x0d, 0xf5, 0x38, 0xc1, 0x7e, 0x84];   // same bytes in src/data/index.ts
+const pack = (text) => { const b = gzipSync(Buffer.from(text), { level: 9 }); for (let i = 0; i < b.length; i++) b[i] ^= KEY[i % KEY.length]; return b; };
+let bytes = 0, files = 0;
+const write = (path, data) => { const f = join(OUT, path); mkdirSync(dirname(f), { recursive: true }); const text = typeof data === 'string' ? data : JSON.stringify(data); const out = PACKED.test(path) ? pack(text) : text; writeFileSync(PACKED.test(path) ? f.replace(/\.json$/, '.bin') : f, out); bytes += out.length; files++; };
 // Images: point every <img> at our own copy (made by scripts/fetch-images.py). Anything not yet copied keeps its original address and is counted.
 const imgMap = existsSync(join(CONTENT, 'image-map.json')) ? JSON.parse(readFileSync(join(CONTENT, 'image-map.json'), 'utf8')) : {};
 let ownImg = 0, outsideImg = 0;
 const selfHostLinks = (html) => html.replace(/(<a[^>]+href=")([^"]+\.(?:png|jpe?g|gif|webp|svg))(")/gi, (m, a, u, b) => { const to = imgMap[u.replace(/&amp;/g, '&')]; if (to) { ownImg++; return a + to + b; } outsideImg++; return m; });
 const selfHost = (html) => (typeof html !== 'string' || (!html.includes('<img') && !html.includes('<a ')) ? html : selfHostLinks(html).replace(/(<img[^>]+src=")([^"]+)(")/g, (m, a, u, b) => { const to = imgMap[u.replace(/&amp;/g, '&')]; if (to) { ownImg++; return a + to + b; } outsideImg++; return m; }));
-for (const q of questions) {
-  for (const l of Object.keys(q.content ?? {})) q.content[l] = selfHost(q.content[l]);
-  for (const l of Object.keys(q.solution ?? {})) q.solution[l] = selfHost(q.solution[l]);
-  for (const l of Object.keys(q.options ?? {})) for (const o of q.options[l]) o.html = selfHost(o.html);
-  for (const l of Object.keys(q.passage ?? {})) q.passage[l] = selfHost(q.passage[l]);
-}
-// A question that would still pull an image from someone else's server is held back until that image is copied.
+// A question that would still pull an image from someone else's server, or still shows a web address, is held back.
 const OUTSIDE = /<(?:img[^>]+src|a[^>]+href)="https?:\/\/[^"]+\.(?:png|jpe?g|gif|webp|svg)|<img[^>]+src="(?:https?:|data:)/i;
-const before = questions.length;
 const visible = (q) => [...Object.values(q.content ?? {}), ...Object.values(q.solution ?? {}), ...Object.values(q.options ?? {}).flat().map((o) => o.html)].join(' ').replace(/<[^>]+>/g, ' ');
-for (let i = questions.length - 1; i >= 0; i--) { const q = questions[i]; if (OUTSIDE.test(JSON.stringify(q).replace(/\\"/g, '"')) || /(https?:\/\/|www\.)[^\s<"]+/.test(visible(q)) || /<a\b[^>]*href="https?:/i.test(JSON.stringify(q).replace(/\\"/g, '"'))) questions.splice(i, 1); }
-const heldForImages = before - questions.length;
-for (const q of questions) { q.url = questionUrl(q); q.paper = paperIdOf(q); }
+let heldForImages = 0;
+/** Point images at our own copies, hold back anything that still leans on another site, and give every question its address and paper id. */
+function prepare(list) {
+  const out = [];
+  for (const q of list) {
+    for (const l of Object.keys(q.content ?? {})) q.content[l] = selfHost(q.content[l]);
+    for (const l of Object.keys(q.solution ?? {})) q.solution[l] = selfHost(q.solution[l]);
+    for (const l of Object.keys(q.options ?? {})) for (const o of q.options[l]) o.html = selfHost(o.html);
+    for (const l of Object.keys(q.passage ?? {})) q.passage[l] = selfHost(q.passage[l]);
+    const flat = JSON.stringify(q).replace(/\\"/g, '"');
+    if (OUTSIDE.test(flat) || /(https?:\/\/|www\.)[^\s<"]+/.test(visible(q)) || /<a\b[^>]*href="https?:/i.test(flat)) { heldForImages++; continue; }
+    q.url = questionUrl(q); q.paper = paperIdOf(q); out.push(q);
+  }
+  return out;
+}
+const mainSet = prepare(questions); const baseByExam = new Map();
+for (const q of mainSet) { const l = baseByExam.get(q.exam); if (l) l.push(q); else baseByExam.set(q.exam, [q]); }
 
-const site = { total: questions.length, exams: {} }; const loc = {}; const routes = new Set(['/', '/search', '/login', '/credits', '/test-series', '/test-analysis/sample', ...['overview', 'performance', 'score-booster', 'attempt', 'difficulty', 'question-type', 'time', 'movement', 'rankers'].map((v) => `/test-analysis/sample/${v}`), '/room', ...['party', 'builder', 'history', 'bookmarks', 'notes', 'goals', 'settings'].map((p) => `/room/${p}`)]);
+const site = { total: 0, exams: {} }; const loc = {}; const qRoutes = []; let offered = everything.length; const routes = new Set(['/', '/search', '/login', '/credits', '/test-series', '/room', ...['party', 'builder', 'history', 'bookmarks', 'notes', 'goals', 'settings'].map((p) => `/room/${p}`), '/print']);
 for (const exam of catalog.exams) {
   const base = `/past-years/${exam.group}/${exam.id}`, papersBase = `/past-years/year-wise/${exam.group}/${exam.id}`;
   routes.add(base); routes.add(papersBase); routes.add(base + '/pdfs');
-  const all = questions.filter((q) => q.exam === exam.id);
   if (!exam.subjects.length) continue;
+  let all = baseByExam.get(exam.id) ?? [];
+  if (existsSync(moreFile(exam.id))) { const raw = JSON.parse(readFileSync(moreFile(exam.id), 'utf8')); offered += raw.length; all = prepare(raw); }
+  site.total += all.length; for (const q of all) qRoutes.push(q.url);
+  if (exam.lazy) write(`cat/${exam.id}.json`, exam.subjects);
   routes.add(`/test-series/${exam.id}`);
+  const byChapter = new Map(); for (const q of all) { const k = `${q.subject}/${q.chapter}`; const l = byChapter.get(k); if (l) l.push(q); else byChapter.set(k, [q]); }
   const examYears = [...new Set(all.map((q) => q.year).filter(Boolean))].sort((a, b) => b - a);
   const perYear = new Map(examYears.map((y) => { const inYear = all.filter((q) => q.year === y); return [y, { n: inYear.length, papers: new Set(inYear.map((q) => q.paper)).size }]; }));
   const index = { total: all.length, years: examYears, subjectLatest: {}, chapters: {}, papers: [] };
@@ -89,7 +115,7 @@ for (const exam of catalog.exams) {
     index.subjectLatest[s.id] = all.filter((q) => q.subject === s.id && q.year === examYears[0]).length;
     for (const c of s.units.flatMap((u) => u.chapters)) {
       routes.add(`${base}/${s.id}/${c.id}`); routes.add(`${base}/${s.id}/${c.id}/test`);
-      const raw = all.filter((q) => q.subject === s.id && q.chapter === c.id);
+      const raw = byChapter.get(`${s.id}/${c.id}`) ?? [];
       const list = TYPE_ORDER.flatMap((t) => raw.filter((q) => q.type === t).sort(newestFirst));
       const years = examYears.map((year) => { const n = list.filter((q) => q.year === year).length; const y = perYear.get(year); return { year, questions: n, papers: y.papers, avgPerPaper: y.papers ? n / y.papers : 0, weightage: y.n ? (n / y.n) * 100 : 0, change: null }; });
       years.forEach((y, i) => { const prev = years[i + 1]; y.change = prev ? y.weightage - prev.weightage : null; });
@@ -102,22 +128,38 @@ for (const exam of catalog.exams) {
     }
   }
   const papers = new Map();
-  for (const q of all) { let p = papers.get(q.paper); if (!p) papers.set(q.paper, p = { id: q.paper, exam: q.exam, year: q.year, paperDate: q.paperDate, shift: q.shift, name: paperName(q), short: paperShort(q), languages: [], count: 0, key: sortKey(q), qs: [] }); p.qs.push(q); p.count++; for (const l of Object.keys(q.content)) if (!p.languages.includes(l)) p.languages.push(l); }
+  // Exams without paper dates (paperwise: false) are offered chapter-wise only: no paper files, nothing stored twice.
+  if (exam.paperwise !== false) for (const q of all) { let p = papers.get(q.paper); if (!p) papers.set(q.paper, p = { id: q.paper, exam: q.exam, year: q.year, paperDate: q.paperDate, shift: q.shift, name: paperName(q), short: paperShort(q), languages: [], count: 0, key: sortKey(q), qs: [] }); p.qs.push(q); p.count++; for (const l of Object.keys(q.content)) if (!p.languages.includes(l)) p.languages.push(l); }
   for (const p of [...papers.values()].sort((a, b) => (a.key < b.key ? 1 : -1))) {
+    // A year-wide set with hundreds of questions is not a paper: listing it would store every question twice. Real dated papers and small sets stay.
+    if (!p.paperDate && p.count > 300) continue;
     const { qs, key, ...meta } = p; void key;
     index.papers.push({ ...meta, ids: qs.map((q) => q.id), gradable: qs.filter(gradable).length, bySubject: Object.fromEntries(exam.subjects.map((s) => [s.id, qs.filter((q) => q.subject === s.id).length]).filter(([, n]) => n)) });
     write(`paper/${p.id}.json`, qs); routes.add(`${papersBase}/${p.id}`); routes.add(`${papersBase}/${p.id}/test`);
   }
   write(`exam/${exam.id}.json`, index);
-  write(`search/${exam.id}.json`, all.map((q) => [q.id, stripHtml(q.content.english ?? Object.values(q.content)[0] ?? '').slice(0, 220), q.topic ?? '', paperName(q), q.url]));
+  // one line per question: text, topic, paper (a bare year where there is no paper name, to keep the file small), address
+  write(`search/${exam.id}.json`, all.map((q) => [stripHtml(q.content.english ?? Object.values(q.content)[0] ?? '').slice(0, exam.lazy ? 160 : 220), q.topic ?? '', exam.paperwise === false ? q.year ?? 0 : paperName(q), q.url]));
   const hot = Object.entries(index.chapters).filter(([, c]) => c.stats.latest).sort((a, b) => b[1].stats.latest.weightage - a[1].stats.latest.weightage).slice(0, 3).map(([k, c]) => ({ key: k, weightage: c.stats.latest.weightage }));
   const ys = all.map((q) => q.year).filter(Boolean);
   site.exams[exam.id] = { total: all.length, papers: index.papers.length, chapters: Object.values(index.chapters).filter((c) => c.ids.length).length, minYear: ys.length ? Math.min(...ys) : null, maxYear: ys.length ? Math.max(...ys) : null, hot };
 }
 for (const [n, m] of Object.entries(loc)) write(`loc/${n}.json`, m);
 write('site.json', site);
-write('featured.json', questions.filter((q) => q.year >= 2019 && q.type === 'mcq-single' && gradable(q) && !q.passage && !q.images?.length && q.options.english?.length === 4 && !/<img/.test(q.content.english ?? '')).slice(0, 400).filter((_, i, a) => i % Math.max(1, Math.floor(a.length / 24)) === 0).slice(0, 24));
-for (const q of questions) routes.add(q.url);
-write('routes.txt', [...routes].join('\n') + '\n');
+write('featured.json', mainSet.filter((q) => q.year >= 2019 && q.type === 'mcq-single' && gradable(q) && !q.passage && !q.images?.length && q.options.english?.length === 4 && !/<img/.test(q.content.english ?? '')).slice(0, 400).filter((_, i, a) => i % Math.max(1, Math.floor(a.length / 24)) === 0).slice(0, 24));
+/* ── blog: content/blog/*.md (front matter + Markdown) -> blog/index.json + blog/{slug}.json ── */
+const blogDir = join(CONTENT, 'blog'); const posts = [];
+if (existsSync(blogDir)) for (const f of readdirSync(blogDir).filter((x) => x.endsWith('.md')).sort()) {
+  const m = readFileSync(join(blogDir, f), 'utf8').match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/); if (!m) continue;
+  const fm = Object.fromEntries(m[1].split('\n').filter((l) => l.includes(': ')).map((l) => { const i = l.indexOf(': '); return [l.slice(0, i).trim(), l.slice(i + 2).trim().replace(/^"(.*)"$/, '$1')]; }));
+  if (!fm.slug || !fm.title) continue;
+  // only exams that are live get a "practise now" button
+  const exams = (fm.exams ?? '').replace(/[\[\]]/g, '').split(',').map((x) => x.trim()).filter((id) => catalog.exams.some((e) => e.id === id && e.subjects.length));
+  const meta = { slug: fm.slug, title: fm.title, description: fm.description ?? '', category: fm.category ?? 'PYQ method', exams, minutes: Number(fm.minutes) || 4 };
+  posts.push(meta); write(`blog/${fm.slug}.json`, { ...meta, html: marked.parse(m[2]) }); routes.add(`/blog/${fm.slug}`);
+}
+if (posts.length) { write('blog/index.json', posts); routes.add('/blog'); }
+write('routes.txt', [...routes].join('\n') + '\n'); write('routes-q.txt', qRoutes.join('\n') + '\n');
 console.log(`images: ${ownImg} served from our own copies; ${heldForImages} questions held back (an image could not be copied, or an outside link is still in the text)`);
-console.log(`data: ${questions.length} of ${everything.length} questions live, ${Object.keys(site.exams).length} exams, ${routes.size} addresses`);
+console.log(`blog: ${posts.length} articles`);
+console.log(`data: ${site.total} of ${offered} questions live, ${Object.keys(site.exams).length} exams, ${routes.size} pages + ${qRoutes.length} question addresses, ${files} files, ${(bytes / 1e6).toFixed(0)} MB`);

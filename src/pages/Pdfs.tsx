@@ -26,7 +26,7 @@ export function PdfsPage() {
         </div>
         {examHasContent(exam) && (
           <div className="l2-band-stats">
-            <div><b><CountUp value={papers.length} /></b><i>full papers</i></div>
+            {papers.length > 0 && <div><b><CountUp value={papers.length} /></b><i>full papers</i></div>}
             <div><b><CountUp value={chapters.length} /></b><i>chapter sets</i></div>
             <div><b><CountUp value={examTotal(exam.id)} /></b><i>questions in all</i></div>
             <span className="l2-band-actions">
@@ -40,7 +40,7 @@ export function PdfsPage() {
       </header>
       {!examHasContent(exam) ? <ComingSoon exam={exam} /> : (
         <>
-          <section className="l2-pdf-sec">
+          {papers.length > 0 && <section className="l2-pdf-sec">
             <div className="l2-sec-head"><span className="l2-kicker">Print and sit it like the real thing</span><h2>Full papers</h2><p className="muted">{withSol ? 'Answer key and worked solutions follow the last question, so you can attempt first and check after.' : 'Just the paper, exactly in order. Good for a timed sitting on paper.'}</p></div>
             <div className="l2-files">
               {papers.map((p) => (
@@ -54,7 +54,7 @@ export function PdfsPage() {
                 </div>
               ))}
             </div>
-          </section>
+          </section>}
           <section className="l2-pdf-sec">
             <div className="l2-sec-head"><span className="l2-kicker">One chapter at a time</span><h2>Chapter-wise sets</h2><p className="muted">Every PYQ of a chapter in one file, newest paper first.</p></div>
             <div className="l2-shelves">

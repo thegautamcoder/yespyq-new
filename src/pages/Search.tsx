@@ -1,7 +1,8 @@
 import { photoStyle } from '../components/ExamLogo';
 import { useEffect, type ReactNode } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { chapterStats, chapterUrl, examHasContent, getExam, getGroups, examsOfGroup, search, type SearchHit } from '../data';
+import { chapterUrl, examHasContent, getChapter, getExam, getSubject, liveExams, search, siteSummary, type SearchHit } from '../data';
+import { ExamSelect } from '../components/ExamSelect';
 import { useStore } from '../lib/store';
 import { SearchBox } from '../components/Layout';
 import { RichHtml } from '../components/RichHtml';
@@ -20,19 +21,26 @@ const KINDS: { kind: SearchHit['kind']; label: string; icon: string }[] = [
 export default function SearchPage() {
   const [sp] = useSearchParams();
   const q = (sp.get('q') ?? '').trim();
-  const hits = search(q, 60);
+  // Exam names are searched across the whole site; chapters and question text inside one exam at a time, so a search stays a small download.
+  const [roomExam] = useStore<string>('room:exam', 'jee-main');
+  const [picked, setPicked] = useStore<string>('search:exam', '');
+  const scope = getExam(picked) && examHasContent(getExam(picked)!) ? picked : getExam(roomExam) && examHasContent(getExam(roomExam)!) ? roomExam : 'jee-main';
+  const scopeExam = getExam(scope)!;
+  const hits = search(q, 60, [scope]);
   const [recent, setRecent] = useStore<string[]>('searches', []);
   useEffect(() => { if (q.length >= 2) setRecent((r) => [q, ...r.filter((x) => x.toLowerCase() !== q.toLowerCase())].slice(0, 6)); }, [q, setRecent]);
-  // suggestions come from the catalogue: the highest-weightage chapters of the exams that have content
-  const ready = getGroups().flatMap((g) => examsOfGroup(g)).filter(examHasContent);
-  const topChapters = ready.flatMap((e) => e.subjects.flatMap((s) => s.units.flatMap((u) => u.chapters.map((c) => ({ e, s, c, w: chapterStats(e.id, s.id, c.id).latest?.weightage ?? 0 }))))).sort((a, b) => b.w - a.w).slice(0, 6);
-  const tries = ['Kinematics', 'projectile', 'NEET', 'bond order', 'determinant', 'GATE'];
+  // suggestions: the highest-weightage chapters of the chosen exam, and the biggest exams
+  const site = siteSummary();
+  const topChapters = (site.exams[scope]?.hot ?? []).map((h) => { const [sid, cid] = h.key.split('/'); const s = getSubject(scopeExam, sid); const c = getChapter(s, cid); return s && c ? { e: scopeExam, s, c, w: h.weightage } : null; }).filter((x): x is NonNullable<typeof x> => !!x);
+  const ready = liveExams().sort((a, b) => (site.exams[b.id]?.total ?? 0) - (site.exams[a.id]?.total ?? 0)).slice(0, 12);
+  const tries = ['Kinematics', 'projectile', 'NEET', 'bond order', 'SSC CGL', 'CTET'];
   return (
     <div className="page narrow l2-search">
       <header className="l2-band l2-search-band" style={photoStyle('cbse')}>
         <h1>{q ? <>Results for <em>“{q}”</em></> : 'Search YesPYQ'}</h1>
-        <span className="l2-search-sub">{q ? `${hits.length} match${hits.length === 1 ? '' : 'es'} across exams, chapters and questions` : 'Find an exam, a chapter or the exact question you half remember.'}</span>
+        <span className="l2-search-sub">{q ? `${hits.length} match${hits.length === 1 ? '' : 'es'}: exams across the site, chapters and questions in ${scopeExam.name}` : 'Find an exam, a chapter or the exact question you half remember.'}</span>
         <SearchBox big autoFocus initial={q} key={q} />
+        <div className="l2-scope"><span>Chapters and questions from</span><ExamSelect value={scope} onChange={setPicked} label="Search inside this exam" /></div>
         <div className="l2-search-tries">
           <span>{recent.length ? 'Recent' : 'Try'}</span>
           {(recent.length ? recent : tries).map((t) => <Link key={t} to={`/search?q=${encodeURIComponent(t)}`}>{t}</Link>)}
@@ -75,7 +83,7 @@ export default function SearchPage() {
       {(!q || hits.length < 4) && (
         <section className="l2-res l2-empty">
           {q && hits.length === 0 && <div className="l2-nohit"><span className="l2-hit-ico"><Icon name="search" size={20} /></span><div><b>Nothing matched “{q}”</b><p className="muted">Check the spelling, or search a shorter word such as a chapter name. Questions are matched on their text and topic.</p></div></div>}
-          <h2>{q && hits.length ? 'While you are here: highest-weightage chapters' : q ? 'Students usually start here' : 'Highest-weightage chapters right now'}</h2>
+          {topChapters.length > 0 && <h2>{q && hits.length ? `While you are here: top ${scopeExam.name} chapters` : q ? 'Students usually start here' : `Highest-weightage ${scopeExam.name} chapters right now`}</h2>}
           <div className="l2-res-grid">
             {topChapters.map(({ e, s, c, w }) => (
               <Link key={e.id + s.id + c.id} to={chapterUrl(e, s.id, c.id)} className={`l2-hit chapter subj-${s.id}`}>
@@ -85,8 +93,8 @@ export default function SearchPage() {
               </Link>
             ))}
           </div>
-          <h2>Exams with questions live</h2>
-          <div className="l2-res-grid">{ready.map((e) => <Link key={e.id} to={`/past-years/${e.group}/${e.id}`} className="l2-hit exam"><span className="l2-hit-ico"><Icon name="home" size={18} /></span><span><b>{e.name}</b><i>{getExam(e.id)?.subjects.map((s) => s.name).join(' · ')}</i></span><Icon name="chevron" size={14} /></Link>)}</div>
+          <h2>Biggest question banks</h2>
+          <div className="l2-res-grid">{ready.map((e) => <Link key={e.id} to={`/past-years/${e.group}/${e.id}`} className="l2-hit exam"><span className="l2-hit-ico"><Icon name="home" size={18} /></span><span><b>{e.name}</b><i>{(site.exams[e.id]?.total ?? 0).toLocaleString('en-IN')} questions</i></span><Icon name="chevron" size={14} /></Link>)}</div>
         </section>
       )}
     </div>

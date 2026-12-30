@@ -1,14 +1,18 @@
-// After `vite build`: write a real index.html for every address the site serves (listed in data/routes.txt by build-data.mjs), plus 404.html.
-// A plain static host (GitHub Pages) then answers deep links with 200. Hosts with rewrite rules use public/_redirects and can skip this
-// by passing --max=N: above N addresses only the non-question pages get files and question links fall through to the rewrite / 404.html.
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+// After `vite build`: write a real index.html for every page the site serves (listed in data/routes.txt by build-data.mjs), plus 404.html.
+// A plain static host (GitHub Pages) then answers deep links with 200. Question pages (data/routes-q.txt) get a file too while there are
+// at most --max of them; above that they fall through to 404.html (the app still opens them) or to the host's rewrite rule in public/_redirects.
+// The two route lists are removed from the build afterwards: nobody should be able to download the full list of question addresses.
+import { readFileSync, writeFileSync, mkdirSync, rmSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 const dist = process.argv[2] ?? 'dist';
 const max = Number((process.argv.find((a) => a.startsWith('--max=')) ?? '--max=30000').slice(6));
 const html = readFileSync(join(dist, 'index.html'));
-let routes = readFileSync(join(dist, 'data/routes.txt'), 'utf8').split('\n').filter((r) => r && r !== '/');
-const skipped = routes.length > max ? routes.filter((r) => /\/(pyq|practice)\//.test(r)).length : 0;
-if (skipped) routes = routes.filter((r) => !/\/(pyq|practice)\//.test(r));
+const list = (f) => (existsSync(join(dist, f)) ? readFileSync(join(dist, f), 'utf8').split('\n').filter((r) => r && r !== '/') : []);
+let routes = list('data/routes.txt'); const questions = list('data/routes-q.txt');
+const many = questions.length > max;
+// Timed-test screens are reached from inside the app; with a big bank they do not need a file each.
+if (many) routes = routes.filter((r) => !r.endsWith('/test')); else routes = routes.concat(questions);
 for (const r of routes) { const dir = join(dist, r); mkdirSync(dir, { recursive: true }); writeFileSync(join(dir, 'index.html'), html); }
 writeFileSync(join(dist, '404.html'), html);
-console.log(`wrote ${routes.length} page files + 404.html${skipped ? ` (skipped ${skipped} question pages: over --max, the host must rewrite them)` : ''}`);
+for (const f of ['data/routes.txt', 'data/routes-q.txt']) rmSync(join(dist, f), { force: true });
+console.log(`wrote ${routes.length} page files + 404.html${many ? ` (no file for ${questions.length} question pages: over --max, they open through 404.html or the host's rewrite)` : ''}`);

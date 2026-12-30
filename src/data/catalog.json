@@ -7,6 +7,7 @@
     "jee-main",
     "jee-advanced",
     "bitsat",
+    "jee-advanced-aat",
     "wbjee",
     "mht-cet",
     "viteee"
@@ -14,9 +15,17 @@
   },
   {
    "id": "medical",
-   "name": "Medical",
+   "name": "Medical & Pharmacy",
    "exams": [
     "neet",
+    "fmge",
+    "ini-cet",
+    "neet-pg",
+    "gpat",
+    "upsc-cms",
+    "pharmacist",
+    "neet-mds",
+    "niper",
     "aiims",
     "jipmer"
    ]
@@ -25,17 +34,17 @@
    "id": "gate",
    "name": "GATE",
    "exams": [
-    "gate-cse",
-    "gate-ece",
-    "gate-ee",
-    "gate-me",
-    "gate-ce"
+    "gate"
    ]
   },
   {
    "id": "civil-services",
-   "name": "Civil Services",
+   "name": "UPSC & State PSC",
    "exams": [
+    "uppsc",
+    "bpsc",
+    "upsc",
+    "wbpsc",
     "upsc-prelims-gs",
     "upsc-csat"
    ]
@@ -44,9 +53,18 @@
    "id": "defence",
    "name": "Defence",
    "exams": [
-    "nda",
     "cds",
-    "afcat"
+    "nda",
+    "afcat",
+    "capf",
+    "territorial-army",
+    "air-force",
+    "agniveer-army-gd",
+    "agniveer-navy-ssr",
+    "coast-guard-navik-gd",
+    "agniveer-vayu-y",
+    "agniveer-vayu-x",
+    "agniveer-army-clerk"
    ]
   },
   {
@@ -55,13 +73,27 @@
    "exams": [
     "ssc-cgl",
     "ssc-chsl",
-    "ssc-mts"
+    "ssc-mts",
+    "ssc-gd",
+    "ssc-stenographer",
+    "ssc-cpo",
+    "ssc-selection-post",
+    "ssc-je"
    ]
   },
   {
    "id": "cbse",
-   "name": "CBSE",
+   "name": "School Boards",
    "exams": [
+    "board-exams",
+    "bihar-board",
+    "mp-board",
+    "up-board",
+    "rajasthan-board",
+    "cbse-board",
+    "jharkhand-board",
+    "maharashtra-board",
+    "gujarat-board",
     "cbse-12",
     "cbse-11",
     "cbse-10",
@@ -73,30 +105,59 @@
    "name": "Railways",
    "exams": [
     "rrb-ntpc",
+    "rrb-alp",
     "rrb-group-d"
    ]
   },
   {
    "id": "teaching",
-   "name": "Teaching",
+   "name": "Teaching & NET",
    "exams": [
+    "ugc-net",
     "ctet",
-    "ugc-net"
+    "dsssb",
+    "mptet",
+    "uptet",
+    "htet",
+    "reet",
+    "cgtet",
+    "dsssb-assistant",
+    "bihar-deled",
+    "up-tgt",
+    "bihar-bed",
+    "kvs-prt",
+    "awes",
+    "kvs-pgt",
+    "nvs-junior-assistant",
+    "up-pgt",
+    "super-tet",
+    "kvs-tgt",
+    "rtet"
    ]
   },
   {
    "id": "banking",
-   "name": "Banking",
+   "name": "Banking & Insurance",
    "exams": [
     "ibps-po",
+    "jaiib",
+    "ibps-clerk",
+    "sbi-clerk",
     "sbi-po",
-    "sbi-clerk"
+    "ibps-rrb-clerk",
+    "rbi-assistant",
+    "ibps-rrb-po",
+    "rbi-grade-b",
+    "ibps-so",
+    "lic-aao",
+    "lic-assistant"
    ]
   },
   {
    "id": "cuet",
    "name": "CUET",
    "exams": [
+    "cuet-pg",
     "cuet-ug"
    ]
   },
@@ -105,6 +166,46 @@
    "name": "Engineering Services",
    "exams": [
     "ese-prelims"
+   ]
+  },
+  {
+   "id": "state-exams",
+   "name": "Police & Govt Jobs",
+   "exams": [
+    "up-police-si",
+    "up-police-constable",
+    "ib-acio",
+    "upsssc-pet",
+    "bihar-police-constable",
+    "haryana-cet",
+    "bihar-police-si",
+    "upsssc-junior-assistant",
+    "allahabad-high-court"
+   ]
+  },
+  {
+   "id": "science-pg",
+   "name": "CSIR NET & IIT JAM",
+   "exams": [
+    "csir-net",
+    "iit-jam",
+    "tifr",
+    "jest"
+   ]
+  },
+  {
+   "id": "more",
+   "name": "Law, MBA & Design",
+   "exams": [
+    "ailet",
+    "cat",
+    "nift",
+    "ipmat",
+    "nid",
+    "uceed",
+    "ca-foundation",
+    "cseet",
+    "ca-final"
    ]
   }
  ],
@@ -2361,7 +2462,18 @@
    "id": "bitsat",
    "group": "jee",
    "name": "BITSAT",
-   "subjects": []
+   "lazy": true,
+   "paperwise": false,
+   "count": 510,
+   "marking": {
+    "correct": 3,
+    "wrong": -1
+   },
+   "secondsPerQuestion": 108,
+   "languages": [
+    "english",
+    "hindi"
+   ]
   },
   {
    "id": "wbjee",
@@ -2394,44 +2506,6 @@
    "subjects": []
   },
   {
-   "id": "gate-cse",
-   "group": "gate",
-   "name": "GATE CSE",
-   "subjects": [],
-   "secondsPerQuestion": 108,
-   "marking": {
-    "correct": 1,
-    "wrong": -0.33
-   },
-   "languages": [
-    "english"
-   ]
-  },
-  {
-   "id": "gate-ece",
-   "group": "gate",
-   "name": "GATE ECE",
-   "subjects": []
-  },
-  {
-   "id": "gate-ee",
-   "group": "gate",
-   "name": "GATE EE",
-   "subjects": []
-  },
-  {
-   "id": "gate-me",
-   "group": "gate",
-   "name": "GATE ME",
-   "subjects": []
-  },
-  {
-   "id": "gate-ce",
-   "group": "gate",
-   "name": "GATE CE",
-   "subjects": []
-  },
-  {
    "id": "upsc-prelims-gs",
    "group": "civil-services",
    "name": "UPSC Prelims GS",
@@ -2456,25 +2530,59 @@
    "id": "nda",
    "group": "defence",
    "name": "NDA",
-   "subjects": []
+   "lazy": true,
+   "paperwise": false,
+   "count": 5819,
+   "marking": {
+    "correct": 1,
+    "wrong": 0
+   },
+   "practiceMarking": true,
+   "secondsPerQuestion": 50,
+   "languages": [
+    "english",
+    "hindi"
+   ]
   },
   {
    "id": "cds",
    "group": "defence",
    "name": "CDS",
-   "subjects": []
+   "lazy": true,
+   "paperwise": false,
+   "count": 7502,
+   "marking": {
+    "correct": 1,
+    "wrong": 0
+   },
+   "practiceMarking": true,
+   "secondsPerQuestion": 50,
+   "languages": [
+    "english",
+    "hindi"
+   ]
   },
   {
    "id": "afcat",
    "group": "defence",
    "name": "AFCAT",
-   "subjects": []
+   "lazy": true,
+   "paperwise": false,
+   "count": 936,
+   "marking": {
+    "correct": 3,
+    "wrong": -1
+   },
+   "secondsPerQuestion": 50,
+   "languages": [
+    "english",
+    "hindi"
+   ]
   },
   {
    "id": "ssc-cgl",
    "group": "ssc",
    "name": "SSC CGL",
-   "subjects": [],
    "secondsPerQuestion": 36,
    "marking": {
     "correct": 2,
@@ -2483,19 +2591,45 @@
    "languages": [
     "english",
     "hindi"
-   ]
+   ],
+   "lazy": true,
+   "paperwise": false,
+   "count": 18475
   },
   {
    "id": "ssc-chsl",
    "group": "ssc",
    "name": "SSC CHSL",
-   "subjects": []
+   "lazy": true,
+   "paperwise": false,
+   "count": 15682,
+   "marking": {
+    "correct": 2,
+    "wrong": -0.5
+   },
+   "secondsPerQuestion": 45,
+   "languages": [
+    "english",
+    "hindi"
+   ]
   },
   {
    "id": "ssc-mts",
    "group": "ssc",
    "name": "SSC MTS",
-   "subjects": []
+   "lazy": true,
+   "paperwise": false,
+   "count": 15623,
+   "marking": {
+    "correct": 1,
+    "wrong": 0
+   },
+   "practiceMarking": true,
+   "secondsPerQuestion": 45,
+   "languages": [
+    "english",
+    "hindi"
+   ]
   },
   {
    "id": "cbse-12",
@@ -2529,55 +2663,1699 @@
    "id": "rrb-ntpc",
    "group": "railways",
    "name": "RRB NTPC",
-   "subjects": []
+   "lazy": true,
+   "paperwise": false,
+   "count": 2800,
+   "marking": {
+    "correct": 1,
+    "wrong": -0.33
+   },
+   "secondsPerQuestion": 45,
+   "languages": [
+    "english",
+    "hindi"
+   ]
   },
   {
    "id": "rrb-group-d",
    "group": "railways",
    "name": "RRB Group D",
-   "subjects": []
+   "lazy": true,
+   "paperwise": false,
+   "count": 1114,
+   "marking": {
+    "correct": 1,
+    "wrong": -0.33
+   },
+   "secondsPerQuestion": 45,
+   "languages": [
+    "english",
+    "hindi"
+   ]
   },
   {
    "id": "ctet",
    "group": "teaching",
    "name": "CTET",
-   "subjects": []
+   "lazy": true,
+   "paperwise": false,
+   "count": 12153,
+   "marking": {
+    "correct": 1,
+    "wrong": 0
+   },
+   "secondsPerQuestion": 60,
+   "languages": [
+    "english",
+    "hindi"
+   ]
   },
   {
    "id": "ugc-net",
    "group": "teaching",
    "name": "UGC NET",
-   "subjects": []
+   "lazy": true,
+   "paperwise": false,
+   "count": 28414,
+   "marking": {
+    "correct": 2,
+    "wrong": 0
+   },
+   "secondsPerQuestion": 60,
+   "languages": [
+    "english",
+    "hindi"
+   ]
   },
   {
    "id": "ibps-po",
    "group": "banking",
    "name": "IBPS PO",
-   "subjects": []
+   "lazy": true,
+   "paperwise": false,
+   "count": 1865,
+   "marking": {
+    "correct": 1,
+    "wrong": -0.25
+   },
+   "secondsPerQuestion": 45,
+   "languages": [
+    "english",
+    "hindi"
+   ]
   },
   {
    "id": "sbi-po",
    "group": "banking",
    "name": "SBI PO",
-   "subjects": []
+   "lazy": true,
+   "paperwise": false,
+   "count": 432,
+   "marking": {
+    "correct": 1,
+    "wrong": -0.25
+   },
+   "secondsPerQuestion": 45,
+   "languages": [
+    "english",
+    "hindi"
+   ]
   },
   {
    "id": "sbi-clerk",
    "group": "banking",
    "name": "SBI Clerk",
-   "subjects": []
+   "lazy": true,
+   "paperwise": false,
+   "count": 638,
+   "marking": {
+    "correct": 1,
+    "wrong": -0.25
+   },
+   "secondsPerQuestion": 45,
+   "languages": [
+    "english",
+    "hindi"
+   ]
   },
   {
    "id": "cuet-ug",
    "group": "cuet",
    "name": "CUET UG",
-   "subjects": []
+   "lazy": true,
+   "paperwise": false,
+   "count": 1616,
+   "marking": {
+    "correct": 5,
+    "wrong": -1
+   },
+   "secondsPerQuestion": 60,
+   "languages": [
+    "english",
+    "hindi"
+   ]
   },
   {
    "id": "ese-prelims",
    "group": "engineering-services",
    "name": "ESE Prelims",
-   "subjects": []
+   "lazy": true,
+   "paperwise": false,
+   "count": 1059,
+   "marking": {
+    "correct": 1,
+    "wrong": 0
+   },
+   "practiceMarking": true,
+   "secondsPerQuestion": 72,
+   "languages": [
+    "english"
+   ]
+  },
+  {
+   "id": "ssc-gd",
+   "group": "ssc",
+   "name": "SSC GD Constable",
+   "lazy": true,
+   "paperwise": false,
+   "count": 12117,
+   "marking": {
+    "correct": 1,
+    "wrong": 0
+   },
+   "practiceMarking": true,
+   "secondsPerQuestion": 45,
+   "languages": [
+    "english",
+    "hindi"
+   ]
+  },
+  {
+   "id": "dsssb",
+   "group": "teaching",
+   "name": "DSSSB",
+   "lazy": true,
+   "paperwise": false,
+   "count": 11649,
+   "marking": {
+    "correct": 1,
+    "wrong": 0
+   },
+   "practiceMarking": true,
+   "secondsPerQuestion": 60,
+   "languages": [
+    "english",
+    "hindi"
+   ]
+  },
+  {
+   "id": "mptet",
+   "group": "teaching",
+   "name": "MP TET",
+   "lazy": true,
+   "paperwise": false,
+   "count": 8336,
+   "marking": {
+    "correct": 1,
+    "wrong": 0
+   },
+   "secondsPerQuestion": 60,
+   "languages": [
+    "english",
+    "hindi"
+   ]
+  },
+  {
+   "id": "cuet-pg",
+   "group": "cuet",
+   "name": "CUET PG",
+   "lazy": true,
+   "paperwise": false,
+   "count": 7025,
+   "marking": {
+    "correct": 4,
+    "wrong": -1
+   },
+   "secondsPerQuestion": 60,
+   "languages": [
+    "english",
+    "hindi"
+   ]
+  },
+  {
+   "id": "ssc-stenographer",
+   "group": "ssc",
+   "name": "SSC Stenographer",
+   "lazy": true,
+   "paperwise": false,
+   "count": 5873,
+   "marking": {
+    "correct": 1,
+    "wrong": -0.25
+   },
+   "secondsPerQuestion": 45,
+   "languages": [
+    "english",
+    "hindi"
+   ]
+  },
+  {
+   "id": "uptet",
+   "group": "teaching",
+   "name": "UP TET",
+   "lazy": true,
+   "paperwise": false,
+   "count": 3943,
+   "marking": {
+    "correct": 1,
+    "wrong": 0
+   },
+   "secondsPerQuestion": 60,
+   "languages": [
+    "english",
+    "hindi"
+   ]
+  },
+  {
+   "id": "csir-net",
+   "group": "science-pg",
+   "name": "CSIR NET",
+   "lazy": true,
+   "paperwise": false,
+   "count": 3493,
+   "marking": {
+    "correct": 1,
+    "wrong": 0
+   },
+   "practiceMarking": true,
+   "secondsPerQuestion": 120,
+   "languages": [
+    "english",
+    "hindi"
+   ]
+  },
+  {
+   "id": "fmge",
+   "group": "medical",
+   "name": "FMGE",
+   "lazy": true,
+   "paperwise": false,
+   "count": 3301,
+   "marking": {
+    "correct": 1,
+    "wrong": 0
+   },
+   "secondsPerQuestion": 60,
+   "languages": [
+    "english"
+   ]
+  },
+  {
+   "id": "gate",
+   "group": "gate",
+   "name": "GATE",
+   "lazy": true,
+   "paperwise": false,
+   "count": 3272,
+   "marking": {
+    "correct": 1,
+    "wrong": 0
+   },
+   "practiceMarking": true,
+   "secondsPerQuestion": 120,
+   "languages": [
+    "english"
+   ]
+  },
+  {
+   "id": "ssc-cpo",
+   "group": "ssc",
+   "name": "SSC CPO",
+   "lazy": true,
+   "paperwise": false,
+   "count": 2972,
+   "marking": {
+    "correct": 1,
+    "wrong": -0.25
+   },
+   "secondsPerQuestion": 45,
+   "languages": [
+    "english",
+    "hindi"
+   ]
+  },
+  {
+   "id": "board-exams",
+   "group": "cbse",
+   "name": "Board Exams",
+   "lazy": true,
+   "paperwise": false,
+   "count": 2540,
+   "marking": {
+    "correct": 1,
+    "wrong": 0
+   },
+   "practiceMarking": true,
+   "secondsPerQuestion": 90,
+   "languages": [
+    "english",
+    "hindi"
+   ]
+  },
+  {
+   "id": "ini-cet",
+   "group": "medical",
+   "name": "INI-CET",
+   "lazy": true,
+   "paperwise": false,
+   "count": 2438,
+   "marking": {
+    "correct": 1,
+    "wrong": 0
+   },
+   "practiceMarking": true,
+   "secondsPerQuestion": 60,
+   "languages": [
+    "english"
+   ]
+  },
+  {
+   "id": "bihar-board",
+   "group": "cbse",
+   "name": "Bihar Board",
+   "lazy": true,
+   "paperwise": false,
+   "count": 2277,
+   "marking": {
+    "correct": 1,
+    "wrong": 0
+   },
+   "practiceMarking": true,
+   "secondsPerQuestion": 90,
+   "languages": [
+    "english",
+    "hindi"
+   ]
+  },
+  {
+   "id": "uppsc",
+   "group": "civil-services",
+   "name": "UPPSC",
+   "lazy": true,
+   "paperwise": false,
+   "count": 2250,
+   "marking": {
+    "correct": 1,
+    "wrong": 0
+   },
+   "practiceMarking": true,
+   "secondsPerQuestion": 72,
+   "languages": [
+    "english",
+    "hindi"
+   ]
+  },
+  {
+   "id": "bpsc",
+   "group": "civil-services",
+   "name": "BPSC",
+   "lazy": true,
+   "paperwise": false,
+   "count": 2220,
+   "marking": {
+    "correct": 1,
+    "wrong": 0
+   },
+   "practiceMarking": true,
+   "secondsPerQuestion": 72,
+   "languages": [
+    "english",
+    "hindi"
+   ]
+  },
+  {
+   "id": "ssc-selection-post",
+   "group": "ssc",
+   "name": "SSC Selection Post",
+   "lazy": true,
+   "paperwise": false,
+   "count": 1925,
+   "marking": {
+    "correct": 1,
+    "wrong": 0
+   },
+   "practiceMarking": true,
+   "secondsPerQuestion": 45,
+   "languages": [
+    "english",
+    "hindi"
+   ]
+  },
+  {
+   "id": "up-police-si",
+   "group": "state-exams",
+   "name": "UP Police SI",
+   "lazy": true,
+   "paperwise": false,
+   "count": 1879,
+   "marking": {
+    "correct": 1,
+    "wrong": 0
+   },
+   "practiceMarking": true,
+   "secondsPerQuestion": 45,
+   "languages": [
+    "english",
+    "hindi"
+   ]
+  },
+  {
+   "id": "rrb-alp",
+   "group": "railways",
+   "name": "RRB ALP",
+   "lazy": true,
+   "paperwise": false,
+   "count": 1653,
+   "marking": {
+    "correct": 1,
+    "wrong": -0.33
+   },
+   "secondsPerQuestion": 45,
+   "languages": [
+    "english",
+    "hindi"
+   ]
+  },
+  {
+   "id": "neet-pg",
+   "group": "medical",
+   "name": "NEET PG",
+   "lazy": true,
+   "paperwise": false,
+   "count": 1572,
+   "marking": {
+    "correct": 4,
+    "wrong": -1
+   },
+   "secondsPerQuestion": 60,
+   "languages": [
+    "english"
+   ]
+  },
+  {
+   "id": "htet",
+   "group": "teaching",
+   "name": "HTET",
+   "lazy": true,
+   "paperwise": false,
+   "count": 1565,
+   "marking": {
+    "correct": 1,
+    "wrong": 0
+   },
+   "secondsPerQuestion": 60,
+   "languages": [
+    "english",
+    "hindi"
+   ]
+  },
+  {
+   "id": "jaiib",
+   "group": "banking",
+   "name": "JAIIB",
+   "lazy": true,
+   "paperwise": false,
+   "count": 1560,
+   "marking": {
+    "correct": 1,
+    "wrong": 0
+   },
+   "practiceMarking": true,
+   "secondsPerQuestion": 45,
+   "languages": [
+    "english"
+   ]
+  },
+  {
+   "id": "gpat",
+   "group": "medical",
+   "name": "GPAT",
+   "lazy": true,
+   "paperwise": false,
+   "count": 1446,
+   "marking": {
+    "correct": 1,
+    "wrong": 0
+   },
+   "practiceMarking": true,
+   "secondsPerQuestion": 60,
+   "languages": [
+    "english",
+    "hindi"
+   ]
+  },
+  {
+   "id": "iit-jam",
+   "group": "science-pg",
+   "name": "IIT JAM",
+   "lazy": true,
+   "paperwise": false,
+   "count": 1412,
+   "marking": {
+    "correct": 1,
+    "wrong": 0
+   },
+   "practiceMarking": true,
+   "secondsPerQuestion": 120,
+   "languages": [
+    "english"
+   ]
+  },
+  {
+   "id": "up-police-constable",
+   "group": "state-exams",
+   "name": "UP Police Constable",
+   "lazy": true,
+   "paperwise": false,
+   "count": 1308,
+   "marking": {
+    "correct": 1,
+    "wrong": 0
+   },
+   "practiceMarking": true,
+   "secondsPerQuestion": 45,
+   "languages": [
+    "english",
+    "hindi"
+   ]
+  },
+  {
+   "id": "ibps-clerk",
+   "group": "banking",
+   "name": "IBPS Clerk",
+   "lazy": true,
+   "paperwise": false,
+   "count": 1220,
+   "marking": {
+    "correct": 1,
+    "wrong": -0.25
+   },
+   "secondsPerQuestion": 45,
+   "languages": [
+    "english",
+    "hindi"
+   ]
+  },
+  {
+   "id": "mp-board",
+   "group": "cbse",
+   "name": "MP Board",
+   "lazy": true,
+   "paperwise": false,
+   "count": 1200,
+   "marking": {
+    "correct": 1,
+    "wrong": 0
+   },
+   "practiceMarking": true,
+   "secondsPerQuestion": 90,
+   "languages": [
+    "english",
+    "hindi"
+   ]
+  },
+  {
+   "id": "up-board",
+   "group": "cbse",
+   "name": "UP Board",
+   "lazy": true,
+   "paperwise": false,
+   "count": 1106,
+   "marking": {
+    "correct": 1,
+    "wrong": 0
+   },
+   "practiceMarking": true,
+   "secondsPerQuestion": 90,
+   "languages": [
+    "english",
+    "hindi"
+   ]
+  },
+  {
+   "id": "ailet",
+   "group": "more",
+   "name": "AILET",
+   "lazy": true,
+   "paperwise": false,
+   "count": 1065,
+   "marking": {
+    "correct": 1,
+    "wrong": -0.25
+   },
+   "secondsPerQuestion": 75,
+   "languages": [
+    "english"
+   ]
+  },
+  {
+   "id": "reet",
+   "group": "teaching",
+   "name": "REET",
+   "lazy": true,
+   "paperwise": false,
+   "count": 946,
+   "marking": {
+    "correct": 1,
+    "wrong": 0
+   },
+   "secondsPerQuestion": 60,
+   "languages": [
+    "english",
+    "hindi"
+   ]
+  },
+  {
+   "id": "capf",
+   "group": "defence",
+   "name": "CAPF AC",
+   "lazy": true,
+   "paperwise": false,
+   "count": 775,
+   "marking": {
+    "correct": 1,
+    "wrong": 0
+   },
+   "practiceMarking": true,
+   "secondsPerQuestion": 50,
+   "languages": [
+    "english",
+    "hindi"
+   ]
+  },
+  {
+   "id": "cgtet",
+   "group": "teaching",
+   "name": "CG TET",
+   "lazy": true,
+   "paperwise": false,
+   "count": 773,
+   "marking": {
+    "correct": 1,
+    "wrong": 0
+   },
+   "secondsPerQuestion": 60,
+   "languages": [
+    "english",
+    "hindi"
+   ]
+  },
+  {
+   "id": "ib-acio",
+   "group": "state-exams",
+   "name": "IB ACIO",
+   "lazy": true,
+   "paperwise": false,
+   "count": 729,
+   "marking": {
+    "correct": 1,
+    "wrong": 0
+   },
+   "practiceMarking": true,
+   "secondsPerQuestion": 45,
+   "languages": [
+    "english",
+    "hindi"
+   ]
+  },
+  {
+   "id": "dsssb-assistant",
+   "group": "teaching",
+   "name": "DSSSB Assistant",
+   "lazy": true,
+   "paperwise": false,
+   "count": 658,
+   "marking": {
+    "correct": 1,
+    "wrong": 0
+   },
+   "practiceMarking": true,
+   "secondsPerQuestion": 60,
+   "languages": [
+    "english",
+    "hindi"
+   ]
+  },
+  {
+   "id": "upsssc-pet",
+   "group": "state-exams",
+   "name": "UPSSSC PET",
+   "lazy": true,
+   "paperwise": false,
+   "count": 619,
+   "marking": {
+    "correct": 1,
+    "wrong": 0
+   },
+   "practiceMarking": true,
+   "secondsPerQuestion": 45,
+   "languages": [
+    "english",
+    "hindi"
+   ]
+  },
+  {
+   "id": "bihar-police-constable",
+   "group": "state-exams",
+   "name": "Bihar Police Constable",
+   "lazy": true,
+   "paperwise": false,
+   "count": 616,
+   "marking": {
+    "correct": 1,
+    "wrong": 0
+   },
+   "practiceMarking": true,
+   "secondsPerQuestion": 45,
+   "languages": [
+    "english",
+    "hindi"
+   ]
+  },
+  {
+   "id": "tifr",
+   "group": "science-pg",
+   "name": "TIFR GS",
+   "lazy": true,
+   "paperwise": false,
+   "count": 563,
+   "marking": {
+    "correct": 1,
+    "wrong": 0
+   },
+   "practiceMarking": true,
+   "secondsPerQuestion": 120,
+   "languages": [
+    "english"
+   ]
+  },
+  {
+   "id": "bihar-deled",
+   "group": "teaching",
+   "name": "Bihar D.El.Ed",
+   "lazy": true,
+   "paperwise": false,
+   "count": 557,
+   "marking": {
+    "correct": 1,
+    "wrong": 0
+   },
+   "practiceMarking": true,
+   "secondsPerQuestion": 60,
+   "languages": [
+    "english",
+    "hindi"
+   ]
+  },
+  {
+   "id": "cat",
+   "group": "more",
+   "name": "CAT",
+   "lazy": true,
+   "paperwise": false,
+   "count": 535,
+   "marking": {
+    "correct": 3,
+    "wrong": -1
+   },
+   "secondsPerQuestion": 75,
+   "languages": [
+    "english"
+   ]
+  },
+  {
+   "id": "territorial-army",
+   "group": "defence",
+   "name": "Territorial Army",
+   "lazy": true,
+   "paperwise": false,
+   "count": 520,
+   "marking": {
+    "correct": 1,
+    "wrong": 0
+   },
+   "practiceMarking": true,
+   "secondsPerQuestion": 50,
+   "languages": [
+    "english",
+    "hindi"
+   ]
+  },
+  {
+   "id": "upsc-cms",
+   "group": "medical",
+   "name": "UPSC CMS",
+   "lazy": true,
+   "paperwise": false,
+   "count": 487,
+   "marking": {
+    "correct": 1,
+    "wrong": 0
+   },
+   "practiceMarking": true,
+   "secondsPerQuestion": 60,
+   "languages": [
+    "english"
+   ]
+  },
+  {
+   "id": "upsc",
+   "group": "civil-services",
+   "name": "UPSC",
+   "lazy": true,
+   "paperwise": false,
+   "count": 462,
+   "marking": {
+    "correct": 1,
+    "wrong": 0
+   },
+   "practiceMarking": true,
+   "secondsPerQuestion": 72,
+   "languages": [
+    "english",
+    "hindi"
+   ]
+  },
+  {
+   "id": "rajasthan-board",
+   "group": "cbse",
+   "name": "Rajasthan Board",
+   "lazy": true,
+   "paperwise": false,
+   "count": 456,
+   "marking": {
+    "correct": 1,
+    "wrong": 0
+   },
+   "practiceMarking": true,
+   "secondsPerQuestion": 90,
+   "languages": [
+    "english",
+    "hindi"
+   ]
+  },
+  {
+   "id": "nift",
+   "group": "more",
+   "name": "NIFT",
+   "lazy": true,
+   "paperwise": false,
+   "count": 438,
+   "marking": {
+    "correct": 1,
+    "wrong": 0
+   },
+   "practiceMarking": true,
+   "secondsPerQuestion": 75,
+   "languages": [
+    "english"
+   ]
+  },
+  {
+   "id": "cbse-board",
+   "group": "cbse",
+   "name": "CBSE Board",
+   "lazy": true,
+   "paperwise": false,
+   "count": 427,
+   "marking": {
+    "correct": 1,
+    "wrong": 0
+   },
+   "practiceMarking": true,
+   "secondsPerQuestion": 90,
+   "languages": [
+    "english",
+    "hindi"
+   ]
+  },
+  {
+   "id": "haryana-cet",
+   "group": "state-exams",
+   "name": "Haryana CET",
+   "lazy": true,
+   "paperwise": false,
+   "count": 409,
+   "marking": {
+    "correct": 1,
+    "wrong": 0
+   },
+   "practiceMarking": true,
+   "secondsPerQuestion": 45,
+   "languages": [
+    "english",
+    "hindi"
+   ]
+  },
+  {
+   "id": "jee-advanced-aat",
+   "group": "jee",
+   "name": "JEE Advanced AAT",
+   "lazy": true,
+   "paperwise": false,
+   "count": 400,
+   "marking": {
+    "correct": 1,
+    "wrong": 0
+   },
+   "practiceMarking": true,
+   "secondsPerQuestion": 108,
+   "languages": [
+    "english"
+   ]
+  },
+  {
+   "id": "ibps-rrb-clerk",
+   "group": "banking",
+   "name": "IBPS RRB Clerk",
+   "lazy": true,
+   "paperwise": false,
+   "count": 369,
+   "marking": {
+    "correct": 1,
+    "wrong": -0.25
+   },
+   "secondsPerQuestion": 45,
+   "languages": [
+    "english",
+    "hindi"
+   ]
+  },
+  {
+   "id": "rbi-assistant",
+   "group": "banking",
+   "name": "RBI Assistant",
+   "lazy": true,
+   "paperwise": false,
+   "count": 367,
+   "marking": {
+    "correct": 1,
+    "wrong": -0.25
+   },
+   "secondsPerQuestion": 45,
+   "languages": [
+    "english",
+    "hindi"
+   ]
+  },
+  {
+   "id": "bihar-police-si",
+   "group": "state-exams",
+   "name": "Bihar Police SI",
+   "lazy": true,
+   "paperwise": false,
+   "count": 364,
+   "marking": {
+    "correct": 1,
+    "wrong": 0
+   },
+   "practiceMarking": true,
+   "secondsPerQuestion": 45,
+   "languages": [
+    "english",
+    "hindi"
+   ]
+  },
+  {
+   "id": "ibps-rrb-po",
+   "group": "banking",
+   "name": "IBPS RRB PO",
+   "lazy": true,
+   "paperwise": false,
+   "count": 341,
+   "marking": {
+    "correct": 1,
+    "wrong": -0.25
+   },
+   "secondsPerQuestion": 45,
+   "languages": [
+    "english",
+    "hindi"
+   ]
+  },
+  {
+   "id": "upsssc-junior-assistant",
+   "group": "state-exams",
+   "name": "UPSSSC Junior Assistant",
+   "lazy": true,
+   "paperwise": false,
+   "count": 321,
+   "marking": {
+    "correct": 1,
+    "wrong": 0
+   },
+   "practiceMarking": true,
+   "secondsPerQuestion": 45,
+   "languages": [
+    "english",
+    "hindi"
+   ]
+  },
+  {
+   "id": "air-force",
+   "group": "defence",
+   "name": "Air Force",
+   "lazy": true,
+   "paperwise": false,
+   "count": 312,
+   "marking": {
+    "correct": 1,
+    "wrong": 0
+   },
+   "practiceMarking": true,
+   "secondsPerQuestion": 50,
+   "languages": [
+    "english",
+    "hindi"
+   ]
+  },
+  {
+   "id": "wbpsc",
+   "group": "civil-services",
+   "name": "WBPSC",
+   "lazy": true,
+   "paperwise": false,
+   "count": 307,
+   "marking": {
+    "correct": 1,
+    "wrong": 0
+   },
+   "practiceMarking": true,
+   "secondsPerQuestion": 72,
+   "languages": [
+    "english"
+   ]
+  },
+  {
+   "id": "agniveer-army-gd",
+   "group": "defence",
+   "name": "Agniveer Army GD",
+   "lazy": true,
+   "paperwise": false,
+   "count": 298,
+   "marking": {
+    "correct": 1,
+    "wrong": 0
+   },
+   "practiceMarking": true,
+   "secondsPerQuestion": 50,
+   "languages": [
+    "english",
+    "hindi"
+   ]
+  },
+  {
+   "id": "pharmacist",
+   "group": "medical",
+   "name": "Pharmacist Exams",
+   "lazy": true,
+   "paperwise": false,
+   "count": 298,
+   "marking": {
+    "correct": 1,
+    "wrong": 0
+   },
+   "practiceMarking": true,
+   "secondsPerQuestion": 60,
+   "languages": [
+    "english",
+    "hindi"
+   ]
+  },
+  {
+   "id": "rbi-grade-b",
+   "group": "banking",
+   "name": "RBI Grade B",
+   "lazy": true,
+   "paperwise": false,
+   "count": 281,
+   "marking": {
+    "correct": 1,
+    "wrong": 0
+   },
+   "practiceMarking": true,
+   "secondsPerQuestion": 45,
+   "languages": [
+    "english",
+    "hindi"
+   ]
+  },
+  {
+   "id": "up-tgt",
+   "group": "teaching",
+   "name": "UP TGT",
+   "lazy": true,
+   "paperwise": false,
+   "count": 272,
+   "marking": {
+    "correct": 1,
+    "wrong": 0
+   },
+   "practiceMarking": true,
+   "secondsPerQuestion": 60,
+   "languages": [
+    "english",
+    "hindi"
+   ]
+  },
+  {
+   "id": "bihar-bed",
+   "group": "teaching",
+   "name": "Bihar B.Ed",
+   "lazy": true,
+   "paperwise": false,
+   "count": 269,
+   "marking": {
+    "correct": 1,
+    "wrong": 0
+   },
+   "practiceMarking": true,
+   "secondsPerQuestion": 60,
+   "languages": [
+    "english",
+    "hindi"
+   ]
+  },
+  {
+   "id": "agniveer-navy-ssr",
+   "group": "defence",
+   "name": "Agniveer Navy SSR",
+   "lazy": true,
+   "paperwise": false,
+   "count": 242,
+   "marking": {
+    "correct": 1,
+    "wrong": 0
+   },
+   "practiceMarking": true,
+   "secondsPerQuestion": 50,
+   "languages": [
+    "english",
+    "hindi"
+   ]
+  },
+  {
+   "id": "jharkhand-board",
+   "group": "cbse",
+   "name": "Jharkhand Board",
+   "lazy": true,
+   "paperwise": false,
+   "count": 211,
+   "marking": {
+    "correct": 1,
+    "wrong": 0
+   },
+   "practiceMarking": true,
+   "secondsPerQuestion": 90,
+   "languages": [
+    "english",
+    "hindi"
+   ]
+  },
+  {
+   "id": "allahabad-high-court",
+   "group": "state-exams",
+   "name": "Allahabad High Court",
+   "lazy": true,
+   "paperwise": false,
+   "count": 201,
+   "marking": {
+    "correct": 1,
+    "wrong": 0
+   },
+   "practiceMarking": true,
+   "secondsPerQuestion": 45,
+   "languages": [
+    "english",
+    "hindi"
+   ]
+  },
+  {
+   "id": "kvs-prt",
+   "group": "teaching",
+   "name": "KVS PRT",
+   "lazy": true,
+   "paperwise": false,
+   "count": 188,
+   "marking": {
+    "correct": 1,
+    "wrong": 0
+   },
+   "practiceMarking": true,
+   "secondsPerQuestion": 60,
+   "languages": [
+    "english",
+    "hindi"
+   ]
+  },
+  {
+   "id": "awes",
+   "group": "teaching",
+   "name": "AWES (Army Public School)",
+   "lazy": true,
+   "paperwise": false,
+   "count": 177,
+   "marking": {
+    "correct": 1,
+    "wrong": 0
+   },
+   "practiceMarking": true,
+   "secondsPerQuestion": 60,
+   "languages": [
+    "english",
+    "hindi"
+   ]
+  },
+  {
+   "id": "jest",
+   "group": "science-pg",
+   "name": "JEST",
+   "lazy": true,
+   "paperwise": false,
+   "count": 173,
+   "marking": {
+    "correct": 1,
+    "wrong": 0
+   },
+   "practiceMarking": true,
+   "secondsPerQuestion": 120,
+   "languages": [
+    "english"
+   ]
+  },
+  {
+   "id": "kvs-pgt",
+   "group": "teaching",
+   "name": "KVS PGT",
+   "lazy": true,
+   "paperwise": false,
+   "count": 169,
+   "marking": {
+    "correct": 1,
+    "wrong": 0
+   },
+   "practiceMarking": true,
+   "secondsPerQuestion": 60,
+   "languages": [
+    "english",
+    "hindi"
+   ]
+  },
+  {
+   "id": "ssc-je",
+   "group": "ssc",
+   "name": "SSC JE",
+   "lazy": true,
+   "paperwise": false,
+   "count": 164,
+   "marking": {
+    "correct": 1,
+    "wrong": 0
+   },
+   "practiceMarking": true,
+   "secondsPerQuestion": 45,
+   "languages": [
+    "english",
+    "hindi"
+   ]
+  },
+  {
+   "id": "ibps-so",
+   "group": "banking",
+   "name": "IBPS SO",
+   "lazy": true,
+   "paperwise": false,
+   "count": 164,
+   "marking": {
+    "correct": 1,
+    "wrong": 0
+   },
+   "practiceMarking": true,
+   "secondsPerQuestion": 45,
+   "languages": [
+    "english",
+    "hindi"
+   ]
+  },
+  {
+   "id": "nvs-junior-assistant",
+   "group": "teaching",
+   "name": "NVS Junior Assistant",
+   "lazy": true,
+   "paperwise": false,
+   "count": 160,
+   "marking": {
+    "correct": 1,
+    "wrong": 0
+   },
+   "practiceMarking": true,
+   "secondsPerQuestion": 60,
+   "languages": [
+    "english",
+    "hindi"
+   ]
+  },
+  {
+   "id": "neet-mds",
+   "group": "medical",
+   "name": "NEET MDS",
+   "lazy": true,
+   "paperwise": false,
+   "count": 146,
+   "marking": {
+    "correct": 1,
+    "wrong": 0
+   },
+   "practiceMarking": true,
+   "secondsPerQuestion": 60,
+   "languages": [
+    "english"
+   ]
+  },
+  {
+   "id": "ipmat",
+   "group": "more",
+   "name": "IPMAT",
+   "lazy": true,
+   "paperwise": false,
+   "count": 144,
+   "marking": {
+    "correct": 1,
+    "wrong": 0
+   },
+   "practiceMarking": true,
+   "secondsPerQuestion": 75,
+   "languages": [
+    "english"
+   ]
+  },
+  {
+   "id": "nid",
+   "group": "more",
+   "name": "NID DAT",
+   "lazy": true,
+   "paperwise": false,
+   "count": 140,
+   "marking": {
+    "correct": 1,
+    "wrong": 0
+   },
+   "practiceMarking": true,
+   "secondsPerQuestion": 75,
+   "languages": [
+    "english"
+   ]
+  },
+  {
+   "id": "up-pgt",
+   "group": "teaching",
+   "name": "UP PGT",
+   "lazy": true,
+   "paperwise": false,
+   "count": 135,
+   "marking": {
+    "correct": 1,
+    "wrong": 0
+   },
+   "practiceMarking": true,
+   "secondsPerQuestion": 60,
+   "languages": [
+    "english",
+    "hindi"
+   ]
+  },
+  {
+   "id": "lic-aao",
+   "group": "banking",
+   "name": "LIC AAO",
+   "lazy": true,
+   "paperwise": false,
+   "count": 131,
+   "marking": {
+    "correct": 1,
+    "wrong": 0
+   },
+   "practiceMarking": true,
+   "secondsPerQuestion": 45,
+   "languages": [
+    "english",
+    "hindi"
+   ]
+  },
+  {
+   "id": "coast-guard-navik-gd",
+   "group": "defence",
+   "name": "Coast Guard Navik GD",
+   "lazy": true,
+   "paperwise": false,
+   "count": 115,
+   "marking": {
+    "correct": 1,
+    "wrong": 0
+   },
+   "practiceMarking": true,
+   "secondsPerQuestion": 50,
+   "languages": [
+    "english",
+    "hindi"
+   ]
+  },
+  {
+   "id": "super-tet",
+   "group": "teaching",
+   "name": "Super TET",
+   "lazy": true,
+   "paperwise": false,
+   "count": 107,
+   "marking": {
+    "correct": 1,
+    "wrong": 0
+   },
+   "practiceMarking": true,
+   "secondsPerQuestion": 60,
+   "languages": [
+    "english",
+    "hindi"
+   ]
+  },
+  {
+   "id": "kvs-tgt",
+   "group": "teaching",
+   "name": "KVS TGT",
+   "lazy": true,
+   "paperwise": false,
+   "count": 103,
+   "marking": {
+    "correct": 1,
+    "wrong": 0
+   },
+   "practiceMarking": true,
+   "secondsPerQuestion": 60,
+   "languages": [
+    "english",
+    "hindi"
+   ]
+  },
+  {
+   "id": "uceed",
+   "group": "more",
+   "name": "UCEED",
+   "lazy": true,
+   "paperwise": false,
+   "count": 101,
+   "marking": {
+    "correct": 1,
+    "wrong": 0
+   },
+   "practiceMarking": true,
+   "secondsPerQuestion": 75,
+   "languages": [
+    "english"
+   ]
+  },
+  {
+   "id": "agniveer-vayu-y",
+   "group": "defence",
+   "name": "Agniveer Vayu (Group Y)",
+   "lazy": true,
+   "paperwise": false,
+   "count": 82,
+   "marking": {
+    "correct": 1,
+    "wrong": 0
+   },
+   "practiceMarking": true,
+   "secondsPerQuestion": 50,
+   "languages": [
+    "english",
+    "hindi"
+   ]
+  },
+  {
+   "id": "agniveer-vayu-x",
+   "group": "defence",
+   "name": "Agniveer Vayu (Group X)",
+   "lazy": true,
+   "paperwise": false,
+   "count": 77,
+   "marking": {
+    "correct": 1,
+    "wrong": 0
+   },
+   "practiceMarking": true,
+   "secondsPerQuestion": 50,
+   "languages": [
+    "english",
+    "hindi"
+   ]
+  },
+  {
+   "id": "niper",
+   "group": "medical",
+   "name": "NIPER JEE",
+   "lazy": true,
+   "paperwise": false,
+   "count": 71,
+   "marking": {
+    "correct": 1,
+    "wrong": 0
+   },
+   "practiceMarking": true,
+   "secondsPerQuestion": 60,
+   "languages": [
+    "english",
+    "hindi"
+   ]
+  },
+  {
+   "id": "rtet",
+   "group": "teaching",
+   "name": "RTET",
+   "lazy": true,
+   "paperwise": false,
+   "count": 62,
+   "marking": {
+    "correct": 1,
+    "wrong": 0
+   },
+   "practiceMarking": true,
+   "secondsPerQuestion": 60,
+   "languages": [
+    "english",
+    "hindi"
+   ]
+  },
+  {
+   "id": "lic-assistant",
+   "group": "banking",
+   "name": "LIC Assistant",
+   "lazy": true,
+   "paperwise": false,
+   "count": 57,
+   "marking": {
+    "correct": 1,
+    "wrong": 0
+   },
+   "practiceMarking": true,
+   "secondsPerQuestion": 45,
+   "languages": [
+    "english",
+    "hindi"
+   ]
+  },
+  {
+   "id": "ca-foundation",
+   "group": "more",
+   "name": "CA Foundation",
+   "lazy": true,
+   "paperwise": false,
+   "count": 56,
+   "marking": {
+    "correct": 1,
+    "wrong": 0
+   },
+   "practiceMarking": true,
+   "secondsPerQuestion": 75,
+   "languages": [
+    "english"
+   ]
+  },
+  {
+   "id": "maharashtra-board",
+   "group": "cbse",
+   "name": "Maharashtra Board",
+   "lazy": true,
+   "paperwise": false,
+   "count": 52,
+   "marking": {
+    "correct": 1,
+    "wrong": 0
+   },
+   "practiceMarking": true,
+   "secondsPerQuestion": 90,
+   "languages": [
+    "english"
+   ]
+  },
+  {
+   "id": "cseet",
+   "group": "more",
+   "name": "CSEET",
+   "lazy": true,
+   "paperwise": false,
+   "count": 52,
+   "marking": {
+    "correct": 1,
+    "wrong": 0
+   },
+   "practiceMarking": true,
+   "secondsPerQuestion": 75,
+   "languages": [
+    "english"
+   ]
+  },
+  {
+   "id": "gujarat-board",
+   "group": "cbse",
+   "name": "Gujarat Board",
+   "lazy": true,
+   "paperwise": false,
+   "count": 50,
+   "marking": {
+    "correct": 1,
+    "wrong": 0
+   },
+   "practiceMarking": true,
+   "secondsPerQuestion": 90,
+   "languages": [
+    "english",
+    "hindi"
+   ]
+  },
+  {
+   "id": "agniveer-army-clerk",
+   "group": "defence",
+   "name": "Agniveer Army Clerk",
+   "lazy": true,
+   "paperwise": false,
+   "count": 37,
+   "marking": {
+    "correct": 1,
+    "wrong": 0
+   },
+   "practiceMarking": true,
+   "secondsPerQuestion": 50,
+   "languages": [
+    "english",
+    "hindi"
+   ]
+  },
+  {
+   "id": "ca-final",
+   "group": "more",
+   "name": "CA Final",
+   "lazy": true,
+   "paperwise": false,
+   "count": 36,
+   "marking": {
+    "correct": 1,
+    "wrong": 0
+   },
+   "practiceMarking": true,
+   "secondsPerQuestion": 75,
+   "languages": [
+    "english"
+   ]
   }
  ]
 }

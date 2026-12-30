@@ -3,7 +3,7 @@ import { Link, useParams } from 'react-router-dom';
 import { CountUp } from '../components/motion';
 import { examIndex, chapterIds } from '../data';
 import './examchapter.css';
-import { chapterStats, chapterUrl, examHasContent, examUrl, getExam, getGroup, getPapers, getSubject, papersUrl, paperUrl, subjectUrl, type Exam } from '../data';
+import { chapterStats, chapterUrl, examHasContent, examUrl, getExam, getGroup, getPapers, getSubject, hasPapers, papersUrl, paperUrl, subjectUrl, type Exam } from '../data';
 import { Breadcrumb, Empty, Icon, PdfButton, Trend } from '../components/ui';
 import { ExamLogo, photoStyle } from '../components/ExamLogo';
 import { Ring } from '../components/Momentum';
@@ -78,8 +78,8 @@ export default function ExamPage() {
               <p>Chapter-wise PYQs with solutions, ranked by how much each chapter counted in {latestYear ?? 'the latest year'}.</p>
               <div className="ex-cta">
                 <Link className="btn ex-white" to={top ? chapterUrl(exam, top.s.id, top.c.id) : examUrl(exam)}><Icon name="bolt" />Start with {top?.c.name ?? 'a chapter'}</Link>
-                <Link className="btn ex-ghost" to={papersUrl(exam)}><Icon name="doc" />Paper-wise</Link>
-                <Link className="btn ex-ghost" to={`${examUrl(exam)}/pdfs`}><Icon name="pdf" />PYQ PDFs</Link>
+                {hasPapers(exam) ? <Link className="btn ex-ghost" to={papersUrl(exam)}><Icon name="doc" />Paper-wise</Link> : <Link className="btn ex-ghost" to={`/test-series/${exam.id}`}><Icon name="clock" />Chapter tests</Link>}
+                <Link className="btn ex-ghost" to={`/print?exam=${exam.id}`}><Icon name="pdf" />Print your own PYQ</Link>
               </div>
             </div>
             <div className="ex-ring"><Ring value={right} max={totalQ} size={112} stroke={10}><b><CountUp value={totalQ ? Math.round((right / totalQ) * 100) : 0} suffix="%" /></b></Ring><span>{right} of {totalQ} mastered</span></div>
@@ -87,7 +87,7 @@ export default function ExamPage() {
           <div className="ex-stats">
             <div><b><CountUp value={totalQ} /></b><i>questions</i></div>
             <div><b><CountUp value={rows.length} /></b><i>chapters</i></div>
-            <div><b><CountUp value={getPapers(exam.id).length} /></b><i>papers</i></div>
+            {hasPapers(exam) ? <div><b><CountUp value={getPapers(exam.id).length} /></b><i>papers</i></div> : <div><b><CountUp value={examIndex(exam.id).years.length} /></b><i>years covered</i></div>}
             <div className="ex-share"><i>{latestYear} paper split</i><span className="share-bar">{share.filter((x) => x.n).map((x) => <span key={x.s.id} className={`subj-${x.s.id}`} style={{ flex: x.n }} title={`${x.s.name}: ${Math.round((x.n / shareTotal) * 100)}%`}>{x.s.name} {Math.round((x.n / shareTotal) * 100)}%</span>)}</span></div>
           </div>
         </div>

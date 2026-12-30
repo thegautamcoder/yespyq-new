@@ -12,6 +12,7 @@ import { LEVELS, levelOf, useProgress } from '../../lib/progress';
 import { fmtDur } from '../../lib/test';
 import { toast, useStore, useTheme } from '../../lib/store';
 import { builderPool, createCustomTest, customDef, history, last7, loadGoals, quickTest, solvedToday, streak, todayKey, weakChapters, type BookmarkGroup, type BuilderConfig, type Goals, type User } from '../../lib/room';
+import { ExamSelect } from '../../components/ExamSelect';
 import './room.css';
 
 const contentExams = () => getGroups().flatMap(examsOfGroup).filter(examHasContent);
@@ -74,7 +75,7 @@ export function Login() {
       <div className="rm-login-side">
         <form className="rm-login-card" onSubmit={submit}>
           <h2>Log in</h2>
-          <p className="muted small">Beta: this sets up a profile on this device only. Nothing is sent anywhere.</p>
+          <p className="muted small">This sets up a profile on this device only. Nothing is sent anywhere.</p>
           <label className="rm-field">Name<input className="input" value={name} onChange={(e) => setName(e.target.value)} placeholder="e.g. Aarav Sharma" autoComplete="name" /></label>
           <label className="rm-field">Email<input className="input" type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" autoComplete="email" /></label>
           <button className="btn primary big block" type="submit">Log in{name.trim() ? ` as ${name.trim().split(' ')[0]}` : ''}</button>
@@ -110,7 +111,7 @@ function Shell({ user, children }: { user: User; children: ReactNode }) {
         <div className="rm-top">
           <div className="rm-exam-pick" role="group" aria-label="Preparing for">
             <span className="muted small">Preparing for</span>
-            {contentExams().map((e) => <button key={e.id} style={photoStyle(e)} className={e.id === exam.id ? 'on' : ''} aria-pressed={e.id === exam.id} onClick={() => { if (e.id !== exam.id) { setExam(e.id); toast(`Room switched to ${e.name}`); } }}><ExamLogo exam={e} size={26} className="ready" />{e.name}</button>)}
+            <ExamSelect value={exam.id} onChange={(id) => { if (id !== exam.id) { setExam(id); toast(`Switched to ${getExam(id)?.name}`); } }} label="Preparing for" />
           </div>
           {user.guest ? <Link to={loginUrl} className="rm-user guest"><span className="rm-avatar"><Icon name="user" size={16} /></span><span><b>Guest</b><span className="muted small">Sign in to save progress</span></span></Link>
             : <Link to="/room/settings" className="rm-user"><span className="rm-avatar">{initials(user.name)}</span><span><b>{user.name}</b><span className="muted small">{user.email || 'Student'}</span></span></Link>}
@@ -593,7 +594,7 @@ function Settings() {
       <div className="card rm-settings">
         {guest ? <div className="rm-set-row rm-set-guest"><span><b>You are practising as a guest</b><span className="muted small rm-block">Everything works without an account. Your XP, streak, bookmarks and tests are saved in this browser. Add your name to make it yours.</span></span><Link className="btn primary" to={loginUrl}>Sign in</Link></div>
           : <label className="rm-set-row"><span><b>Name</b><span className="muted small rm-block">How we greet you</span></span><input className="input" value={user!.name} onChange={(e) => setUser({ ...user!, name: e.target.value })} /></label>}
-        <div className="rm-set-row rm-set-exam"><span><b>Target exam</b><span className="muted small rm-block">Sets what PYQ Party shows</span></span><div className="rm-exam-pick" role="group" aria-label="Target exam">{contentExams().map((e) => <button type="button" key={e.id} className={e.id === exam.id ? 'on' : ''} aria-pressed={e.id === exam.id} onClick={() => setExam(e.id)}><ExamLogo exam={e} size={26} className="ready" />{e.name}</button>)}</div></div>
+        <div className="rm-set-row rm-set-exam"><span><b>Target exam</b><span className="muted small rm-block">Sets what PYQ Party shows</span></span><ExamSelect value={exam.id} onChange={setExam} label="Target exam" /></div>
         <div className="rm-set-row"><span><b>Default language</b><span className="muted small rm-block">Used when a question has both versions</span></span><div className="seg">{Object.keys(LANG_LABEL).map((l) => <button key={l} className={lang === l ? 'on' : ''} onClick={() => setLang(l)}>{LANG_LABEL[l]}</button>)}</div></div>
         <div className="rm-set-row"><span><b>Theme</b><span className="muted small rm-block">Auto is light by day (6 am to 7 pm) and dark at night</span></span><div className="seg">{([['auto', 'Auto'], ['light', 'Light'], ['dark', 'Dark']] as const).map(([m, l]) => <button key={m} className={mode === m ? 'on' : ''} onClick={() => setMode(m)}>{l}</button>)}</div></div>
         <div className="rm-set-row"><span><b>Daily goal</b><span className="muted small rm-block">Questions per day</span></span><div className="seg">{[10, 15, 20, 30, 50].map((n) => <button key={n} className={g.daily === n ? 'on' : ''} onClick={() => setG({ ...g, daily: n })}>{n}</button>)}</div></div>

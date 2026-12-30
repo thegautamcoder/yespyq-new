@@ -43,6 +43,14 @@ export interface Exam {
   class?: number;
   id: string; group: string; name: string; subjects: Subject[];
   secondsPerQuestion?: number; marking?: Marking; languages?: string[];
+  /** Subjects and chapters are fetched on demand (data/cat/{id}), not bundled. Always has questions. */
+  lazy?: boolean;
+  /** false = no dated papers: chapter-wise practice only. */
+  paperwise?: boolean;
+  /** Questions live (lazy exams). */
+  count?: number;
+  /** The real exam's marking is not known here, so tests use +1 and no negative marks. */
+  practiceMarking?: boolean;
 }
 export interface Group { id: string; name: string; exams: string[] }
 

@@ -8,16 +8,36 @@ export * from './types';
 
 const catalog = catalogJson as unknown as { groups: Group[]; exams: Exam[] };
 
+/* ── copy-bots ── */
+/** True when the page is being driven by an automation tool on the live site. Real visitors never have this flag; a scripted browser sent to copy the bank does. */
+export const automated = typeof navigator !== 'undefined' && navigator.webdriver === true && /(^|\.)yespyq\.com$/.test(location.hostname);
+
 /* ── loading ── */
 type Entry = { v?: unknown; p: Promise<void>; done: boolean };
 const cache = new Map<string, Entry>();
 const known = new Map<string, Question>(); // every question downloaded so far, by id
+// The big data folders are stored compressed and lightly scrambled (see scripts/build-data.mjs): smaller downloads, and not plain text for a copy-bot.
+const PACKED = /^(ch|paper|search|exam|loc|cat)\//;
+const KEY = [0x59, 0x50, 0x71, 0x21, 0xa7, 0x3c, 0x11, 0xe4, 0x6b, 0x92, 0x0d, 0xf5, 0x38, 0xc1, 0x7e, 0x84];
+async function fetchData(path: string): Promise<unknown> {
+  if (automated) return null;
+  const packed = PACKED.test(path);
+  const r = await fetch(`${import.meta.env.BASE_URL}data/${packed ? path.replace(/\.json$/, '.bin') : path}`);
+  if (!r.ok) return null;
+  if (!packed) return r.json();
+  const b = new Uint8Array(await r.arrayBuffer());
+  for (let i = 0; i < b.length; i++) b[i] ^= KEY[i % KEY.length];
+  if (b[0] !== 0x1f || b[1] !== 0x8b) return null;   // not one of our files (a host answering a missing file with a web page)
+  if (typeof DecompressionStream === 'function') return new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).json();
+  const { gunzipSync, strFromU8 } = await import('fflate');   // older phones: unpack in script
+  return JSON.parse(strFromU8(gunzipSync(b)));
+}
 function start(path: string): Entry {
   let e = cache.get(path);
   if (!e) {
     e = { done: false, p: Promise.resolve() };
     const ent = e;
-    ent.p = fetch(`${import.meta.env.BASE_URL}data/${path}`).then((r) => (r.ok ? r.json() : null)).catch(() => null).then((v) => { ent.v = v; ent.done = true; if (Array.isArray(v) && path !== 'featured.json') for (const q of v) if (q && typeof q === 'object' && 'content' in q) known.set((q as Question).id, q as Question); });
+    ent.p = fetchData(path).catch(() => null).then((v) => { ent.v = v; ent.done = true; if (Array.isArray(v) && path !== 'featured.json') for (const q of v) if (q && typeof q === 'object' && 'content' in q) known.set((q as Question).id, q as Question); });
     cache.set(path, e);
   }
   return e;
@@ -47,7 +67,10 @@ export const LANG_LABEL: Record<string, string> = { english: 'English', hindi: '
 /* ── catalogue ── */
 export const getGroups = () => catalog.groups;
 export const getGroup = (id?: string) => catalog.groups.find((g) => g.id === id);
-export const getExam = (id?: string) => catalog.exams.find((e) => e.id === id);
+// Exams marked "lazy" do not carry their subjects and chapters in the app: the list is a small data file, fetched the first time a screen reads exam.subjects.
+for (const e of catalog.exams) if (e.lazy) Object.defineProperty(e, 'subjects', { enumerable: true, get: () => load<Subject[]>(`cat/${e.id}.json`) ?? [] });
+const examById = new Map(catalog.exams.map((e) => [e.id, e]));
+export const getExam = (id?: string) => (id ? examById.get(id) : undefined);
 export const examsOfGroup = (g: Group) => g.exams.map((id) => getExam(id)!).filter(Boolean);
 export const getSubject = (exam?: Exam, id?: string) => exam?.subjects.find((s) => s.id === id);
 export function getChapter(subject?: Subject, id?: string): Chapter | undefined {
@@ -55,7 +78,12 @@ export function getChapter(subject?: Subject, id?: string): Chapter | undefined 
 }
 /** Real exam logo if one has been added to public/exam-logos and listed in logos.json; otherwise undefined (UI shows a monogram). */
 export const examLogo = (examId: string): string | undefined => (logosJson as Record<string, string>)[examId];
-export const examHasContent = (e: Exam) => e.subjects.length > 0;
+/** Has questions to practise. Never reads the chapter list of a lazy exam, so it is safe to call for every exam at once. */
+export const examHasContent = (e: Exam) => !!e.lazy || e.subjects.length > 0;
+/** Every exam with questions, biggest first inside each group (catalogue order). */
+export const liveExams = (): Exam[] => catalog.groups.flatMap(examsOfGroup).filter(examHasContent);
+/** Exams with dated papers (paper-wise practice and paper tests). The rest are chapter-wise only. */
+export const hasPapers = (e: Exam) => e.paperwise !== false;
 
 /* ── urls ── */
 export const examUrl = (e: Exam) => `/past-years/${e.group}/${e.id}`;
@@ -113,7 +141,7 @@ export function chaptersQuestions(examId: string, keys: string[]): Question[] {
   return loadAll<Question[]>(have.map((k) => `ch/${examId}/${k}.json`)).flatMap((x) => x ?? []);
 }
 export const paperQuestions = (paperId: string): Question[] => (getPaper(paperId) ? load<Question[]>(`paper/${paperId}.json`) ?? [] : []);
-const shard = (id: string) => { let h = 0; for (const ch of id) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return h % 64; };
+const shard = (id: string) => { let h = 0; for (const ch of id) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return h % 256; };
 type Loc = Record<string, [exam: string, subject: string, chapter: string, url: string]>;
 /** Questions by id (bookmarks, notes, saved tests, old links). Unknown ids are left out. */
 export function getQuestions(ids: string[]): Question[] {
@@ -132,19 +160,26 @@ export const featuredQuestions = (): Question[] => load<Question[]>('featured.js
 export interface SiteSummary { total: number; exams: Record<string, { total: number; papers: number; chapters: number; minYear: number | null; maxYear: number | null; hot: { key: string; weightage: number }[] }> }
 export const siteSummary = (): SiteSummary => load<SiteSummary>('site.json') ?? { total: 0, exams: {} };
 
+/* ── blog ── */
+export interface BlogMeta { slug: string; title: string; description: string; category: string; exams: string[]; minutes: number }
+export interface BlogPost extends BlogMeta { html: string }
+export const blogIndex = (): BlogMeta[] => load<BlogMeta[]>('blog/index.json') ?? [];
+export const blogPost = (slug?: string): BlogPost | null => (slug && /^[a-z0-9-]+$/.test(slug) ? load<BlogPost>(`blog/${slug}.json`) : null);
+
 /* ── search ── */
 export interface SearchHit { kind: 'exam' | 'chapter' | 'question'; title: string; sub: string; url: string; text?: string; examId: string }
-export function search(query: string, limit = 30): SearchHit[] {
+type SearchLine = [text: string, topic: string, paper: string | number, url: string];
+/** Exam names are matched across the whole site. Chapters and question text are matched inside `scope` (exam ids), so a search never downloads every exam. */
+export function search(query: string, limit = 30, scope: string[] = []): SearchHit[] {
   const q = query.trim().toLowerCase();
   if (q.length < 2) return [];
   const hits: SearchHit[] = [];
-  for (const e of catalog.exams) {
-    if (e.name.toLowerCase().includes(q)) hits.push({ kind: 'exam', title: e.name, sub: `${getGroup(e.group)?.name} · Exam`, url: examUrl(e), examId: e.id });
-    for (const s of e.subjects) for (const u of s.units) for (const c of u.chapters)
-      if (c.name.toLowerCase().includes(q)) hits.push({ kind: 'chapter', title: c.name, sub: `${e.name} · ${s.name} · Chapter`, url: chapterUrl(e, s.id, c.id), examId: e.id });
-  }
-  const exams = catalog.exams.filter(examHasContent);
-  const lines = loadAll<[id: string, text: string, topic: string, paper: string, url: string][]>(exams.map((e) => `search/${e.id}.json`));
-  lines.forEach((list, i) => { for (const [, text, topic, paper, url] of list ?? []) { if (hits.length >= limit) return; if ((text + ' ' + topic).toLowerCase().includes(q)) hits.push({ kind: 'question', title: topic, sub: paper, url, text, examId: exams[i].id }); } });
+  for (const e of catalog.exams) if (e.name.toLowerCase().includes(q)) hits.push({ kind: 'exam', title: e.name, sub: `${getGroup(e.group)?.name} · ${examHasContent(e) ? 'Exam' : 'Coming soon'}`, url: examUrl(e), examId: e.id });
+  hits.splice(8);
+  const exams = scope.map((id) => getExam(id)).filter((e): e is Exam => !!e && examHasContent(e));
+  for (const e of exams) for (const s of e.subjects) for (const u of s.units) for (const c of u.chapters)
+    if (c.name.toLowerCase().includes(q) && hits.length < limit) hits.push({ kind: 'chapter', title: c.name, sub: `${e.name} · ${s.name} · Chapter`, url: chapterUrl(e, s.id, c.id), examId: e.id });
+  const lines = loadAll<SearchLine[]>(exams.map((e) => `search/${e.id}.json`));
+  lines.forEach((list, i) => { for (const [text, topic, paper, url] of list ?? []) { if (hits.length >= limit) return; if ((text + ' ' + topic).toLowerCase().includes(q)) hits.push({ kind: 'question', title: topic || exams[i].name, sub: typeof paper === 'number' ? (paper ? `${exams[i].name} ${paper}` : exams[i].name) : paper, url, text, examId: exams[i].id }); } });
   return hits.slice(0, limit);
 }

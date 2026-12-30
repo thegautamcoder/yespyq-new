@@ -24,4 +24,6 @@ export function PaperTag({ q, className = 'paper-tag' }: { q: Question; classNam
 export const groupPhoto = (groupId: string, small = false) => new URL(`${import.meta.env.BASE_URL}photos/${groupId}${small && window.devicePixelRatio < 1.5 ? '-sm' : ''}.jpg`, document.baseURI).href;
 /** Exams with their own photo; every other exam uses its group's. JEE Main = an NIT, JEE Advanced = an IIT. */
 const OWN_PHOTO = new Set(['jee-main']);
-export const photoStyle = (of: string | Exam, small = false) => ({ '--photo': `url("${groupPhoto(typeof of === 'string' ? of : OWN_PHOTO.has(of.id) ? of.id : of.group, small)}")` }) as React.CSSProperties;
+/** Groups that have a photo file; any other group falls back to the general one. */
+const HAS_PHOTO = new Set(['jee', 'medical', 'gate', 'civil-services', 'defence', 'ssc', 'cbse', 'railways', 'teaching', 'banking', 'cuet', 'engineering-services', 'home', 'jee-main']);
+export const photoStyle = (of: string | Exam, small = false) => ({ '--photo': `url("${groupPhoto(HAS_PHOTO.has(typeof of === 'string' ? of : of.group) ? (typeof of === 'string' ? of : OWN_PHOTO.has(of.id) ? of.id : of.group) : 'home', small)}")` }) as React.CSSProperties;

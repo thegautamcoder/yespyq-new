@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
-import { examHasContent, examUrl, examsOfGroup, getGroups, papersUrl, subjectUrl } from '../data';
+import { automated, examHasContent, examUrl, examsOfGroup, getGroups, papersUrl, subjectUrl } from '../data';
 import { useTheme } from '../lib/store';
 import { Icon, Logo, Toaster } from './ui';
 import { UserLink } from '../pages/room/widgets';
@@ -39,12 +39,17 @@ function MegaMenu({ onClose }: { onClose: () => void }) {
         {examsOfGroup(g).map((e) => (
           <div key={e.id} className="mega-exam">
             <Link to={examUrl(e)} onClick={onClose} className="mega-exam-name"><ExamLogo exam={e} size={26} />{e.name}</Link>
-            {examHasContent(e) ? (
+            {!examHasContent(e) ? <div className="mega-subjects muted">Being added</div> : e.lazy ? (
+              <div className="mega-subjects">
+                <Link to={examUrl(e)} onClick={onClose}>{(e.count ?? 0).toLocaleString('en-IN')} questions</Link>
+                <Link to={`/test-series/${e.id}`} onClick={onClose}>Tests</Link>
+              </div>
+            ) : (
               <div className="mega-subjects">
                 {e.subjects.map((s) => <Link key={s.id} to={subjectUrl(e, s.id)} onClick={onClose}>{s.name}</Link>)}
                 <Link to={papersUrl(e)} onClick={onClose}>Paper-wise</Link>
               </div>
-            ) : <div className="mega-subjects muted">Being added</div>}
+            )}
           </div>
         ))}
       </div>
@@ -69,11 +74,13 @@ export function Header() {
     <header className="header">
       <div className="header-in" ref={wrap}>
         <button className="icon-btn only-mobile" onClick={() => setDrawer(true)} aria-label="Open menu"><Icon name="menu" size={22} /></button>
-        <Logo /><span className="beta">Beta</span>
+        <Logo />
         <nav className="nav only-desktop">
           <button className={`nav-link ${mega ? 'on' : ''}`} onClick={() => setMega((v) => !v)} aria-expanded={mega}>Exams <Icon name="down" size={14} /></button>
           <NavLink className="nav-link" to="/test-series">Tests</NavLink>
           <NavLink className="nav-link" to="/room">PYQ Party</NavLink>
+          <NavLink className="nav-link" to="/print">Print PYQ</NavLink>
+          <NavLink className="nav-link" to="/blog">Blog</NavLink>
         </nav>
         <div className="header-search only-desktop"><SearchBox key={loc.search} /></div>
         <div className="header-right">
@@ -91,6 +98,8 @@ export function Header() {
             <div className="drawer-head"><Logo /><button className="icon-btn" onClick={() => setDrawer(false)} aria-label="Close menu"><Icon name="close" /></button></div>
             <Link className="drawer-link" to="/test-series">Tests</Link>
             <Link className="drawer-link" to="/room">PYQ Party</Link>
+            <Link className="drawer-link" to="/print">Print your own PYQ</Link>
+            <Link className="drawer-link" to="/blog">Blog</Link>
             <UserLink className="drawer-link" />
             <div className="drawer-label">Exams</div>
             {getGroups().map((g) => (
@@ -111,9 +120,9 @@ export function Footer() {
     <footer className="footer">
       <div className="footer-in">
         <div><Logo /><p className="muted">Previous-year questions with solutions, organised chapter by chapter and paper by paper.</p></div>
-        <div><h4>Practice</h4><Link to="/">All exams</Link><Link to="/test-series">Tests</Link><Link to="/room">PYQ Party</Link></div>
+        <div><h4>Practice</h4><Link to="/">All exams</Link><Link to="/test-series">Tests</Link><Link to="/room">PYQ Party</Link><Link to="/print">Print your own PYQ</Link></div>
         <div><h4>Popular</h4><Link to="/past-years/jee/jee-main">JEE Main PYQs</Link><Link to="/past-years/medical/neet">NEET PYQs</Link><Link to="/past-years/year-wise/jee/jee-main">JEE Main papers</Link></div>
-        <div><h4>YesPYQ</h4><span className="muted">Beta. Questions are samples for now.</span><Link to="/credits">Photo credits</Link></div>
+        <div><h4>YesPYQ</h4><span className="muted">Real previous-year questions, checked one by one.</span><Link to="/blog">Blog</Link><Link to="/credits">Photo credits</Link></div>
       </div>
     </footer>
   );
@@ -128,6 +137,8 @@ function TabBar() {
 export function Layout({ children }: { children: ReactNode }) {
   const loc = useLocation();
   useEffect(() => { if (!loc.hash) window.scrollTo(0, 0); }, [loc.pathname, loc.search, loc.hash]);
+  // A scripted browser sent to copy the question bank gets no questions, only this note.
+  if (automated) return <main className="main"><div className="page nf"><h1>Automated browsing is switched off</h1><p className="muted">YesPYQ is for students practising in a normal browser. If that is you, open this page in your usual browser window.</p></div></main>;
   return (
     <>
       <Header />

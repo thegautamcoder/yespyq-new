@@ -13,6 +13,7 @@ const CONTENT = process.env.QC_CONTENT ?? ROOT + 'content';   // another folder 
 const lenient = !!process.env.QC_CONTENT;                      // bulk runs judge the question itself, not where it sits in the catalogue
 const questions = JSON.parse(readFileSync(CONTENT + '/questions.json', 'utf8'));
 const catalog = JSON.parse(readFileSync(ROOT + 'src/data/catalog.json', 'utf8'));
+for (const e of catalog.exams) e.subjects ??= [];   // lazy exams keep their chapter list outside the bundled catalogue
 const qcPath = CONTENT + '/qc.json';
 const old = JSON.parse(readFileSync(qcPath, 'utf8'));
 const reviewPath = CONTENT + '/qc-review.json';
@@ -23,7 +24,9 @@ const hash = (q) => createHash('sha1').update(JSON.stringify(q)).digest('hex').s
 const text = (h = '') => h.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
 const LETTERS = 'ABCDEFGH';
 const RESERVED = ['past-years', 'room', 'search', 'login', 'credits', 'test-series', 'test-analysis', 'qc', 'assets', 'photos', 'exam-logos', 'sample-images', 'pyq', 'practice'];
-const BRANDS = ['allen', 'pw', 'physicswallah', 'wallah', 'aakash', 'fiitjee', 'unacademy', 'byju', 'byjus', 'vedantu', 'examside', 'examgoal', 'narayana', 'chaitanya', 'embibe', 'testbook', 'doubtnut', 'toppr', 'careers360', 'mathongo', 'vidyamandir', 'bansal', 'etoos'];
+// Science papers: any coaching name is a leak. General-knowledge papers (bulk runs) also use Narayana, Chaitanya, Bansal, Aakash as people's names, so only real brand names count there.
+const BRANDS = lenient ? ['allen', 'pw', 'physicswallah', 'wallah', 'fiitjee', 'unacademy', 'byju', 'byjus', 'vedantu', 'examside', 'examgoal', 'embibe', 'testbook', 'doubtnut', 'toppr', 'careers360', 'mathongo', 'gradeup', 'oliveboard', 'adda247']
+  : ['allen', 'pw', 'physicswallah', 'wallah', 'aakash', 'fiitjee', 'unacademy', 'byju', 'byjus', 'vedantu', 'examside', 'examgoal', 'narayana', 'chaitanya', 'embibe', 'testbook', 'doubtnut', 'toppr', 'careers360', 'mathongo', 'vidyamandir', 'bansal', 'etoos'];
 const idCount = new Map(); for (const q of questions) idCount.set(q.id, (idCount.get(q.id) ?? 0) + 1);
 
 function mathErrors(html = '') {
@@ -52,7 +55,8 @@ function dataChecks(q, ids, warn) {
   }
   const seen = text([q.content?.english, q.solution?.english, q.topic, ...(q.options?.english ?? []).map((o) => o.html)].join(' ')).toLowerCase().match(/[a-z0-9]+/g) ?? [];
   const plainAll = seen.join(' ');
-  const brand = seen.find((w) => BRANDS.includes(w) && !(w === 'allen' && /allen s (rule|law)/.test(plainAll))); // Allen's rule is biology, not a coaching name if (brand) p.push(`coaching or competitor name "${brand}" appears in the question`);
+  const brand = seen.find((w) => BRANDS.includes(w) && !(w === 'allen' && /allen s (rule|law)/.test(plainAll))); // Allen's rule is biology, not a coaching name
+  if (brand) p.push(`coaching or competitor name "${brand}" appears in the question`);
   const en = q.content?.english ?? q.content?.hindi ?? ''; const hasPic = /<img|<svg/.test(en + (q.passage?.english ?? '')) || (q.images?.length ?? 0) > 0;
   if (!hasPic && /\b(as shown|shown in the (figure|diagram|graph|circuit)|figure (below|above|shown)|in the (figure|diagram|circuit) (below|above|shown)|graph is shown|following (figure|diagram|graph))\b/i.test(text(en))) p.push('question refers to a figure but has no image');
   if ((q.images ?? []).some((src) => !en.includes(src) && !(q.passage?.english ?? '').includes(src))) p.push('image listed but not placed in the question');

@@ -1,5 +1,5 @@
 import { Link, useParams, useSearchParams } from 'react-router-dom';
-import { LANG_LABEL, examHasContent, examTotal, examUrl, formatDate, getExam, getGroup, getPaper, getPapers, paperQuestions, papersUrl, paperUrl, type Exam, type Paper, type PaperInfo } from '../data';
+import { LANG_LABEL, examHasContent, examTotal, examUrl, formatDate, getExam, getGroup, getPaper, getPapers, hasPapers, paperQuestions, papersUrl, paperUrl, type Exam, type Paper, type PaperInfo } from '../data';
 import { fmtDur, loadAttempt, summarise } from '../lib/test';
 import { chapterProgress, useProgress, type Solved } from '../lib/progress';
 import { Breadcrumb, Icon, PdfButton } from '../components/ui';
@@ -56,6 +56,15 @@ export default function PapersPage() {
   const exam = getExam(examId);
   const { solved } = useProgress();
   if (!exam || exam.group !== group) return <NotFound what="exam" />;
+  if (examHasContent(exam) && !hasPapers(exam)) return (
+    <div className="page l2-papers">
+      <header className="l2-band l2-band-wide" style={photoStyle(exam)}>
+        <Breadcrumb items={[{ label: getGroup(exam.group)!.name, to: `/#${exam.group}` }, { label: exam.name, to: examUrl(exam) }, { label: 'Paper-wise' }]} />
+        <div className="l2-band-row"><ExamLogo exam={exam} size={62} className="ready" /><div className="l2-band-title"><h1>{exam.name} previous year questions</h1><span>These questions are sorted chapter by chapter. Shift-by-shift papers are not available for this exam yet.</span></div></div>
+      </header>
+      <div className="empty"><div className="empty-mark"><Icon name="list" size={26} /></div><h3>Practise {exam.name} chapter-wise</h3><p className="muted">{examTotal(exam.id).toLocaleString('en-IN')} questions with worked solutions, grouped by subject and chapter, each tagged with its year where known.</p><div className="actions center"><Link className="btn primary" to={examUrl(exam)}>Open chapters</Link><Link className="btn" to={`/test-series/${exam.id}`}>Chapter tests</Link></div></div>
+    </div>
+  );
   const papers = getPapers(exam.id);
   const years = [...new Set(papers.map((p) => p.year))];
   const dated = years.filter((y): y is number => !!y);

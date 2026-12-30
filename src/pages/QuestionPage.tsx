@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { ExamLogo, photoStyle } from '../components/ExamLogo';
 import { Link, Navigate, useLocation, useParams } from 'react-router-dom';
 import { writeStore } from '../lib/store';
-import { ready, chapterQuestions, chapterStats, chapterUrl, examUrl, formatDate, getChapter, getExam, getGroup, getPaper, getQuestion, getSubject, paperIdOf, paperUrl, questionIdFromSlug, questionUrl, stripHtml, subjectUrl, testUrl } from '../data';
+import { ready, chapterQuestions, chapterStats, chapterUrl, examUrl, formatDate, getChapter, getExam, getGroup, getPaper, getQuestion, getSubject, hasPapers, paperIdOf, paperUrl, questionIdFromSlug, questionUrl, stripHtml, subjectUrl, testUrl } from '../data';
 import { chapterProgress, useProgress } from '../lib/progress';
 import { Breadcrumb, Icon, PdfButton } from '../components/ui';
 import { ChapterSidebar, TestCard } from '../components/Sidebar';
@@ -40,7 +40,8 @@ export default function QuestionPage() {
   const sessionRight = Object.values(done).filter((o) => o === 'correct').length;
   const byPaper = new Map<string, number>();
   for (const x of all) byPaper.set(paperIdOf(x), (byPaper.get(paperIdOf(x)) ?? 0) + 1);
-  const papers = [...byPaper].map(([pid, n]) => ({ p: getPaper(pid)!, pid, n })).sort((a, b) => (b.p.paperDate ?? '').localeCompare(a.p.paperDate ?? ''));
+  // exams without dated papers have no paper pages; a paper that was not listed (a very large year-wide set) is left out too
+  const papers = (hasPapers(exam) ? [...byPaper].map(([pid, n]) => ({ p: getPaper(pid), pid, n })) : []).filter((x): x is { p: NonNullable<ReturnType<typeof getPaper>>; pid: string; n: number } => !!x.p).sort((a, b) => (b.p.paperDate ?? '').localeCompare(a.p.paperDate ?? ''));
   const maxN = Math.max(...papers.map((x) => x.n), 1);
   const years = chapterStats(exam.id, subject.id, chapter.id).years.slice(0, 6).reverse();
   const maxW = Math.max(...years.map((y) => y.weightage), 1);
@@ -101,7 +102,7 @@ export default function QuestionPage() {
           </div>
         </div>
 
-        <section className="by-paper l2-bypaper">
+        {papers.length > 0 && <section className="by-paper l2-bypaper">
           <h2>{chapter.name} by paper</h2>
           <div className="l2-bypaper-grid">
             {papers.map(({ p, pid, n }) => (
@@ -112,7 +113,7 @@ export default function QuestionPage() {
               </Link>
             ))}
           </div>
-        </section>
+        </section>}
       </div>
       <aside className="rail l2-rail">
         <TestCard exam={exam} subjectId={subject.id} chapterId={chapter.id} chapterName={chapter.name} available={all.length} />

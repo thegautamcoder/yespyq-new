@@ -3,7 +3,8 @@ import { useEffect, useState } from 'react';
 import type { Question } from '../data';
 import { paperName } from '../data';
 import { RichHtml } from './RichHtml';
-export interface PrintJob { title: string; questions: Question[]; solutions: boolean }
+/** solutions: answers with worked solutions after the questions. answerKey: just the answer of each question. lang: which language version to print (falls back to English). */
+export interface PrintJob { title: string; questions: Question[]; solutions: boolean; answerKey?: boolean; lang?: string; subtitle?: string; nameLine?: boolean }
 export const printPdf = (job: PrintJob) => window.dispatchEvent(new CustomEvent('yespyq:print', { detail: job }));
 export function PrintSheet() {
   const [job, setJob] = useState<PrintJob | null>(null);
@@ -18,14 +19,19 @@ export function PrintSheet() {
     return () => { live = false; window.removeEventListener('afterprint', end); document.title = old; };
   }, [job]);
   if (!job) return null;
+  const L = job.lang ?? 'english';
+  const pick = <T,>(m?: Record<string, T>) => (m ? m[L] ?? m.english ?? Object.values(m)[0] : undefined);
   return (
     <div className="print-sheet">
-      <header><b>YesPYQ</b><span>{job.title}</span><i>{job.questions.length} questions{job.solutions ? ', with solutions' : ''}</i></header>
+      <header><b>YesPYQ</b><span>{job.title}</span><i>{job.subtitle ?? `${job.questions.length} questions${job.solutions ? ', with solutions' : ''}`}</i></header>
+      {job.nameLine && <p className="ps-name"><span>Name</span><span>Date</span><span>Score ______ / {job.questions.length}</span></p>}
       {job.questions.map((q, i) => (
-        <section key={q.id}><h4>{i + 1}. <small>{paperName(q)}</small></h4>{q.passage && <RichHtml html={q.passage.english} />}<RichHtml html={q.content.english ?? Object.values(q.content)[0]} />
-          {q.options.english && <ol type="A">{q.options.english.map((o, k) => <li key={k}><RichHtml html={o.html} /></li>)}</ol>}</section>
+        <section key={q.id}><h4>{i + 1}. <small>{paperName(q)}</small></h4>{q.passage && <RichHtml html={pick(q.passage)} />}<RichHtml html={pick(q.content)} />
+          {pick(q.options) && <ol type="A">{pick(q.options)!.map((o, k) => <li key={k}><RichHtml html={o.html} /></li>)}</ol>}</section>
       ))}
-      {job.solutions && <><h3>Answers and solutions</h3>{job.questions.map((q, i) => <section key={q.id}><h4>{i + 1}. {q.answer ? `Answer: ${q.answer}` : 'Answer not available'}</h4>{q.solution.english && <RichHtml html={q.solution.english} />}</section>)}</>}
+      {job.solutions && <><h3>Answers and solutions</h3>{job.questions.map((q, i) => <section key={q.id}><h4>{i + 1}. {q.answer ? `Answer: ${q.answer}` : 'Answer not available'}</h4>{pick(q.solution) && <RichHtml html={pick(q.solution)} />}</section>)}</>}
+      {job.answerKey && !job.solutions && <><h3>Answer key</h3><ol className="ps-key">{job.questions.map((q) => <li key={q.id}>{q.answer ?? '—'}</li>)}</ol></>}
+      <footer className="ps-foot">Made on yespyq.com</footer>
     </div>
   );
 }

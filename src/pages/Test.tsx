@@ -85,7 +85,7 @@ function Intro({ def, requested, onStart }: { def: TestDef; requested?: number; 
   const firstPass = Math.round(def.durationSec * 0.7), secondPass = def.durationSec - firstPass;
   const rules: [string, string, string][] = [
     ['clock', 'The clock never pauses', 'It starts the moment you begin and the test submits itself when time runs out.'],
-    ['target', `+${plus} right, ${minus} wrong, 0 blank`, 'Same marking as the real exam, so a blind guess costs you here too.'],
+    ['target', minus ? `+${plus} right, ${minus} wrong, 0 blank` : `+${plus} for each right answer`, exam.practiceMarking ? 'Practice marking with no negative marks. Check your exam notice for the real scheme.' : minus ? 'Same marking as the real exam, so a blind guess costs you here too.' : 'No negative marking, so attempt every question.'],
     ['flag', 'Jump around, mark for later', 'Move between questions freely and flag anything you want to revisit.'],
     ['check', 'Saved on this device', 'A refresh or a closed tab will not lose your answers or your time.'],
   ];
@@ -120,7 +120,7 @@ function Intro({ def, requested, onStart }: { def: TestDef; requested?: number; 
         </div>
       </section>
       <div className="page narrow t2-intro-body">
-        {requested && requested > n && <p className="note">This chapter has {n} questions so far, so the test uses all of them.</p>}
+        {requested && requested > n && <p className="note">This chapter has {n} question{n === 1 ? '' : 's'} so far, so the test uses all of them.</p>}
         <h2 className="t2-h">Before you start</h2>
         <div className="t2-rules">
           {rules.map(([ic, t, d], i) => (
@@ -394,17 +394,6 @@ function Result({ def, attempt, update, onRetake }: { def: TestDef; attempt: Att
           </table>
         </div>
       </div>
-
-      <Reveal><div className="card teaser t2-teaser">
-        <div className="teaser-blur" aria-hidden="true"><div className="tile"><i>Predicted percentile</i><b>94.2</b></div><div className="tile"><i>Silly mistakes</i><b>−8</b></div><div className="tile"><i>Within reach</i><b>+17</b></div><div className="tile"><i>Rank range</i><b>8k–11k</b></div></div>
-        <div className="teaser-over">
-          <span className="lock"><Icon name="lock" size={22} /></span>
-          <h3>See what a full analysis looks like</h3>
-          <p className="muted">Percentile and rank prediction, marks you could have saved, speed bands, your path through the paper and a comparison with toppers.</p>
-          <div className="actions center"><Link className="btn primary" to="/test-analysis/sample/overview">See a sample analysis</Link><Link className="btn" to="/test-series">More tests</Link></div>
-        </div>
-      </div></Reveal>
-
       <section>
         <div className="review-head">
           <h2>Review with solutions</h2>

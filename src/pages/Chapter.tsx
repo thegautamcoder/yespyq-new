@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { TYPE_LABEL, TYPE_ORDER, TYPE_SHORT, chapterQuestions, chapterStats, examUrl, getChapter, getExam, getGroup, getSubject, questionUrl, subjectUrl, testUrl } from '../data';
+import { TYPE_LABEL, TYPE_ORDER, TYPE_SHORT, chapterQuestions, chapterStats, examUrl, getChapter, getExam, getGroup, getSubject, hasPapers, questionUrl, subjectUrl, testUrl } from '../data';
 import { Breadcrumb, Empty, Icon, PdfButton, Trend } from '../components/ui';
 import { ChapterSidebar } from '../components/Sidebar';
 import { RichHtml } from '../components/RichHtml';
@@ -13,6 +13,7 @@ import { NotFound } from './Exam';
 import { ExamLogo, PaperTag, photoStyle } from '../components/ExamLogo';
 import './examchapter.css';
 
+const STEP = 60;   // question rows drawn at a time
 export default function ChapterPage() {
   const { group, exam: examId, subject: subjectId, chapter: chapterId } = useParams();
   const exam = getExam(examId);
@@ -21,9 +22,12 @@ export default function ChapterPage() {
   const [table, setTable] = useState(false);
   const [type, setType] = useState<string>('all');
   const [topic, setTopic] = useState<string | null>(null);
+  const [limit, setLimit] = useState(STEP);
+  const [allTopics, setAllTopics] = useState(false);
   const prog = useProgress();
   useEffect(() => { if (exam && subject && chapter) writeStore('last', { title: chapter.name, sub: `${exam.name} · ${subject.name}`, url: `/past-years/${exam.group}/${exam.id}/${subject.id}/${chapter.id}` }); }, [exam, subject, chapter]);
-  useEffect(() => { setType('all'); setTopic(null); }, [chapterId]);
+  useEffect(() => { setType('all'); setTopic(null); setLimit(STEP); setAllTopics(false); }, [chapterId]);
+  useEffect(() => { setLimit(STEP); }, [type, topic]);
   if (!exam || exam.group !== group || !subject || !chapter) return <NotFound what="chapter" />;
   const qs = chapterQuestions(exam.id, subject.id, chapter.id);
   const st = chapterStats(exam.id, subject.id, chapter.id);
@@ -34,8 +38,14 @@ export default function ChapterPage() {
   const recent = st.years.slice(0, 8); // charts and the summary look at the latest 8 years; the table below lists every year
   const years = [...recent].reverse();
   const maxW = Math.max(...years.map((y) => y.weightage), 1);
-  const topics = [...new Set(qs.map((q) => q.topic).filter(Boolean))].map((t) => ({ t, n: qs.filter((q) => q.topic === t).length, done: qs.filter((q) => q.topic === t && prog.solved[q.id] === 'correct').length }));
-  const shown = qs.filter((q) => (type === 'all' || q.type === type) && (!topic || q.topic === topic));
+  const byTopic = new Map<string, { n: number; done: number }>();
+  for (const q of qs) if (q.topic) { const x = byTopic.get(q.topic) ?? { n: 0, done: 0 }; x.n++; if (prog.solved[q.id] === 'correct') x.done++; byTopic.set(q.topic, x); }
+  const topicsAll = [...byTopic].map(([t, x]) => ({ t, ...x })); const manyTopics = topicsAll.length > 18;
+  const topics = manyTopics && !allTopics ? [...topicsAll].sort((a, b) => b.n - a.n).slice(0, 14) : topicsAll;
+  const matching = qs.filter((q) => (type === 'all' || q.type === type) && (!topic || q.topic === topic));
+  const shown = matching.slice(0, limit);       // a big chapter is drawn a screenful at a time
+  const numberOf = new Map(qs.map((q, i) => [q.id, i + 1]));
+  const papersOn = hasPapers(exam);
   const asked = recent.filter((y) => y.questions > 0).length;
   const per = st.latest?.avgPerPaper ?? 0;
   return (
@@ -62,7 +72,7 @@ export default function ChapterPage() {
           {qs.length > 0 && (
             <div className="cp-stats">
               <div><b><CountUp value={st.total} /></b><i>total questions</i></div>
-              <div><b><CountUp value={st.papers} /></b><i>papers covered</i></div>
+              {papersOn ? <div><b><CountUp value={st.papers} /></b><i>papers covered</i></div> : <div><b><CountUp value={topicsAll.length} /></b><i>topics</i></div>}
               <div><b>{st.latest ? <CountUp value={st.latest.weightage} decimals={1} suffix="%" /> : '—'}</b><i>weightage in {st.latest?.year ?? '—'} {st.latest && <Trend change={st.latest.change} />}</i></div>
               <div><b><CountUp value={st.yearsCovered} /></b><i>years covered{st.minYear ? ` · ${st.minYear}–${st.maxYear}` : ''}</i></div>
             </div>
@@ -72,7 +82,7 @@ export default function ChapterPage() {
           <>
             <div className="cp-duo">
               <div className="card trend-card">
-                <div className="trend-head"><div><b>How often it is asked</b><span className="muted small">share of the paper, year by year</span></div><button className="btn small" onClick={() => setTable(!table)} aria-expanded={table}><Icon name="chart" />{table ? 'Hide' : 'Year-wise'} statistics</button></div>
+                <div className="trend-head"><div><b>How often it is asked</b><span className="muted small">{papersOn ? 'share of the paper, year by year' : "share of each year's questions"}</span></div><button className="btn small" onClick={() => setTable(!table)} aria-expanded={table}><Icon name="chart" />{table ? 'Hide' : 'Year-wise'} statistics</button></div>
                 <div className="trend-chart" role="img" aria-label="Weightage by year">
                   {years.map((y, i) => (
                     <div key={y.year} className={`tc-col ${y === st.latest ? 'latest' : ''}`} title={`${y.year}: ${y.questions} questions, ${y.weightage.toFixed(1)}%`}>
@@ -93,7 +103,7 @@ export default function ChapterPage() {
               </div>
               <div className="read-card">
                 <span className="read-tag"><Icon name="target" size={14} />What this means for you</span>
-                <p>Asked in <b>{asked} of the last {recent.length} years</b>{per > 0 ? <>, about <b>{per >= 1 ? `${per.toFixed(1)} questions per paper` : `1 question in every ${Math.round(1 / per)} papers`}</b></> : ''}.</p>
+                <p>Asked in <b>{asked} of the last {recent.length} years</b>{per > 0 && papersOn ? <>, about <b>{per >= 1 ? `${per.toFixed(1)} questions per paper` : `1 question in every ${Math.round(1 / per)} papers`}</b></> : ''}.</p>
                 <p>{(st.latest?.change ?? 0) > 0 ? 'Its share is growing, so do not skip it.' : (st.latest?.change ?? 0) < 0 ? 'Its share dipped this year, but it still shows up regularly.' : 'Its share is steady.'}{st.byType.numerical ? ' Expect at least one numerical-type question.' : ''}</p>
                 <div className="read-types">{TYPE_ORDER.filter((t) => st.byType[t]).map((t) => <span key={t}><b>{st.byType[t]}</b>{TYPE_SHORT[t]}</span>)}</div>
               </div>
@@ -105,10 +115,10 @@ export default function ChapterPage() {
               </div>
             </div>
             <div className="qfilter">
-              <div className="list-head"><h2>Questions <span className="muted h-count">{shown.length}{shown.length !== qs.length ? ` of ${qs.length}` : ''}</span></h2>
+              <div className="list-head"><h2>Questions <span className="muted h-count">{matching.length}{matching.length !== qs.length ? ` of ${qs.length}` : ''}</span></h2>
                 <div className="seg"><button className={type === 'all' ? 'on' : ''} onClick={() => setType('all')}>All <span className="count">{qs.length}</span></button>{TYPE_ORDER.filter((t) => st.byType[t]).map((t) => <button key={t} id={`type-${t}`} className={type === t ? 'on' : ''} onClick={() => setType(t)}>{TYPE_LABEL[t]} <span className="count">{st.byType[t]}</span></button>)}</div>
               </div>
-              <div className="topic-row"><span className="muted small">Topics</span>{topics.map(({ t, n, done }) => <button key={t} className={`topic ${topic === t ? 'on' : ''} ${done === n ? 'done' : ''}`} onClick={() => setTopic(topic === t ? null : t)}>{done === n && <Icon name="check" size={12} />}{t}<span>{n}</span></button>)}</div>
+              <div className="topic-row"><span className="muted small">Topics</span>{topics.map(({ t, n, done }) => <button key={t} className={`topic ${topic === t ? 'on' : ''} ${done === n ? 'done' : ''}`} onClick={() => setTopic(topic === t ? null : t)}>{done === n && <Icon name="check" size={12} />}{t}<span>{n}</span></button>)}{manyTopics && <button className="topic topic-more" onClick={() => setAllTopics(!allTopics)}>{allTopics ? 'Fewer topics' : `All ${topicsAll.length} topics`}</button>}</div>
             </div>
             {shown.length === 0 && <div className="empty small"><div className="muted">No questions match this filter.</div></div>}
             {TYPE_ORDER.filter((t) => shown.some((q) => q.type === t)).map((t) => (
@@ -117,7 +127,7 @@ export default function ChapterPage() {
                 <div className="q-rows">
                   {shown.filter((q) => q.type === t).map((q) => (
                     <Link key={q.id} to={questionUrl(q)} className={`q-row ${prog.solved[q.id] ?? ''}`}>
-                      <span className={`qrow-num ${prog.solved[q.id] ?? ''}`}>{prog.solved[q.id] === 'correct' ? <Icon name="check" size={16} /> : qs.indexOf(q) + 1}</span>
+                      <span className={`qrow-num ${prog.solved[q.id] ?? ''}`}>{prog.solved[q.id] === 'correct' ? <Icon name="check" size={16} /> : numberOf.get(q.id)}</span>
                       <span className="qrow-body">
                         <RichHtml html={q.content.english ?? Object.values(q.content)[0]} className="qrow-text" />
                         <span className="q-meta"><PaperTag q={q} />{q.topic && <span className="chip">{q.topic}</span>}{q.difficulty && <span className={`diff ${q.difficulty}`}><i /><i /><i />{q.difficulty}</span>}{Object.keys(q.content).length > 1 && <span className="chip">हिन्दी</span>}</span>
@@ -128,6 +138,7 @@ export default function ChapterPage() {
                 </div>
               </section>
             ))}
+            {matching.length > shown.length && <div className="tile-more"><button className="btn" onClick={() => setLimit(limit + STEP)}>Show {Math.min(STEP, matching.length - shown.length)} more <span className="muted">· {matching.length - shown.length} left</span></button></div>}
           </>
         )}
       </div>
