@@ -57,7 +57,7 @@ export function questionUrl(q) {
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const formatDate = (iso, withYear = true) => { if (!iso) return ''; const [y, m, d] = iso.split('-').map(Number); return `${d} ${MONTHS[m - 1]}${withYear ? ' ' + y : ''}`; };
 const paperIdOf = (q) => slugify([q.exam, q.year ?? 'undated', q.paperDate ? formatDate(q.paperDate, false) : '', q.shift].join(' '));
-const paperShort = (q) => [q.paperDate ? formatDate(q.paperDate) : q.year ? String(q.year) : 'Year not tagged', q.shift].filter(Boolean).join(' · ');
+const paperShort = (q) => [q.paperDate ? formatDate(q.paperDate) : q.year ? String(q.year) : q.kind === 'practice' ? 'Practice question' : 'Year not tagged', q.shift].filter(Boolean).join(' · ');
 const paperName = (q) => { const exam = examOf(q.exam)?.name ?? q.exam; return q.year ? [`${exam} ${q.year}`, q.paperDate ? formatDate(q.paperDate, false) : '', q.shift].filter(Boolean).join(' · ') : `${exam} · Year not tagged`; };
 const sortKey = (q) => `${q.year ?? '0000'}|${q.paperDate ?? ''}|${q.shift}`;
 const newestFirst = (a, b) => (sortKey(a) < sortKey(b) ? 1 : sortKey(a) > sortKey(b) ? -1 : 0);
@@ -167,7 +167,7 @@ for (const exam of catalog.exams) {
     add('easy-ones', 'Easy Starters', 'Questions tagged easy in the bank', 'green', ok.filter((q) => q.difficulty === 'easy').slice(0, 300));
     add('single-correct', 'Single-Correct 200', 'Plain one-answer MCQs, newest first', 'sky', ok.filter((q) => q.type === 'mcq-single').slice(0, 200));
     const olds = examYears.length > 6 ? ok.filter((q) => q.year && q.year <= examYears[Math.min(examYears.length - 1, 8)]) : []; add('classics', 'Classics', 'Older papers that still teach', 'red', olds.slice(0, 200));
-    add('year-not-tagged', 'Untagged Extras', 'Exam questions whose year is not recorded', 'ink', ok.filter((q) => !q.year).slice(0, 200));
+    if (!exam.id.endsWith('-practice')) add('year-not-tagged', 'Untagged Extras', 'Exam questions whose year is not recorded', 'ink', ok.filter((q) => !q.year).slice(0, 200));
     { const seen = new Set(); for (let i = books.length - 1; i >= 0; i--) { if (seen.has(books[i].id)) books.splice(i, 1); else seen.add(books[i].id); } }
     if (books.length) { write(`book/${exam.id}.json`, books); routes.add(`/pyq-book/${exam.id}`); site.books = (site.books ?? 0) + books.length; }
   }

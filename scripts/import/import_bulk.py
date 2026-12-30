@@ -82,6 +82,7 @@ PACE = {'ssc': 45, 'railways': 45, 'banking': 45, 'state-exams': 45, 'defence': 
 GROUPS = {'state-exams': 'Police & Govt Jobs', 'science-pg': 'CSIR NET & IIT JAM', 'more': 'Law, MBA & Design'}
 RENAME = {'cbse': 'School Boards', 'medical': 'Medical & Pharmacy', 'banking': 'Banking & Insurance', 'civil-services': 'UPSC & State PSC', 'teaching': 'Teaching & NET', 'gate': 'GATE', 'engineering-services': 'Engineering Services'}
 VAGUE = {'JEE', 'NVS', 'AIIMS', 'Applied Skills', 'Applied Knowledge', 'OLETS', 'OMETs', 'NBHM', 'ISSO', 'PW Academy'}     # too vague to be an exam page, or not an exam
+PCAT = {'Xylem': 'School', 'Vernacular': 'Regional Language', 'NEET-JEE': 'JEE and NEET', 'CSIR NET/IIT JAM': 'CSIR NET and IIT JAM', 'CSIR NET/JRF': 'CSIR NET and IIT JAM', 'AE/JE': 'AE and JE', 'JAIIB/CAIIB': 'JAIIB and CAIIB'}
 LIVE = {'JEE Mains', 'JEE Advanced', 'NEET'}
 SUBJ = {'maths': ('mathematics', 'Mathematics'), 'math': ('mathematics', 'Mathematics'), 'हिंदी': ('hindi', 'Hindi'), 'हिन्दी': ('hindi', 'Hindi'), 'संस्कृतम्': ('sanskrit', 'Sanskrit'), 'संस्कृत': ('sanskrit', 'Sanskrit')}
 RESERVED = {'past-years', 'room', 'search', 'login', 'credits', 'test-series', 'test-analysis', 'qc', 'assets', 'photos', 'exam-logos', 'sample-images', 'data', 'pyq', 'practice', 'qimg'}
@@ -110,13 +111,15 @@ for f in sorted(glob.glob(os.path.join(HERE, 'bulk*/part*/questions.json'))):
         tags = [re.sub(r'\s+', ' ', t.replace('\xa0', ' ')).strip() for t in m['exam'].split('|')]; tags = [t for t in tags if t]
         if qid in site or any(t in LIVE for t in tags): skip['JEE Main, JEE Advanced and NEET questions (handled by the first import)'] += 1; continue
         tags = [t for t in tags if not t.startswith('No exam') and not t.startswith('unknown')]
-        if not tags: skip['no exam named (practice questions, not from a past paper)'] += 1; continue
-        tags = [t for t in tags if t not in VAGUE]
-        if not tags: skip['exam name too vague to file under an exam'] += 1; continue
+        tags = [t for t in tags if t not in VAGUE]; practice = not tags
         blob = json.dumps([q['content'], q['options'], q['solution'], q.get('passage')], ensure_ascii=False)
         if '<img' in blob or '<svg' in blob: skip['has an image (left out to save space)'] += 1; continue
-        if 'english' not in q['content']: skip['Hindi-only text (no English version yet)'] += 1; continue
-        tag = tags[0]; ex = EXAMS.get(tag)
+        L = 'english' if 'english' in q['content'] else next(iter(q['content']), None)
+        if not L: skip['question text empty'] += 1; continue
+        if practice:
+            c = PCAT.get(m['category'], m['category']); c = 'Mixed' if not c or c.startswith('(no') else c
+            ex = X(slug(c) + '-practice', c + ' Practice', 'more')
+        else: tag = tags[0]; ex = EXAMS.get(tag)
         if not ex:
             unmapped[tag] += 1; eid = slug(tag)
             if not eid or eid in RESERVED: skip['exam name cannot be used in an address'] += 1; continue
@@ -131,10 +134,10 @@ for f in sorted(glob.glob(os.path.join(HERE, 'bulk*/part*/questions.json'))):
         plain = text(after)
         if URL.search(plain) or '<a ' in after: skip['outside link still in the text'] += 1; continue
         if BRAND.search(plain) or PW.search(TAG.sub(' ', after)): skip['names another coaching or test-prep brand'] += 1; continue
-        sol = q['solution'].get('english') or ''
+        sol = q['solution'].get(L) or q['solution'].get('english') or ''
         if len(text(sol)) < 15 and '\\(' not in sol: skip['solution too short to be useful'] += 1; continue
-        if not text(q['content']['english']) and '\\(' not in q['content']['english']: skip['question text empty'] += 1; continue
-        key = (ex['id'], hashlib.sha1((text(q['content']['english']).lower() + '|' + '|'.join(text(o['html']).lower() for o in q['options'].get('english', []))).encode()).hexdigest())
+        if not text(q['content'][L]) and '\\(' not in q['content'][L]: skip['question text empty'] += 1; continue
+        key = (ex['id'], hashlib.sha1((text(q['content'][L]).lower() + '|' + '|'.join(text(o['html']).lower() for o in q['options'].get(L, []))).encode()).hexdigest())
         if key in seen_text: skip['same question already added to this exam'] += 1; continue
         seen_text.add(key)
         sub = re.sub(r'\s+', ' ', m['subject'].replace('\u200d', '')).strip(); ch = re.sub(r'\s+', ' ', m['chapter']).strip(); y = int(m['year']) if m['year'] and 1950 <= int(m['year']) <= 2026 else None
@@ -148,6 +151,7 @@ for f in sorted(glob.glob(os.path.join(HERE, 'bulk*/part*/questions.json'))):
         out = {'id': qid, 'exam': ex['id'], 'category': ex['group'], 'year': y, 'shift': '', 'paperDate': None, 'subject': sid, 'chapter': cid, 'topic': '' if m['topic'].startswith('(no') else m['topic'].strip(), 'type': q['type'], 'verified': False,
                'content': q['content'], 'options': q['options'], 'answer': q['answer'], 'solution': q['solution'], 'marking': None if q['type'] == 'other' else mark}
         if q.get('passage'): out['passage'] = q['passage']
+        if practice: out['kind'] = 'practice'; out['year'] = None
         if after != before: changed.append(out)
         by_exam[ex['id']].append(out); info.setdefault(ex['id'], ex); per_cat[m['category']] += 1
         chap[ex['id']].setdefault((sid, sname, unit), {}).setdefault(cid, cname)

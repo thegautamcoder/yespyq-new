@@ -1,8 +1,9 @@
+import { useState, type ReactNode } from 'react';
 // PYQ Book: ready-made books of real questions for each exam (Must Do 100, Top 500, the latest year, Numerical Only and more).
 // A book is only a list of question ids built at data-build time; the reader fetches ten questions a page. Marks, bookmarks and notes
 // use the same per-question tools as everywhere else, and progress is this student's own, kept on this device.
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { examBooks, examHasContent, getExam, getQuestions, type Book } from '../data';
+import { examBooks, examHasContent, getExam, getQuestions, type Book, isPracticeSet } from '../data';
 import { ExamSelect } from '../components/ExamSelect';
 import { ExamLogo } from '../components/ExamLogo';
 import { Breadcrumb, Icon, PdfButton } from '../components/ui';
@@ -13,16 +14,39 @@ import { NotFound } from './Exam';
 import './book.css';
 
 const PER = 10;
-function Cover({ b, exam, done }: { b: Book; exam: string; done: number }) {
+/** The big mark on a cover: a year, a count, or a sign for the subject. */
+const SIGNS: [RegExp, string][] = [[/math|quant|numerical ability|arithmetic/i, 'π'], [/physics/i, 'λ'], [/chemis/i, 'H₂O'], [/biolog|botany|zoolog|life/i, 'DNA'], [/english|language|comprehension/i, 'Aa'], [/hindi/i, 'अ'], [/sanskrit/i, 'ॐ'], [/reason|logic|intelligence/i, '?!'], [/computer|programming/i, '</>'], [/econom|commerce|account|financ|bank/i, '₹'], [/histor/i, '1857'], [/geograph|environment/i, 'N↑'], [/polit|civic|constitution|law|legal/i, '§'], [/general|awareness|knowledge|studies|gk/i, 'GK'], [/pedagog|child|teaching/i, 'ABC']];
+function mark(b: Book): string {
+  const y = /^pyqs-(\d{4})$/.exec(b.id); if (y) return y[1];
+  const fixed: Record<string, string> = { 'must-do': '100', 'top-500': '500', 'last-5-years': '5', 'numerical-only': '123', 'multi-correct': '✓✓', 'hard-ones': '★', 'quick-ones': '»', 'long-ones': '¶', 'easy-ones': 'A+', 'single-correct': '✓', classics: 'Old', 'year-not-tagged': '#' };
+  if (fixed[b.id]) return fixed[b.id];
+  const c = /^class-(\d+)$/.exec(b.id); if (c) return c[1];
+  return SIGNS.find(([r]) => r.test(b.title))?.[1] ?? b.title.trim().charAt(0).toUpperCase();
+}
+function Cover({ b, n, exam, done, big }: { b: Book; n: number; exam: string; done: number; big?: boolean }) {
+  const m = mark(b); const len = [...m].length;
   return (
-    <span className={`bk-cover bk-${b.color}`}>
-      <span className="bk-spine" aria-hidden="true" /><span className="bk-shine" aria-hidden="true" />
-      <i>{exam}</i>
-      <span className="bk-badge">PYQ<br />BOOK</span>
-      <b>{b.title}</b>
-      <em>{b.ids.length} questions · with solutions</em>
-      {done > 0 && <span className="bk-mark" title={`${done} solved`}>{Math.round((done / b.ids.length) * 100)}%</span>}
+    <span className={`bk3 pal${n % 8} art${(n * 3 + Math.floor(n / 8)) % 5}${big ? ' big' : ''}`}>
+      <span className="bk3-pages" aria-hidden="true" />
+      <span className="bk3-front">
+        <span className="bk3-art" aria-hidden="true" />
+        <span className={`bk3-mark l${Math.min(len, 5)}`} aria-hidden="true">{m}</span>
+        <span className="bk3-hinge" aria-hidden="true" />
+        <i>{exam}</i>
+        <b>{b.title}</b>
+        <span className="bk3-foot"><span>{b.ids.length} questions</span><span className="bk3-brand">PYQ Book</span></span>
+      </span>
+      {done > 0 && <span className="bk3-ribbon" title={`${done} solved`}>{Math.round((done / b.ids.length) * 100)}%</span>}
     </span>
+  );
+}
+function Shelf({ title, sub, children, count }: { title: string; sub: string; count: number; children: ReactNode }) {
+  const [all, setAll] = useState(false);
+  return (
+    <section className="bk-sec">
+      <div className="bk-sec-head"><div><h2>{title}</h2><span>{sub}</span></div>{count > 5 && <button className="bk-all" onClick={() => setAll(!all)}>{all ? 'Show less' : `See all ${count}`}</button>}</div>
+      <div className={`bk-case${all ? ' open' : ''}`}><div className="bk-row">{children}</div></div>
+    </section>
   );
 }
 const SHELVES: [string, string, (id: string) => boolean][] = [
@@ -34,43 +58,40 @@ const SHELVES: [string, string, (id: string) => boolean][] = [
   ['By type and level', 'Pick the kind of question you want to train', () => true],
 ];
 
+/** Books in the order they stand on the shelves, so neighbours never share a colour and a book keeps its cover. */
+function sorted(books: Book[]) {
+  const used = new Set<string>();
+  return SHELVES.map(([title, sub, test]) => { const list = books.filter((b) => !used.has(b.id) && test(b.id)); list.forEach((b) => used.add(b.id)); return { title, sub, list }; }).filter((x) => x.list.length);
+}
+
 export function BookShelf() {
   const { exam: examParam } = useParams(); const nav = useNavigate();
   const [roomExam, setRoomExam] = useStore<string>('room:exam', 'jee-main');
   const id = examParam ?? roomExam; const exam = getExam(id) && examHasContent(getExam(id)!) ? getExam(id)! : getExam('jee-main')!;
   const { solved } = useProgress(); const books = examBooks(exam.id);
   const pick = (e: string) => { setRoomExam(e); nav(`/pyq-book/${e}`); };
-  const used = new Set<string>();
-  const shelves = SHELVES.map(([title, sub, test]) => { const list = books.filter((b) => !used.has(b.id) && test(b.id)); list.forEach((b) => used.add(b.id)); return { title, sub, list }; }).filter((x) => x.list.length);
+  const shelves = sorted(books); const order = shelves.flatMap((x) => x.list);
   const opened = books.filter((b) => b.ids.some((i) => i in solved));
   const inBooks = new Set(books.flatMap((b) => b.ids)).size;
   return (
     <div className="page bk-page">
-      <header className="l2-band bk-band">
+      <header className="bk-hero">
         <Breadcrumb items={[{ label: 'PYQ Book' }]} />
-        <div className="bk-band-row">
-          <div className="bk-band-copy">
+        <div className="bk-hero-row">
+          <div className="bk-hero-copy">
             <span className="bk-logo" aria-label="PYQ Book"><span className="bk-logo-book" aria-hidden="true"><i /><i /><i /></span><b>PYQ</b><em>Book</em></span>
-            <h1>A whole library of {exam.name} PYQs. <em>Pick a book, start solving.</em></h1>
-            <p>Every book is real previous-year questions with worked solutions. Solve inside the book, bookmark and add notes, see your progress on the cover, and print it when you want paper.</p>
-            <div className="bk-for"><span>Library for</span><ExamSelect value={exam.id} onChange={pick} label="Library for" /></div>
+            <h1>Your {exam.name} bookshelf. <em>Already sorted for you.</em></h1>
+            <p>{books.length} ready-made books of {isPracticeSet(exam) ? 'practice questions' : 'real past questions'}. Open one, solve inside it, and print it when you want paper.</p>
+            <div className="bk-for"><ExamSelect value={exam.id} onChange={pick} label="Bookshelf for" />{books[0] && <Link className="btn bk-open" to={`/pyq-book/${exam.id}/${books[0].id}`}>Open {books[0].title}</Link>}</div>
+            <p className="bk-hero-note">{inBooks.toLocaleString('en-IN')} questions, every one with a solution{opened.length ? ` · ${opened.length} book${opened.length === 1 ? '' : 's'} started` : ''}</p>
           </div>
-          <div className="bk-band-stats"><span><b>{books.length}</b>books</span><span><b>{inBooks.toLocaleString('en-IN')}</b>questions inside</span><span><b>{opened.length}</b>you have opened</span></div>
+          <div className="bk-fan">{books.slice(0, 3).map((b) => <Link key={b.id} to={`/pyq-book/${exam.id}/${b.id}`} aria-label={`Open ${b.title}`}><Cover b={b} n={order.indexOf(b)} exam={exam.name} done={chapterProgress(solved, b.ids).done} big /></Link>)}</div>
         </div>
       </header>
       {books.length === 0 ? <div className="empty"><h3>No books for {exam.name} yet</h3><p className="muted">This exam needs a few more questions before a book can be made. Pick another exam above.</p></div> : shelves.map((sh) => (
-        <section key={sh.title} className="bk-sec">
-          <div className="bk-sec-head"><h2>{sh.title}</h2><span>{sh.sub} · {sh.list.length} book{sh.list.length === 1 ? '' : 's'}</span></div>
-          <div className="bk-row">
-            {sh.list.map((b) => { const p = chapterProgress(solved, b.ids); return (
-              <Link key={b.id} to={`/pyq-book/${exam.id}/${b.id}`} className="bk-book" title={b.sub}>
-                <Cover b={b} exam={exam.name} done={p.done} />
-                <span className="bk-cap"><b>{b.title}</b><i>{p.done ? `${p.done}/${b.ids.length} solved` : b.sub}</i></span>
-              </Link>
-            ); })}
-          </div>
-          <span className="bk-plank" aria-hidden="true" />
-        </section>
+        <Shelf key={exam.id + sh.title} title={sh.title} sub={sh.sub} count={sh.list.length}>
+          {sh.list.map((b) => <Link key={b.id} to={`/pyq-book/${exam.id}/${b.id}`} className="bk-book" title={b.sub}><Cover b={b} n={order.indexOf(b)} exam={exam.name} done={chapterProgress(solved, b.ids).done} /></Link>)}
+        </Shelf>
       ))}
     </div>
   );
@@ -81,31 +102,48 @@ export function BookReader() {
   const exam = getExam(examId); const { solved } = useProgress();
   const [pages, setPages] = useStore<Record<string, number>>('book:page', {});
   if (!exam || !examHasContent(exam)) return <NotFound what="book" />;
-  const book = examBooks(exam.id).find((b) => b.id === bookId);
+  const books = examBooks(exam.id); const book = books.find((b) => b.id === bookId);
   if (!book) return <NotFound what="book" />;
   const key = `${exam.id}/${book.id}`; const total = Math.ceil(book.ids.length / PER); const page = Math.min(Math.max(0, pages[key] ?? 0), total - 1);
   const ids = book.ids.slice(page * PER, page * PER + PER); const qs = getQuestions(ids);
   const p = chapterProgress(solved, book.ids);
   const go = (n: number) => { setPages({ ...pages, [key]: n }); window.scrollTo(0, 0); };
   const firstOpen = book.ids.findIndex((i) => !(i in solved));
+  const from = page * PER + 1; const to = Math.min(book.ids.length, from + PER - 1);
   return (
-    <div className="page narrow bk-reader">
-      <header className={`l2-band bk-head bk-${book.color}`}>
-        <Breadcrumb items={[{ label: 'PYQ Book', to: `/pyq-book/${exam.id}` }, { label: book.title }]} />
-        <div className="bk-head-row"><ExamLogo exam={exam} size={54} className="ready" /><div><span className="bk-kicker">{exam.name} · PYQ Book</span><h1>{book.title}</h1><p>{book.sub}</p></div></div>
-        <div className="bk-head-facts"><span><b>{p.done}</b>/{book.ids.length} solved</span><span><b>{p.right}</b> right</span><span>Page <b>{page + 1}</b> of {total}</span>
-          {firstOpen >= 0 && Math.floor(firstOpen / PER) !== page && <button className="btn small" onClick={() => go(Math.floor(firstOpen / PER))}><Icon name="bolt" />Jump to first unsolved</button>}
-          <PdfButton questions={() => qs} label="Print this page" what={`${exam.name} ${book.title} (page ${page + 1})`} className="btn small" />
-          <PdfButton questions={() => getQuestions(book.ids.slice(0, 200))} label={book.ids.length > 200 ? 'Print first 200' : 'Print the book'} what={`${exam.name} ${book.title}`} className="btn small" />
+    <div className="page bk-reader">
+      <Breadcrumb items={[{ label: 'PYQ Book', to: `/pyq-book/${exam.id}` }, { label: book.title }]} />
+      <header className="bk-desk">
+        <Cover b={book} n={sorted(books).flatMap((x) => x.list).indexOf(book)} exam={exam.name} done={p.done} big />
+        <div className="bk-desk-info">
+          <span className="bk-kicker">{exam.name} · PYQ Book</span>
+          <h1>{book.title}</h1>
+          <p>{book.sub}</p>
+          <div className="bk-desk-facts"><span><b>{book.ids.length}</b>questions</span><span><b>{total}</b>pages</span><span><b>{p.done}</b>solved</span><span><b>{p.right}</b>right</span></div>
+          <div className="bk-bar"><span style={{ width: `${(p.done / book.ids.length) * 100}%` }} /></div>
+          <div className="bk-desk-acts">
+            {firstOpen >= 0 && Math.floor(firstOpen / PER) !== page && <button className="btn primary" onClick={() => go(Math.floor(firstOpen / PER))}><Icon name="bolt" />Continue where you left</button>}
+            <PdfButton questions={() => qs} label="Print this page" what={`${exam.name} ${book.title} (page ${page + 1})`} className="btn" />
+            <PdfButton questions={() => getQuestions(book.ids.slice(0, 200))} label={book.ids.length > 200 ? 'Print first 200' : 'Print the book'} what={`${exam.name} ${book.title}`} className="btn" />
+          </div>
         </div>
-        <div className="bk-bar"><span style={{ width: `${(p.done / book.ids.length) * 100}%` }} /></div>
       </header>
-      <div className="qstack">{qs.map((q, i) => <QuestionCard key={q.id} q={q} number={page * PER + i + 1} />)}</div>
-      <nav className="bk-nav" aria-label="Pages">
-        <button className="btn" disabled={page === 0} onClick={() => go(page - 1)}>← Previous page</button>
-        <span className="muted small">Page {page + 1} of {total}</span>
-        {page < total - 1 ? <button className="btn primary" onClick={() => go(page + 1)}>Next page →</button> : <button className="btn primary" onClick={() => nav(`/pyq-book/${exam.id}`)}>Back to the shelf</button>}
-      </nav>
+      <details className="bk-toc">
+        <summary>Contents · jump to a page</summary>
+        <div className="bk-toc-grid">{Array.from({ length: total }, (_, n) => { const part = book.ids.slice(n * PER, n * PER + PER); const d = part.filter((i) => i in solved).length; return (
+          <button key={n} className={`${n === page ? 'on' : ''}${d === part.length ? ' done' : d ? ' part' : ''}`} onClick={() => go(n)} title={`Questions ${n * PER + 1} to ${n * PER + part.length}: ${d} solved`}>{n + 1}</button>
+        ); })}</div>
+      </details>
+      <article className="bk-paper">
+        <span className="bk-paper-ribbon" aria-hidden="true" />
+        <div className="bk-paper-head"><span>{book.title}</span><span>{exam.name} · Questions {from} to {to}</span></div>
+        <div className="qstack">{qs.map((q, i) => <QuestionCard key={q.id} q={q} number={page * PER + i + 1} />)}</div>
+        <div className="bk-paper-foot">
+          <button className="bk-turn" disabled={page === 0} onClick={() => go(page - 1)}>← Turn back</button>
+          <span className="bk-folio">{page + 1}<i>of {total}</i></span>
+          {page < total - 1 ? <button className="bk-turn next" onClick={() => go(page + 1)}>Turn the page →</button> : <button className="bk-turn next" onClick={() => nav(`/pyq-book/${exam.id}`)}>Close the book</button>}
+        </div>
+      </article>
     </div>
   );
 }

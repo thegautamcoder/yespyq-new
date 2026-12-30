@@ -97,6 +97,7 @@ function dataChecks(q, ids, warn) {
 
 // ── real render ──
 // QC_BASE = an already running copy of the site (a static build is steadier than a dev server when several checks run at once)
+const PORT = process.env.QC_PORT ?? '5199';
 const server = process.env.QC_BASE ? null : spawn('npx', ['vite', '--host', '127.0.0.1', '--port', PORT, '--strictPort', ...(process.env.QC_PORT ? ['--bypass-lock'] : [])], { cwd: ROOT, stdio: 'ignore', detached: true });
 const base = process.env.QC_BASE ?? `http://127.0.0.1:${PORT}`;
 for (let i = 0; i < 60; i++) { try { if ((await fetch(base)).ok) break; } catch { /* not up yet */ } await new Promise((r) => setTimeout(r, 250)); }

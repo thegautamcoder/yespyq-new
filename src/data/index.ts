@@ -107,13 +107,13 @@ export function formatDate(iso: string | null, withYear = true) {
   return `${d} ${MONTHS[m - 1]}${withYear ? ' ' + y : ''}`;
 }
 export const paperIdOf = (q: Question) => q.paper;
-export function paperShort(q: Pick<Question, 'year' | 'paperDate' | 'shift'>) {
-  const parts = [q.paperDate ? formatDate(q.paperDate) : q.year ? String(q.year) : 'Year not tagged', q.shift].filter(Boolean);
+export function paperShort(q: Pick<Question, 'year' | 'paperDate' | 'shift' | 'kind'>) {
+  const parts = [q.paperDate ? formatDate(q.paperDate) : q.year ? String(q.year) : q.kind === 'practice' ? 'Practice question' : 'Year not tagged', q.shift].filter(Boolean);
   return parts.join(' · ');
 }
-export function paperName(q: Pick<Question, 'exam' | 'year' | 'paperDate' | 'shift'>) {
+export function paperName(q: Pick<Question, 'exam' | 'year' | 'paperDate' | 'shift' | 'kind'>) {
   const exam = getExam(q.exam)?.name ?? q.exam;
-  if (!q.year) return `${exam} · Year not tagged`;
+  if (!q.year) return q.kind === 'practice' ? exam : `${exam} · Year not tagged`;
   return [`${exam} ${q.year}`, q.paperDate ? formatDate(q.paperDate, false) : '', q.shift].filter(Boolean).join(' · ');
 }
 
@@ -187,3 +187,6 @@ export function search(query: string, limit = 30, scope: string[] = []): SearchH
   lines.forEach((list, i) => { for (const [text, topic, paper, url] of list ?? []) { if (hits.length >= limit) return; if ((text + ' ' + topic).toLowerCase().includes(q)) hits.push({ kind: 'question', title: topic || exams[i].name, sub: typeof paper === 'number' ? (paper ? `${exams[i].name} ${paper}` : exams[i].name) : paper, url, text, examId: exams[i].id }); } });
   return hits.slice(0, limit);
 }
+
+/** Practice sets: checked questions with no past paper named, so they are never described as previous-year questions. */
+export const isPracticeSet = (e: { id: string }) => e.id.endsWith('-practice');
