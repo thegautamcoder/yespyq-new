@@ -140,3 +140,24 @@ h1, h2, h3, .feat h3, .goal-text b, .exam-name { letter-spacing: -.018em !import
   border: 1px solid rgba(255, 255, 255, .14); box-shadow: 0 0 0 3.2rem rgba(255, 255, 255, .03), 0 0 0 7rem rgba(255, 255, 255, .02); animation: floaty 12s ease-in-out infinite; }
 @media (max-width: 860px) { .hero.hero::after, .ts2-hero.ts2-hero::after { width: 12rem; height: 12rem; right: -3rem; } }
 .hero.hero, .ts2-hero.ts2-hero { overflow: hidden; }
+
+/* PYQ Party (the whole personal section): warm, loud, celebratory. Ink + electric blue + violet with amber sparks. */
+.rm-shell { --party-a: #6a3df0; --party-b: #2f55e0; --party-c: #ffb020; position: relative; }
+.rm-nav { background: linear-gradient(170deg, #150a3a 0%, #0b1440 55%, #1b0f4d 100%) !important; border: 1px solid rgba(255, 255, 255, .1); box-shadow: 0 18px 50px rgba(60, 30, 160, .35) !important; }
+.rm-nav-title { color: var(--party-c) !important; letter-spacing: .14em; } .rm-nav-title::before { content: '✦ '; }
+.rm-nav-link.active { background: linear-gradient(90deg, var(--party-a), var(--party-b)) !important; box-shadow: 0 8px 22px rgba(106, 61, 240, .5) !important; }
+.rm-cockpit.rm-cockpit, .party-hero { background: radial-gradient(30rem 20rem at 95% -10%, rgba(255, 176, 32, .5), transparent 60%), radial-gradient(26rem 20rem at 0% 110%, rgba(255, 77, 141, .35), transparent 60%), radial-gradient(28rem 22rem at 55% 120%, rgba(47, 85, 224, .7), transparent 62%), linear-gradient(135deg, #12082f 0%, #1a0f52 45%, #3a1ea8 100%); position: relative; overflow: hidden; isolation: isolate; }
+.rm-cockpit.rm-cockpit::before, .party-hero::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .9;
+  background-image: radial-gradient(circle, #ffb020 0 2px, transparent 3px), radial-gradient(circle, #ff4d8d 0 2px, transparent 3px), radial-gradient(circle, #7f9bff 0 2.5px, transparent 3.5px), radial-gradient(circle, #fff 0 1.5px, transparent 2.5px);
+  background-size: 140px 120px, 190px 160px, 230px 150px, 110px 90px; background-position: 20px 30px, 90px 70px, 150px 20px, 60px 10px; animation: confetti 18s linear infinite;
+  mask-image: linear-gradient(90deg, transparent 0%, #000 55%); -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 55%); }
+@keyframes confetti { to { background-position: 20px 150px, 90px 230px, 150px 170px, 60px 100px; } }
+@media (prefers-reduced-motion: reduce) { .rm-cockpit.rm-cockpit::before, .party-hero::before { animation: none; } }
+.rm-main .btn.primary { background: linear-gradient(90deg, var(--party-a), var(--party-b)); border-color: transparent; }
+.party-card:hover, .rm-main .card:hover { border-color: var(--party-a); }
+.party-board li:first-child .rank { box-shadow: 0 0 0 4px rgba(255, 176, 32, .25); }
+@media (max-width: 860px) { .rm-nav-link.active { box-shadow: none !important; } }
+/* Working headers (question, chapter, papers, PDFs, test list, analysis): no photo. A calm ink gradient with a hint of the subject colour keeps the controls readable. */
+.l2-band.l2-band, .cp-hero.cp-hero, .an-hero.an-hero, .cp-hero.ts2-head {
+  background: radial-gradient(26rem 16rem at 100% 0%, color-mix(in srgb, var(--subj, #7f9bff) 42%, transparent), transparent 64%), radial-gradient(22rem 16rem at 0% 120%, rgba(47, 85, 224, .5), transparent 62%), linear-gradient(135deg, #070b22 0%, #0e1a4d 60%, #172a78 100%);
+}

@@ -73,7 +73,7 @@ export function Header() {
         <nav className="nav only-desktop">
           <button className={`nav-link ${mega ? 'on' : ''}`} onClick={() => setMega((v) => !v)} aria-expanded={mega}>Exams <Icon name="down" size={14} /></button>
           <NavLink className="nav-link" to="/test-series">Tests</NavLink>
-          <NavLink className="nav-link" to="/room">Practice Room</NavLink>
+          <NavLink className="nav-link" to="/room">PYQ Party</NavLink>
         </nav>
         <div className="header-search only-desktop"><SearchBox key={loc.search} /></div>
         <div className="header-right">
@@ -90,7 +90,7 @@ export function Header() {
           <aside className="drawer">
             <div className="drawer-head"><Logo /><button className="icon-btn" onClick={() => setDrawer(false)} aria-label="Close menu"><Icon name="close" /></button></div>
             <Link className="drawer-link" to="/test-series">Tests</Link>
-            <Link className="drawer-link" to="/room">Practice Room</Link>
+            <Link className="drawer-link" to="/room">PYQ Party</Link>
             <UserLink className="drawer-link" />
             <div className="drawer-label">Exams</div>
             {getGroups().map((g) => (
@@ -111,7 +111,7 @@ export function Footer() {
     <footer className="footer">
       <div className="footer-in">
         <div><Logo /><p className="muted">Previous-year questions with solutions, organised chapter by chapter and paper by paper.</p></div>
-        <div><h4>Practice</h4><Link to="/">All exams</Link><Link to="/test-series">Tests</Link><Link to="/room">Practice Room</Link></div>
+        <div><h4>Practice</h4><Link to="/">All exams</Link><Link to="/test-series">Tests</Link><Link to="/room">PYQ Party</Link></div>
         <div><h4>Popular</h4><Link to="/past-years/jee/jee-main">JEE Main PYQs</Link><Link to="/past-years/medical/neet">NEET PYQs</Link><Link to="/past-years/year-wise/jee/jee-main">JEE Main papers</Link></div>
         <div><h4>YesPYQ</h4><span className="muted">Beta. Questions are samples for now.</span><Link to="/credits">Photo credits</Link></div>
       </div>
@@ -119,7 +119,7 @@ export function Footer() {
   );
 }
 
-const TABS = [{ to: '/', label: 'Home', icon: 'home', end: true }, { to: '/search', label: 'Search', icon: 'search' }, { to: '/test-series', label: 'Tests', icon: 'clock' }, { to: '/room', label: 'My Room', icon: 'user' }];
+const TABS = [{ to: '/', label: 'Home', icon: 'home', end: true }, { to: '/search', label: 'Search', icon: 'search' }, { to: '/test-series', label: 'Tests', icon: 'clock' }, { to: '/room', label: 'Party', icon: 'user' }];
 /** Phone-only bottom bar: the four places students go most, within thumb reach. */
 function TabBar() {
   return <nav className="tabbar" aria-label="Main">{TABS.map((t) => <NavLink key={t.to} to={t.to} end={t.end}><Icon name={t.icon} size={21} /><span>{t.label}</span></NavLink>)}</nav>;

@@ -44,7 +44,7 @@ export function Party() {
   const board = [...mine].sort((a, b) => b.marks / (b.maxMarks || 1) - a.marks / (a.maxMarks || 1) || a.timeTaken - b.timeTaken).slice(0, 10);
   return (
     <div className="party">
-      <header className="party-hero"><span className="eyebrow"><i className="live-dot" />New round every day</span><h1>PYQ Party</h1><p>Ten previous-year questions, one round a day for each class and exam. Same round for everyone, so beat your own best and bring a friend.</p></header>
+      <header className="party-hero"><span className="eyebrow"><i className="live-dot" />New round every day</span><h1>Daily rounds</h1><p>Ten previous-year questions, one round a day for each class and exam. Same round for everyone, so beat your own best and bring a friend.</p></header>
       <div className="party-grid">
         {all.map((r) => { const b = best(r.label); const done = playedToday(r.label); return (
           <article key={r.exam.id + r.cls} className={`party-card ${done ? 'done' : ''}`}>

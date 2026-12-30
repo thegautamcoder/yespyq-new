@@ -23,7 +23,7 @@ function useGoals(): [Goals, (g: Goals) => void] {
   const [g, setG] = useStore<Goals>('goals', loadGoals());
   return [g, setG];
 }
-/** Nobody has to sign in to use the Room: a visitor is a guest, on the same device storage a signed-in student uses. */
+/** Nobody has to sign in to use PYQ Party: a visitor is a guest, on the same device storage a signed-in student uses. */
 const GUEST: User = { name: 'Guest', email: '', guest: true };
 const isGuest = (u: User | null) => !u || !!u.guest;
 /** Link to the optional login page that brings the student back to where they were. */
@@ -36,9 +36,9 @@ function SavePrompt({ id, title, sub, dismissible = true }: { id: string; title:
   if (!isGuest(user) || (dismissible && hidden)) return null;
   return <div className="rm-save" role="note"><span className="rm-save-ico"><Icon name="user" size={18} /></span><span className="rm-save-body"><b>{title}</b><i>{sub}</i></span><Link className="btn small primary" to={url}>Sign in</Link>{dismissible && <button className="icon-btn" aria-label="Dismiss" title="Not now" onClick={() => setHidden(true)}><Icon name="close" size={16} /></button>}</div>;
 }
-/** Logo of the exam the Room is set to; sits beside every Room page title. */
+/** Logo of the exam PYQ Party is set to; sits beside every Room page title. */
 function RoomExamLogo({ size = 40 }: { size?: number }) { const [exam] = useRoomExam(); return <ExamLogo exam={exam} size={size} className="ready rm-h-logo" />; }
-/** Best guess at which exam a saved test row belongs to, from its title; falls back to the Room exam. */
+/** Best guess at which exam a saved test row belongs to, from its title; falls back to PYQ Party exam. */
 function examOfText(text: string, fallback: Exam): Exam { const all = getGroups().flatMap(examsOfGroup).sort((a, b) => b.name.length - a.name.length); return all.find((e) => text.toLowerCase().includes(e.name.toLowerCase())) ?? fallback; }
 const fmtDay = (t: number) => new Date(t).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
 const initials = (n: string) => n.split(/\s+/).map((w) => w[0]).slice(0, 2).join('').toUpperCase() || 'S';
@@ -56,7 +56,7 @@ export function Login() {
   return (
     <div className="rm-login">
       <div className="rm-login-pitch" style={photoStyle('jee')}>
-        <span className="rm-eyebrow"><Icon name="bolt" size={14} />Practice Room</span>
+        <span className="rm-eyebrow"><Icon name="bolt" size={14} />PYQ Party</span>
         <h1>Your own corner for <em>PYQ practice.</em></h1>
         <p className="lead">Build tests from the chapters you choose, keep bookmarks and notes, and hold a daily streak.</p>
         <div className="rm-pitch-cards">
@@ -89,7 +89,7 @@ export function Login() {
 
 const NAV = [
   { to: '/room', label: 'Dashboard', short: 'Home', icon: 'home', end: true },
-  { to: '/room/party', label: 'PYQ Party', short: 'Party', icon: 'bolt' },
+  { to: '/room/party', label: 'Daily rounds', short: 'Rounds', icon: 'bolt' },
   { to: '/room/builder', label: 'Create a test', short: 'Create', icon: 'plus' },
   { to: '/room/history', label: 'My tests', short: 'Tests', icon: 'chart' },
   { to: '/room/bookmarks', label: 'Bookmarks', short: 'Saved', icon: 'bookmark' },
@@ -102,8 +102,8 @@ function Shell({ user, children }: { user: User; children: ReactNode }) {
   const loginUrl = useLoginUrl();
   return (
     <div className="rm-shell">
-      <nav className="rm-nav" aria-label="Practice Room">
-        <div className="rm-nav-title">Practice Room</div>
+      <nav className="rm-nav" aria-label="PYQ Party">
+        <div className="rm-nav-title">PYQ Party</div>
         {NAV.map((n) => <NavLink key={n.to} to={n.to} end={n.end} className="rm-nav-link"><Icon name={n.icon} /><span className="rm-nav-full">{n.label}</span><span className="rm-nav-short">{n.short}</span></NavLink>)}
       </nav>
       <div className="rm-main">
@@ -593,7 +593,7 @@ function Settings() {
       <div className="card rm-settings">
         {guest ? <div className="rm-set-row rm-set-guest"><span><b>You are practising as a guest</b><span className="muted small rm-block">Everything works without an account. Your XP, streak, bookmarks and tests are saved in this browser. Add your name to make it yours.</span></span><Link className="btn primary" to={loginUrl}>Sign in</Link></div>
           : <label className="rm-set-row"><span><b>Name</b><span className="muted small rm-block">How we greet you</span></span><input className="input" value={user!.name} onChange={(e) => setUser({ ...user!, name: e.target.value })} /></label>}
-        <div className="rm-set-row rm-set-exam"><span><b>Target exam</b><span className="muted small rm-block">Sets what the Room shows</span></span><div className="rm-exam-pick" role="group" aria-label="Target exam">{contentExams().map((e) => <button type="button" key={e.id} className={e.id === exam.id ? 'on' : ''} aria-pressed={e.id === exam.id} onClick={() => setExam(e.id)}><ExamLogo exam={e} size={26} className="ready" />{e.name}</button>)}</div></div>
+        <div className="rm-set-row rm-set-exam"><span><b>Target exam</b><span className="muted small rm-block">Sets what PYQ Party shows</span></span><div className="rm-exam-pick" role="group" aria-label="Target exam">{contentExams().map((e) => <button type="button" key={e.id} className={e.id === exam.id ? 'on' : ''} aria-pressed={e.id === exam.id} onClick={() => setExam(e.id)}><ExamLogo exam={e} size={26} className="ready" />{e.name}</button>)}</div></div>
         <div className="rm-set-row"><span><b>Default language</b><span className="muted small rm-block">Used when a question has both versions</span></span><div className="seg">{Object.keys(LANG_LABEL).map((l) => <button key={l} className={lang === l ? 'on' : ''} onClick={() => setLang(l)}>{LANG_LABEL[l]}</button>)}</div></div>
         <div className="rm-set-row"><span><b>Theme</b><span className="muted small rm-block">Auto is light by day (6 am to 7 pm) and dark at night</span></span><div className="seg">{([['auto', 'Auto'], ['light', 'Light'], ['dark', 'Dark']] as const).map(([m, l]) => <button key={m} className={mode === m ? 'on' : ''} onClick={() => setMode(m)}>{l}</button>)}</div></div>
         <div className="rm-set-row"><span><b>Daily goal</b><span className="muted small rm-block">Questions per day</span></span><div className="seg">{[10, 15, 20, 30, 50].map((n) => <button key={n} className={g.daily === n ? 'on' : ''} onClick={() => setG({ ...g, daily: n })}>{n}</button>)}</div></div>

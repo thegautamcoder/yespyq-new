@@ -11,7 +11,7 @@ export function NoteButton({ questionId }: { questionId: string }) {
   const [open, setOpen] = useState(false);
   const [draft, setDraft] = useState('');
   const has = !!notes[questionId];
-  const save = () => { const next = { ...notes }; if (draft.trim()) next[questionId] = draft.trim(); else delete next[questionId]; setNotes(next); setOpen(false); toast(draft.trim() ? 'Note saved — find it in Practice Room › Notes' : 'Note removed'); };
+  const save = () => { const next = { ...notes }; if (draft.trim()) next[questionId] = draft.trim(); else delete next[questionId]; setNotes(next); setOpen(false); toast(draft.trim() ? 'Note saved — find it in PYQ Party › Notes' : 'Note removed'); };
   return (
     <>
       <button className={`icon-btn ${has ? 'note-btn-on' : ''}`} title={has ? 'Edit your note' : 'Add a note'} aria-label={has ? 'Edit your note' : 'Add a note'} onClick={() => { setDraft(notes[questionId] ?? ''); setOpen(true); }}><Icon name="note" /></button>
@@ -31,5 +31,5 @@ export function UserLink({ className = 'btn small only-desktop' }: { className?:
   const loc = useLocation();
   if (!user || user.guest) return <Link className={className} to={loc.pathname === '/login' ? '/login' : `/login?next=${encodeURIComponent(loc.pathname + loc.search)}`}>Log in</Link>;
   const ini = user.name.split(/\s+/).map((w) => w[0]).slice(0, 2).join('').toUpperCase();
-  return <Link className={className} to="/room" title="Open Practice Room"><span className="rm-avatar rm-avatar-sm">{ini}</span>{user.name.split(' ')[0]}</Link>;
+  return <Link className={className} to="/room" title="Open PYQ Party"><span className="rm-avatar rm-avatar-sm">{ini}</span>{user.name.split(' ')[0]}</Link>;
 }
