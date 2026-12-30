@@ -1,0 +1,122 @@
+// Question QC. Every question is checked the way a student meets it: data, maths, then a real browser render on a phone-width screen in each language.
+// Result goes to src/data/qc.json; the site only shows questions whose status is "pass". Run: npm run qc   (add --all to re-check unchanged questions)
+import { readFileSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { spawn } from 'node:child_process';
+import katex from 'katex';
+import 'katex/contrib/mhchem';
+import { createRequire } from 'node:module';
+const { chromium } = createRequire(import.meta.url)('playwright');
+
+const ROOT = new URL('..', import.meta.url).pathname;
+const questions = JSON.parse(readFileSync(ROOT + 'src/data/questions.json', 'utf8'));
+const catalog = JSON.parse(readFileSync(ROOT + 'src/data/catalog.json', 'utf8'));
+const qcPath = ROOT + 'src/data/qc.json';
+const old = JSON.parse(readFileSync(qcPath, 'utf8'));
+const reviewPath = ROOT + 'scripts/qc-review.json';
+const review = JSON.parse(readFileSync(reviewPath, 'utf8'));   // human read-through: { id: { ok: true } | { ok: false, note } }
+const all = process.argv.includes('--all');
+const hash = (q) => createHash('sha1').update(JSON.stringify(q)).digest('hex').slice(0, 12);
+const text = (h = '') => h.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+const LETTERS = 'ABCDEFGH';
+
+function mathErrors(html = '') {
+  const errs = [];
+  const re = /\\\(([\s\S]*?)\\\)|\\\[([\s\S]*?)\\\]|\$\$([\s\S]*?)\$\$/g; let m;
+  while ((m = re.exec(html))) { try { katex.renderToString(m[1] ?? m[2] ?? m[3], { throwOnError: true, strict: false }); } catch (e) { errs.push(String(e.message).slice(0, 90)); } }
+  const rest = html.replace(re, '');
+  if (/\\\(|\\\)|\\\[|\\\]|\$\$/.test(rest)) errs.push('unbalanced maths delimiters');
+  if (/\\(frac|sqrt|text|ce|times|dfrac)\b/.test(rest)) errs.push('LaTeX command outside maths delimiters');
+  return errs;
+}
+function dataChecks(q, ids, warn) {
+  const p = [];
+  const exam = catalog.exams.find((e) => e.id === q.exam);
+  if (!exam) p.push('unknown exam'); else {
+    const subj = exam.subjects.find((s) => s.id === q.subject);
+    if (!subj) p.push('subject not in exam'); else if (!subj.units.some((u) => u.chapters.some((c) => c.id === q.chapter))) p.push('chapter not in subject');
+    if (exam.group !== q.category) p.push('category does not match exam group');
+  }
+  if (ids.filter((i) => i === q.id).length > 1) p.push('duplicate id');
+  if (!/^[a-z0-9]+$/i.test(q.id)) p.push('id must be letters and digits only (it ends the page address)');
+  if (text(q.content?.english).length < 15) p.push('question text missing or too short');
+  if (text(q.solution?.english).length < 15) p.push('text solution missing or too short');
+  if (q.videoSolutionUrl) p.push('video solution present (text solutions only)');
+  if (q.paperDate && !/^\d{4}-\d{2}-\d{2}$/.test(q.paperDate)) p.push('bad paper date');
+  if (q.paperDate && q.year && +q.paperDate.slice(0, 4) !== q.year) p.push('year and paper date disagree');
+  const langs = Object.keys(q.content ?? {});
+  for (const l of langs) {
+    const o = q.options?.[l] ?? (l === 'english' ? null : q.options?.english);
+    if (q.type.startsWith('mcq')) {
+      if (!o || o.length < 2) { p.push(`${l}: options missing`); continue; }
+      if (o.some((x) => !text(x.html) && !/<img|\\\(/.test(x.html))) p.push(`${l}: empty option`);
+      if (new Set(o.map((x) => x.html.trim())).size !== o.length) p.push(`${l}: two options are identical`);
+      const right = o.map((x, i) => (x.isCorrect ? LETTERS[i] : '')).filter(Boolean);
+      if (!right.length) p.push(`${l}: no option marked correct`);
+      if (q.type === 'mcq-single' && right.length !== 1) p.push(`${l}: single-correct must have exactly one right option`);
+      if (q.type === 'mcq-multi' && right.length < 2) p.push(`${l}: multi-correct needs two or more right options`);
+      if (right.join(',') !== String(q.answer ?? '').replace(/\s/g, '')) p.push(`${l}: answer key "${q.answer}" does not match marked options ${right.join(',')}`);
+    }
+    for (const [where, h] of [['question', q.content[l]], ['solution', q.solution?.[l]], ...(o ?? []).map((x, i) => [`option ${LETTERS[i]}`, x.html])]) for (const e of mathErrors(h ?? '')) p.push(`${l} ${where}: ${e}`);
+    if (l !== 'english' && q.solution && !q.solution[l]) warn.push(`${l}: solution not translated, English shown`);
+  }
+  if (q.type === 'numerical' && !/^-?\d+(\.\d+)?$/.test(String(q.answer ?? ''))) p.push('numerical answer must be a number');
+  if (!q.marking && q.type !== 'other') p.push('marking scheme missing');
+  return p;
+}
+
+// ── real render ──
+const server = spawn('npx', ['vite', '--host', '127.0.0.1', '--port', '5179', '--strictPort'], { cwd: ROOT, stdio: 'ignore', detached: true });
+const base = 'http://127.0.0.1:5179';
+for (let i = 0; i < 60; i++) { try { if ((await fetch(base)).ok) break; } catch { /* not up yet */ } await new Promise((r) => setTimeout(r, 250)); }
+const browser = await chromium.launch();
+async function renderChecks(page, q, lang) {
+  const p = [];
+  await page.goto(`${base}/qc/${q.id}?lang=${lang}`);
+  await page.waitForSelector('#qc, #qc-missing');
+  await page.waitForTimeout(120);
+  const r = await page.evaluate(async () => {
+    const root = document.getElementById('qc'); if (!root) return { missing: true };
+    const imgs = [...root.querySelectorAll('img')]; imgs.forEach((i) => { i.loading = 'eager'; });
+    await Promise.all(imgs.map((i) => (i.complete ? 0 : new Promise((res) => { i.onload = i.onerror = res; setTimeout(res, 3000); }))));
+    const W = innerWidth; const raw = root.innerText;
+    const wide = [...root.querySelectorAll('.rich .katex-html .base, .rich img, .rich table, .rich pre, .rich p, .rich li')].filter((e) => { const b = e.getBoundingClientRect(); if (b.right <= W + 1) return false; for (let a = e; a && a !== root; a = a.parentElement) if (/auto|scroll/.test(getComputedStyle(a).overflowX)) return false; return true; }).length;
+    const cut = [...root.querySelectorAll('.katex-display')].filter((d) => d.scrollWidth > d.clientWidth + 2).length;
+    return { cut, katexErr: root.querySelectorAll('.katex-error').length, broken: imgs.filter((i) => !i.naturalWidth).length, noAlt: imgs.filter((i) => !i.alt).length, wide, sw: document.documentElement.scrollWidth - W,
+      rawTex: /\\\(|\\\)|\\\[|\\frac|\\text|\$\$/.test(raw), entity: /&(amp|lt|gt|nbsp);/.test(raw), boxes: /[\uFFFD\u25A1]/.test(raw),
+      empty: ['qc-content'].filter((id) => document.getElementById(id).innerText.trim().length < 5) };
+  });
+  if (r.missing) return ['page did not render'];
+  if (r.katexErr) p.push(`${lang}: ${r.katexErr} maths expression(s) show as an error`);
+  if (r.broken) p.push(`${lang}: ${r.broken} image(s) do not load`);
+  if (r.wide || r.sw > 1) p.push(`${lang}: content runs off a phone screen`);
+  if (r.cut) p.push(`${lang}: ${r.cut} equation(s) too wide for a phone, the end is cut off`);
+  if (r.rawTex) p.push(`${lang}: raw LaTeX visible to the student`);
+  if (r.entity) p.push(`${lang}: raw HTML entity visible`);
+  if (r.boxes) p.push(`${lang}: missing-character boxes visible`);
+  for (const e of r.empty) p.push(`${lang}: ${e.slice(3)} renders empty`);
+  return p;
+}
+const ids = questions.map((q) => q.id); const out = {}; const todo = [];
+for (const q of questions) { const h = hash(q); if (!all && old[q.id]?.hash === h && old[q.id].status === 'pass' === (review[q.id]?.ok === true)) out[q.id] = old[q.id]; else todo.push([q, h]); }
+const WORKERS = 6; let next = 0; const today = new Date().toISOString().slice(0, 10);
+await Promise.all(Array.from({ length: WORKERS }, async () => {
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } }); const page = await ctx.newPage(); const errs = []; page.on('pageerror', (e) => errs.push(e.message));
+  while (next < todo.length) {
+    const [q, h] = todo[next++]; errs.length = 0;
+    const warn = []; const issues = dataChecks(q, ids, warn);
+    for (const lang of Object.keys(q.content ?? {})) issues.push(...await renderChecks(page, q, lang));
+    if (errs.length) issues.push('page error: ' + errs[0].slice(0, 80));
+    const rv = review[q.id];
+    if (rv && rv.ok === false) issues.push('reviewer: ' + rv.note);
+    out[q.id] = { status: issues.length ? 'fail' : rv?.ok ? 'pass' : 'needs-review', hash: h, checked: today, ...(issues.length ? { issues } : {}), ...(warn.length ? { warnings: warn } : {}) };
+  }
+  await ctx.close();
+}));
+await browser.close(); try { process.kill(-server.pid); } catch { /* already gone */ }
+const ordered = Object.fromEntries(ids.map((i) => [i, out[i]]));
+writeFileSync(qcPath, JSON.stringify(ordered, null, 1) + '\n');
+const n = (s) => Object.values(ordered).filter((x) => x.status === s).length;
+console.log(`checked ${todo.length} of ${ids.length} | pass ${n('pass')} | needs-review ${n('needs-review')} | fail ${n('fail')}`);
+for (const [id, v] of Object.entries(ordered)) if (v.status === 'fail') console.log(`  FAIL ${id}: ${v.issues.join(' | ')}`);
+process.exit(0);

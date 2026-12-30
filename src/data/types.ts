@@ -24,7 +24,6 @@ export interface Question {
   options: Record<string, Option[]>;   // per-language
   answer: string | null;
   solution: Record<string, string>;
-  videoSolutionUrl?: string;
   passageId?: string;
   passage?: Record<string, string>;
   images?: string[];

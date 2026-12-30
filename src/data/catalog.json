@@ -63,7 +63,9 @@
    "name": "CBSE",
    "exams": [
     "cbse-12",
-    "cbse-10"
+    "cbse-11",
+    "cbse-10",
+    "cbse-9"
    ]
   },
   {
@@ -677,6 +679,18 @@
    "id": "cbse-10",
    "group": "cbse",
    "name": "CBSE Class 10",
+   "subjects": []
+  },
+  {
+   "id": "cbse-9",
+   "group": "cbse",
+   "name": "CBSE Class 9",
+   "subjects": []
+  },
+  {
+   "id": "cbse-11",
+   "group": "cbse",
+   "name": "CBSE Class 11",
    "subjects": []
   },
   {

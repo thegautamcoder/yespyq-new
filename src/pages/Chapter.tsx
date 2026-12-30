@@ -119,7 +119,7 @@ export default function ChapterPage() {
                       <span className={`qrow-num ${prog.solved[q.id] ?? ''}`}>{prog.solved[q.id] === 'correct' ? <Icon name="check" size={16} /> : qs.indexOf(q) + 1}</span>
                       <span className="qrow-body">
                         <RichHtml html={q.content.english ?? Object.values(q.content)[0]} className="qrow-text" />
-                        <span className="q-meta"><PaperTag q={q} />{q.topic && <span className="chip">{q.topic}</span>}{q.difficulty && <span className={`diff ${q.difficulty}`}><i /><i /><i />{q.difficulty}</span>}{q.videoSolutionUrl && <span className="chip vid"><Icon name="video" size={12} />Video</span>}{Object.keys(q.content).length > 1 && <span className="chip">हिन्दी</span>}</span>
+                        <span className="q-meta"><PaperTag q={q} />{q.topic && <span className="chip">{q.topic}</span>}{q.difficulty && <span className={`diff ${q.difficulty}`}><i /><i /><i />{q.difficulty}</span>}{Object.keys(q.content).length > 1 && <span className="chip">हिन्दी</span>}</span>
                       </span>
                       <span className="q-go">{prog.solved[q.id] === 'wrong' ? 'Retry' : prog.solved[q.id] ? 'Review' : 'Solve'}<Icon name="chevron" size={14} /></span>
                     </Link>

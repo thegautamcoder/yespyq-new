@@ -64,7 +64,7 @@ Q('jm25a', 'physics', 'kinematics', 'Motion in a straight line', 'mcq-single', '
   [r`\(8\ \text{m/s}\)`, r`\(10\ \text{m/s}\)`, r`\(12\ \text{m/s}\)`, r`\(14\ \text{m/s}\)`], 1,
   r`<p>Velocity is the time derivative of position: \[v = \frac{dx}{dt} = 6t - 2.\] At \(t = 2\ \text{s}\): \(v = 12 - 2 = 10\ \text{m/s}\).</p>`,
   { hi: r`<p>एक कण x-अक्ष के अनुदिश इस प्रकार गति करता है कि उसकी स्थिति \(x = 3t^2 - 2t + 5\) (मीटर में, \(t\) सेकंड में) है। \(t = 2\ \text{s}\) पर उसका वेग है</p>`,
-    solHi: r`<p>वेग, स्थिति का समय के सापेक्ष अवकलज है: \[v = \frac{dx}{dt} = 6t - 2.\] \(t = 2\ \text{s}\) पर \(v = 10\ \text{m/s}\)।</p>`, video: true });
+    solHi: r`<p>वेग, स्थिति का समय के सापेक्ष अवकलज है: \[v = \frac{dx}{dt} = 6t - 2.\] \(t = 2\ \text{s}\) पर \(v = 10\ \text{m/s}\)।</p>` });
 Q('jm25b', 'physics', 'kinematics', 'Motion under gravity', 'numerical', 'easy',
   r`<p>A ball is thrown vertically upward with a speed of \(20\ \text{m/s}\). Taking \(g = 10\ \text{m/s}^2\), the maximum height reached by the ball is ______ m.</p>`,
   null, '20', r`<p>At the top \(v = 0\). Using \(v^2 = u^2 - 2gh\): \[h = \frac{u^2}{2g} = \frac{400}{20} = 20\ \text{m}.\]</p>`);
@@ -76,7 +76,7 @@ Q('jm24a', 'physics', 'kinematics', 'Graphs', 'mcq-single', 'moderate',
 Q('jm23a', 'physics', 'kinematics', 'Projectile motion', 'mcq-multi', 'moderate',
   r`<p>A projectile is fired with speed \(u\) at \(45^\circ\) to the horizontal on level ground. Which of the following statements is/are correct?</p>`,
   [r`Its horizontal range is \(\dfrac{u^2}{g}\)`, r`Its maximum height is \(\dfrac{u^2}{4g}\)`, r`Its time of flight is \(\dfrac{u}{g}\)`, r`Its speed at the highest point is \(\dfrac{u}{\sqrt2}\)`], [0, 1, 3],
-  r`<p>\(R = \dfrac{u^2\sin 90^\circ}{g} = \dfrac{u^2}{g}\); \(H = \dfrac{u^2\sin^2 45^\circ}{2g} = \dfrac{u^2}{4g}\); \(T = \dfrac{2u\sin45^\circ}{g} = \dfrac{\sqrt2\,u}{g}\); at the top only the horizontal component \(u\cos45^\circ = u/\sqrt2\) survives. So A, B and D are correct.</p>`, { video: true });
+  r`<p>\(R = \dfrac{u^2\sin 90^\circ}{g} = \dfrac{u^2}{g}\); \(H = \dfrac{u^2\sin^2 45^\circ}{2g} = \dfrac{u^2}{4g}\); \(T = \dfrac{2u\sin45^\circ}{g} = \dfrac{\sqrt2\,u}{g}\); at the top only the horizontal component \(u\cos45^\circ = u/\sqrt2\) survives. So A, B and D are correct.</p>`, {});
 Q('jm22', 'physics', 'kinematics', 'Motion under gravity', 'mcq-single', 'moderate',
   r`<p>A stone dropped from a height \(h\) reaches the ground in time \(t\). The time it takes to fall through the first \(\dfrac{h}{4}\) is</p>`,
   [r`\(\dfrac{t}{4}\)`, r`\(\dfrac{t}{2}\)`, r`\(\dfrac{t}{\sqrt2}\)`, r`\(\dfrac{3t}{4}\)`], 1,
@@ -84,7 +84,7 @@ Q('jm22', 'physics', 'kinematics', 'Motion under gravity', 'mcq-single', 'modera
 Q('n25', 'physics', 'kinematics', 'Motion in a straight line', 'mcq-single', 'easy',
   r`<p>A car starts from rest and accelerates uniformly at \(2\ \text{m/s}^2\) for 5 s. The distance covered is</p>`,
   ['10 m', '20 m', '25 m', '50 m'], 2, r`<p>\(s = ut + \tfrac12 at^2 = 0 + \tfrac12 (2)(25) = 25\ \text{m}\).</p>`,
-  { hi: r`<p>एक कार विरामावस्था से चलकर \(2\ \text{m/s}^2\) के एकसमान त्वरण से 5 s तक चलती है। तय की गई दूरी है</p>`, optsHi: ['10 मी', '20 मी', '25 मी', '50 मी'] });
+  { hi: r`<p>एक कार विरामावस्था से चलकर \(2\ \text{m/s}^2\) के एकसमान त्वरण से 5 s तक चलती है। तय की गई दूरी है</p>`, optsHi: ['10 मी', '20 मी', '25 मी', '50 मी'], solHi: r`<p>\(s = ut + \tfrac12 at^2 = 0 + \tfrac12 (2)(25) = 25\ \text{m}\)।</p>` });
 Q('n24', 'physics', 'kinematics', 'Relative motion', 'mcq-single', 'easy',
   r`<p>Two trains move on parallel tracks in opposite directions with speeds \(54\ \text{km/h}\) and \(36\ \text{km/h}\). The speed of one train relative to the other is</p>`,
   [r`\(5\ \text{m/s}\)`, r`\(15\ \text{m/s}\)`, r`\(18\ \text{m/s}\)`, r`\(25\ \text{m/s}\)`], 3,
@@ -97,7 +97,7 @@ Q('jm25a', 'physics', 'laws-of-motion', 'Motion on an incline', 'mcq-single', 'e
   r`<p>Along a smooth incline \(a = g\sin\theta = 10 \times \tfrac12 = 5\ \text{m/s}^2\), independent of mass.</p>`, { images: ['/sample-images/incline.svg'] });
 Q('jm25c', 'physics', 'laws-of-motion', 'Friction', 'numerical', 'moderate',
   r`<p>A horizontal force of 10 N acts on a 2 kg block resting on a rough horizontal floor (\(\mu_k = 0.2\), \(g = 10\ \text{m/s}^2\)). The acceleration of the block is ______ \(\text{m/s}^2\).</p>`,
-  null, '3', r`<p>Friction \(f = \mu_k mg = 0.2 \times 20 = 4\ \text{N}\). Net force \(= 10 - 4 = 6\ \text{N}\), so \(a = 6/2 = 3\ \text{m/s}^2\).</p>`, { video: true });
+  null, '3', r`<p>Friction \(f = \mu_k mg = 0.2 \times 20 = 4\ \text{N}\). Net force \(= 10 - 4 = 6\ \text{N}\), so \(a = 6/2 = 3\ \text{m/s}^2\).</p>`, {});
 Q('jm24b', 'physics', 'laws-of-motion', 'Connected bodies', 'mcq-single', 'moderate',
   r`<p>Masses of 3 kg and 2 kg hang from the ends of a light string passing over a frictionless pulley. Taking \(g = 10\ \text{m/s}^2\), the acceleration of the system is</p>`,
   [r`\(1\ \text{m/s}^2\)`, r`\(2\ \text{m/s}^2\)`, r`\(4\ \text{m/s}^2\)`, r`\(5\ \text{m/s}^2\)`], 1,
@@ -110,7 +110,7 @@ Q('jm23b', 'physics', 'laws-of-motion', 'Apparent weight', 'mcq-single', 'easy',
 Q('jmx', 'physics', 'laws-of-motion', 'Frames of reference', 'mcq-single', 'easy',
   r`<p>Which of the following is a non-inertial frame of reference?</p>`,
   ['A train moving with constant velocity', 'A car taking a turn at constant speed', 'A lift moving down with constant speed', 'A stationary platform'], 1,
-  null, { verified: false });
+  `<p>A frame is non-inertial when it accelerates. A car taking a turn changes its direction of motion, so it has centripetal acceleration even at constant speed. The other three move with constant velocity or are at rest, so they are inertial.</p>`, { verified: false });
 Q('n25', 'physics', 'laws-of-motion', 'Impulse and momentum', 'mcq-single', 'moderate',
   r`<p>A ball of mass 0.1 kg strikes a wall normally at \(10\ \text{m/s}\) and rebounds with the same speed. The magnitude of the impulse delivered to the ball is</p>`,
   [r`\(0\)`, r`\(1\ \text{N s}\)`, r`\(2\ \text{N s}\)`, r`\(4\ \text{N s}\)`], 2,
@@ -125,7 +125,7 @@ Q('jm25b', 'physics', 'current-electricity', 'Combination of resistors', 'mcq-si
   r`<p>In the circuit shown, the current drawn from the 12 V battery is</p>` + img('circuit.svg', '2 ohm in series with a parallel pair of 6 ohm and 3 ohm across a 12 V battery'),
   ['1 A', '2 A', '3 A', '6 A'], 2,
   r`<p>The parallel pair gives \(\dfrac{6 \times 3}{6 + 3} = 2\ \Omega\). In series with \(2\ \Omega\): \(R_{eq} = 4\ \Omega\). So \(I = 12/4 = 3\ \text{A}\).</p>`,
-  { images: ['/sample-images/circuit.svg'], video: true });
+  { images: ['/sample-images/circuit.svg'] });
 Q('jm25a', 'physics', 'current-electricity', 'Resistance and resistivity', 'numerical', 'moderate',
   r`<p>A wire of resistance \(10\ \Omega\) is stretched uniformly to double its length. Its new resistance is ______ \(\Omega\).</p>`,
   null, '40', r`<p>Volume is constant, so doubling the length halves the area. \(R = \rho L/A\) becomes \(4R = 40\ \Omega\).</p>`);
@@ -153,7 +153,7 @@ Q('jm25a', 'chemistry', 'chemical-bonding', 'Hybridisation', 'mcq-single', 'easy
   r`<p>Xe has 8 valence electrons: 4 bond pairs + 2 lone pairs = 6 electron pairs, so the hybridisation is \(sp^3d^2\) and the shape is square planar.</p>`);
 Q('jm25c', 'chemistry', 'chemical-bonding', 'Molecular orbital theory', 'mcq-single', 'moderate',
   r`<p>The bond order of \(\ce{O2^+}\) is</p>`, ['1.5', '2', '2.5', '3'], 2,
-  r`<p>\(\ce{O2}\) has bond order 2. Removing one antibonding (\(\pi^*\)) electron gives \(\ce{O2^+}\): \[\text{B.O.} = \frac{10 - 5}{2} = 2.5.\]</p>`, { video: true });
+  r`<p>\(\ce{O2}\) has bond order 2. Removing one antibonding (\(\pi^*\)) electron gives \(\ce{O2^+}\): \[\text{B.O.} = \frac{10 - 5}{2} = 2.5.\]</p>`, {});
 Q('jm24a', 'chemistry', 'chemical-bonding', 'Molecular orbital theory', 'mcq-multi', 'hard',
   r`<p>Which of the following species is/are paramagnetic?</p>`,
   [r`\(\ce{O2}\)`, r`\(\ce{N2}\)`, r`\(\ce{B2}\)`, r`\(\ce{C2}\)`], [0, 2],
@@ -184,11 +184,11 @@ Q('jm24a', 'chemistry', 'thermodynamics', 'Gibbs energy and equilibrium', 'mcq-s
 Q('jm23a', 'chemistry', 'thermodynamics', 'Work in expansion', 'mcq-single', 'hard',
   r`<p>One mole of an ideal gas expands isothermally and reversibly at 300 K from volume \(V\) to \(10V\). The work done on the gas is closest to (\(R = 8.314\ \text{J K}^{-1}\text{mol}^{-1}\))</p>`,
   [r`\(-2.49\ \text{kJ}\)`, r`\(-5.74\ \text{kJ}\)`, r`\(+5.74\ \text{kJ}\)`, r`\(-57.4\ \text{kJ}\)`], 1,
-  r`<p>$$w = -2.303\,nRT\log\frac{V_2}{V_1} = -2.303(1)(8.314)(300)(1) \approx -5744\ \text{J} = -5.74\ \text{kJ}$$</p>`);
+  r`<p>For reversible isothermal expansion, $$w = -2.303\,nRT\log\frac{V_2}{V_1}.$$ Here \(\log 10 = 1\), so \(w = -2.303 \times 1 \times 8.314 \times 300\) \(\approx -5744\ \text{J}\) \(= -5.74\ \text{kJ}\).</p>`);
 Q('n25', 'chemistry', 'thermodynamics', 'State functions and properties', 'mcq-single', 'easy',
   r`<p>Which of the following is an intensive property?</p>`, ['Volume', 'Enthalpy', 'Temperature', 'Internal energy'], 2,
   r`<p>Temperature does not depend on the amount of substance, so it is intensive. The others scale with the amount (extensive).</p>`,
-  { hi: r`<p>निम्न में से कौन-सा एक गहन (intensive) गुणधर्म है?</p>`, optsHi: ['आयतन', 'एन्थैल्पी', 'ताप', 'आंतरिक ऊर्जा'] });
+  { hi: r`<p>निम्न में से कौन-सा एक गहन (intensive) गुणधर्म है?</p>`, optsHi: ['आयतन', 'एन्थैल्पी', 'ताप', 'आंतरिक ऊर्जा'], solHi: `<p>ताप पदार्थ की मात्रा पर निर्भर नहीं करता, इसलिए यह गहन गुणधर्म है। शेष तीनों मात्रा के साथ बदलते हैं (विस्तीर्ण गुणधर्म)।</p>` });
 Q('n23', 'chemistry', 'thermodynamics', 'Enthalpy and internal energy', 'mcq-single', 'moderate',
   r`<p>For the reaction \(\ce{N2(g) + 3H2(g) -> 2NH3(g)}\), the value of \(\Delta H - \Delta U\) is</p>`,
   [r`\(-2RT\)`, r`\(-RT\)`, r`\(+RT\)`, r`\(+2RT\)`], 0,
@@ -213,7 +213,7 @@ Q('n24', 'chemistry', 'hydrocarbons', 'Aromatic hydrocarbons', 'mcq-single', 'ea
   r`<p>Benzene reacts with \(\ce{CH3Cl}\) in the presence of anhydrous \(\ce{AlCl3}\) to give</p>`,
   ['Chlorobenzene', 'Toluene', 'Benzyl chloride', 'Xylene'], 1,
   r`<p>This is Friedel–Crafts alkylation: \(\ce{C6H6 + CH3Cl ->[AlCl3] C6H5CH3 + HCl}\).</p>`,
-  { hi: r`<p>बेंजीन निर्जल \(\ce{AlCl3}\) की उपस्थिति में \(\ce{CH3Cl}\) से अभिक्रिया करके देती है</p>`, optsHi: ['क्लोरोबेंजीन', 'टॉलूईन', 'बेंजिल क्लोराइड', 'ज़ाइलीन'] });
+  { hi: r`<p>बेंजीन निर्जल \(\ce{AlCl3}\) की उपस्थिति में \(\ce{CH3Cl}\) से अभिक्रिया करके देती है</p>`, optsHi: ['क्लोरोबेंजीन', 'टॉलूईन', 'बेंजिल क्लोराइड', 'ज़ाइलीन'], solHi: r`<p>यह फ्रीडेल–क्राफ्ट्स ऐल्किलीकरण है: \(\ce{C6H6 + CH3Cl ->[AlCl3] C6H5CH3 + HCl}\)।</p>` });
 Q('n23', 'chemistry', 'hydrocarbons', 'Alkanes', 'other', 'moderate',
   r`<p><b>Assertion (A):</b> Boiling points of alkanes decrease with increase in branching.<br><b>Reason (R):</b> Branching reduces the surface area and hence the van der Waals forces. <br>Write whether A and R are true and whether R explains A.</p>`,
   null, 'Both A and R are true and R is the correct explanation of A.',
@@ -253,7 +253,7 @@ Q('jm24b', 'mathematics', 'definite-integration', 'Properties of definite integr
   { hi: r`<p>\(\displaystyle\int_{-1}^{1} x^3 \cos x \, dx\) का मान है</p>`, solHi: r`<p>\(x^3\cos x\) एक विषम फलन है, तथा \([-a, a]\) पर विषम फलन का समाकल शून्य होता है।</p>` });
 Q('jm23b', 'mathematics', 'definite-integration', 'Standard integrals', 'mcq-single', 'easy',
   r`<p>The value of \(\displaystyle\int_0^1 \frac{dx}{1 + x^2}\) is</p>`, [r`\(\dfrac{\pi}{6}\)`, r`\(\dfrac{\pi}{4}\)`, r`\(\dfrac{\pi}{3}\)`, r`\(\dfrac{\pi}{2}\)`], 1,
-  r`<p>\(\left[\tan^{-1}x\right]_0^1 = \dfrac{\pi}{4}\).</p>`, { video: true });
+  r`<p>\(\left[\tan^{-1}x\right]_0^1 = \dfrac{\pi}{4}\).</p>`, {});
 Q('jm24a', 'mathematics', 'definite-integration', 'Leibniz rule', 'mcq-single', 'moderate',
   r`<p>The value of \(f'(3)\) is</p>`, ['0', '5', '9', '13'], 1,
   r`<p>By the fundamental theorem of calculus \(f'(x) = x^2 - 4\), so \(f'(3) = 5\).</p>`, { passage: 'p1' });
@@ -267,7 +267,7 @@ Q('jm25b', 'mathematics', 'matrices-and-determinants', 'Determinants', 'mcq-sing
   r`<p>\(2 \cdot 4 - 3 \cdot 1 = 5\).</p>`);
 Q('jm25a', 'mathematics', 'matrices-and-determinants', 'Properties of determinants', 'numerical', 'moderate',
   r`<p>If \(A\) is a \(3 \times 3\) matrix with \(|A| = 2\), then \(|3A|\) equals ______.</p>`, null, '54',
-  r`<p>For an \(n \times n\) matrix \(|kA| = k^n|A|\). So \(|3A| = 3^3 \cdot 2 = 54\).</p>`, { video: true });
+  r`<p>For an \(n \times n\) matrix \(|kA| = k^n|A|\). So \(|3A| = 3^3 \cdot 2 = 54\).</p>`, {});
 Q('jm24a', 'mathematics', 'matrices-and-determinants', 'Powers of a matrix', 'mcq-single', 'moderate',
   r`<p>If \(A = \begin{bmatrix} 0 & 1 \\ 1 & 0 \end{bmatrix}\), then \(A^{2025}\) equals</p>`,
   [r`\(I\)`, r`\(A\)`, r`\(-A\)`, r`\(O\)`], 1, r`<p>\(A^2 = I\), so \(A^{2025} = (A^2)^{1012}A = A\).</p>`);
@@ -275,13 +275,13 @@ Q('jm23a', 'mathematics', 'matrices-and-determinants', 'System of linear equatio
   r`<p>The system \(x + y = 2,\ 2x + ky = 4\) has infinitely many solutions when \(k\) equals</p>`, ['1', '2', '4', '−2'], 1,
   r`<p>The equations must be proportional: \(\dfrac{1}{2} = \dfrac{1}{k} = \dfrac{2}{4} \Rightarrow k = 2\).</p>`);
 Q('jmx', 'mathematics', 'matrices-and-determinants', 'Types of matrices', 'mcq-single', 'easy',
-  r`<p>The trace of the identity matrix of order 3 is</p>`, ['0', '1', '3', '9'], null, null, { verified: false });
+  r`<p>The trace of the identity matrix of order 3 is</p>`, ['0', '1', '3', '9'], 2, r`<p>The trace is the sum of the diagonal entries. For the identity matrix of order 3 that is \(1 + 1 + 1 = 3\).</p>`, { verified: false });
 
 /* ───────────── JEE ADVANCED ───────────── */
 Q('ja25', 'physics', 'kinematics', 'Motion in a plane', 'mcq-multi', 'hard',
   r`<p>The velocity of a particle is \(\vec v = 2t\,\hat i + 3\,\hat j\) (m/s, \(t\) in s). Which of the following is/are correct?</p>`,
   [r`Its acceleration is constant, \(2\ \text{m/s}^2\) along \(x\)`, r`Its speed at \(t = 2\ \text{s}\) is \(5\ \text{m/s}\)`, 'Its path is a straight line', r`Its displacement along \(y\) in the first 2 s is \(6\ \text{m}\)`], [0, 1, 3],
-  r`<p>\(\vec a = 2\hat i\) is constant. At \(t = 2\): \(|\vec v| = \sqrt{4^2 + 3^2} = 5\ \text{m/s}\). \(y = 3t\) gives 6 m in 2 s. Since \(x = t^2\) and \(y = 3t\), the path is a parabola, not a line.</p>`, { video: true });
+  r`<p>\(\vec a = 2\hat i\) is constant. At \(t = 2\): \(|\vec v| = \sqrt{4^2 + 3^2} = 5\ \text{m/s}\). \(y = 3t\) gives 6 m in 2 s. Since \(x = t^2\) and \(y = 3t\), the path is a parabola, not a line.</p>`, {});
 Q('ja25', 'physics', 'laws-of-motion', 'Friction', 'mcq-single', 'moderate',
   r`<p>A block just begins to slide on a rough incline when the angle of inclination is \(30^\circ\). The coefficient of static friction is</p>`,
   [r`\(\dfrac{1}{2}\)`, r`\(\dfrac{1}{\sqrt3}\)`, r`\(\dfrac{\sqrt3}{2}\)`, r`\(\sqrt3\)`], 1, r`<p>At the angle of repose \(\mu_s = \tan\theta = \tan 30^\circ = \dfrac{1}{\sqrt3}\).</p>`);
@@ -304,7 +304,7 @@ Q('ja24', 'mathematics', 'matrices-and-determinants', 'Properties of determinant
 Q('up25', 'polity', 'fundamental-rights', 'Constitutional remedies', 'mcq-single', 'easy',
   `<p>Which Article of the Constitution of India guarantees the right to constitutional remedies?</p>`, ['Article 19', 'Article 21', 'Article 32', 'Article 226'], 2,
   `<p>Article 32 lets a person move the Supreme Court directly to enforce Fundamental Rights. Article 226 gives a similar power to High Courts but is not itself a Fundamental Right.</p>`,
-  { hi: `<p>भारत के संविधान का कौन-सा अनुच्छेद संवैधानिक उपचारों के अधिकार की गारंटी देता है?</p>`, optsHi: ['अनुच्छेद 19', 'अनुच्छेद 21', 'अनुच्छेद 32', 'अनुच्छेद 226'] });
+  { hi: `<p>भारत के संविधान का कौन-सा अनुच्छेद संवैधानिक उपचारों के अधिकार की गारंटी देता है?</p>`, optsHi: ['अनुच्छेद 19', 'अनुच्छेद 21', 'अनुच्छेद 32', 'अनुच्छेद 226'], solHi: `<p>अनुच्छेद 32 के अंतर्गत कोई भी व्यक्ति मौलिक अधिकारों को लागू कराने के लिए सीधे सर्वोच्च न्यायालय जा सकता है। अनुच्छेद 226 उच्च न्यायालयों को ऐसी ही शक्ति देता है, पर वह स्वयं मौलिक अधिकार नहीं है।</p>` });
 Q('up24', 'polity', 'fundamental-rights', 'Right to education', 'mcq-single', 'moderate',
   `<p>Article 21A, which makes education a Fundamental Right for children aged 6 to 14, was inserted by the</p>`, ['42nd Amendment', '44th Amendment', '73rd Amendment', '86th Amendment'], 3,
   `<p>The 86th Constitutional Amendment Act, 2002 inserted Article 21A.</p>`);
@@ -315,7 +315,7 @@ Q('up24', 'polity', 'parliament', 'Money Bills', 'mcq-single', 'easy',
   `<p>A Money Bill can be introduced</p>`, ['only in the Lok Sabha', 'only in the Rajya Sabha', 'in either House of Parliament', 'only in a joint sitting'], 0,
   `<p>Under Article 109 a Money Bill can be introduced only in the Lok Sabha, and only on the recommendation of the President.</p>`);
 Q('up25', 'history', 'freedom-struggle', 'Gandhian movements', 'mcq-single', 'easy',
-  `<p>The Quit India Movement was launched in</p>`, ['1930', '1940', '1942', '1946'], 2, `<p>It was launched on 8 August 1942 at the Bombay session of the All India Congress Committee.</p>`, { video: true });
+  `<p>The Quit India Movement was launched in</p>`, ['1930', '1940', '1942', '1946'], 2, `<p>It was launched on 8 August 1942 at the Bombay session of the All India Congress Committee.</p>`, {});
 Q('up24', 'history', 'freedom-struggle', 'Indian National Congress', 'mcq-single', 'easy',
   `<p>The first session of the Indian National Congress in 1885 was held at</p>`, ['Calcutta', 'Bombay', 'Madras', 'Poona'], 1, `<p>It met at Gokuldas Tejpal Sanskrit College, Bombay, with W. C. Bonnerjee presiding.</p>`);
 Q('up25', 'geography', 'physical-geography-of-india', 'Latitudes', 'mcq-single', 'moderate',
@@ -346,18 +346,18 @@ Q('g24', 'databases', 'normalisation-and-transactions', 'Transactions', 'mcq-mul
 /* ───────────── SSC CGL ───────────── */
 Q('s25', 'quantitative-aptitude', 'percentage', 'Basic percentage', 'mcq-single', 'easy',
   `<p>What is 20% of 250?</p>`, ['25', '40', '50', '75'], 2, r`<p>\(\dfrac{20}{100} \times 250 = 50\).</p>`,
-  { hi: `<p>250 का 20% कितना होता है?</p>` });
+  { hi: `<p>250 का 20% कितना होता है?</p>`, solHi: r`<p>\(\dfrac{20}{100} \times 250 = 50\)।</p>` });
 Q('s24', 'quantitative-aptitude', 'percentage', 'Successive change', 'mcq-single', 'moderate',
   `<p>The price of an article is increased by 25%. By what percentage must the new price be reduced to restore the original price?</p>`, ['20%', '25%', '30%', '33⅓%'], 0,
   r`<p>Let the price be 100. It becomes 125; the reduction needed is 25 on 125, that is \(\dfrac{25}{125} \times 100 = 20\%\).</p>`);
 Q('s25', 'quantitative-aptitude', 'time-and-work', 'Combined work', 'mcq-single', 'easy',
   `<p>A can finish a job in 10 days and B in 15 days. Working together, they finish it in</p>`, ['5 days', '6 days', '8 days', '12.5 days'], 1,
-  r`<p>Combined rate \(= \dfrac{1}{10} + \dfrac{1}{15} = \dfrac{1}{6}\) per day, so 6 days.</p>`, { video: true });
+  r`<p>Combined rate \(= \dfrac{1}{10} + \dfrac{1}{15} = \dfrac{1}{6}\) per day, so 6 days.</p>`, {});
 Q('s24', 'quantitative-aptitude', 'time-and-work', 'Men and days', 'mcq-single', 'easy',
   `<p>6 men can complete a piece of work in 12 days. In how many days will 9 men complete it?</p>`, ['6 days', '8 days', '9 days', '18 days'], 1,
   r`<p>Total work \(= 6 \times 12 = 72\) man-days, so 9 men need \(72 / 9 = 8\) days.</p>`);
 Q('s25', 'reasoning', 'series', 'Number series', 'mcq-single', 'easy',
-  `<p>Find the next term: 2, 6, 12, 20, 30, ?</p>`, ['36', '40', '42', '44'], 2, r`<p>The differences are 4, 6, 8, 10, so the next difference is 12: \(30 + 12 = 42\). (Terms are \(n(n+1)\).)</p>`);
+  `<p>Find the next term: 2, 6, 12, 20, 30, ?</p>`, ['36', '40', '42', '44'], 2, r`<p>The differences are 4, 6, 8, 10, so the next difference is 12: \(30 + 12 = 42\). (The terms are 1×2, 2×3, 3×4, and so on.)</p>`);
 Q('s24', 'reasoning', 'series', 'Letter series', 'mcq-single', 'moderate',
   `<p>Find the next term: A, C, F, J, ?</p>`, ['M', 'N', 'O', 'P'], 2, `<p>The gaps grow by one each time: +2, +3, +4, then +5. J is the 10th letter, so the next is the 15th: O.</p>`);
 

@@ -1,3 +1,4 @@
+import { QcPage } from './pages/Qc';
 import { Credits } from './pages/Credits';
 import { Route, Routes } from 'react-router-dom';
 import { Layout } from './components/Layout';
@@ -34,6 +35,7 @@ export default function App() {
         {/* stage 3: test series + practice room */}
         <Route path="/test-series" element={<SeriesLanding />} />
         <Route path="/test-series/:series" element={<SeriesPage />} />
+        <Route path="/qc/:id" element={<QcPage />} />
         <Route path="/credits" element={<Credits />} />
         <Route path="/login" element={<Login />} />
         <Route path="/room/*" element={<Room />} />

@@ -3,11 +3,17 @@
 import catalogJson from './catalog.json';
 import questionsJson from './questions.json';
 import logosJson from './logos.json';
+import qcJson from './qc.json';
 import type { ChapterStats, Chapter, Exam, Group, Paper, QType, Question, Subject, YearStat } from './types';
 export * from './types';
 
 const catalog = catalogJson as unknown as { groups: Group[]; exams: Exam[] };
-const questions = questionsJson as unknown as Question[];
+/** Only questions that passed QC (see scripts/qc.mjs and qc.json) are shown on the site. */
+const qc = qcJson as Record<string, { status: string }>;
+const everyQuestion = questionsJson as unknown as Question[];
+const questions = everyQuestion.filter((q) => qc[q.id]?.status === 'pass');
+/** QC preview only: fetch any question, passed or not. */
+export const anyQuestion = (id?: string) => everyQuestion.find((q) => q.id === id);
 
 export const TYPE_LABEL: Record<QType, string> = {
   'mcq-single': 'MCQ (Single Correct)', 'mcq-multi': 'MCQ (Multiple Correct)', numerical: 'Numerical', other: 'Subjective / Other',

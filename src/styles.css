@@ -154,7 +154,7 @@ body.in-test .header, body.in-test .footer { display: none; }
 /* exam page */
 .exam-top { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
 .pdf-card { display: flex; align-items: center; gap: 12px; padding: 10px 14px; color: var(--text); text-decoration: none !important; }
-.pdf-card span span, .rail-link span span, .video span span, .banner span span { display: block; }
+.pdf-card span span, .rail-link span span, .banner span span { display: block; }
 .pdf-ico { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 10px; background: var(--bad-soft); color: var(--bad); }
 .unit-head { font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 18px 0 8px; }
 .chapter-grid { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
@@ -257,9 +257,6 @@ a.list-row:hover { background: var(--surface-2); text-decoration: none; }
 .verdict.good { background: var(--good-soft); color: var(--good); } .verdict.bad { background: var(--bad-soft); color: var(--bad); } .verdict.neutral { background: var(--surface-2); }
 .solution { margin-top: 14px; padding: 12px 14px; border-radius: 11px; background: var(--surface-2); border: 1px solid var(--border); }
 .solution-head { font-size: .74rem; text-transform: uppercase; letter-spacing: .08em; font-weight: 800; color: var(--primary); margin-bottom: 2px; }
-.video { display: flex; align-items: center; gap: 12px; margin-top: 10px; padding: 10px 12px; border-radius: 10px; background: var(--surface); border: 1px solid var(--border); color: var(--text); text-decoration: none !important; }
-.video:hover { border-color: var(--primary); }
-.video-play { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: var(--bad); color: #fff; padding-left: 2px; }
 .radio-list { display: flex; flex-direction: column; gap: 6px; margin: 10px 0; }
 .radio-list label { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1.5px solid var(--border); border-radius: 10px; cursor: pointer; font-weight: 600; }
 .radio-list label.on { border-color: var(--primary); background: var(--primary-soft); }

@@ -98,13 +98,6 @@ export function Solution({ q, lang }: { q: Question; lang: string }) {
       {q.type !== 'mcq-single' && q.type !== 'mcq-multi' && q.answer != null && <p className="l2-sol-answer"><b>Answer:</b> {q.answer}</p>}
       {sol ? <RichHtml html={sol} className="l2-sol-body" /> : <p className="muted">A written solution has not been added for this question yet.</p>}
       {fellBack && <p className="muted small">Solution shown in English — the {LANG_LABEL[lang] ?? lang} version is not available yet.</p>}
-      {q.videoSolutionUrl && (
-        <a className="video l2-video" href={q.videoSolutionUrl} target="_blank" rel="noreferrer" onClick={(e) => { e.preventDefault(); toast('Video player opens here. Sample URL: ' + q.videoSolutionUrl); }}>
-          <span className="l2-video-poster" aria-hidden="true"><span className="video-play"><Icon name="play" size={22} /></span><i /><i /><i /><i /><i /></span>
-          <span className="l2-video-text"><span className="l2-video-tag"><Icon name="video" size={13} />Video solution</span><b>Watch the video solution</b><span className="muted small">Step-by-step walkthrough by a YesPYQ teacher</span></span>
-          <span className="l2-video-go"><Icon name="chevron" /></span>
-        </a>
-      )}
     </div>
   );
 }
@@ -169,7 +162,6 @@ export function QuestionCard({ q, number, highlight, onChecked }: { q: Question;
           <div className="l2-qsub">
             {q.difficulty && <span className={`l2-diff ${q.difficulty}`}><i />{DIFF_LABEL[q.difficulty] ?? q.difficulty}</span>}
             {q.topic && <span className="l2-topic qtopic"><Icon name="target" size={12} />{q.topic}</span>}
-            {q.videoSolutionUrl && <span className="l2-hasvideo"><Icon name="video" size={12} />Video solution</span>}
           </div>
         </div>
         <div className="qtools">

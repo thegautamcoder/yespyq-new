@@ -1,12 +1,12 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowDown, ArrowUp, Bookmark, ChartColumn, Check, ChevronDown, ChevronRight, Clock, FileDown, FileText, Flag, Flame, House, List, Lock, Menu, Moon, Play, Plus, Search, Settings, StickyNote, Sun, Target, Trash2, User, Video, X, Zap, type LucideIcon } from 'lucide-react';
+import { ArrowDown, ArrowUp, Bookmark, ChartColumn, Check, ChevronDown, ChevronRight, Clock, FileDown, FileText, Flag, Flame, House, List, Lock, Menu, Moon, Play, Plus, Search, Settings, StickyNote, Sun, Target, Trash2, User, X, Zap, type LucideIcon } from 'lucide-react';
 import type { Question } from '../data';
 import { printPdf } from './PrintSheet';
 
 const ICONS: Record<string, LucideIcon> = {
   search: Search, sun: Sun, moon: Moon, menu: Menu, close: X, chevron: ChevronRight, down: ChevronDown, up: ArrowUp, dn: ArrowDown, flag: Flag, pdf: FileDown, play: Play, clock: Clock, check: Check, lock: Lock,
-  bookmark: Bookmark, video: Video, list: List, bolt: Zap, doc: FileText, target: Target, user: User, home: House, chart: ChartColumn, gear: Settings, fire: Flame, note: StickyNote, plus: Plus, trash: Trash2,
+  bookmark: Bookmark, list: List, bolt: Zap, doc: FileText, target: Target, user: User, home: House, chart: ChartColumn, gear: Settings, fire: Flame, note: StickyNote, plus: Plus, trash: Trash2,
 };
 const SOLID = new Set(['play', 'bolt', 'fire']);
 export function Icon({ name, size = 18 }: { name: string; size?: number }) {
