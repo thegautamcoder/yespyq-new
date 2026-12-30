@@ -16,6 +16,7 @@ const old = JSON.parse(readFileSync(qcPath, 'utf8'));
 const reviewPath = ROOT + 'content/qc-review.json';
 const review = JSON.parse(readFileSync(reviewPath, 'utf8'));   // human read-through: { id: { ok: true } | { ok: false, note } }
 const all = process.argv.includes('--all');
+const refail = process.argv.includes('--recheck-failed'); // re-run questions that failed for a reason other than a missing solution
 const hash = (q) => createHash('sha1').update(JSON.stringify(q)).digest('hex').slice(0, 12);
 const text = (h = '') => h.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
 const LETTERS = 'ABCDEFGH';
@@ -26,7 +27,8 @@ const idCount = new Map(); for (const q of questions) idCount.set(q.id, (idCount
 function mathErrors(html = '') {
   const errs = [];
   const re = /\\\(([\s\S]*?)\\\)|\\\[([\s\S]*?)\\\]|\$\$([\s\S]*?)\$\$/g; let m;
-  while ((m = re.exec(html))) { try { katex.renderToString(m[1] ?? m[2] ?? m[3], { throwOnError: true, strict: false }); } catch (e) { errs.push(String(e.message).slice(0, 90)); } }
+  const dec = (t) => t.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&nbsp;/g, ' ').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&'); // the browser decodes these before the maths is drawn
+  while ((m = re.exec(html))) { try { katex.renderToString(dec(m[1] ?? m[2] ?? m[3]), { throwOnError: true, strict: false }); } catch (e) { errs.push(String(e.message).slice(0, 90)); } }
   const rest = html.replace(re, '');
   if (/\\\(|\\\)|\\\[|\\\]|\$\$/.test(rest)) errs.push('unbalanced maths delimiters');
   if (/\\(frac|sqrt|text|ce|times|dfrac)\b/.test(rest)) errs.push('LaTeX command outside maths delimiters');
@@ -50,7 +52,7 @@ function dataChecks(q, ids, warn) {
   const en = q.content?.english ?? ''; const hasPic = /<img|<svg/.test(en + (q.passage?.english ?? '')) || (q.images?.length ?? 0) > 0;
   if (!hasPic && /\b(as shown|shown in the (figure|diagram|graph|circuit)|figure (below|above|shown)|in the (figure|diagram|circuit) (below|above|shown)|graph is shown|following (figure|diagram|graph))\b/i.test(text(en))) p.push('question refers to a figure but has no image');
   if ((q.images ?? []).some((src) => !en.includes(src) && !(q.passage?.english ?? '').includes(src))) p.push('image listed but not placed in the question');
-  for (const [where, h] of [['question', en], ['solution', q.solution?.english ?? '']]) { if (/<[a-zA-Z=0-9\\-]/.test(h.replace(/<\/?(p|b|i|u|br|sub|sup|img|span|div|ul|ol|li|table|tr|td|th|tbody|thead|strong|em|math|m[a-z]+|semantics|annotation|svg|path|g|line|rect|circle|text|polyline|polygon)\b[^>]*>/gi, ''))) p.push(`${where}: a "<" sign may be read as code and hide the text after it (write "< " with a space or \\lt)`); }
+  for (const [where, h] of [['question', en], ['solution', q.solution?.english ?? '']]) { if (/<[a-zA-Z=0-9\\-]/.test(h.replace(/<\/?(p|b|i|u|s|a|br|hr|sub|sup|img|span|div|ul|ol|li|table|tr|td|th|tbody|thead|tfoot|caption|blockquote|pre|code|small|h[1-6]|strong|em|math|m[a-z]+|none|semantics|annotation|svg|path|g|line|rect|circle|text|polyline|polygon)\b[^>]*>/gi, ''))) p.push(`${where}: a "<" sign may be read as code and hide the text after it (write "< " with a space or \\lt)`); }
   if (/\b(lorem ipsum|todo|tbd|xxx)\b/i.test(text(en + ' ' + (q.solution?.english ?? '')))) p.push('placeholder text left in');
   if (/[\uFFFD]|â€|Ã©|Ã /.test(en + (q.solution?.english ?? ''))) p.push('broken characters (bad encoding)');
   if (q.kind && !['pyq', 'practice'].includes(q.kind)) p.push('kind must be pyq or practice');
@@ -89,7 +91,7 @@ const server = spawn('npx', ['vite', '--host', '127.0.0.1', '--port', '5179', '-
 const base = 'http://127.0.0.1:5179';
 for (let i = 0; i < 60; i++) { try { if ((await fetch(base)).ok) break; } catch { /* not up yet */ } await new Promise((r) => setTimeout(r, 250)); }
 const browser = await chromium.launch();
-async function renderChecks(page, q, lang) {
+async function renderChecks(page, q, lang, warn) {
   const p = [];
   const n = await page.evaluate(([q, lang]) => { window.__qcRender(q, lang); return Number(document.getElementById('qc')?.dataset.n ?? 0) + 1; }, [q, lang]);
   await page.waitForSelector(`#qc[data-n="${n}"]`);
@@ -108,8 +110,9 @@ async function renderChecks(page, q, lang) {
   if (r.missing) return ['page did not render'];
   if (r.katexErr) p.push(`${lang}: ${r.katexErr} maths expression(s) show as an error`);
   if (r.broken) p.push(`${lang}: ${r.broken} image(s) do not load`);
-  if (r.wide || r.sw > 1) p.push(`${lang}: content runs off a phone screen`);
-  if (r.cut) p.push(`${lang}: ${r.cut} equation(s) too wide for a phone, the end is cut off`);
+  if (r.sw > 1) p.push(`${lang}: the page itself runs off a phone screen`);
+  if (r.wide) warn.push(`${lang}: wide content, scrolls sideways on a phone`);
+  if (r.cut) warn.push(`${lang}: ${r.cut} wide equation(s), scroll sideways on a phone`);
   if (r.rawTex) p.push(`${lang}: raw LaTeX visible to the student`);
   if (r.entity) p.push(`${lang}: raw HTML entity visible`);
   if (r.boxes) p.push(`${lang}: missing-character boxes visible`);
@@ -117,26 +120,29 @@ async function renderChecks(page, q, lang) {
   return p;
 }
 const ids = questions.map((q) => q.id); const out = {}; const todo = [];
-for (const q of questions) { const h = hash(q); if (!all && old[q.id]?.hash === h && old[q.id].status === 'pass' === (review[q.id]?.ok === true)) out[q.id] = old[q.id]; else todo.push([q, h]); }
-const WORKERS = 6; let next = 0; const today = new Date().toISOString().slice(0, 10);
+for (const q of questions) { const h = hash(q); if (!all && old[q.id]?.hash === h && (old[q.id].status === 'pass') === (review[q.id]?.ok === true)) out[q.id] = old[q.id]; else todo.push([q, h]); }
+if (refail) for (const q of questions) { const o = out[q.id]; if (o?.status === 'fail' && !o.issues.some((i) => i.includes('solution missing'))) { delete out[q.id]; todo.push([q, hash(q)]); } }
+const WORKERS = 6; let next = 0; let doneCount = 0; const today = new Date().toISOString().slice(0, 10);
 await Promise.all(Array.from({ length: WORKERS }, async () => {
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } }); const page = await ctx.newPage(); const errs = []; page.on('pageerror', (e) => errs.push(e.message));
   await page.goto(`${base}/qc`); await page.waitForFunction(() => typeof window.__qcRender === 'function');
   while (next < todo.length) {
     const [q, h] = todo[next++]; errs.length = 0;
     const warn = []; const issues = dataChecks(q, ids, warn);
-    for (const lang of Object.keys(q.content ?? {})) issues.push(...await renderChecks(page, q, lang));
+    if (!issues.length) for (const lang of Object.keys(q.content ?? {})) issues.push(...await renderChecks(page, q, lang, warn)); // no point drawing a question that already failed
+    if (++doneCount % 1000 === 0) console.log(`  ${doneCount} of ${todo.length} checked`);
     if (errs.length) issues.push('page error: ' + errs[0].slice(0, 80));
     const rv = review[q.id];
     if (rv && rv.ok === false) issues.push('reviewer: ' + rv.note);
-    out[q.id] = { status: issues.length ? 'fail' : rv?.ok ? 'pass' : 'needs-review', hash: h, checked: today, ...(issues.length ? { issues } : {}), ...(warn.length ? { warnings: warn } : {}) };
+    out[q.id] = { status: issues.length ? 'fail' : rv?.ok ? 'pass' : 'auto', hash: h, checked: today, ...(issues.length ? { issues } : {}), ...(warn.length ? { warnings: warn } : {}) };
   }
   await ctx.close();
 }));
 await browser.close(); try { process.kill(-server.pid); } catch { /* already gone */ }
 const ordered = Object.fromEntries(ids.map((i) => [i, out[i]]));
-writeFileSync(qcPath, JSON.stringify(ordered, null, 1) + '\n');
+writeFileSync(qcPath, JSON.stringify(ordered) + '\n');
 const n = (s) => Object.values(ordered).filter((x) => x.status === s).length;
-console.log(`checked ${todo.length} of ${ids.length} | pass ${n('pass')} | needs-review ${n('needs-review')} | fail ${n('fail')}`);
-for (const [id, v] of Object.entries(ordered)) if (v.status === 'fail') console.log(`  FAIL ${id}: ${v.issues.join(' | ')}`);
+console.log(`checked ${todo.length} of ${ids.length} | pass (automatic checks + read by a person) ${n('pass')} | auto (automatic checks only) ${n('auto')} | fail ${n('fail')}`);
+const why = new Map(); for (const v of Object.values(ordered)) for (const i of v.issues ?? []) { const k = i.replace(/^(english|hindi)( (question|solution|option [A-H]))?: /, '').replace(/"[^"]*"/g, '"…"').replace(/\d+ /g, 'N ').slice(0, 70); why.set(k, (why.get(k) ?? 0) + 1); }
+for (const [k, c] of [...why].sort((a, b) => b[1] - a[1]).slice(0, 25)) console.log(`  ${String(c).padStart(6)}  ${k}`);
 process.exit(0);

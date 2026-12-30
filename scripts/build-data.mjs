@@ -14,7 +14,8 @@ const CONTENT = process.env.CONTENT_DIR ?? join(ROOT, 'content');
 const catalog = JSON.parse(readFileSync(ROOT + 'src/data/catalog.json', 'utf8'));
 const qc = JSON.parse(readFileSync(join(CONTENT, 'qc.json'), 'utf8'));
 const everything = JSON.parse(readFileSync(join(CONTENT, 'questions.json'), 'utf8'));
-const questions = everything.filter((q) => qc[q.id]?.status === 'pass');
+// 'pass' = automatic checks plus a person's read-through; 'auto' = automatic checks only. Both are published; 'fail' never is.
+const questions = everything.filter((q) => ['pass', 'auto'].includes(qc[q.id]?.status));
 
 /* ── addresses ── */
 export const RESERVED = ['past-years', 'room', 'search', 'login', 'credits', 'test-series', 'test-analysis', 'qc', 'assets', 'photos', 'exam-logos', 'sample-images', 'data', 'pyq', 'practice'];

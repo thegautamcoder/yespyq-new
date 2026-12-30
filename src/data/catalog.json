@@ -128,27 +128,235 @@
      "name": "Physics",
      "units": [
       {
-       "name": "Mechanics",
+       "name": "Class 11",
        "chapters": [
         {
-         "id": "kinematics",
-         "name": "Kinematics",
+         "id": "center-of-mass",
+         "name": "Center of Mass",
+         "class": 11
+        },
+        {
+         "id": "center-of-mass-and-system-of-particles",
+         "name": "Center of Mass and System of Particles",
+         "class": 11
+        },
+        {
+         "id": "circular-motion",
+         "name": "Circular Motion",
+         "class": 11
+        },
+        {
+         "id": "experimental-physics",
+         "name": "Experimental Physics",
+         "class": 11
+        },
+        {
+         "id": "gravitation",
+         "name": "Gravitation",
+         "class": 11
+        },
+        {
+         "id": "kinetic-theory",
+         "name": "Kinetic Theory",
          "class": 11
         },
         {
          "id": "laws-of-motion",
          "name": "Laws of Motion",
          "class": 11
+        },
+        {
+         "id": "mathematical-tools-vectors",
+         "name": "Mathematical Tools & Vectors",
+         "class": 11
+        },
+        {
+         "id": "mathematical-tools-and-vectors",
+         "name": "Mathematical Tools and Vectors",
+         "class": 11
+        },
+        {
+         "id": "mechanical-properties-of-fluids",
+         "name": "Mechanical Properties of Fluids",
+         "class": 11
+        },
+        {
+         "id": "mechanical-properties-of-solids",
+         "name": "Mechanical Properties of Solids",
+         "class": 11
+        },
+        {
+         "id": "motion-in-a-plane",
+         "name": "Motion in a Plane",
+         "class": 11
+        },
+        {
+         "id": "motion-in-a-straight-line",
+         "name": "Motion in a Straight Line",
+         "class": 11
+        },
+        {
+         "id": "oscillations",
+         "name": "Oscillations",
+         "class": 11
+        },
+        {
+         "id": "physical-world",
+         "name": "Physical World",
+         "class": 11
+        },
+        {
+         "id": "redox-reactions",
+         "name": "Redox Reactions",
+         "class": 11
+        },
+        {
+         "id": "rotational-motion",
+         "name": "Rotational Motion",
+         "class": 11
+        },
+        {
+         "id": "thermal-properties-of-matter",
+         "name": "Thermal Properties of Matter",
+         "class": 11
+        },
+        {
+         "id": "thermodynamics",
+         "name": "Thermodynamics",
+         "class": 11
+        },
+        {
+         "id": "units-and-measurements",
+         "name": "Units and Measurements",
+         "class": 11
+        },
+        {
+         "id": "waves",
+         "name": "Waves",
+         "class": 11
+        },
+        {
+         "id": "work-energy-and-power",
+         "name": "Work, Energy and Power",
+         "class": 11
         }
        ]
       },
       {
-       "name": "Electricity and Magnetism",
+       "name": "Class 12",
        "chapters": [
+        {
+         "id": "alternating-current",
+         "name": "Alternating Current",
+         "class": 12
+        },
+        {
+         "id": "atoms",
+         "name": "Atoms",
+         "class": 12
+        },
+        {
+         "id": "communication-systems",
+         "name": "Communication Systems",
+         "class": 12
+        },
         {
          "id": "current-electricity",
          "name": "Current Electricity",
          "class": 12
+        },
+        {
+         "id": "dual-nature-of-radiation-and-matter",
+         "name": "Dual Nature of Radiation and Matter",
+         "class": 12
+        },
+        {
+         "id": "electric-charges-and-fields",
+         "name": "Electric Charges and Fields",
+         "class": 12
+        },
+        {
+         "id": "electromagnetic-induction",
+         "name": "Electromagnetic Induction",
+         "class": 12
+        },
+        {
+         "id": "electromagnetic-waves",
+         "name": "Electromagnetic Waves",
+         "class": 12
+        },
+        {
+         "id": "electromagnetive-waves",
+         "name": "Electromagnetive Waves",
+         "class": 12
+        },
+        {
+         "id": "electrostatic-potential-and-capacitance",
+         "name": "Electrostatic Potential and Capacitance",
+         "class": 12
+        },
+        {
+         "id": "magnetism-and-matter",
+         "name": "Magnetism and Matter",
+         "class": 12
+        },
+        {
+         "id": "moving-charges-and-magnetism",
+         "name": "Moving Charges and Magnetism",
+         "class": 12
+        },
+        {
+         "id": "nuclei",
+         "name": "Nuclei",
+         "class": 12
+        },
+        {
+         "id": "ray-optics-and-optical-instruments",
+         "name": "Ray Optics and Optical Instruments",
+         "class": 12
+        },
+        {
+         "id": "semiconductor-electronics-materials-devices-and-simple-circuits",
+         "name": "Semiconductor Electronics :\n Materials, Devices and Simple Circuits",
+         "class": 12
+        },
+        {
+         "id": "wave-optics",
+         "name": "Wave Optics",
+         "class": 12
+        }
+       ]
+      },
+      {
+       "name": "More chapters",
+       "chapters": [
+        {
+         "id": "electrochemistry",
+         "name": "Electrochemistry"
+        },
+        {
+         "id": "kinematics",
+         "name": "Kinematics"
+        },
+        {
+         "id": "mechanical-properties-of-solid",
+         "name": "Mechanical Properties of Solid"
+        },
+        {
+         "id": "modern-physics",
+         "name": "Modern Physics"
+        },
+        {
+         "id": "structure-of-atom",
+         "name": "Structure of Atom"
+        },
+        {
+         "id": "systems-of-particles-and-rotational-motion",
+         "name": "Systems of Particles and Rotational Motion"
+        },
+        {
+         "id": "vector-algebra",
+         "name": "Vector Algebra"
         }
        ]
       }
@@ -159,18 +367,78 @@
      "name": "Chemistry",
      "units": [
       {
-       "name": "Inorganic Chemistry",
+       "name": "Class 11",
        "chapters": [
         {
-         "id": "chemical-bonding",
+         "id": "application-of-derivatives",
+         "name": "Application of Derivatives",
+         "class": 11
+        },
+        {
+         "id": "atoms",
+         "name": "Atoms",
+         "class": 11
+        },
+        {
+         "id": "chemical-bonding-and-molecular-structure",
          "name": "Chemical Bonding and Molecular Structure",
          "class": 11
-        }
-       ]
-      },
-      {
-       "name": "Physical Chemistry",
-       "chapters": [
+        },
+        {
+         "id": "classification-of-elements-and-periodicity-in-properties",
+         "name": "Classification of Elements and Periodicity in Properties",
+         "class": 11
+        },
+        {
+         "id": "environmental-chemistry",
+         "name": "Environmental Chemistry",
+         "class": 11
+        },
+        {
+         "id": "equilibrium",
+         "name": "Equilibrium",
+         "class": 11
+        },
+        {
+         "id": "hydrocarbons",
+         "name": "Hydrocarbons",
+         "class": 11
+        },
+        {
+         "id": "hydrogen",
+         "name": "Hydrogen",
+         "class": 11
+        },
+        {
+         "id": "organic-chemistry-some-basic-principles-and-techniques",
+         "name": "Organic Chemistry - Some Basic Principles and Techniques",
+         "class": 11
+        },
+        {
+         "id": "redox-reactions",
+         "name": "Redox Reactions",
+         "class": 11
+        },
+        {
+         "id": "some-basic-concepts-of-chemistry",
+         "name": "Some Basic Concepts of Chemistry",
+         "class": 11
+        },
+        {
+         "id": "states-of-matter",
+         "name": "States of Matter",
+         "class": 11
+        },
+        {
+         "id": "structure-of-atom",
+         "name": "Structure of Atom",
+         "class": 11
+        },
+        {
+         "id": "the-s-block-elements",
+         "name": "The s-Block Elements",
+         "class": 11
+        },
         {
          "id": "thermodynamics",
          "name": "Thermodynamics",
@@ -179,12 +447,164 @@
        ]
       },
       {
-       "name": "Organic Chemistry",
+       "name": "Class 12",
        "chapters": [
         {
-         "id": "hydrocarbons",
-         "name": "Hydrocarbons",
-         "class": 11
+         "id": "alcohols-phenols-and-ether",
+         "name": "Alcohols, Phenols and Ether",
+         "class": 12
+        },
+        {
+         "id": "alcohols-phenols-and-ethers",
+         "name": "Alcohols, Phenols and Ethers",
+         "class": 12
+        },
+        {
+         "id": "aldehydes-ketones-and-carboxylic-acids",
+         "name": "Aldehydes, Ketones and Carboxylic Acids",
+         "class": 12
+        },
+        {
+         "id": "amines",
+         "name": "Amines",
+         "class": 12
+        },
+        {
+         "id": "biomolecules",
+         "name": "Biomolecules",
+         "class": 12
+        },
+        {
+         "id": "chemical-kinetics",
+         "name": "Chemical Kinetics",
+         "class": 12
+        },
+        {
+         "id": "chemistry-in-everyday-life",
+         "name": "Chemistry in Everyday Life",
+         "class": 12
+        },
+        {
+         "id": "coordination-compounds",
+         "name": "Coordination Compounds",
+         "class": 12
+        },
+        {
+         "id": "electrochemistry",
+         "name": "Electrochemistry",
+         "class": 12
+        },
+        {
+         "id": "general-principles-and-processes-of-isolation-of-elements",
+         "name": "General Principles and Processes of Isolation of Elements",
+         "class": 12
+        },
+        {
+         "id": "haloalkanes-and-haloarenes",
+         "name": "Haloalkanes and Haloarenes",
+         "class": 12
+        },
+        {
+         "id": "organic-chemistry-general-principles-and-processes-of-isolation-of-elements",
+         "name": "Organic Chemistry- General Principles and Processes of Isolation of Elements",
+         "class": 12
+        },
+        {
+         "id": "polymers",
+         "name": "Polymers",
+         "class": 12
+        },
+        {
+         "id": "solutions",
+         "name": "Solutions",
+         "class": 12
+        },
+        {
+         "id": "surface-chemistry",
+         "name": "Surface Chemistry",
+         "class": 12
+        },
+        {
+         "id": "systematic-qualitative-analysis",
+         "name": "Systematic Qualitative Analysis",
+         "class": 12
+        },
+        {
+         "id": "the-d-and-f-block-elements",
+         "name": "The D and F-Block Elements",
+         "class": 12
+        },
+        {
+         "id": "the-p-block-elements-xii",
+         "name": "The P-Block Elements (XII)",
+         "class": 12
+        },
+        {
+         "id": "the-solid-state",
+         "name": "The Solid State",
+         "class": 12
+        },
+        {
+         "id": "the-p-block-elements",
+         "name": "The p-Block Elements",
+         "class": 12
+        }
+       ]
+      },
+      {
+       "name": "More chapters",
+       "chapters": [
+        {
+         "id": "continuity-and-differentiability",
+         "name": "Continuity and Differentiability"
+        },
+        {
+         "id": "dual-nature-of-radiation-and-matter",
+         "name": "Dual Nature of Radiation and Matter"
+        },
+        {
+         "id": "electromagnetic-waves",
+         "name": "Electromagnetic Waves"
+        },
+        {
+         "id": "limits-and-derivatives",
+         "name": "Limits and Derivatives"
+        },
+        {
+         "id": "magnetism-and-matter",
+         "name": "Magnetism and Matter"
+        },
+        {
+         "id": "practical-organic-chemistry",
+         "name": "Practical Organic Chemistry"
+        },
+        {
+         "id": "principles-related-to-practical-chemistry",
+         "name": "Principles Related to Practical Chemistry"
+        },
+        {
+         "id": "principles-of-qualitative-analysis",
+         "name": "Principles of Qualitative Analysis"
+        },
+        {
+         "id": "relations-and-functions",
+         "name": "Relations and Functions"
+        },
+        {
+         "id": "s-block",
+         "name": "S-Block"
+        },
+        {
+         "id": "solutions-and-colligative-properties",
+         "name": "Solutions and colligative properties"
+        },
+        {
+         "id": "thermal-properties-of-matter",
+         "name": "Thermal Properties of Matter"
+        },
+        {
+         "id": "vector-algebra",
+         "name": "Vector Algebra"
         }
        ]
       }
@@ -195,28 +615,225 @@
      "name": "Mathematics",
      "units": [
       {
-       "name": "Algebra",
+       "name": "Class 11",
        "chapters": [
+        {
+         "id": "basic-maths",
+         "name": "Basic Maths",
+         "class": 11
+        },
+        {
+         "id": "binomial-theorem",
+         "name": "Binomial Theorem",
+         "class": 11
+        },
+        {
+         "id": "circles",
+         "name": "Circles",
+         "class": 11
+        },
+        {
+         "id": "complex-numbers-and-quadratic-equations",
+         "name": "Complex Numbers and Quadratic Equations",
+         "class": 11
+        },
+        {
+         "id": "conic-section",
+         "name": "Conic Section",
+         "class": 11
+        },
+        {
+         "id": "conic-sections",
+         "name": "Conic Sections",
+         "class": 11
+        },
+        {
+         "id": "indefinite-integration",
+         "name": "Indefinite Integration",
+         "class": 11
+        },
+        {
+         "id": "introduction-to-three-dimensional-geometry",
+         "name": "Introduction To Three Dimensional Geometry",
+         "class": 11
+        },
+        {
+         "id": "limits-and-derivatives",
+         "name": "Limits and Derivatives",
+         "class": 11
+        },
+        {
+         "id": "mathematical-reasoning",
+         "name": "Mathematical Reasoning",
+         "class": 11
+        },
+        {
+         "id": "permutations-and-combinations",
+         "name": "Permutations and Combinations",
+         "class": 11
+        },
+        {
+         "id": "properties-of-triangle",
+         "name": "Properties of Triangle",
+         "class": 11
+        },
         {
          "id": "quadratic-equations",
          "name": "Quadratic Equations",
          "class": 11
         },
         {
-         "id": "matrices-and-determinants",
-         "name": "Matrices and Determinants",
-         "syllabusReduced": true,
+         "id": "relations-and-functions",
+         "name": "Relations and Functions",
+         "class": 11
+        },
+        {
+         "id": "sequence-and-series",
+         "name": "Sequence and Series",
+         "class": 11
+        },
+        {
+         "id": "sets",
+         "name": "Sets",
+         "class": 11
+        },
+        {
+         "id": "statistics",
+         "name": "Statistics",
+         "class": 11
+        },
+        {
+         "id": "straight-lines",
+         "name": "Straight Lines",
+         "class": 11
+        },
+        {
+         "id": "thermal-properties-of-matter",
+         "name": "Thermal Properties of Matter",
+         "class": 11
+        },
+        {
+         "id": "trigonometric-functions",
+         "name": "Trigonometric Functions",
+         "class": 11
+        }
+       ]
+      },
+      {
+       "name": "Class 12",
+       "chapters": [
+        {
+         "id": "application-of-derivatives",
+         "name": "Application of Derivatives",
+         "class": 12
+        },
+        {
+         "id": "application-of-integrals",
+         "name": "Application of Integrals",
+         "class": 12
+        },
+        {
+         "id": "continuity-and-differentiability",
+         "name": "Continuity and Differentiability",
+         "class": 12
+        },
+        {
+         "id": "definite-integration",
+         "name": "Definite Integration",
+         "class": 12
+        },
+        {
+         "id": "determinants",
+         "name": "Determinants",
+         "class": 12
+        },
+        {
+         "id": "differential-equations",
+         "name": "Differential Equations",
+         "class": 12
+        },
+        {
+         "id": "integrals",
+         "name": "Integrals",
+         "class": 12
+        },
+        {
+         "id": "inverse-trigonometric-functions",
+         "name": "Inverse Trigonometric Functions",
+         "class": 12
+        },
+        {
+         "id": "matrices",
+         "name": "Matrices",
+         "class": 12
+        },
+        {
+         "id": "probability",
+         "name": "Probability",
+         "class": 12
+        },
+        {
+         "id": "three-dimensional-geometry",
+         "name": "Three Dimensional Geometry",
+         "class": 12
+        },
+        {
+         "id": "vector-algebra",
+         "name": "Vector Algebra",
          "class": 12
         }
        ]
       },
       {
-       "name": "Calculus",
+       "name": "More chapters",
        "chapters": [
         {
-         "id": "definite-integration",
-         "name": "Definite Integration",
-         "class": 12
+         "id": "calculus",
+         "name": "Calculus"
+        },
+        {
+         "id": "coordinate-geometry",
+         "name": "Coordinate Geometry"
+        },
+        {
+         "id": "differentiability",
+         "name": "DIFFERENTIABILITY"
+        },
+        {
+         "id": "functions",
+         "name": "Functions"
+        },
+        {
+         "id": "linear-inequalities",
+         "name": "Linear Inequalities"
+        },
+        {
+         "id": "linear-programming",
+         "name": "Linear Programming"
+        },
+        {
+         "id": "lines-and-planes",
+         "name": "Lines And Planes"
+        },
+        {
+         "id": "matrices-and-determinants",
+         "name": "Matrices and Determinants"
+        },
+        {
+         "id": "series-and-sequence",
+         "name": "Series and Sequence"
+        },
+        {
+         "id": "statistics-and-probability",
+         "name": "Statistics and probability"
+        },
+        {
+         "id": "straight-line-and-pair-of-straight-lines",
+         "name": "Straight Line and Pair of Straight Lines"
+        },
+        {
+         "id": "tangent-and-normal",
+         "name": "Tangent and Normal"
         }
        ]
       }
@@ -243,27 +860,211 @@
      "name": "Physics",
      "units": [
       {
-       "name": "Mechanics",
+       "name": "Class 11",
        "chapters": [
         {
-         "id": "kinematics",
-         "name": "Kinematics",
+         "id": "center-of-mass",
+         "name": "Center of Mass",
+         "class": 11
+        },
+        {
+         "id": "center-of-mass-and-system-of-particles",
+         "name": "Center of Mass and System of Particles",
+         "class": 11
+        },
+        {
+         "id": "chemical-bonding-and-molecular-structure",
+         "name": "Chemical Bonding and Molecular Structure",
+         "class": 11
+        },
+        {
+         "id": "circular-motion",
+         "name": "Circular Motion",
+         "class": 11
+        },
+        {
+         "id": "gravitation",
+         "name": "Gravitation",
+         "class": 11
+        },
+        {
+         "id": "haloalkanes-and-haloarenes",
+         "name": "Haloalkanes and Haloarenes",
+         "class": 11
+        },
+        {
+         "id": "kinetic-theory",
+         "name": "Kinetic Theory",
          "class": 11
         },
         {
          "id": "laws-of-motion",
          "name": "Laws of Motion",
          "class": 11
+        },
+        {
+         "id": "mathematical-tools-vectors",
+         "name": "Mathematical Tools & Vectors",
+         "class": 11
+        },
+        {
+         "id": "mathematical-tools-and-vectors",
+         "name": "Mathematical Tools and Vectors",
+         "class": 11
+        },
+        {
+         "id": "mechanical-properties-of-fluids",
+         "name": "Mechanical Properties of Fluids",
+         "class": 11
+        },
+        {
+         "id": "mechanical-properties-of-solids",
+         "name": "Mechanical Properties of Solids",
+         "class": 11
+        },
+        {
+         "id": "motion-in-a-plane",
+         "name": "Motion in a Plane",
+         "class": 11
+        },
+        {
+         "id": "motion-in-a-straight-line",
+         "name": "Motion in a Straight Line",
+         "class": 11
+        },
+        {
+         "id": "oscillations",
+         "name": "Oscillations",
+         "class": 11
+        },
+        {
+         "id": "rotational-motion",
+         "name": "Rotational Motion",
+         "class": 11
+        },
+        {
+         "id": "thermal-properties-of-matter",
+         "name": "Thermal Properties of Matter",
+         "class": 11
+        },
+        {
+         "id": "thermodynamics",
+         "name": "Thermodynamics",
+         "class": 11
+        },
+        {
+         "id": "units-and-measurements",
+         "name": "Units and Measurements",
+         "class": 11
+        },
+        {
+         "id": "waves",
+         "name": "Waves",
+         "class": 11
+        },
+        {
+         "id": "work-energy-and-power",
+         "name": "Work Energy and Power",
+         "class": 11
         }
        ]
       },
       {
-       "name": "Electricity and Magnetism",
+       "name": "Class 12",
        "chapters": [
+        {
+         "id": "alternating-current",
+         "name": "Alternating Current",
+         "class": 12
+        },
+        {
+         "id": "atoms",
+         "name": "Atoms",
+         "class": 12
+        },
+        {
+         "id": "center-of-mass-system-of-particles",
+         "name": "Center of Mass & System of Particles",
+         "class": 12
+        },
+        {
+         "id": "communication-systems",
+         "name": "Communication Systems",
+         "class": 12
+        },
         {
          "id": "current-electricity",
          "name": "Current Electricity",
          "class": 12
+        },
+        {
+         "id": "dual-nature-of-radiation-and-matter",
+         "name": "Dual Nature of Radiation and Matter",
+         "class": 12
+        },
+        {
+         "id": "electric-charges-and-fields",
+         "name": "Electric Charges and Fields",
+         "class": 12
+        },
+        {
+         "id": "electromagnetic-induction",
+         "name": "Electromagnetic Induction",
+         "class": 12
+        },
+        {
+         "id": "electromagnetic-waves",
+         "name": "Electromagnetic Waves",
+         "class": 12
+        },
+        {
+         "id": "electromagnetive-waves",
+         "name": "Electromagnetive Waves",
+         "class": 12
+        },
+        {
+         "id": "electrostatic-potential-and-capacitance",
+         "name": "Electrostatic Potential and Capacitance",
+         "class": 12
+        },
+        {
+         "id": "magnetism-and-matter",
+         "name": "Magnetism and Matter",
+         "class": 12
+        },
+        {
+         "id": "moving-charges-and-magnetism",
+         "name": "Moving Charges and Magnetism",
+         "class": 12
+        },
+        {
+         "id": "nuclei",
+         "name": "Nuclei",
+         "class": 12
+        },
+        {
+         "id": "ray-optics-and-optical-instruments",
+         "name": "Ray Optics and Optical Instruments",
+         "class": 12
+        },
+        {
+         "id": "semiconductor-electronics-materials-devices-and-simple-circuits",
+         "name": "Semiconductor Electronics :\n Materials, Devices and Simple Circuits",
+         "class": 12
+        },
+        {
+         "id": "wave-optics",
+         "name": "Wave Optics",
+         "class": 12
+        }
+       ]
+      },
+      {
+       "name": "More chapters",
+       "chapters": [
+        {
+         "id": "electricity",
+         "name": "Electricity"
         }
        ]
       }
@@ -274,18 +1075,68 @@
      "name": "Chemistry",
      "units": [
       {
-       "name": "Inorganic Chemistry",
+       "name": "Class 11",
        "chapters": [
         {
-         "id": "chemical-bonding",
+         "id": "chemical-bonding-and-molecular-structure",
          "name": "Chemical Bonding and Molecular Structure",
          "class": 11
-        }
-       ]
-      },
-      {
-       "name": "Physical Chemistry",
-       "chapters": [
+        },
+        {
+         "id": "classification-of-elements-and-periodicity-in-properties",
+         "name": "Classification of Elements and Periodicity in Properties",
+         "class": 11
+        },
+        {
+         "id": "environmental-chemistry",
+         "name": "Environmental Chemistry",
+         "class": 11
+        },
+        {
+         "id": "equilibrium",
+         "name": "Equilibrium",
+         "class": 11
+        },
+        {
+         "id": "hydrocarbons",
+         "name": "Hydrocarbons",
+         "class": 11
+        },
+        {
+         "id": "hydrogen",
+         "name": "Hydrogen",
+         "class": 11
+        },
+        {
+         "id": "organic-chemistry-some-basic-principles-and-techniques",
+         "name": "Organic Chemistry - Some Basic Principles and Techniques",
+         "class": 11
+        },
+        {
+         "id": "redox-reactions",
+         "name": "Redox Reactions",
+         "class": 11
+        },
+        {
+         "id": "some-basic-concepts-of-chemistry",
+         "name": "Some Basic Concepts of Chemistry",
+         "class": 11
+        },
+        {
+         "id": "states-of-matter",
+         "name": "States of Matter",
+         "class": 11
+        },
+        {
+         "id": "structure-of-atom",
+         "name": "Structure of Atom",
+         "class": 11
+        },
+        {
+         "id": "the-s-block-elements",
+         "name": "The s-Block Elements",
+         "class": 11
+        },
         {
          "id": "thermodynamics",
          "name": "Thermodynamics",
@@ -294,13 +1145,600 @@
        ]
       },
       {
-       "name": "Organic Chemistry",
+       "name": "Class 12",
        "chapters": [
         {
-         "id": "hydrocarbons",
-         "name": "Hydrocarbons",
-         "syllabusReduced": true,
+         "id": "alcohols-phenols-and-ether",
+         "name": "Alcohols, Phenols and Ether",
+         "class": 12
+        },
+        {
+         "id": "alcohols-phenols-and-ethers",
+         "name": "Alcohols, Phenols and Ethers",
+         "class": 12
+        },
+        {
+         "id": "aldehydes-ketones-and-carboxylic-acids",
+         "name": "Aldehydes, Ketones and Carboxylic Acids",
+         "class": 12
+        },
+        {
+         "id": "amines",
+         "name": "Amines",
+         "class": 12
+        },
+        {
+         "id": "biomolecules",
+         "name": "Biomolecules",
+         "class": 12
+        },
+        {
+         "id": "chemical-kinetics",
+         "name": "Chemical Kinetics",
+         "class": 12
+        },
+        {
+         "id": "chemistry-in-everyday-life",
+         "name": "Chemistry in Everyday Life",
+         "class": 12
+        },
+        {
+         "id": "coordination-compounds",
+         "name": "Coordination Compounds",
+         "class": 12
+        },
+        {
+         "id": "electrochemistry",
+         "name": "Electrochemistry",
+         "class": 12
+        },
+        {
+         "id": "general-principles-and-processes-of-isolation-of-elements",
+         "name": "General Principles and Processes of Isolation of Elements",
+         "class": 12
+        },
+        {
+         "id": "haloalkanes-and-haloarenes",
+         "name": "Haloalkanes and Haloarenes",
+         "class": 12
+        },
+        {
+         "id": "organic-chemistry-general-principles-and-processes-of-isolation-of-elements",
+         "name": "Organic Chemistry- General Principles and Processes of Isolation of Elements",
+         "class": 12
+        },
+        {
+         "id": "polymers",
+         "name": "Polymers",
+         "class": 12
+        },
+        {
+         "id": "solutions",
+         "name": "Solutions",
+         "class": 12
+        },
+        {
+         "id": "surface-chemistry",
+         "name": "Surface Chemistry",
+         "class": 12
+        },
+        {
+         "id": "systematic-qualitative-analysis",
+         "name": "Systematic Qualitative Analysis",
+         "class": 12
+        },
+        {
+         "id": "the-d-and-f-block-elements",
+         "name": "The D and F-Block Elements",
+         "class": 12
+        },
+        {
+         "id": "the-p-block-elements-xii",
+         "name": "The P-Block Elements (XII)",
+         "class": 12
+        },
+        {
+         "id": "the-solid-state",
+         "name": "The Solid State",
+         "class": 12
+        },
+        {
+         "id": "the-p-block-elements",
+         "name": "The p-Block Elements",
+         "class": 12
+        }
+       ]
+      },
+      {
+       "name": "More chapters",
+       "chapters": [
+        {
+         "id": "colligative-properties",
+         "name": "Colligative properties"
+        },
+        {
+         "id": "d-and-f-block-elements",
+         "name": "D AND F BLOCK ELEMENTS"
+        },
+        {
+         "id": "hydrocarbon",
+         "name": "HYDROCARBON"
+        },
+        {
+         "id": "principles-related-to-practical-chemistry",
+         "name": "Principles Related to Practical Chemistry"
+        },
+        {
+         "id": "principles-of-qualitative-analysis",
+         "name": "Principles of Qualitative Analysis"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "botany",
+     "name": "Botany",
+     "units": [
+      {
+       "name": "Class 11",
+       "chapters": [
+        {
+         "id": "anatomy-of-flowering-plants",
+         "name": "Anatomy of Flowering Plants",
          "class": 11
+        },
+        {
+         "id": "animal-kingdom",
+         "name": "Animal Kingdom",
+         "class": 11
+        },
+        {
+         "id": "biological-classification",
+         "name": "Biological Classification",
+         "class": 11
+        },
+        {
+         "id": "cell-cycle-and-cell-division",
+         "name": "Cell Cycle and Cell Division",
+         "class": 11
+        },
+        {
+         "id": "cell-the-unit-of-life",
+         "name": "Cell: The Unit of Life",
+         "class": 11
+        },
+        {
+         "id": "evolution",
+         "name": "Evolution",
+         "class": 11
+        },
+        {
+         "id": "excretory-products-and-their-elimination",
+         "name": "Excretory Products and their Elimination",
+         "class": 11
+        },
+        {
+         "id": "mineral-nutrition",
+         "name": "Mineral Nutrition",
+         "class": 11
+        },
+        {
+         "id": "morphology-of-flowering-plants",
+         "name": "Morphology of Flowering Plants",
+         "class": 11
+        },
+        {
+         "id": "photosynthesis-in-higher-plants",
+         "name": "Photosynthesis in Higher Plants",
+         "class": 11
+        },
+        {
+         "id": "plant-growth-and-development",
+         "name": "Plant Growth and Development",
+         "class": 11
+        },
+        {
+         "id": "plant-kingdom",
+         "name": "Plant Kingdom",
+         "class": 11
+        },
+        {
+         "id": "respiration-in-plants",
+         "name": "Respiration in Plants",
+         "class": 11
+        },
+        {
+         "id": "structural-organisation-in-animals-animal-tissues",
+         "name": "Structural Organisation in Animals (Animal Tissues)",
+         "class": 11
+        },
+        {
+         "id": "the-living-world",
+         "name": "The Living World",
+         "class": 11
+        },
+        {
+         "id": "transport-in-plants",
+         "name": "Transport in Plants",
+         "class": 11
+        },
+        {
+         "id": "transportation-in-plants-and-circulation-in-animals",
+         "name": "Transportation in Plants and Circulation in Animals",
+         "class": 11
+        },
+        {
+         "id": "hch2vddzg3y61ifc15uppq87b",
+         "name": "hch2vddzg3y61ifc15uppq87b",
+         "class": 11
+        }
+       ]
+      },
+      {
+       "name": "Class 12",
+       "chapters": [
+        {
+         "id": "biodiversity-and-conservation",
+         "name": "Biodiversity and Conservation",
+         "class": 12
+        },
+        {
+         "id": "biomolecules",
+         "name": "Biomolecules",
+         "class": 12
+        },
+        {
+         "id": "biotechnology-principles-and-processes",
+         "name": "Biotechnology - Principles and Processes",
+         "class": 12
+        },
+        {
+         "id": "ecosystem",
+         "name": "Ecosystem",
+         "class": 12
+        },
+        {
+         "id": "environmental-issues",
+         "name": "Environmental Issues",
+         "class": 12
+        },
+        {
+         "id": "microbes-in-human-welfare",
+         "name": "Microbes in Human Welfare",
+         "class": 12
+        },
+        {
+         "id": "molecular-basis-of-inheritance",
+         "name": "Molecular Basis of Inheritance",
+         "class": 12
+        },
+        {
+         "id": "organisms-and-populations",
+         "name": "Organisms and Populations",
+         "class": 12
+        },
+        {
+         "id": "principles-of-inheritance-and-variations",
+         "name": "Principles Of Inheritance and Variations",
+         "class": 12
+        },
+        {
+         "id": "principles-of-inheritance-and-variation",
+         "name": "Principles of Inheritance and Variation",
+         "class": 12
+        },
+        {
+         "id": "reproduction-in-organisms",
+         "name": "Reproduction in Organisms",
+         "class": 12
+        },
+        {
+         "id": "sexual-reproduction-in-flowering-plants",
+         "name": "Sexual Reproduction in Flowering Plants",
+         "class": 12
+        },
+        {
+         "id": "strategies-for-enhancement-in-food-production",
+         "name": "Strategies for Enhancement in Food Production",
+         "class": 12
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "zoology",
+     "name": "Zoology",
+     "units": [
+      {
+       "name": "Class 11",
+       "chapters": [
+        {
+         "id": "animal-kingdom",
+         "name": "Animal Kingdom",
+         "class": 11
+        },
+        {
+         "id": "biomolecules",
+         "name": "Biomolecules",
+         "class": 11
+        },
+        {
+         "id": "body-fluids-and-circulation",
+         "name": "Body Fluids and Circulation",
+         "class": 11
+        },
+        {
+         "id": "breathing-and-exchange-of-gases",
+         "name": "Breathing and Exchange of Gases",
+         "class": 11
+        },
+        {
+         "id": "cell-the-unit-of-life",
+         "name": "Cell : The Unit of Life",
+         "class": 11
+        },
+        {
+         "id": "chemical-coordination-and-integration",
+         "name": "Chemical Coordination and Integration",
+         "class": 11
+        },
+        {
+         "id": "digestion-and-absorption",
+         "name": "Digestion and Absorption",
+         "class": 11
+        },
+        {
+         "id": "excretory-products-and-their-elimination",
+         "name": "Excretory Products and Their Elimination",
+         "class": 11
+        },
+        {
+         "id": "locomotion-and-movement",
+         "name": "Locomotion and Movement",
+         "class": 11
+        },
+        {
+         "id": "neural-control-and-coordination",
+         "name": "Neural Control and Coordination",
+         "class": 11
+        },
+        {
+         "id": "structural-organization-in-animals",
+         "name": "Structural Organization in Animals",
+         "class": 11
+        }
+       ]
+      },
+      {
+       "name": "Class 12",
+       "chapters": [
+        {
+         "id": "biotechnology-and-its-applications",
+         "name": "Biotechnology and its Applications",
+         "class": 12
+        },
+        {
+         "id": "biotechnology-principles-and-processes",
+         "name": "Biotechnology: Principles and Processes",
+         "class": 12
+        },
+        {
+         "id": "evolution",
+         "name": "Evolution",
+         "class": 12
+        },
+        {
+         "id": "human-health-and-disease",
+         "name": "Human Health and Disease",
+         "class": 12
+        },
+        {
+         "id": "human-reproduction",
+         "name": "Human Reproduction",
+         "class": 12
+        },
+        {
+         "id": "microbes-in-human-welfare",
+         "name": "Microbes in Human Welfare",
+         "class": 12
+        },
+        {
+         "id": "plant-kingdom",
+         "name": "Plant Kingdom",
+         "class": 12
+        },
+        {
+         "id": "reproduction-in-organisms",
+         "name": "Reproduction in Organisms",
+         "class": 12
+        },
+        {
+         "id": "reproductive-health",
+         "name": "Reproductive Health",
+         "class": 12
+        },
+        {
+         "id": "strategies-for-enhancement-in-food-production",
+         "name": "Strategies for Enhancement in Food Production",
+         "class": 12
+        }
+       ]
+      },
+      {
+       "name": "More chapters",
+       "chapters": [
+        {
+         "id": "section-a-biology-zoology",
+         "name": "SECTION A BIOLOGY ZOOLOGY"
+        },
+        {
+         "id": "strategies-for-enhancement-in-food-production-zoology-part",
+         "name": "Strategies for Enhancement in Food Production (Zoology Part)"
+        },
+        {
+         "id": "structural-organisation-in-animals-animal-tissues",
+         "name": "Structural Organisation in Animals (Animal Tissues)"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "biology",
+     "name": "Biology",
+     "units": [
+      {
+       "name": "Class 11",
+       "chapters": [
+        {
+         "id": "anatomy-of-flowering-plants",
+         "name": "Anatomy of Flowering Plants",
+         "class": 11
+        },
+        {
+         "id": "animal-kingdom",
+         "name": "Animal Kingdom",
+         "class": 11
+        },
+        {
+         "id": "morphology-of-flowering-plants",
+         "name": "Morphology of Flowering Plants",
+         "class": 11
+        },
+        {
+         "id": "photosynthesis-in-higher-plants",
+         "name": "PHOTOSYNTHESIS IN HIGHER PLANTS",
+         "class": 11
+        },
+        {
+         "id": "plant-growth-and-development",
+         "name": "Plant Growth and Development",
+         "class": 11
+        },
+        {
+         "id": "transportation-in-plants-and-circulation-in-animals",
+         "name": "Transportation in Plants and Circulation in Animals",
+         "class": 11
+        }
+       ]
+      },
+      {
+       "name": "Class 12",
+       "chapters": [
+        {
+         "id": "biodiversity-and-conservation",
+         "name": "BIODIVERSITY AND CONSERVATION",
+         "class": 12
+        },
+        {
+         "id": "biological-classification",
+         "name": "Biological Classification",
+         "class": 12
+        },
+        {
+         "id": "ecosystem",
+         "name": "Ecosystem",
+         "class": 12
+        },
+        {
+         "id": "environmental-issues",
+         "name": "Environmental Issues",
+         "class": 12
+        },
+        {
+         "id": "molecular-basis-of-inheritance",
+         "name": "MOLECULAR BASIS OF INHERITANCE",
+         "class": 12
+        },
+        {
+         "id": "microbes-in-human-welfare",
+         "name": "Microbes in Human Welfare",
+         "class": 12
+        },
+        {
+         "id": "principles-of-inheritance-and-variations",
+         "name": "Principles Of Inheritance and Variations",
+         "class": 12
+        },
+        {
+         "id": "sexual-reproduction-in-flowering-plants",
+         "name": "Sexual Reproduction in Flowering Plants",
+         "class": 12
+        }
+       ]
+      },
+      {
+       "name": "More chapters",
+       "chapters": [
+        {
+         "id": "5",
+         "name": "5"
+        },
+        {
+         "id": "anatomy-of-flowering-plant",
+         "name": "Anatomy of flowering plant"
+        },
+        {
+         "id": "biotechnology",
+         "name": "Biotechnology"
+        },
+        {
+         "id": "biotechnology-and-its-application",
+         "name": "Biotechnology And Its Application"
+        },
+        {
+         "id": "biotechnology-and-its-applications",
+         "name": "Biotechnology and its Applications"
+        },
+        {
+         "id": "breathing-and-exchange-of-gases",
+         "name": "Breathing and Exchange of Gases"
+        },
+        {
+         "id": "cell-the-unit-of-life",
+         "name": "Cell-The Unit of Life"
+        },
+        {
+         "id": "chapter-10",
+         "name": "Chapter 10"
+        },
+        {
+         "id": "chapter-5",
+         "name": "Chapter 5"
+        },
+        {
+         "id": "evolution",
+         "name": "EVOLUTION"
+        },
+        {
+         "id": "human-health-amp-diseases",
+         "name": "HUMAN HEALTH &amp; DISEASES"
+        },
+        {
+         "id": "human-health-and-disease",
+         "name": "Human Health and Disease"
+        },
+        {
+         "id": "human-reproduction",
+         "name": "Human Reproduction"
+        },
+        {
+         "id": "morphology-in-flowering-plants",
+         "name": "Morphology in flowering plants"
+        },
+        {
+         "id": "organism-and-population",
+         "name": "Organism And Population"
+        },
+        {
+         "id": "reproduction-in-flowering-plants",
+         "name": "Reproduction in flowering plants"
+        },
+        {
+         "id": "strategies-for-enhancement-in-food-production",
+         "name": "Strategies for Enhancement in Food Production"
         }
        ]
       }
@@ -318,26 +1756,176 @@
      "name": "Physics",
      "units": [
       {
-       "name": "Mechanics",
+       "name": "Class 11",
        "chapters": [
         {
-         "id": "kinematics",
-         "name": "Kinematics",
+         "id": "center-of-mass",
+         "name": "Center of Mass",
+         "class": 11
+        },
+        {
+         "id": "center-of-mass-and-system-of-particles",
+         "name": "Center of Mass and System of Particles",
+         "class": 11
+        },
+        {
+         "id": "circular-motion",
+         "name": "Circular Motion",
+         "class": 11
+        },
+        {
+         "id": "equilibrium",
+         "name": "Equilibrium",
+         "class": 11
+        },
+        {
+         "id": "experimental-physics",
+         "name": "Experimental Physics",
+         "class": 11
+        },
+        {
+         "id": "gravitation",
+         "name": "Gravitation",
+         "class": 11
+        },
+        {
+         "id": "kinetic-theory",
+         "name": "Kinetic Theory",
          "class": 11
         },
         {
          "id": "laws-of-motion",
          "name": "Laws of Motion",
          "class": 11
+        },
+        {
+         "id": "mathematical-tools-and-vectors",
+         "name": "Mathematical Tools and Vectors",
+         "class": 11
+        },
+        {
+         "id": "mechanical-properties-of-fluids",
+         "name": "Mechanical Properties of Fluids",
+         "class": 11
+        },
+        {
+         "id": "mechanical-properties-of-solids",
+         "name": "Mechanical Properties of Solids",
+         "class": 11
+        },
+        {
+         "id": "motion-in-a-plane",
+         "name": "Motion in a Plane",
+         "class": 11
+        },
+        {
+         "id": "motion-in-a-straight-line",
+         "name": "Motion in a Straight Line",
+         "class": 11
+        },
+        {
+         "id": "oscillations",
+         "name": "Oscillations",
+         "class": 11
+        },
+        {
+         "id": "rotational-motion",
+         "name": "Rotational Motion",
+         "class": 11
+        },
+        {
+         "id": "thermal-properties-of-matter",
+         "name": "Thermal Properties of Matter",
+         "class": 11
+        },
+        {
+         "id": "thermodynamics",
+         "name": "Thermodynamics",
+         "class": 11
+        },
+        {
+         "id": "units-and-measurements",
+         "name": "Units and Measurements",
+         "class": 11
+        },
+        {
+         "id": "waves",
+         "name": "Waves",
+         "class": 11
+        },
+        {
+         "id": "work-energy-and-power",
+         "name": "Work, Energy and Power",
+         "class": 11
         }
        ]
       },
       {
-       "name": "Electricity and Magnetism",
+       "name": "Class 12",
        "chapters": [
+        {
+         "id": "alternating-current",
+         "name": "Alternating Current",
+         "class": 12
+        },
+        {
+         "id": "atoms",
+         "name": "Atoms",
+         "class": 12
+        },
         {
          "id": "current-electricity",
          "name": "Current Electricity",
+         "class": 12
+        },
+        {
+         "id": "dual-nature-of-radiation-and-matter",
+         "name": "Dual Nature of Radiation and Matter",
+         "class": 12
+        },
+        {
+         "id": "electric-charges-and-fields",
+         "name": "Electric Charges and Fields",
+         "class": 12
+        },
+        {
+         "id": "electromagnetic-induction",
+         "name": "Electromagnetic Induction",
+         "class": 12
+        },
+        {
+         "id": "electromagnetic-waves",
+         "name": "Electromagnetic Waves",
+         "class": 12
+        },
+        {
+         "id": "electrostatic-potential-and-capacitance",
+         "name": "Electrostatic Potential and Capacitance",
+         "class": 12
+        },
+        {
+         "id": "magnetism-and-matter",
+         "name": "Magnetism and Matter",
+         "class": 12
+        },
+        {
+         "id": "moving-charges-and-magnetism",
+         "name": "Moving Charges and Magnetism",
+         "class": 12
+        },
+        {
+         "id": "nuclei",
+         "name": "Nuclei",
+         "class": 12
+        },
+        {
+         "id": "ray-optics-and-optical-instruments",
+         "name": "Ray Optics and Optical Instruments",
+         "class": 12
+        },
+        {
+         "id": "wave-optics",
+         "name": "Wave Optics",
          "class": 12
         }
        ]
@@ -349,18 +1937,78 @@
      "name": "Chemistry",
      "units": [
       {
-       "name": "Inorganic Chemistry",
+       "name": "Class 11",
        "chapters": [
         {
-         "id": "chemical-bonding",
+         "id": "chemical-bonding-and-molecular-structure",
          "name": "Chemical Bonding and Molecular Structure",
          "class": 11
-        }
-       ]
-      },
-      {
-       "name": "Physical Chemistry",
-       "chapters": [
+        },
+        {
+         "id": "classification-of-elements-and-periodicity-in-properties",
+         "name": "Classification of Elements and Periodicity in Properties",
+         "class": 11
+        },
+        {
+         "id": "electric-charges-and-fields",
+         "name": "Electric Charges and Fields",
+         "class": 11
+        },
+        {
+         "id": "environmental-chemistry",
+         "name": "Environmental Chemistry",
+         "class": 11
+        },
+        {
+         "id": "equilibrium",
+         "name": "Equilibrium",
+         "class": 11
+        },
+        {
+         "id": "hydrocarbons",
+         "name": "Hydrocarbons",
+         "class": 11
+        },
+        {
+         "id": "hydrogen",
+         "name": "Hydrogen",
+         "class": 11
+        },
+        {
+         "id": "organic-chemistry-some-basic-principles-and-techniques",
+         "name": "Organic Chemistry - Some Basic Principles and Techniques",
+         "class": 11
+        },
+        {
+         "id": "quadratic-equations",
+         "name": "Quadratic Equations",
+         "class": 11
+        },
+        {
+         "id": "redox-reactions",
+         "name": "Redox Reactions",
+         "class": 11
+        },
+        {
+         "id": "some-basic-concepts-of-chemistry",
+         "name": "Some Basic Concepts of Chemistry",
+         "class": 11
+        },
+        {
+         "id": "states-of-matter",
+         "name": "States of Matter",
+         "class": 11
+        },
+        {
+         "id": "structure-of-atom",
+         "name": "Structure of Atom",
+         "class": 11
+        },
+        {
+         "id": "the-s-block-elements",
+         "name": "The s-Block Elements",
+         "class": 11
+        },
         {
          "id": "thermodynamics",
          "name": "Thermodynamics",
@@ -369,12 +2017,124 @@
        ]
       },
       {
-       "name": "Organic Chemistry",
+       "name": "Class 12",
        "chapters": [
         {
-         "id": "hydrocarbons",
-         "name": "Hydrocarbons",
-         "class": 11
+         "id": "alcohols-phenols-and-ether",
+         "name": "Alcohols, Phenols and Ether",
+         "class": 12
+        },
+        {
+         "id": "alcohols-phenols-and-ethers",
+         "name": "Alcohols, Phenols and Ethers",
+         "class": 12
+        },
+        {
+         "id": "aldehydes-ketones-and-carboxylic-acids",
+         "name": "Aldehydes, Ketones and Carboxylic Acids",
+         "class": 12
+        },
+        {
+         "id": "amines",
+         "name": "Amines",
+         "class": 12
+        },
+        {
+         "id": "biomolecules",
+         "name": "Biomolecules",
+         "class": 12
+        },
+        {
+         "id": "chemical-kinetics",
+         "name": "Chemical Kinetics",
+         "class": 12
+        },
+        {
+         "id": "chemistry-in-everyday-life",
+         "name": "Chemistry in Everyday Life",
+         "class": 12
+        },
+        {
+         "id": "coordination-compounds",
+         "name": "Coordination Compounds",
+         "class": 12
+        },
+        {
+         "id": "electrochemistry",
+         "name": "Electrochemistry",
+         "class": 12
+        },
+        {
+         "id": "general-principles-and-processes-of-isolation-of-elements",
+         "name": "General Principles and Processes of Isolation of Elements",
+         "class": 12
+        },
+        {
+         "id": "haloalkanes-and-haloarenes",
+         "name": "Haloalkanes and Haloarenes",
+         "class": 12
+        },
+        {
+         "id": "organic-chemistry-general-principles-and-processes-of-isolation-of-elements",
+         "name": "Organic Chemistry- General Principles and Processes of Isolation of Elements",
+         "class": 12
+        },
+        {
+         "id": "polymers",
+         "name": "Polymers",
+         "class": 12
+        },
+        {
+         "id": "solutions",
+         "name": "Solutions",
+         "class": 12
+        },
+        {
+         "id": "surface-chemistry",
+         "name": "Surface Chemistry",
+         "class": 12
+        },
+        {
+         "id": "systematic-qualitative-analysis",
+         "name": "Systematic Qualitative Analysis",
+         "class": 12
+        },
+        {
+         "id": "the-d-and-f-block-elements",
+         "name": "The D and F-Block Elements",
+         "class": 12
+        },
+        {
+         "id": "the-p-block-elements",
+         "name": "The P-Block Elements",
+         "class": 12
+        },
+        {
+         "id": "the-p-block-elements-xii",
+         "name": "The P-Block Elements (XII)",
+         "class": 12
+        },
+        {
+         "id": "the-solid-state",
+         "name": "The Solid State",
+         "class": 12
+        }
+       ]
+      },
+      {
+       "name": "More chapters",
+       "chapters": [
+        {
+         "id": "practical-organic-chemistry",
+         "name": "Practical Organic Chemistry"
+        },
+        {
+         "id": "principles-related-to-practical-chemistry",
+         "name": "Principles Related to Practical Chemistry"
+        },
+        {
+         "id": "principles-of-qualitative-analysis",
+         "name": "Principles of Qualitative Analysis"
         }
        ]
       }
@@ -385,28 +2145,170 @@
      "name": "Mathematics",
      "units": [
       {
-       "name": "Algebra",
+       "name": "Class 11",
        "chapters": [
+        {
+         "id": "basic-maths",
+         "name": "Basic Maths",
+         "class": 11
+        },
+        {
+         "id": "binomial-theorem",
+         "name": "Binomial Theorem",
+         "class": 11
+        },
+        {
+         "id": "circles",
+         "name": "Circles",
+         "class": 11
+        },
+        {
+         "id": "complex-numbers-and-quadratic-equations",
+         "name": "Complex Numbers and Quadratic Equations",
+         "class": 11
+        },
+        {
+         "id": "conic-section",
+         "name": "Conic Section",
+         "class": 11
+        },
+        {
+         "id": "conic-sections",
+         "name": "Conic Sections",
+         "class": 11
+        },
+        {
+         "id": "indefinite-integration",
+         "name": "Indefinite Integration",
+         "class": 11
+        },
+        {
+         "id": "introduction-to-three-dimensional-geometry",
+         "name": "Introduction to Three Dimensional Geometry",
+         "class": 11
+        },
+        {
+         "id": "limits-and-derivatives",
+         "name": "Limits and Derivatives",
+         "class": 11
+        },
+        {
+         "id": "permutations-and-combinations",
+         "name": "Permutations and Combinations",
+         "class": 11
+        },
+        {
+         "id": "properties-of-triangle",
+         "name": "Properties of Triangle",
+         "class": 11
+        },
         {
          "id": "quadratic-equations",
          "name": "Quadratic Equations",
          "class": 11
         },
         {
-         "id": "matrices-and-determinants",
-         "name": "Matrices and Determinants",
-         "syllabusReduced": true,
+         "id": "relations-and-functions",
+         "name": "Relations and Functions",
+         "class": 11
+        },
+        {
+         "id": "sequence-and-series",
+         "name": "Sequence and Series",
+         "class": 11
+        },
+        {
+         "id": "statistics",
+         "name": "Statistics",
+         "class": 11
+        },
+        {
+         "id": "straight-lines",
+         "name": "Straight Lines",
+         "class": 11
+        },
+        {
+         "id": "trigonometric-functions",
+         "name": "Trigonometric Functions",
+         "class": 11
+        }
+       ]
+      },
+      {
+       "name": "Class 12",
+       "chapters": [
+        {
+         "id": "application-of-derivatives",
+         "name": "Application of Derivatives",
+         "class": 12
+        },
+        {
+         "id": "application-of-integrals",
+         "name": "Application of Integrals",
+         "class": 12
+        },
+        {
+         "id": "continuity-and-differentiability",
+         "name": "Continuity and Differentiability",
+         "class": 12
+        },
+        {
+         "id": "definite-integration",
+         "name": "Definite Integration",
+         "class": 12
+        },
+        {
+         "id": "determinants",
+         "name": "Determinants",
+         "class": 12
+        },
+        {
+         "id": "differential-equations",
+         "name": "Differential Equations",
+         "class": 12
+        },
+        {
+         "id": "integrals",
+         "name": "Integrals",
+         "class": 12
+        },
+        {
+         "id": "inverse-trigonometric-functions",
+         "name": "Inverse Trigonometric Functions",
+         "class": 12
+        },
+        {
+         "id": "matrices",
+         "name": "Matrices",
+         "class": 12
+        },
+        {
+         "id": "probability",
+         "name": "Probability",
+         "class": 12
+        },
+        {
+         "id": "three-dimensional-geometry",
+         "name": "Three Dimensional Geometry",
+         "class": 12
+        },
+        {
+         "id": "vector-algebra",
+         "name": "Vector Algebra",
          "class": 12
         }
        ]
       },
       {
-       "name": "Calculus",
+       "name": "More chapters",
        "chapters": [
         {
-         "id": "definite-integration",
-         "name": "Definite Integration",
-         "class": 12
+         "id": "limits",
+         "name": "Limits"
+        },
+        {
+         "id": "maxima-and-minima",
+         "name": "MAXIMA AND MINIMA"
         }
        ]
       }
@@ -463,47 +2365,7 @@
    "id": "gate-cse",
    "group": "gate",
    "name": "GATE CSE",
-   "subjects": [
-    {
-     "id": "programming-and-ds",
-     "name": "Programming and DS",
-     "units": [
-      {
-       "name": "Data Structures",
-       "chapters": [
-        {
-         "id": "trees",
-         "name": "Trees"
-        }
-       ]
-      },
-      {
-       "name": "Algorithms",
-       "chapters": [
-        {
-         "id": "sorting-and-graphs",
-         "name": "Sorting and Graph Algorithms"
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "id": "databases",
-     "name": "Databases",
-     "units": [
-      {
-       "name": "Relational Model",
-       "chapters": [
-        {
-         "id": "normalisation-and-transactions",
-         "name": "Normalisation and Transactions"
-        }
-       ]
-      }
-     ]
-    }
-   ],
+   "subjects": [],
    "secondsPerQuestion": 108,
    "marking": {
     "correct": 1,
@@ -541,62 +2403,7 @@
    "id": "upsc-prelims-gs",
    "group": "civil-services",
    "name": "UPSC Prelims GS",
-   "subjects": [
-    {
-     "id": "polity",
-     "name": "Polity",
-     "units": [
-      {
-       "name": "Constitution",
-       "chapters": [
-        {
-         "id": "fundamental-rights",
-         "name": "Fundamental Rights"
-        }
-       ]
-      },
-      {
-       "name": "Union Government",
-       "chapters": [
-        {
-         "id": "parliament",
-         "name": "Parliament"
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "id": "history",
-     "name": "History",
-     "units": [
-      {
-       "name": "Modern India",
-       "chapters": [
-        {
-         "id": "freedom-struggle",
-         "name": "Freedom Struggle"
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "id": "geography",
-     "name": "Geography",
-     "units": [
-      {
-       "name": "Indian Geography",
-       "chapters": [
-        {
-         "id": "physical-geography-of-india",
-         "name": "Physical Geography of India"
-        }
-       ]
-      }
-     ]
-    }
-   ],
+   "subjects": [],
    "secondsPerQuestion": 72,
    "marking": {
     "correct": 2,
@@ -635,42 +2442,7 @@
    "id": "ssc-cgl",
    "group": "ssc",
    "name": "SSC CGL",
-   "subjects": [
-    {
-     "id": "quantitative-aptitude",
-     "name": "Quantitative Aptitude",
-     "units": [
-      {
-       "name": "Arithmetic",
-       "chapters": [
-        {
-         "id": "percentage",
-         "name": "Percentage"
-        },
-        {
-         "id": "time-and-work",
-         "name": "Time and Work"
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "id": "reasoning",
-     "name": "Reasoning",
-     "units": [
-      {
-       "name": "Verbal Reasoning",
-       "chapters": [
-        {
-         "id": "series",
-         "name": "Series"
-        }
-       ]
-      }
-     ]
-    }
-   ],
+   "subjects": [],
    "secondsPerQuestion": 36,
    "marking": {
     "correct": 2,

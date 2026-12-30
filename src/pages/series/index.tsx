@@ -1,7 +1,7 @@
 // Test catalogue. Everything here is derived from the question data and from the visitor's own attempts: no invented tests, dates or numbers.
 import { useState } from 'react';
 import { Link, Navigate, useParams, useSearchParams } from 'react-router-dom';
-import { chapterGradable, examHasContent, examsOfGroup, getExam, getGroup, getGroups, getPapers, paperUrl, testUrl, type Exam } from '../../data';
+import { PAPER_TEST_MAX, chapterGradable, examHasContent, examsOfGroup, getExam, getGroup, getGroups, getPapers, paperUrl, testUrl, type Exam } from '../../data';
 import { fmtDur, loadAttempt, summarise } from '../../lib/test';
 import { Breadcrumb, Icon } from '../../components/ui';
 import { CountUp, Reveal } from '../../components/motion';
@@ -14,7 +14,7 @@ const readyExams = () => getGroups().flatMap(examsOfGroup).filter(examHasContent
 function testsOf(e: Exam): RealTest[] {
   const chapters = e.subjects.flatMap((s) => s.units.flatMap((u) => u.chapters.map((c): RealTest => ({
     key: `chapter:${e.id}:${s.id}:${c.id}:10`, kind: 'chapter', name: c.name, sub: s.name, count: Math.min(10, chapterGradable(e.id, s.id, c.id)), url: testUrl(e, s.id, c.id, 10) }))));
-  const papers = getPapers(e.id).filter((p) => p.year).map((p): RealTest => ({ key: `paper:${p.id}`, kind: 'paper', name: p.short, sub: 'Past paper', count: p.gradable, url: `${paperUrl(e, p.id)}/test` }));
+  const papers = getPapers(e.id).filter((p) => p.year).map((p): RealTest => ({ key: `paper:${p.id}`, kind: 'paper', name: p.short, sub: 'Past paper', count: Math.min(p.gradable, PAPER_TEST_MAX), url: `${paperUrl(e, p.id)}/test` }));
   return [...chapters, ...papers].filter((t) => t.count > 0);
 }
 function stateOf(t: RealTest) {

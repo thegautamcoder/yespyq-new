@@ -35,6 +35,8 @@ export async function ready<T>(fn: () => T): Promise<T> {
   for (;;) { try { return fn(); } catch (x) { if (x instanceof Promise) await x; else throw x; } }
 }
 
+/** Longest test built from one paper. Year-wide sets (no shift data) are sampled down to this. */
+export const PAPER_TEST_MAX = 75;
 export const TYPE_LABEL: Record<QType, string> = {
   'mcq-single': 'MCQ (Single Correct)', 'mcq-multi': 'MCQ (Multiple Correct)', numerical: 'Numerical', other: 'Subjective / Other',
 };

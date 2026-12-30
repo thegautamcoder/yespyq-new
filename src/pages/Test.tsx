@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
-import { chapterQuestions, chapterUrl, getChapter, getExam, getPaper, getQuestion, getSubject, paperName, paperQuestions, paperUrl, TYPE_SHORT, type Question } from '../data';
+import { PAPER_TEST_MAX, chapterQuestions, chapterUrl, getChapter, getExam, getPaper, getQuestion, getSubject, paperName, paperQuestions, paperUrl, TYPE_SHORT, type Question } from '../data';
 import { clearAttempt, fmtClock, fmtDur, hasAnswer, isGradable, loadAttempt, loadBest, paletteState, remainingSec, saveAttempt, saveBest, startAttempt, summarise, type Answer, type Attempt, type Outcome, type TestDef } from '../lib/test';
 import { AnswerInput, LangSwitch, MarkingChips, Solution, useLang } from '../components/QuestionCard';
 import { RichHtml } from '../components/RichHtml';
@@ -40,10 +40,12 @@ export function PaperTestPage() {
   const exam = getExam(examId); const paper = getPaper(paperId);
   const def = useMemo<TestDef | null>(() => {
     if (!exam || !paper) return null;
-    const qs = paperQuestions(paper.id).filter(isGradable);
+    const every = paperQuestions(paper.id).filter(isGradable);
+    // Papers without shift data hold a whole year of questions. A test from one of those is an even mix of PAPER_TEST_MAX questions, in the same order every time.
+    const qs = every.length > PAPER_TEST_MAX ? Array.from({ length: PAPER_TEST_MAX }, (_, i) => every[Math.floor((i * every.length) / PAPER_TEST_MAX)]) : every;
     const pace = exam.secondsPerQuestion ?? 120;
     return {
-      key: `paper:${paper.id}`, title: paper.name, subtitle: 'Full paper as a timed test', examId: exam.id,
+      key: `paper:${paper.id}`, title: paper.name, subtitle: every.length > PAPER_TEST_MAX ? `${PAPER_TEST_MAX}-question mix from this year` : 'Full paper as a timed test', examId: exam.id,
       questionIds: qs.map((q) => q.id), durationSec: qs.length * pace, paceSec: pace, yearRange: String(paper.year ?? 'undated'),
       backUrl: paperUrl(exam, paper.id), backLabel: paper.short,
     };

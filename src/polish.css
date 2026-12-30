@@ -102,3 +102,8 @@ h1, h2, h3, .feat h3, .goal-text b, .exam-name { letter-spacing: -.018em !import
 .page-loading { display: grid; gap: 14px; padding-top: 28px; min-height: 60vh; align-content: start; }
 .page-loading span { height: 120px; border-radius: 20px; background: linear-gradient(100deg, var(--surface-2) 30%, var(--surface) 50%, var(--surface-2) 70%); background-size: 200% 100%; animation: sheen 1.2s linear infinite; }
 .page-loading span:first-child { height: 200px; }
+
+/* real question content: wide tables and long formulas scroll sideways inside the card instead of pushing the page */
+.rich { max-width: 100%; overflow-x: auto; overflow-y: hidden; }
+.rich table { border-collapse: collapse; margin: 8px 0; } .rich td, .rich th { border: 1px solid var(--border); padding: 6px 10px; vertical-align: top; }
+.rich img { height: auto !important; }

@@ -1,3 +1,5 @@
 node_modules
 dist
 public/data/
+content/questions.json
+content/qc.json
