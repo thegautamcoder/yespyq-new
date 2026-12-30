@@ -10,6 +10,7 @@ import { QuickFire, Ring } from '../components/Momentum';
 import { useStore } from '../lib/store';
 import { CountUp, Marquee, Reveal } from '../components/motion';
 import { BlogCard } from './Blog';
+import { PartyLogo } from '../components/PartyLogo';
 
 export default function Home() {
   const groups = getGroups();
@@ -81,8 +82,10 @@ export default function Home() {
         <div className="sec-head"><div><span className="kicker">More than a question bank</span><h2>Three ways to use your PYQs</h2><p>Test yourself, play a daily round, or take the questions to paper.</p></div></div>
         <div className="trio">
           <Link to="/test-series" className="trio-card t-tests"><span className="trio-ico"><Icon name="clock" size={24} /></span><b>Tests</b><p>Timed chapter tests and past papers at real exam pace. See your marks, your time per question and every worked solution.</p><span className="trio-go">Start a test<Icon name="chevron" size={14} /></span></Link>
-          <Link to="/room/party" className="trio-card t-party"><span className="trio-ico"><Icon name="bolt" size={24} /></span><b>PYQ Party</b><p>Ten previous-year questions a round, new every day, the same round for everyone. Beat your own best and keep a streak.</p><span className="trio-go">Play today’s round<Icon name="chevron" size={14} /></span></Link>
-          <Link to="/print" className="trio-card t-print"><span className="trio-ico"><Icon name="pdf" size={24} /></span><b>Print your own PYQ</b><p>Pick the chapters and questions you want, then print the set or save it as a PDF, with solutions or just an answer key.</p><span className="trio-go">Make a PDF<Icon name="chevron" size={14} /></span></Link>
+          <Link to="/room/party" className="trio-card t-party"><PartyLogo small className="trio-logo" /><b className="sr-only">PYQ Party</b><p>Ten previous-year questions a round, new every day, the same round for everyone. Beat your own best and keep a streak.</p><span className="trio-go">Play today’s round<Icon name="chevron" size={14} /></span></Link>
+          <Link to="/print" className="trio-card t-print">
+            <span className="trio-sheet" aria-hidden="true"><span className="ts-h"><b>YesPYQ</b><i>Your chapter · 25 questions</i></span><span className="ts-n"><i>Name</i><i>Date</i><i>Score __ / 25</i></span><span className="ts-q"><b>1.</b><u /><u /></span><span className="ts-o"><i>A</i><i>B</i><i>C</i><i>D</i></span><span className="ts-q"><b>2.</b><u /><u /></span><span className="ts-o"><i>A</i><i>B</i><i>C</i><i>D</i></span><em>PDF</em></span>
+            <b>Your own question paper in 30 seconds</b><p>Tick the chapters, choose how many questions and which years, and print it or save a PDF. With worked solutions, or just an answer key for a real self-test.</p><span className="trio-go">Print your own PYQ<Icon name="chevron" size={14} /></span></Link>
         </div>
       </section>
 
