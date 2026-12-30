@@ -14,6 +14,7 @@
 /test-analysis/sample/movement
 /test-analysis/sample/rankers
 /room
+/room/party
 /room/builder
 /room/history
 /room/bookmarks
@@ -3187,6 +3188,7 @@
 /class-11/mathematics/quadratic-equations/jee-main/pyq/2021-respectively-lie-intervals-jee-main-2021-27-q15053484
 /class-11/mathematics/quadratic-equations/jee-main/pyq/2021-let-be-two-real-numbers-let-some-q15039604
 /class-11/mathematics/quadratic-equations/jee-main/pyq/2021-let-be-two-positive-numbers-roots-equation-q15260057
+/class-11/mathematics/quadratic-equations/jee-main/pyq/2021-number-pairs-real-numbers-whenever-root-equation-q15116144
 /class-11/mathematics/relations-and-functions/jee-main/pyq/2021-number-real-roots-equation-jee-main-2021-q15170903
 /class-11/mathematics/relations-and-functions/jee-main/pyq/2021-let-number-bijective-functions-equal-jee-main-q15256870
 /class-11/mathematics/relations-and-functions/jee-main/pyq/2021-let-denote-greatest-integer-less-than-or-q15273087
@@ -4914,6 +4916,7 @@
 /class-12/chemistry/the-d-and-f-block-elements/jee-main/pyq/2023-standard-electrode-potential-v-cr-mn-amp-q14237212
 /class-12/chemistry/the-d-and-f-block-elements/jee-main/pyq/2023-magnetic-moment-transition-metal-compound-has-been-q14287705
 /class-12/chemistry/the-d-and-f-block-elements/jee-main/pyq/2023-assertion-water-more-stable-than-reason-r-q14015038
+/class-12/chemistry/the-d-and-f-block-elements/jee-main/pyq/2023-assertion-first-ionization-enthalpy-series-elements-more-q14384092
 /class-12/chemistry/the-d-and-f-block-elements/jee-main/pyq/2023-given-below-two-statements-statement-i-aqueous-q14031495
 /class-12/chemistry/the-d-and-f-block-elements/jee-main/pyq/2023-pair-lanthanides-both-elements-have-high-third-q14255132
 /class-12/chemistry/the-d-and-f-block-elements/jee-main/pyq/2023-given-below-two-statements-statement-i-nickel-q14410096
@@ -4955,6 +4958,7 @@
 /class-11/chemistry/the-s-block-elements/jee-main/pyq/2023-assertion-gypsum-used-making-fireproof-wall-boards-q14139139
 /class-12/chemistry/the-solid-state/jee-main/pyq/2023-iron-oxide-crystallises-cubic-lattice-unit-cell-q14590870
 /class-12/chemistry/the-solid-state/jee-main/pyq/2023-metal-crystallizes-into-two-lattices-face-centred-q14621502
+/class-12/chemistry/the-solid-state/jee-main/pyq/2023-cubic-solid-made-up-two-elements-atoms-q14261956
 /class-12/chemistry/the-solid-state/jee-main/pyq/2023-sample-metal-oxide-has-formula-metal-m-q14020717
 /class-12/chemistry/the-solid-state/jee-main/pyq/2023-number-crystal-systems-from-where-body-centred-q14317585
 /class-12/chemistry/the-solid-state/jee-main/pyq/2023-correct-relationship-between-unit-cell-edge-length-q14326113
@@ -4986,6 +4990,7 @@
 /class-12/mathematics/application-of-integrals/jee-main/pyq/2023-let-be-area-region-equal-jee-main-q15142349
 /class-12/mathematics/application-of-integrals/jee-main/pyq/2023-area-bounded-curve-lines-outside-circle-equal-q14994667
 /class-12/mathematics/application-of-integrals/jee-main/pyq/2023-let-area-bounded-curve-lines-equal-jee-q14987084
+/class-12/mathematics/application-of-integrals/jee-main/pyq/2023-let-be-parabola-passing-through-points-area-q15227951
 /class-12/mathematics/application-of-integrals/jee-main/pyq/2023-area-first-quadrant-enclosed-curve-tangent-point-q15259409
 /class-12/mathematics/application-of-integrals/jee-main/pyq/2023-let-be-area-bounded-curve-axis-ordinates-q15053614
 /class-12/mathematics/application-of-integrals/jee-main/pyq/2023-let-area-region-be-equal-jee-main-q15141780
@@ -5274,6 +5279,7 @@
 /class-12/mathematics/probability/jee-main/pyq/2023-binomial-distribution-sum-product-mean-variance-5-q15086598
 /class-12/mathematics/probability/jee-main/pyq/2023-let-be-sample-space-associated-random-experiment-q15245468
 /class-12/mathematics/probability/jee-main/pyq/2023-let-die-be-rolled-times-let-probability-q15124175
+/class-12/mathematics/probability/jee-main/pyq/2023-fifteen-football-players-club-team-given-15-q15149130
 /class-12/mathematics/probability/jee-main/pyq/2023-let-denote-number-turns-up-when-fair-q15226040
 /class-12/mathematics/probability/jee-main/pyq/2023-two-dice-thrown-independently-let-be-event-q15144815
 /class-12/mathematics/probability/jee-main/pyq/2023-let-probability-getting-head-biased-coin-be-q15130951
@@ -9499,6 +9505,7 @@
 /class-11/mathematics/permutations-and-combinations/jee-main/pyq/total-number-three-digit-numbers-divisible-3-q15025980
 /class-11/mathematics/permutations-and-combinations/jee-main/pyq/consider-transformation-involving-first-order-elementary-q14298023
 /class-11/mathematics/permutations-and-combinations/jee-main/pyq/2023-number-4-letter-words-or-without-meaning-q14971174
+/class-11/mathematics/permutations-and-combinations/jee-main/pyq/2023-number-ways-giving-20-distinct-oranges-3-q15072208
 /class-11/mathematics/permutations-and-combinations/jee-main/pyq/2023-let-be-two-non-zero-real-numbers-q15075630
 /class-11/mathematics/permutations-and-combinations/jee-main/pyq/2022-coil-placed-time-varying-magnetic-field-number-q13828483
 /class-11/mathematics/permutations-and-combinations/jee-main/pyq/total-number-4-digit-numbers-whose-greatest-q15155639
@@ -16840,6 +16847,7 @@
 /class-12/mathematics/probability/jee-main/pyq/2023-binomial-distribution-sum-product-mean-variance-5-q6904154
 /class-12/mathematics/probability/jee-main/pyq/2023-let-be-sample-space-invertible-be-event-q6904366
 /class-12/mathematics/probability/jee-main/pyq/2023-bag-contains-white-black-balls-die-rolled-q6903669
+/class-12/mathematics/probability/jee-main/pyq/2023-fifteen-football-players-club-team-given-shirts-q6904008
 /class-12/mathematics/probability/jee-main/pyq/2023-let-n-denote-sum-numbers-obtained-when-q7951413
 /class-12/mathematics/probability/jee-main/pyq/2023-let-be-maximum-value-product-two-positive-q6903191
 /class-12/mathematics/probability/jee-main/pyq/2023-let-denote-number-turns-up-when-fair-q6905450
