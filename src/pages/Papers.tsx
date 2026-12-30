@@ -1,5 +1,5 @@
 import { Link, useParams, useSearchParams } from 'react-router-dom';
-import { LANG_LABEL, examHasContent, examQuestions, examUrl, formatDate, getExam, getGroup, getPaper, getPapers, paperQuestions, papersUrl, paperUrl, type Exam, type Paper } from '../data';
+import { LANG_LABEL, examHasContent, examTotal, examUrl, formatDate, getExam, getGroup, getPaper, getPapers, paperQuestions, papersUrl, paperUrl, type Exam, type Paper, type PaperInfo } from '../data';
 import { fmtDur, loadAttempt, summarise } from '../lib/test';
 import { chapterProgress, useProgress, type Solved } from '../lib/progress';
 import { Breadcrumb, Icon, PdfButton } from '../components/ui';
@@ -30,22 +30,21 @@ function attemptNote(p: Paper) {
   return { label: `Last test: ${s.marks}/${s.maxMarks}`, cta: 'Retake as test' };
 }
 
-function PaperRow({ exam, p, solved }: { exam: Exam; p: Paper; solved: Solved }) {
-  const qs = paperQuestions(p.id);
-  const cp = chapterProgress(solved, qs.map((q) => q.id));
+function PaperRow({ exam, p, solved }: { exam: Exam; p: PaperInfo; solved: Solved }) {
+  const cp = chapterProgress(solved, p.ids);
   const note = attemptNote(p);
   return (
     <div className={`l2-paper ${cp.total > 0 && cp.right === cp.total ? 'done' : ''}`}>
       <DateBlock p={p} />
       <div className="l2-paper-main">
         <div className="l2-paper-top"><Link to={paperUrl(exam, p.id)} className="paper-row-name l2-paper-name">{p.shift ? p.name.replace(` · ${p.shift}`, '') : p.name}</Link><ShiftBadge p={p} />{note && <span className="l2-attempt"><Icon name="clock" size={12} />{note.label}</span>}</div>
-        <div className="mix l2-mix" title="Subject mix">{exam.subjects.map((s) => { const n = qs.filter((q) => q.subject === s.id).length; return n ? <span key={s.id} className={`subj-${s.id}`} style={{ flex: n }}>{s.name} {n}</span> : null; })}</div>
-        <div className="muted small">{p.count} questions · {p.languages.map((l) => LANG_LABEL[l] ?? l).join(', ')} · {fmtDur(qs.length * (exam.secondsPerQuestion ?? 120))} at exam pace</div>
+        <div className="mix l2-mix" title="Subject mix">{exam.subjects.map((s) => { const n = p.bySubject[s.id] ?? 0; return n ? <span key={s.id} className={`subj-${s.id}`} style={{ flex: n }}>{s.name} {n}</span> : null; })}</div>
+        <div className="muted small">{p.count} questions · {p.languages.map((l) => LANG_LABEL[l] ?? l).join(', ')} · {fmtDur(p.count * (exam.secondsPerQuestion ?? 120))} at exam pace</div>
       </div>
       <div className="l2-paper-prog" title={`${cp.right} of ${cp.total} mastered`}><Ring value={cp.right} max={cp.total} size={44} stroke={5}><b>{cp.pct}%</b></Ring><span className="small">{cp.done ? <><b>{cp.done}</b>/{cp.total} tried</> : 'Not started'}</span></div>
       <div className="actions l2-paper-actions">
         <Link className="btn small" to={paperUrl(exam, p.id)}>Practise</Link>
-        <PdfButton questions={qs} label="PDF" what={p.name} className="btn small" />
+        <PdfButton questions={() => paperQuestions(p.id)} count={p.count} label="PDF" what={p.name} className="btn small" />
         <Link className="btn small primary" to={`${paperUrl(exam, p.id)}/test`}>{note?.cta ?? 'Take as test'}</Link>
       </div>
     </div>
@@ -60,9 +59,9 @@ export default function PapersPage() {
   const papers = getPapers(exam.id);
   const years = [...new Set(papers.map((p) => p.year))];
   const dated = years.filter((y): y is number => !!y);
-  const all = examQuestions(exam.id);
-  const tried = papers.filter((p) => paperQuestions(p.id).some((q) => q.id in solved)).length;
-  const nextPaper = papers.find((p) => paperQuestions(p.id).some((q) => !(q.id in solved)));
+  const all = { length: examTotal(exam.id) };
+  const tried = papers.filter((p) => p.ids.some((id) => id in solved)).length;
+  const nextPaper = papers.find((p) => p.ids.some((id) => !(id in solved)));
   return (
     <div className="page l2-papers">
       <header className="l2-band l2-band-wide" style={photoStyle(exam)}>
@@ -131,7 +130,7 @@ export function PaperPage() {
             <div key={String(y)} className="side-unit">
               <div className="side-unit-name">{y ?? 'Year not tagged'}</div>
               {getPapers(exam.id).filter((p) => p.year === y).map((p) => {
-                const c = chapterProgress(solved, paperQuestions(p.id).map((q) => q.id));
+                const c = chapterProgress(solved, p.ids);
                 return <Link key={p.id} className={`side-link l2-side-link ${p.id === paper.id ? 'on' : ''}`} to={paperUrl(exam, p.id)}><span className="l2-side-name">{p.short}</span><span className="l2-side-prog"><Ring value={c.right} max={c.total} size={18} stroke={3} /><b>{c.right}/{c.total}</b></span></Link>;
               })}
             </div>
@@ -151,7 +150,7 @@ export function PaperPage() {
             <div><b>{marks}</b><i>marks</i></div>
             <div><b>{fmtDur(allQs.length * (exam.secondsPerQuestion ?? 120))}</b><i>at exam pace</i></div>
             <div><b>{cp.right}/{cp.total}</b><i>mastered</i></div>
-            <span className="l2-band-actions"><PdfButton questions={paperQuestions(paper.id)} what={paper.name} className="btn l2-band-btn" /><Link className="btn l2-band-main" to={`${paperUrl(exam, paper.id)}/test`}><Icon name="clock" />{note?.cta ?? 'Take as test'}</Link></span>
+            <span className="l2-band-actions"><PdfButton questions={() => paperQuestions(paper.id)} what={paper.name} className="btn l2-band-btn" /><Link className="btn l2-band-main" to={`${paperUrl(exam, paper.id)}/test`}><Icon name="clock" />{note?.cta ?? 'Take as test'}</Link></span>
           </div>
         </header>
         <div className="l2-tabs" role="tablist" aria-label="Subjects">

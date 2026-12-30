@@ -55,7 +55,7 @@ export default function SearchPage() {
                   {list.map((h, i) => k.kind === 'question' ? (
                     <Link key={i} to={h.url} className="l2-hit-q">
                       <span className="l2-hit-n">{i + 1}</span>
-                      <span className="l2-hit-body"><RichHtml html={h.html} className="qrow-text" /><span className="l2-hit-meta"><span className="paper-tag">{h.sub}</span><span className="l2-topic"><Icon name="target" size={12} /><Mark text={h.title} q={q} /></span></span></span>
+                      <span className="l2-hit-body"><span className="qrow-text"><Mark text={h.text ?? ''} q={q} /></span><span className="l2-hit-meta"><span className="paper-tag">{h.sub}</span><span className="l2-topic"><Icon name="target" size={12} /><Mark text={h.title} q={q} /></span></span></span>
                       <Icon name="chevron" />
                     </Link>
                   ) : (

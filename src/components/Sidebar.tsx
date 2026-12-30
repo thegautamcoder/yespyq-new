@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { ExamLogo } from './ExamLogo';
-import { TYPE_LABEL, TYPE_ORDER, chapterQuestions, chapterUrl, questionUrl, testUrl, type Exam, type Subject } from '../data';
+import { TYPE_LABEL, TYPE_ORDER, chapterQuestions, chapterIds, chapterUrl, questionUrl, testUrl, type Exam, type Subject } from '../data';
 import { fmtDur } from '../lib/test';
 import { chapterProgress, useProgress } from '../lib/progress';
 import { Ring } from './Momentum';
@@ -18,8 +18,8 @@ export function ChapterSidebar({ exam, subject, activeChapter, expandTypes, acti
             <div className="side-unit-name">{u.name}</div>
             {u.chapters.map((c) => {
               const on = c.id === activeChapter;
-              const all = chapterQuestions(exam.id, subject.id, c.id);
-              const cp = chapterProgress(solved, all.map((q) => q.id));
+              const cp = chapterProgress(solved, chapterIds(exam.id, subject.id, c.id));
+              const all = on && expandTypes ? chapterQuestions(exam.id, subject.id, c.id) : [];
               return (
                 <div key={c.id}>
                   <Link className={`side-link l2-side-link ${on ? 'on' : ''} ${cp.total > 0 && cp.right === cp.total ? 'done' : ''}`} to={chapterUrl(exam, subject.id, c.id)}>

@@ -52,7 +52,7 @@ export default function ChapterPage() {
                 <div className="cp-actions">
                   <Link className="btn cp-white" to={questionUrl(nextQ)}><Icon name="play" />{cp.done ? 'Continue solving' : 'Start practice'}</Link>
                   <Link className="btn cp-ghost" to={testUrl(exam, subject.id, chapter.id, 10)}><Icon name="clock" />Take a test</Link>
-                  <PdfButton questions={qs} what={`${exam.name} ${chapter.name}`} className="btn cp-ghost" />
+                  <PdfButton questions={() => qs} what={`${exam.name} ${chapter.name}`} className="btn cp-ghost" />
                 </div>
               )}
             </div>

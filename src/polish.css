@@ -97,3 +97,8 @@ h1, h2, h3, .feat h3, .goal-text b, .exam-name { letter-spacing: -.018em !import
 
 @media (max-width: 600px) { .ch-row { grid-template-columns: 34px minmax(0, 1fr) auto auto 16px !important; } }
 @media (max-width: 860px) { :root { --veil: linear-gradient(180deg, rgba(5, 7, 15, .8) 0%, rgba(5, 7, 15, .74) 45%, rgba(5, 7, 15, .86) 100%); } }
+
+/* shown for a moment while a chapter or paper downloads */
+.page-loading { display: grid; gap: 14px; padding-top: 28px; min-height: 60vh; align-content: start; }
+.page-loading span { height: 120px; border-radius: 20px; background: linear-gradient(100deg, var(--surface-2) 30%, var(--surface) 50%, var(--surface-2) 70%); background-size: 200% 100%; animation: sheen 1.2s linear infinite; }
+.page-loading span:first-child { height: 200px; }

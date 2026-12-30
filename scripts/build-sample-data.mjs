@@ -1,4 +1,4 @@
-// Builds src/data/questions.json — INVENTED sample questions in the same shape as the
+// Builds content/questions.json — INVENTED sample questions in the same shape as the
 // real question-bank export. Replace questions.json with the real export; nothing else changes.
 import { writeFileSync } from 'node:fs';
 const r = String.raw;
@@ -361,5 +361,5 @@ Q('s25', 'reasoning', 'series', 'Number series', 'mcq-single', 'easy',
 Q('s24', 'reasoning', 'series', 'Letter series', 'mcq-single', 'moderate',
   `<p>Find the next term: A, C, F, J, ?</p>`, ['M', 'N', 'O', 'P'], 2, `<p>The gaps grow by one each time: +2, +3, +4, then +5. J is the 10th letter, so the next is the 15th: O.</p>`);
 
-writeFileSync(new URL('../src/data/questions.json', import.meta.url), JSON.stringify(out, null, 1));
+writeFileSync(new URL('../content/questions.json', import.meta.url), JSON.stringify(out, null, 1));
 console.log(`wrote ${out.length} questions`);

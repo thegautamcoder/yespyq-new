@@ -1,19 +1,39 @@
 // Single data module. Every screen reads content through these functions only.
-// To plug in real data: replace catalog.json and questions.json (or make these functions fetch from an API).
+// Questions are NOT bundled. scripts/build-data.mjs splits the bank into small files under /data and these functions fetch the one
+// they need, once, and remember it. A function that needs a file not yet loaded pauses the screen (React Suspense) until it arrives.
 import catalogJson from './catalog.json';
-import questionsJson from './questions.json';
 import logosJson from './logos.json';
-import qcJson from './qc.json';
 import type { ChapterStats, Chapter, Exam, Group, Paper, QType, Question, Subject, YearStat } from './types';
 export * from './types';
 
 const catalog = catalogJson as unknown as { groups: Group[]; exams: Exam[] };
-/** Only questions that passed QC (see scripts/qc.mjs and qc.json) are shown on the site. */
-const qc = qcJson as Record<string, { status: string }>;
-const everyQuestion = questionsJson as unknown as Question[];
-const questions = everyQuestion.filter((q) => qc[q.id]?.status === 'pass');
-/** QC preview only: fetch any question, passed or not. */
-export const anyQuestion = (id?: string) => everyQuestion.find((q) => q.id === id);
+
+/* ── loading ── */
+type Entry = { v?: unknown; p: Promise<void>; done: boolean };
+const cache = new Map<string, Entry>();
+const known = new Map<string, Question>(); // every question downloaded so far, by id
+function start(path: string): Entry {
+  let e = cache.get(path);
+  if (!e) {
+    e = { done: false, p: Promise.resolve() };
+    const ent = e;
+    ent.p = fetch(`${import.meta.env.BASE_URL}data/${path}`).then((r) => (r.ok ? r.json() : null)).catch(() => null).then((v) => { ent.v = v; ent.done = true; if (Array.isArray(v) && path !== 'featured.json') for (const q of v) if (q && typeof q === 'object' && 'content' in q) known.set((q as Question).id, q as Question); });
+    cache.set(path, e);
+  }
+  return e;
+}
+/** Read a data file. Loaded: returns it (null if the file does not exist). Not loaded yet: starts the download and pauses the screen until it is. */
+function load<T>(path: string): T | null { const e = start(path); if (e.done) return e.v as T | null; throw e.p; }
+/** Same, for several files at once, so they download side by side and not one after another. */
+function loadAll<T>(paths: string[]): (T | null)[] {
+  const es = paths.map(start); const waiting = es.filter((e) => !e.done);
+  if (waiting.length) throw Promise.all(waiting.map((e) => e.p));
+  return es.map((e) => e.v as T | null);
+}
+/** For click handlers and effects: run a data function, waiting for any download it needs. */
+export async function ready<T>(fn: () => T): Promise<T> {
+  for (;;) { try { return fn(); } catch (x) { if (x instanceof Promise) await x; else throw x; } }
+}
 
 export const TYPE_LABEL: Record<QType, string> = {
   'mcq-single': 'MCQ (Single Correct)', 'mcq-multi': 'MCQ (Multiple Correct)', numerical: 'Numerical', other: 'Subjective / Other',
@@ -45,38 +65,9 @@ export const paperUrl = (e: Exam, paperId: string) => `${papersUrl(e)}/${paperId
 export const stripHtml = (html: string) =>
   html.replace(/<math[\s\S]*?<\/math>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/\\[()[\]]|\$\$/g, ' ').replace(/\\[a-zA-Z]+/g, ' ').replace(/[{}^_&]/g, ' ').replace(/\s+/g, ' ').trim();
 const slugify = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-/** School class for a question: the board exam's class, else the class its chapter is taught in. Undefined for exams with no class (UPSC, SSC, GATE). */
-export function questionClass(q: Question): number | undefined {
-  const exam = getExam(q.exam);
-  return exam?.class ?? getChapter(getSubject(exam, q.subject), q.chapter)?.class;
-}
+export const questionUrl = (q: Question) => q.url;
 export const isPyq = (q: Question) => q.kind !== 'practice';
-/** Top-level words that already mean something in an address. A subject or exam may not use them as its id (QC enforces this). */
-export const RESERVED = ['past-years', 'room', 'search', 'login', 'credits', 'test-series', 'test-analysis', 'qc', 'assets', 'photos', 'exam-logos', 'sample-images', 'pyq', 'practice'];
-const SKIP = new Set(['a', 'an', 'the', 'of', 'is', 'are', 'in', 'on', 'to', 'and', 'that', 'its', 'which', 'following', 'such', 'as', 'with', 'for', 'by', 'at', 'if', 'then']);
-const NAME_MAX = 60;
-/** Coaching and competitor names never appear in an address: it should describe the question, nothing else. Keep in step with scripts/qc.mjs. */
-export const BRANDS = new Set(['allen', 'pw', 'physicswallah', 'wallah', 'aakash', 'fiitjee', 'unacademy', 'byju', 'byjus', 'vedantu', 'examside', 'examgoal', 'narayana', 'chaitanya', 'embibe', 'testbook', 'doubtnut', 'toppr', 'careers360', 'mathongo', 'vidyamandir', 'bansal', 'etoos']);
-/** Readable part of a question's address: first meaningful words of the English text, at most 7 words and 60 characters, cut at a word.
- *  Questions with too few usable words (they open with a formula or a picture, or have no English text) use their topic or chapter instead. */
-export function questionName(q: Question) {
-  const plain = (q.content.english ?? '').replace(/\\\([\s\S]*?\\\)|\\\[[\s\S]*?\\\]|\$\$[\s\S]*?\$\$|<math[\s\S]*?<\/math>/g, ' '); // maths never goes into an address
-  let words = slugify(stripHtml(plain)).split('-').filter((w) => w && !SKIP.has(w) && !BRANDS.has(w));
-  if (words.filter((w) => /[a-z]{3}/.test(w)).length < 2) words = slugify(q.topic || q.chapter).split('-').filter((w) => !BRANDS.has(w)).concat('question');
-  const out: string[] = [];
-  for (const w of words.slice(0, 7)) { if ([...out, w].join('-').length > NAME_MAX) break; out.push(w); }
-  return out.join('-') || 'question';
-}
-/** One address per question, built only from fixed lists plus the id:
- *    /class-11/physics/kinematics/jee-main/pyq/2025-particle-moves-along-x-axis-q1001
- *    [class] / subject / chapter / exam / pyq|practice / [year-]name-id
- *  Class is dropped for exams that have none; year is dropped for practice questions and untagged papers.
- *  Only the id (after the last hyphen) finds the question, so every other part can change and old links still land on the right page. */
-export function questionUrl(q: Question) {
-  const cls = questionClass(q); const pyq = isPyq(q);
-  return `${cls ? `/class-${cls}` : ''}/${q.subject}/${q.chapter}/${q.exam}/${pyq ? 'pyq' : 'practice'}/${pyq && q.year ? q.year + '-' : ''}${questionName(q)}-${q.id}`;
-}
-export const questionIdFromSlug = (slug = '') => slug.slice(slug.lastIndexOf('-') + 1);
+export const questionIdFromSlug = (slug = '') => slug.replace(/\/$/, '').slice(slug.lastIndexOf('-') + 1);
 
 /* ── papers (derived from questions: exam + date + shift) ── */
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -85,9 +76,7 @@ export function formatDate(iso: string | null, withYear = true) {
   const [y, m, d] = iso.split('-').map(Number);
   return `${d} ${MONTHS[m - 1]}${withYear ? ' ' + y : ''}`;
 }
-export function paperIdOf(q: Question) {
-  return slugify([q.exam, q.year ?? 'undated', q.paperDate ? formatDate(q.paperDate, false) : '', q.shift].join(' '));
-}
+export const paperIdOf = (q: Question) => q.paper;
 export function paperShort(q: Pick<Question, 'year' | 'paperDate' | 'shift'>) {
   const parts = [q.paperDate ? formatDate(q.paperDate) : q.year ? String(q.year) : 'Year not tagged', q.shift].filter(Boolean);
   return parts.join(' · ');
@@ -97,65 +86,52 @@ export function paperName(q: Pick<Question, 'exam' | 'year' | 'paperDate' | 'shi
   if (!q.year) return `${exam} · Year not tagged`;
   return [`${exam} ${q.year}`, q.paperDate ? formatDate(q.paperDate, false) : '', q.shift].filter(Boolean).join(' · ');
 }
-const paperSortKey = (q: Pick<Question, 'year' | 'paperDate' | 'shift'>) => `${q.year ?? '0000'}|${q.paperDate ?? ''}|${q.shift}`;
 
-let paperCache: Paper[] | null = null;
-function allPapers(): Paper[] {
-  if (paperCache) return paperCache;
-  const map = new Map<string, Paper & { key: string }>();
-  for (const q of questions) {
-    const id = paperIdOf(q);
-    let p = map.get(id);
-    if (!p) {
-      p = { id, exam: q.exam, year: q.year, paperDate: q.paperDate, shift: q.shift, name: paperName(q), short: paperShort(q), languages: [], count: 0, key: paperSortKey(q) };
-      map.set(id, p);
-    }
-    p.count++;
-    for (const l of Object.keys(q.content)) if (!p.languages.includes(l)) p.languages.push(l);
-  }
-  paperCache = [...map.values()].sort((a, b) => (a.key < b.key ? 1 : -1));
-  return paperCache;
-}
-export const getPapers = (examId: string) => allPapers().filter((p) => p.exam === examId);
-export const getPaper = (paperId?: string) => allPapers().find((p) => p.id === paperId);
-export const paperQuestions = (paperId: string) => questions.filter((q) => paperIdOf(q) === paperId);
+/* ── per-exam summary: chapter statistics, question ids, paper list (no question text) ── */
+export interface PaperInfo extends Paper { ids: string[]; gradable: number; bySubject: Record<string, number> }
+interface ExamIndex { total: number; years: number[]; subjectLatest: Record<string, number>; chapters: Record<string, { ids: string[]; gradable: number; stats: ChapterStats }>; papers: PaperInfo[] }
+const EMPTY_STATS: ChapterStats = { total: 0, papers: 0, years: [], yearsCovered: 0, latest: null, byType: {}, minYear: null, maxYear: null };
+export const examIndex = (examId: string): ExamIndex => load<ExamIndex>(`exam/${examId}.json`) ?? { total: 0, years: [], subjectLatest: {}, chapters: {}, papers: [] };
+export const examTotal = (examId: string) => examIndex(examId).total;
+export const chapterStats = (examId: string, subjectId: string, chapterId: string): ChapterStats => examIndex(examId).chapters[`${subjectId}/${chapterId}`]?.stats ?? EMPTY_STATS;
+/** Question ids of a chapter in display order, without downloading the questions. Enough for counts and progress rings. */
+export const chapterIds = (examId: string, subjectId: string, chapterId: string): string[] => examIndex(examId).chapters[`${subjectId}/${chapterId}`]?.ids ?? [];
+export const chapterGradable = (examId: string, subjectId: string, chapterId: string) => examIndex(examId).chapters[`${subjectId}/${chapterId}`]?.gradable ?? 0;
+export const getPapers = (examId: string): PaperInfo[] => examIndex(examId).papers;
+/** A paper id starts with its exam id, which is how we know which exam summary holds it. */
+const examOfPaper = (paperId = '') => catalog.exams.filter((e) => paperId.startsWith(e.id + '-')).sort((a, b) => b.id.length - a.id.length)[0];
+export const getPaper = (paperId?: string): PaperInfo | undefined => { const e = examOfPaper(paperId); return e ? getPapers(e.id).find((p) => p.id === paperId) : undefined; };
 
-/* ── questions ── */
-export const getQuestion = (id?: string) => questions.find((q) => q.id === id);
-export const allQuestions = () => questions;
-export const examQuestions = (examId: string) => questions.filter((q) => q.exam === examId);
-const newestFirst = (a: Question, b: Question) => (paperSortKey(a) < paperSortKey(b) ? 1 : paperSortKey(a) > paperSortKey(b) ? -1 : 0);
+/* ── questions: fetched one chapter or one paper at a time ── */
 /** Chapter questions in display order: grouped by type, newest paper first. */
-export function chapterQuestions(examId: string, subjectId: string, chapterId: string): Question[] {
-  const list = questions.filter((q) => q.exam === examId && q.subject === subjectId && q.chapter === chapterId);
-  return TYPE_ORDER.flatMap((t) => list.filter((q) => q.type === t).sort(newestFirst));
+export const chapterQuestions = (examId: string, subjectId: string, chapterId: string): Question[] => (chapterIds(examId, subjectId, chapterId).length ? load<Question[]>(`ch/${examId}/${subjectId}/${chapterId}.json`) ?? [] : []);
+/** Several chapters at once ("subject/chapter" keys). */
+export function chaptersQuestions(examId: string, keys: string[]): Question[] {
+  const have = keys.filter((k) => examIndex(examId).chapters[k]?.ids.length);
+  return loadAll<Question[]>(have.map((k) => `ch/${examId}/${k}.json`)).flatMap((x) => x ?? []);
 }
-
-/* ── statistics ── */
-export function chapterStats(examId: string, subjectId: string, chapterId: string): ChapterStats {
-  const all = examQuestions(examId);
-  const list = all.filter((q) => q.subject === subjectId && q.chapter === chapterId);
-  const examYears = [...new Set(all.map((q) => q.year).filter((y): y is number => !!y))].sort((a, b) => b - a);
-  const years: YearStat[] = [];
-  for (const year of examYears) {
-    const inYear = all.filter((q) => q.year === year);
-    const n = list.filter((q) => q.year === year).length;
-    const papers = new Set(inYear.map(paperIdOf)).size;
-    years.push({ year, questions: n, papers, avgPerPaper: papers ? n / papers : 0, weightage: inYear.length ? (n / inYear.length) * 100 : 0, change: null });
-  }
-  years.forEach((y, i) => { const prev = years[i + 1]; y.change = prev ? y.weightage - prev.weightage : null; });
-  const withData = years.filter((y) => y.questions > 0);
-  const byType: Partial<Record<QType, number>> = {};
-  for (const q of list) byType[q.type] = (byType[q.type] ?? 0) + 1;
-  const ys = withData.map((y) => y.year);
-  return {
-    total: list.length, papers: new Set(list.map(paperIdOf)).size, years, yearsCovered: withData.length,
-    latest: years[0] ?? null, byType, minYear: ys.length ? Math.min(...ys) : null, maxYear: ys.length ? Math.max(...ys) : null,
-  };
+export const paperQuestions = (paperId: string): Question[] => (getPaper(paperId) ? load<Question[]>(`paper/${paperId}.json`) ?? [] : []);
+const shard = (id: string) => { let h = 0; for (const ch of id) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return h % 64; };
+type Loc = Record<string, [exam: string, subject: string, chapter: string, url: string]>;
+/** Questions by id (bookmarks, notes, saved tests, old links). Unknown ids are left out. */
+export function getQuestions(ids: string[]): Question[] {
+  const uniq = [...new Set(ids.filter(Boolean))];
+  if (uniq.every((id) => known.has(id))) return uniq.map((id) => known.get(id)!);
+  const locs = loadAll<Loc>([...new Set(uniq.map((id) => `loc/${shard(id)}.json`))]);
+  const where = Object.assign({}, ...locs.map((l) => l ?? {})) as Loc;
+  const files = [...new Set(uniq.filter((id) => where[id]).map((id) => `ch/${where[id][0]}/${where[id][1]}/${where[id][2]}.json`))];
+  const byId = new Map(loadAll<Question[]>(files).flatMap((x) => x ?? []).map((q) => [q.id, q]));
+  return uniq.map((id) => byId.get(id)).filter((q): q is Question => !!q);
 }
+export const getQuestion = (id?: string): Question | undefined => (id ? getQuestions([id])[0] : undefined);
+/** A handful of quick single-answer questions for the home page. */
+export const featuredQuestions = (): Question[] => load<Question[]>('featured.json') ?? [];
+/** Totals for the home page, one small file for the whole site. */
+export interface SiteSummary { total: number; exams: Record<string, { total: number; papers: number; chapters: number; minYear: number | null; maxYear: number | null; hot: { key: string; weightage: number }[] }> }
+export const siteSummary = (): SiteSummary => load<SiteSummary>('site.json') ?? { total: 0, exams: {} };
 
-/* ── search (our addition) ── */
-export interface SearchHit { kind: 'exam' | 'chapter' | 'question'; title: string; sub: string; url: string; html?: string; examId: string }
+/* ── search ── */
+export interface SearchHit { kind: 'exam' | 'chapter' | 'question'; title: string; sub: string; url: string; text?: string; examId: string }
 export function search(query: string, limit = 30): SearchHit[] {
   const q = query.trim().toLowerCase();
   if (q.length < 2) return [];
@@ -165,23 +141,8 @@ export function search(query: string, limit = 30): SearchHit[] {
     for (const s of e.subjects) for (const u of s.units) for (const c of u.chapters)
       if (c.name.toLowerCase().includes(q)) hits.push({ kind: 'chapter', title: c.name, sub: `${e.name} · ${s.name} · Chapter`, url: chapterUrl(e, s.id, c.id), examId: e.id });
   }
-  for (const qu of questions) {
-    const text = stripHtml(Object.values(qu.content).join(' ')) + ' ' + qu.topic;
-    if (text.toLowerCase().includes(q)) hits.push({ kind: 'question', title: qu.topic, sub: paperName(qu), url: questionUrl(qu), html: qu.content.english, examId: qu.exam });
-  }
+  const exams = catalog.exams.filter(examHasContent);
+  const lines = loadAll<[id: string, text: string, topic: string, paper: string, url: string][]>(exams.map((e) => `search/${e.id}.json`));
+  lines.forEach((list, i) => { for (const [, text, topic, paper, url] of list ?? []) { if (hits.length >= limit) return; if ((text + ' ' + topic).toLowerCase().includes(q)) hits.push({ kind: 'question', title: topic, sub: paper, url, text, examId: exams[i].id }); } });
   return hits.slice(0, limit);
-}
-
-/** Every address the site serves. The build writes a real page file for each (scripts/static-routes.mjs), so a static host answers 200 for deep links. */
-export function allRoutes(): string[] {
-  const r = ['/', '/search', '/login', '/credits', '/test-series', '/test-analysis/sample', '/test-analysis/sample/overview', '/test-analysis/sample/performance', '/test-analysis/sample/score-booster', '/test-analysis/sample/attempt', '/test-analysis/sample/difficulty', '/test-analysis/sample/question-type', '/test-analysis/sample/time', '/test-analysis/sample/movement', '/test-analysis/sample/rankers', '/room', ...['builder', 'history', 'bookmarks', 'notes', 'goals', 'settings'].map((p) => `/room/${p}`)];
-  for (const e of catalog.exams) {
-    r.push(examUrl(e), papersUrl(e), `${examUrl(e)}/pdfs`);
-    if (!examHasContent(e)) continue;
-    r.push(`/test-series/${e.id}`);
-    for (const s of e.subjects) { r.push(subjectUrl(e, s.id)); for (const u of s.units) for (const c of u.chapters) r.push(chapterUrl(e, s.id, c.id), `${chapterUrl(e, s.id, c.id)}/test`); }
-    for (const p of getPapers(e.id)) r.push(paperUrl(e, p.id), `${paperUrl(e, p.id)}/test`);
-  }
-  for (const q of questions) r.push(questionUrl(q));
-  return [...new Set(r)];
 }

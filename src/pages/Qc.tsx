@@ -1,14 +1,16 @@
-// QC preview: one question laid out in full (statement, options, answer, solution) so the QC script and a human reviewer see exactly what a student sees.
-import { useParams, useSearchParams } from 'react-router-dom';
-import { anyQuestion, paperName } from '../data';
+// QC preview: one question laid out in full (statement, options, answer, solution), exactly as a student's browser draws it.
+// scripts/qc.mjs opens this page once and hands it each question through window.__qcRender, so unreleased questions never need to be published.
+import { useEffect, useState } from 'react';
+import { paperName, type Question } from '../data';
 import { RichHtml } from '../components/RichHtml';
 
 export function QcPage() {
-  const { id } = useParams(); const [sp] = useSearchParams(); const q = anyQuestion(id); const lang = sp.get('lang') ?? 'english';
-  if (!q) return <div className="page" id="qc-missing">No such question</div>;
-  const opts = q.options?.[lang] ?? q.options?.english ?? [];
+  const [state, setState] = useState<{ q: Question; lang: string; n: number } | null>(null);
+  useEffect(() => { let n = 0; (window as unknown as { __qcRender: (q: Question, lang: string) => void }).__qcRender = (q, lang) => setState({ q, lang, n: ++n }); }, []);
+  if (!state) return <div className="page" id="qc-wait">QC preview. Waiting for a question from the QC script.</div>;
+  const { q, lang, n } = state; const opts = q.options?.[lang] ?? q.options?.english ?? [];
   return (
-    <div className="page narrow" id="qc" data-lang={lang}>
+    <div className="page narrow" id="qc" data-n={n} data-lang={lang} key={n}>
       <p className="muted small">{q.id} · {paperName(q)} · {q.subject} / {q.chapter} · {q.type} · {lang}</p>
       {q.passage && <div className="card" id="qc-passage"><RichHtml html={q.passage[lang] ?? q.passage.english} /></div>}
       <div className="card" id="qc-content" style={{ padding: 16 }}><RichHtml html={q.content[lang] ?? ''} /></div>

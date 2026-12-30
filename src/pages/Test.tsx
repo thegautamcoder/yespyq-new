@@ -289,7 +289,7 @@ function Result({ def, attempt, update, onRetake }: { def: TestDef; attempt: Att
     const prev = loadBest(def.key);
     if (!prev || s.marks > prev.marks) saveBest(def.key, { marks: s.marks, maxMarks: s.maxMarks, accuracy: s.accuracy, at: Date.now() });
     update((a) => ({ ...a, recorded: true, prevBest: prev ? { marks: prev.marks, maxMarks: prev.maxMarks } : null }));
-    s.rows.filter((r) => r.outcome === 'correct' || r.outcome === 'wrong').forEach((r, i) => setTimeout(() => recordAnswer(r.q.id, r.outcome), 500 + i * 220));
+    s.rows.filter((r) => r.outcome === 'correct' || r.outcome === 'wrong').forEach((r, i) => setTimeout(() => recordAnswer(r.q.id, r.outcome, r.q.exam), 500 + i * 220));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   const longest = Math.max(...s.rows.map((r) => r.time), 1);

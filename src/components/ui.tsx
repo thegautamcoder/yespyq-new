@@ -1,7 +1,7 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowDown, ArrowUp, Bookmark, ChartColumn, Check, ChevronDown, ChevronRight, Clock, FileDown, FileText, Flag, Flame, House, List, Lock, Menu, Moon, Play, Plus, Search, Settings, StickyNote, Sun, Target, Trash2, User, X, Zap, type LucideIcon } from 'lucide-react';
-import type { Question } from '../data';
+import { ready, type Question } from '../data';
 import { printPdf } from './PrintSheet';
 
 const ICONS: Record<string, LucideIcon> = {
@@ -70,8 +70,10 @@ export function Toaster() {
 }
 
 /** Opens the questions as a print-ready paper ("Save as PDF" in the browser's print dialog). */
-export function PdfButton({ label = 'Download PDF', what, className = 'btn', questions, solutions = true }: { label?: string; what: string; className?: string; questions: Question[]; solutions?: boolean }) {
-  return <button className={className} disabled={!questions.length} onClick={() => printPdf({ title: what, questions, solutions })}><Icon name="pdf" />{label}</button>;
+export function PdfButton({ label = 'Download PDF', what, className = 'btn', questions, count, solutions = true }: { label?: string; what: string; className?: string; questions: () => Question[]; count?: number; solutions?: boolean }) {
+  const [busy, setBusy] = useState(false);
+  const go = async () => { setBusy(true); try { const qs = await ready(questions); if (qs.length) printPdf({ title: what, questions: qs, solutions }); } finally { setBusy(false); } };
+  return <button className={className} disabled={busy || count === 0} onClick={go}><Icon name="pdf" />{busy ? 'Preparing…' : label}</button>;
 }
 
 export function Empty({ title, children }: { title: string; children?: ReactNode }) {

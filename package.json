@@ -4,10 +4,11 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
-    "dev": "vite --host 127.0.0.1 --port 5173",
-    "build": "tsc --noEmit && vite build && node scripts/static-routes.mjs dist",
+    "dev": "node scripts/build-data.mjs && vite --host 127.0.0.1 --port 5173",
+    "build": "node scripts/build-data.mjs && tsc --noEmit && vite build && node scripts/static-routes.mjs dist",
     "preview": "vite preview --host 127.0.0.1 --port 4173",
     "data": "node scripts/build-sample-data.mjs",
+    "build:data": "node scripts/build-data.mjs",
     "qc": "node scripts/qc.mjs"
   },
   "dependencies": {

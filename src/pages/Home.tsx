@@ -1,8 +1,8 @@
 import './examchapter.css';
 import { Link } from 'react-router-dom';
 import { useState } from 'react';
-import { allQuestions, examLogo, chapterStats, chapterUrl, examHasContent, examUrl, examsOfGroup, getGroups, getPapers, papersUrl, subjectUrl } from '../data';
-import { chapterProgress, useProgress } from '../lib/progress';
+import { siteSummary, getSubject, getChapter, examLogo, chapterUrl, examHasContent, examUrl, examsOfGroup, getGroups, papersUrl, subjectUrl } from '../data';
+import { examProgress, useProgress } from '../lib/progress';
 import { SearchBox } from '../components/Layout';
 import { Icon } from '../components/ui';
 import { ExamLogo, photoStyle } from '../components/ExamLogo';
@@ -15,7 +15,7 @@ export default function Home() {
   const [last] = useStore<{ title: string; sub: string; url: string } | null>('last', null);
   const total = groups.reduce((n, g) => n + g.exams.length, 0);
   const [tab, setTab] = useState('all');
-  const prog = useProgress();
+  useProgress(); const site = siteSummary();
   const ready = groups.flatMap((g) => examsOfGroup(g)).filter(examHasContent);
   return (
     <div className="home">
@@ -46,12 +46,12 @@ export default function Home() {
         <div className="sec-head"><div><span className="kicker">Ready to practise</span><h2>Start with these exams</h2><p>Open to practise today, with worked solutions. Pick one and solve your first question in under a minute.</p></div></div>
         <div className="feat-grid">
           {ready.map((e, k) => {
-            const qs = allQuestions().filter((q) => q.exam === e.id);
-            const chapters = e.subjects.flatMap((s) => s.units.flatMap((u) => u.chapters.map((c) => ({ s, c, st: chapterStats(e.id, s.id, c.id) }))));
-            const hot = chapters.filter((x) => x.st.latest).sort((x, y) => y.st.latest!.weightage - x.st.latest!.weightage).slice(0, 3);
-            const maxW = Math.max(...hot.map((h) => h.st.latest!.weightage), 1);
-            const cp = chapterProgress(prog.solved, qs.map((q) => q.id));
-            const years = qs.map((q) => q.year).filter((y): y is number => !!y);
+            const sum = site.exams[e.id] ?? { total: 0, papers: 0, chapters: 0, minYear: null, maxYear: null, hot: [] };
+            const chapters = e.subjects.flatMap((s) => s.units.flatMap((u) => u.chapters));
+            const hot = sum.hot.map((h) => { const [sid, cid] = h.key.split('/'); const s = getSubject(e, sid)!; return { s, c: getChapter(s, cid)!, w: h.weightage }; }).filter((h) => h.s && h.c);
+            const maxW = Math.max(...hot.map((h) => h.w), 1);
+            const cp = examProgress(e.id, sum.total);
+            const years = [sum.minYear, sum.maxYear].filter((y): y is number => !!y);
             return (
               <article key={e.id} className={`feat feat-${k % 3}`} style={photoStyle(e, true)}>
                 <Link to={examUrl(e)} className="feat-photo" aria-hidden="true" tabIndex={-1} />
@@ -61,9 +61,9 @@ export default function Home() {
                   <Ring value={cp.right} max={cp.total} size={58} stroke={6}><b>{cp.pct}%</b></Ring>
                 </div>
                 <div className="feat-stats">
-                  <div><b><CountUp value={qs.length} /></b><i>questions</i></div>
+                  <div><b><CountUp value={sum.total} /></b><i>questions</i></div>
                   <div><b><CountUp value={chapters.length} /></b><i>chapters</i></div>
-                  <div><b><CountUp value={getPapers(e.id).length} /></b><i>papers</i></div>
+                  <div><b><CountUp value={sum.papers} /></b><i>papers</i></div>
                   <div><b>{years.length ? `${Math.min(...years)}–${String(Math.max(...years)).slice(2)}` : '—'}</b><i>years</i></div>
                 </div>
                 <div className="feat-subjects">{e.subjects.map((s) => <Link key={s.id} to={subjectUrl(e, s.id)} className={`subj-pill subj-${s.id}`}><i />{s.name}</Link>)}</div>
@@ -72,8 +72,8 @@ export default function Home() {
                   {hot.map((h) => (
                     <Link key={h.s.id + h.c.id} to={chapterUrl(e, h.s.id, h.c.id)} className={`hot-row subj-${h.s.id}`}>
                       <span className="hot-name">{h.c.name}</span>
-                      <span className="hot-bar"><span style={{ width: `${(h.st.latest!.weightage / maxW) * 100}%` }} /></span>
-                      <b>{h.st.latest!.weightage.toFixed(1)}%</b>
+                      <span className="hot-bar"><span style={{ width: `${(h.w / maxW) * 100}%` }} /></span>
+                      <b>{h.w.toFixed(1)}%</b>
                     </Link>
                   ))}
                 </div>
@@ -119,7 +119,7 @@ export default function Home() {
               <div key={e.id} className={`tile-exam ${on ? 'on' : ''}`} style={{ animationDelay: `${Math.min(i, 14) * 25}ms` }}>
                 <Link to={examUrl(e)} className="tile-main">
                   <ExamLogo exam={e} size={44} className={on ? 'ready' : ''} />
-                  <span><b>{e.name}</b><i>{on ? `${allQuestions().filter((q) => q.exam === e.id).length} questions live` : `${g.name} · coming soon`}</i></span>
+                  <span><b>{e.name}</b><i>{on ? `${site.exams[e.id]?.total ?? 0} questions live` : `${g.name} · coming soon`}</i></span>
                 </Link>
                 <div className="tile-quick">
                   <Link to={examUrl(e)} title="Chapter-wise" aria-label={`${e.name} chapter-wise`}><Icon name="list" size={16} /></Link>

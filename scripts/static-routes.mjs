@@ -1,27 +1,14 @@
-// After `vite build`: write a real index.html for every address the site serves, plus 404.html for anything else.
-// A static host (GitHub Pages) then answers deep links like /class-11/jee-main/pyq/... with 200 instead of 404. Usage: node scripts/static-routes.mjs <dist folder>
-import { readFileSync, writeFileSync, mkdirSync, existsSync, statSync } from 'node:fs';
-import { createServer } from 'node:http';
-import { join, extname } from 'node:path';
-import { createRequire } from 'node:module';
-const { chromium } = createRequire(import.meta.url)('playwright');
-
+// After `vite build`: write a real index.html for every address the site serves (listed in data/routes.txt by build-data.mjs), plus 404.html.
+// A plain static host (GitHub Pages) then answers deep links with 200. Hosts with rewrite rules use public/_redirects and can skip this
+// by passing --max=N: above N addresses only the non-question pages get files and question links fall through to the rewrite / 404.html.
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { join } from 'node:path';
 const dist = process.argv[2] ?? 'dist';
+const max = Number((process.argv.find((a) => a.startsWith('--max=')) ?? '--max=30000').slice(6));
 const html = readFileSync(join(dist, 'index.html'));
-const TYPES = { '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.woff2': 'font/woff2' };
-const server = createServer((req, res) => {
-  const f = join(dist, decodeURIComponent(req.url.split('?')[0]));
-  if (existsSync(f) && statSync(f).isFile()) { res.writeHead(200, { 'Content-Type': TYPES[extname(f)] ?? 'application/octet-stream' }); res.end(readFileSync(f)); }
-  else { res.writeHead(200, { 'Content-Type': 'text/html' }); res.end(html); }
-}).listen(0, '127.0.0.1');
-await new Promise((r) => server.on('listening', r));
-const browser = await chromium.launch(); const page = await browser.newPage();
-await page.goto(`http://127.0.0.1:${server.address().port}/`);
-await page.waitForFunction(() => typeof window.__routes === 'function');
-const routes = await page.evaluate(() => window.__routes());
-await browser.close(); server.close();
-let n = 0;
-for (const r of routes) { if (r === '/') continue; const dir = join(dist, r); mkdirSync(dir, { recursive: true }); writeFileSync(join(dir, 'index.html'), html); n++; }
+let routes = readFileSync(join(dist, 'data/routes.txt'), 'utf8').split('\n').filter((r) => r && r !== '/');
+const skipped = routes.length > max ? routes.filter((r) => /\/(pyq|practice)\//.test(r)).length : 0;
+if (skipped) routes = routes.filter((r) => !/\/(pyq|practice)\//.test(r));
+for (const r of routes) { const dir = join(dist, r); mkdirSync(dir, { recursive: true }); writeFileSync(join(dir, 'index.html'), html); }
 writeFileSync(join(dist, '404.html'), html);
-writeFileSync(join(dist, 'routes.txt'), routes.join('\n') + '\n');
-console.log(`wrote ${n} page files + 404.html`);
+console.log(`wrote ${routes.length} page files + 404.html${skipped ? ` (skipped ${skipped} question pages: over --max, the host must rewrite them)` : ''}`);

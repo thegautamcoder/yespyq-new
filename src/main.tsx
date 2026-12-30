@@ -3,7 +3,6 @@ import { createRoot } from 'react-dom/client';
 import { BrowserRouter, HashRouter, MemoryRouter } from 'react-router-dom';
 import './styles.css';
 import App from './App';
-import { allRoutes } from './data';
 import './polish.css';
 
 // Hosted preview builds (VITE_PREVIEW=1) cannot use URL paths, so they route in memory. Normal builds use real URLs.
@@ -20,5 +19,4 @@ document.addEventListener('click', (e) => {
 const tree = import.meta.env.VITE_PREVIEW ? <MemoryRouter><App /></MemoryRouter>
   : import.meta.env.VITE_HASH ? <HashRouter><App /></HashRouter>
   : <BrowserRouter basename={import.meta.env.BASE_URL.replace(/\/$/, '')}><App /></BrowserRouter>;
-(window as unknown as { __routes: () => string[] }).__routes = allRoutes; // read by the build to write one page file per address
 createRoot(document.getElementById('root')!).render(<StrictMode>{tree}</StrictMode>);

@@ -1,14 +1,13 @@
 import { Fragment, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { CountUp } from '../components/motion';
-import { examQuestions } from '../data';
+import { examIndex, chapterIds } from '../data';
 import './examchapter.css';
 import { chapterStats, chapterUrl, examHasContent, examUrl, getExam, getGroup, getPapers, getSubject, papersUrl, paperUrl, subjectUrl, type Exam } from '../data';
 import { Breadcrumb, Empty, Icon, PdfButton, Trend } from '../components/ui';
 import { ExamLogo, photoStyle } from '../components/ExamLogo';
 import { Ring } from '../components/Momentum';
 import { chapterProgress, useProgress } from '../lib/progress';
-import { chapterQuestions } from '../data';
 
 export function NotFound({ what = 'page' }: { what?: string }) {
   return <div className="page"><Empty title={`We could not find that ${what}`}><p>It may have moved. <Link to="/">Go to all exams</Link></p></Empty></div>;
@@ -40,7 +39,7 @@ export default function ExamPage() {
     );
   }
   const rows = subjects.flatMap((s) => s.units.flatMap((u) => u.chapters.map((c) => {
-    const ids = chapterQuestions(exam.id, s.id, c.id).map((q) => q.id);
+    const ids = chapterIds(exam.id, s.id, c.id);
     return { s, u, c, st: chapterStats(exam.id, s.id, c.id), cp: chapterProgress(prog.solved, ids), n: ids.length };
   })));
   const w = (r: typeof rows[number]) => r.st.latest?.weightage ?? 0;
@@ -51,7 +50,7 @@ export default function ExamPage() {
   const top = ranked[0], riser = [...rows].sort((x, y) => ch(y) - ch(x)).find((r) => r !== top && ch(r) > 0), untouched = ranked.find((r) => r.cp.done === 0 && r !== top && r !== riser);
   const totalQ = rows.reduce((n, r) => n + r.n, 0), right = rows.reduce((n, r) => n + r.cp.right, 0);
   const latestYear = top?.st.latest?.year;
-  const share = exam.subjects.map((s) => ({ s, n: examQuestions(exam.id).filter((q) => q.subject === s.id && q.year === latestYear).length }));
+  const share = exam.subjects.map((s) => ({ s, n: examIndex(exam.id).subjectLatest[s.id] ?? 0 }));
   const shareTotal = share.reduce((n, x) => n + x.n, 0) || 1;
   const Row = ({ r, rank }: { r: typeof rows[number]; rank?: number }) => {
     const l = r.st.latest;

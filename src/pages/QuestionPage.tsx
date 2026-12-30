@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { ExamLogo, photoStyle } from '../components/ExamLogo';
 import { Link, Navigate, useLocation, useParams } from 'react-router-dom';
 import { writeStore } from '../lib/store';
-import { chapterQuestions, chapterStats, chapterUrl, examUrl, formatDate, getChapter, getExam, getGroup, getPaper, getQuestion, getSubject, paperIdOf, paperUrl, questionIdFromSlug, questionUrl, stripHtml, subjectUrl, testUrl } from '../data';
+import { ready, chapterQuestions, chapterStats, chapterUrl, examUrl, formatDate, getChapter, getExam, getGroup, getPaper, getQuestion, getSubject, paperIdOf, paperUrl, questionIdFromSlug, questionUrl, stripHtml, subjectUrl, testUrl } from '../data';
 import { chapterProgress, useProgress } from '../lib/progress';
 import { Breadcrumb, Icon, PdfButton } from '../components/ui';
 import { ChapterSidebar, TestCard } from '../components/Sidebar';
@@ -22,7 +22,7 @@ export default function QuestionPage() {
   const [done, setDone] = useState<Record<string, string>>({});
   const { solved } = useProgress();
   const navRef = useRef<HTMLDivElement>(null);
-  useEffect(() => { if (q && exam && chapter) writeStore('last', { title: chapter.name, sub: `${exam.name} · question ${chapterQuestions(exam.id, q.subject, chapter.id).findIndex((x) => x.id === q.id) + 1}`, url: questionUrl(q) }); }, [q, exam, chapter]);
+  useEffect(() => { void ready(() => { if (q && exam && chapter) writeStore('last', { title: chapter.name, sub: `${exam.name} · question ${chapterQuestions(exam.id, q.subject, chapter.id).findIndex((x) => x.id === q.id) + 1}`, url: questionUrl(q) }); }); }, [q, exam, chapter]);
   useEffect(() => { const el = navRef.current?.querySelector('.here') as HTMLElement | null; if (el && navRef.current) navRef.current.scrollLeft = Math.max(0, el.offsetLeft - 60); }, [q?.id]);
   if (!q || !exam || !subject || !chapter) return <NotFound what="question" />;
   if (loc.pathname !== questionUrl(q)) return <Navigate to={questionUrl(q) + loc.search} replace />; // one address per question; old links land here
@@ -119,7 +119,7 @@ export default function QuestionPage() {
         <div className="card rail-card l2-pdf">
           <span className="l2-file" aria-hidden="true"><i /><i /><i /><b>PDF</b></span>
           <div><b>Take it offline</b><p className="muted small">All {all.length} questions of this chapter with answers.</p></div>
-          <PdfButton questions={all} label="Download as PDF" what={`${exam.name} ${chapter.name}`} className="btn block" />
+          <PdfButton questions={() => all} label="Download as PDF" what={`${exam.name} ${chapter.name}`} className="btn block" />
         </div>
         <Link to={chapterUrl(exam, subject.id, chapter.id)} className={`card rail-card rail-link l2-overview subj-${subject.id}`}>
           <span><b>Chapter overview</b><span className="muted small">Weightage and year-wise statistics</span></span>

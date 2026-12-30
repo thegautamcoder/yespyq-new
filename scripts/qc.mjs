@@ -1,5 +1,5 @@
 // Question QC. Every question is checked the way a student meets it: data, maths, then a real browser render on a phone-width screen in each language.
-// Result goes to src/data/qc.json; the site only shows questions whose status is "pass". Run: npm run qc   (add --all to re-check unchanged questions)
+// Result goes to content/qc.json; the site only publishes questions whose status is "pass" (scripts/build-data.mjs reads this file). Run: npm run qc   (add --all to re-check unchanged questions)
 import { readFileSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { spawn } from 'node:child_process';
@@ -9,11 +9,11 @@ import { createRequire } from 'node:module';
 const { chromium } = createRequire(import.meta.url)('playwright');
 
 const ROOT = new URL('..', import.meta.url).pathname;
-const questions = JSON.parse(readFileSync(ROOT + 'src/data/questions.json', 'utf8'));
+const questions = JSON.parse(readFileSync(ROOT + 'content/questions.json', 'utf8'));
 const catalog = JSON.parse(readFileSync(ROOT + 'src/data/catalog.json', 'utf8'));
-const qcPath = ROOT + 'src/data/qc.json';
+const qcPath = ROOT + 'content/qc.json';
 const old = JSON.parse(readFileSync(qcPath, 'utf8'));
-const reviewPath = ROOT + 'scripts/qc-review.json';
+const reviewPath = ROOT + 'content/qc-review.json';
 const review = JSON.parse(readFileSync(reviewPath, 'utf8'));   // human read-through: { id: { ok: true } | { ok: false, note } }
 const all = process.argv.includes('--all');
 const hash = (q) => createHash('sha1').update(JSON.stringify(q)).digest('hex').slice(0, 12);
@@ -85,9 +85,9 @@ for (let i = 0; i < 60; i++) { try { if ((await fetch(base)).ok) break; } catch 
 const browser = await chromium.launch();
 async function renderChecks(page, q, lang) {
   const p = [];
-  await page.goto(`${base}/qc/${q.id}?lang=${lang}`);
-  await page.waitForSelector('#qc, #qc-missing');
-  await page.waitForTimeout(120);
+  const n = await page.evaluate(([q, lang]) => { window.__qcRender(q, lang); return Number(document.getElementById('qc')?.dataset.n ?? 0) + 1; }, [q, lang]);
+  await page.waitForSelector(`#qc[data-n="${n}"]`);
+  await page.waitForTimeout(60);
   const r = await page.evaluate(async () => {
     const root = document.getElementById('qc'); if (!root) return { missing: true };
     const imgs = [...root.querySelectorAll('img')]; imgs.forEach((i) => { i.loading = 'eager'; });
@@ -115,6 +115,7 @@ for (const q of questions) { const h = hash(q); if (!all && old[q.id]?.hash === 
 const WORKERS = 6; let next = 0; const today = new Date().toISOString().slice(0, 10);
 await Promise.all(Array.from({ length: WORKERS }, async () => {
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } }); const page = await ctx.newPage(); const errs = []; page.on('pageerror', (e) => errs.push(e.message));
+  await page.goto(`${base}/qc`); await page.waitForFunction(() => typeof window.__qcRender === 'function');
   while (next < todo.length) {
     const [q, h] = todo[next++]; errs.length = 0;
     const warn = []; const issues = dataChecks(q, ids, warn);

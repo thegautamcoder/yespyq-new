@@ -1,3 +1,4 @@
+import { Suspense } from 'react';
 import { QcPage } from './pages/Qc';
 import { Credits } from './pages/Credits';
 import { Route, Routes } from 'react-router-dom';
@@ -16,6 +17,7 @@ import { Login, Room } from './pages/room';
 export default function App() {
   return (
     <Layout>
+      <Suspense fallback={<div className="page page-loading" role="status" aria-label="Loading"><span /><span /><span /></div>}>
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/search" element={<SearchPage />} />
@@ -43,12 +45,13 @@ export default function App() {
         {/* stage 3: test series + practice room */}
         <Route path="/test-series" element={<SeriesLanding />} />
         <Route path="/test-series/:series" element={<SeriesPage />} />
-        <Route path="/qc/:id" element={<QcPage />} />
+        <Route path="/qc" element={<QcPage />} />
         <Route path="/credits" element={<Credits />} />
         <Route path="/login" element={<Login />} />
         <Route path="/room/*" element={<Room />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
+      </Suspense>
     </Layout>
   );
 }

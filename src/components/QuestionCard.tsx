@@ -136,7 +136,7 @@ export function QuestionCard({ q, number, highlight, onChecked }: { q: Question;
     const o = grade(q, value);
     const before = readStore<Solved>('solved', {})[q.id];
     setGain(o === 'correct' ? (before === undefined ? XP_CORRECT : before === 'wrong' ? XP_CORRECT - XP_TRY : 0) : o === 'wrong' && before === undefined ? XP_TRY : 0);
-    setChecked(true); recordAnswer(q.id, o); onChecked?.(q.id, o);
+    setChecked(true); recordAnswer(q.id, o, q.exam); onChecked?.(q.id, o);
   };
   const retry = () => { setChecked(false); setValue(undefined); ref.current?.focus(); };
   const onKey = (e: KeyboardEvent<HTMLElement>) => {

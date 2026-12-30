@@ -1,6 +1,6 @@
-import { useEffect, useMemo, useState, type FormEvent, type ReactNode } from 'react';
+import { useEffect, useMemo, useState, type FormEvent, type ReactNode, startTransition } from 'react';
 import { Link, NavLink, Navigate, Route, Routes, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom';
-import { LANG_LABEL, allQuestions, chapterUrl, examHasContent, examUrl, getExam, getGroups, examsOfGroup, getQuestion, paperName, questionUrl, stripHtml, type Difficulty, type Exam } from '../../data';
+import { LANG_LABEL, ready, chapterIds, chaptersQuestions, examIndex, getQuestions, chapterUrl, examHasContent, examUrl, getExam, getGroups, examsOfGroup, getQuestion, paperName, questionUrl, stripHtml, type Difficulty, type Exam } from '../../data';
 import { Empty, Icon } from '../../components/ui';
 import { QuestionCard } from '../../components/QuestionCard';
 import { TestRunner } from '../Test';
@@ -195,12 +195,12 @@ function Dashboard({ user }: { user: User }) {
   const days = streak({ ...g, log: { ...g.log, [todayKey()]: done } });
   const hour = new Date().getHours();
   const hello = hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening';
-  const fix = () => { const id = quickTest(exam.id, `${weak[0].name} · 5-question fix`, [weak[0].key], 'all', 5); if (id) nav(`/room/test/${id}`); else toast('No questions available for that chapter yet.'); };
+  const fix = async () => { const id = await ready(() => quickTest(exam.id, `${weak[0].name} · 5-question fix`, [weak[0].key], 'all', 5)); if (id) nav(`/room/test/${id}`); else toast('No questions available for that chapter yet.'); };
   // the single most useful thing to do right now
   const next = open ? { kicker: 'Unfinished test', title: `Resume “${open.title}”`, sub: 'The clock is still running — finish it before it submits itself.', btn: 'Resume test', go: () => nav(open.url) }
     : left > 0 && weak[0] ? { kicker: 'Your next best step', title: (days ? `${left} question${left === 1 ? '' : 's'} keep${left === 1 ? 's' : ''} your ${days}-day streak alive` : `${left} question${left === 1 ? '' : 's'} to start your streak today`), sub: `Spend 5 of them on ${weak[0].name}, your weakest chapter at ${weak[0].accuracy}% — about ${fmtDur(5 * pace)}.`, btn: 'Start 5-question fix', go: fix }
     : weak[0] ? { kicker: 'Goal met today', title: `Nice. Now turn ${weak[0].name} from ${weak[0].accuracy}% into a strength`, sub: `A 5-question set takes about ${fmtDur(5 * pace)}.`, btn: 'Start 5-question fix', go: fix }
-    : firstChapter ? { kicker: 'Your first step', title: `Try 5 questions from ${firstChapter.name}`, sub: `About ${fmtDur(5 * pace)}. Your weak chapters and streak build up from here.`, btn: 'Start 5 questions', go: () => { const id = quickTest(exam.id, `${firstChapter.name} · first 5`, [`${exam.subjects[0].id}/${firstChapter.id}`], 'all', 5); if (id) nav(`/room/test/${id}`); } }
+    : firstChapter ? { kicker: 'Your first step', title: `Try 5 questions from ${firstChapter.name}`, sub: `About ${fmtDur(5 * pace)}. Your weak chapters and streak build up from here.`, btn: 'Start 5 questions', go: async () => { const id = await ready(() => quickTest(exam.id, `${firstChapter.name} · first 5`, [`${exam.subjects[0].id}/${firstChapter.id}`], 'all', 5)); if (id) nav(`/room/test/${id}`); } }
     : null;
   const lv = levelOf(prog.xp);
   const taken = rows.filter((r) => !r.inProgress);
@@ -288,17 +288,17 @@ function blankConfig(exam: Exam, years: number[]): BuilderConfig {
 function Builder() {
   const [exam] = useRoomExam();
   const nav = useNavigate();
-  const examQs = useMemo(() => allQuestions().filter((q) => q.exam === exam.id), [exam.id]);
-  const years = useMemo(() => [...new Set(examQs.map((q) => q.year).filter((y): y is number => !!y))].sort(), [examQs]);
+  const years = useMemo(() => [...examIndex(exam.id).years].sort(), [exam.id]);
   const [cfg, setCfg] = useState<BuilderConfig>(() => blankConfig(exam, years));
   const [saved, setSaved] = useStore<BuilderConfig[]>('builder:configs', []);
   if (cfg.examId !== exam.id) setCfg(blankConfig(exam, years));
-  const set = (p: Partial<BuilderConfig>) => setCfg((c) => ({ ...c, ...p }));
+  const set = (p: Partial<BuilderConfig>) => startTransition(() => setCfg((c) => ({ ...c, ...p }))); // keeps the screen up while a ticked chapter downloads
+  const chosen = chaptersQuestions(exam.id, cfg.examId === exam.id ? cfg.chapters : []);
   const toggle = (key: string) => set({ chapters: cfg.chapters.includes(key) ? cfg.chapters.filter((x) => x !== key) : [...cfg.chapters, key], topics: [] });
-  const topics = [...new Set(examQs.filter((q) => cfg.chapters.includes(`${q.subject}/${q.chapter}`)).map((q) => q.topic))].sort();
+  const topics = [...new Set(chosen.map((q) => q.topic))].sort();
   const pool = useMemo(() => builderPool(cfg), [cfg]);
   const poolCount = (p: BuilderConfig['pool']) => (cfg.chapters.length ? builderPool({ ...cfg, pool: p }).length : 0);
-  const inChapters = examQs.filter((q) => cfg.chapters.includes(`${q.subject}/${q.chapter}`)).length;
+  const inChapters = chosen.length;
   const n = Math.min(cfg.count, pool.length);
   const pace = exam.secondsPerQuestion ?? 120;
   const start = (c = cfg, p = pool) => {
@@ -330,7 +330,7 @@ function Builder() {
                   <div className="rm-checks">
                     {s.units.flatMap((u) => u.chapters.map((c) => {
                       const key = `${s.id}/${c.id}`; const on = cfg.chapters.includes(key);
-                      return <label key={key} className={`rm-check ${on ? 'on' : ''}`}><input type="checkbox" checked={on} onChange={() => toggle(key)} /><span>{c.name}</span><span className="count">{examQs.filter((q) => q.subject === s.id && q.chapter === c.id).length}</span></label>;
+                      return <label key={key} className={`rm-check ${on ? 'on' : ''}`}><input type="checkbox" checked={on} onChange={() => toggle(key)} /><span>{c.name}</span><span className="count">{chapterIds(exam.id, s.id, c.id).length}</span></label>;
                     }))}
                   </div>
                 </div>
@@ -378,7 +378,7 @@ function Builder() {
           {mine.map((s) => (
             <div key={s.id} className="list-row rm-cfg">
               <ExamLogo exam={getExam(s.examId) ?? exam} size={34} className="ready" /><span className="grow"><b>{s.name}</b><span className="muted small rm-block">{(getExam(s.examId) ?? exam).name} · {s.chapters.length} chapters · {POOLS.find((p) => p.id === s.pool)?.label} · {s.count} questions · {s.yearFrom}–{s.yearTo} · saved {fmtDay(s.savedAt)}</span></span>
-              <span className="actions"><button className="btn small" onClick={() => { setCfg(s); window.scrollTo(0, 0); }}>Edit</button><button className="btn small primary" onClick={() => start(s, builderPool(s))}>Start</button><button className="icon-btn" aria-label="Delete configuration" onClick={() => setSaved(saved.filter((x) => x.id !== s.id))}><Icon name="trash" /></button></span>
+              <span className="actions"><button className="btn small" onClick={() => { setCfg(s); window.scrollTo(0, 0); }}>Edit</button><button className="btn small primary" onClick={async () => start(s, await ready(() => builderPool(s)))}>Start</button><button className="icon-btn" aria-label="Delete configuration" onClick={() => setSaved(saved.filter((x) => x.id !== s.id))}><Icon name="trash" /></button></span>
             </div>
           ))}
         </div>
@@ -445,7 +445,7 @@ function Bookmarks() {
   const [active, setActive] = useState('all');
   const [newName, setNewName] = useState('');
   const nav = useNavigate();
-  const mine = bookmarks.map((id) => getQuestion(id)).filter((q) => q && q.exam === exam.id).map((q) => q!);
+  const mine = getQuestions(bookmarks).filter((q) => q.exam === exam.id);
   const groupOf = (id: string) => groups.find((g) => g.ids.includes(id));
   const shown = mine.filter((q) => active === 'all' || (active === 'none' ? !groupOf(q.id) : groupOf(q.id)?.id === active));
   const move = (qid: string, gid: string) => { setGroups(groups.map((g) => ({ ...g, ids: g.id === gid ? [...new Set([...g.ids, qid])] : g.ids.filter((x) => x !== qid) }))); toast(gid ? `Moved to “${groups.find((g) => g.id === gid)?.name}”` : 'Moved out of its group'); };
@@ -468,7 +468,7 @@ function Bookmarks() {
         <div className="rm-next">
           <span className="rm-next-ico"><Icon name="bookmark" size={22} /></span>
           <div className="rm-next-body"><i>Before your next test</i><b>Revise {mine.length === 1 ? 'this 1 saved question' : `these ${Math.min(3, mine.length)} saved questions`} as a quick timed set</b><span>You saved them for a reason. About {fmtDur(Math.min(3, mine.length) * (exam.secondsPerQuestion ?? 120))}, drawn only from your bookmarks.</span></div>
-          <button className="btn" onClick={() => { const id = quickTest(exam.id, 'Bookmark revision', [], 'bookmarks', 3); if (id) nav(`/room/test/${id}`); else toast('These bookmarks have no answer key yet, so they cannot be timed.'); }}>Revise now →</button>
+          <button className="btn" onClick={async () => { const id = await ready(() => quickTest(exam.id, 'Bookmark revision', [], 'bookmarks', 3)); if (id) nav(`/room/test/${id}`); else toast('These bookmarks have no answer key yet, so they cannot be timed.'); }}>Revise now →</button>
         </div>
       )}
       {groups.some((g) => g.id === active) && <p className="small"><button className="rm-linkbtn" onClick={() => { setGroups(groups.filter((g) => g.id !== active)); setActive('all'); }}>Delete this group</button> <span className="muted">(questions stay bookmarked)</span></p>}
@@ -496,6 +496,7 @@ function Notes() {
   const [notes, setNotes] = useStore<Record<string, string>>('notes', {});
   const [edit, setEdit] = useState<string | null>(null);
   const [draft, setDraft] = useState('');
+  getQuestions(Object.keys(notes));
   const ids = Object.keys(notes).filter((id) => getQuestion(id));
   return (
     <>

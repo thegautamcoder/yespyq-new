@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { allQuestions, chapterUrl, getChapter, getExam, getSubject, type Question } from '../data';
+import { featuredQuestions, chapterUrl, getChapter, getExam, getSubject, type Question } from '../data';
 import { correctIndexes, isGradable } from '../lib/test';
 import { LEVELS, levelOf, recordAnswer, useProgress } from '../lib/progress';
 import { RichHtml } from './RichHtml';
@@ -79,7 +79,7 @@ export function XpLayer() {
 
 /** Hero quick-fire: one-tap questions, instant feedback, endless "next". The ten-second hook. */
 export function QuickFire() {
-  const pool = useRef<Question[]>(allQuestions().filter((q) => q.type === 'mcq-single' && isGradable(q) && !q.passage && !(q.images?.length) && (q.options.english?.length ?? 0) === 4));
+  const pool = useRef<Question[]>(featuredQuestions());
   const p = useProgress();
   const [idx, setIdx] = useState(() => { const unseen = pool.current.findIndex((q) => !(q.id in p.solved)); return unseen < 0 ? 0 : unseen; });
   const [pick, setPick] = useState<number | null>(null);
@@ -87,7 +87,7 @@ export function QuickFire() {
   const q = pool.current[idx % pool.current.length];
   const right = correctIndexes(q)[0];
   const exam = getExam(q.exam), subject = getSubject(exam, q.subject), chapter = getChapter(subject, q.chapter);
-  const choose = (i: number) => { if (pick != null) return; setPick(i); const ok = i === right; setRun(ok ? run + 1 : 0); recordAnswer(q.id, ok ? 'correct' : 'wrong'); };
+  const choose = (i: number) => { if (pick != null) return; setPick(i); const ok = i === right; setRun(ok ? run + 1 : 0); recordAnswer(q.id, ok ? 'correct' : 'wrong', q.exam); };
   const next = () => { setPick(null); setIdx(idx + 1); };
   const left = Math.max(0, p.goal - p.today);
   return (

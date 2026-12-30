@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { LANG_LABEL, chapterQuestions, paperQuestions, chapterUrl, examHasContent, examQuestions, examUrl, formatDate, getExam, getGroup, getPapers, paperUrl } from '../data';
+import { LANG_LABEL, chapterQuestions, paperQuestions, chapterUrl, examHasContent, examTotal, chapterIds, examUrl, formatDate, getExam, getGroup, getPapers, paperUrl } from '../data';
 import { Breadcrumb, Icon, PdfButton } from '../components/ui';
 import { ExamLogo, photoStyle } from '../components/ExamLogo';
 import { CountUp } from '../components/motion';
@@ -28,7 +28,7 @@ export function PdfsPage() {
           <div className="l2-band-stats">
             <div><b><CountUp value={papers.length} /></b><i>full papers</i></div>
             <div><b><CountUp value={chapters.length} /></b><i>chapter sets</i></div>
-            <div><b><CountUp value={examQuestions(exam.id).length} /></b><i>questions in all</i></div>
+            <div><b><CountUp value={examTotal(exam.id)} /></b><i>questions in all</i></div>
             <span className="l2-band-actions">
               <span className="l2-toggle" role="group" aria-label="What to include">
                 <button className={withSol ? 'on' : ''} onClick={() => setWithSol(true)}>With solutions</button>
@@ -50,7 +50,7 @@ export function PdfsPage() {
                     <Link to={paperUrl(exam, p.id)}>{p.paperDate ? formatDate(p.paperDate) : 'Year not tagged'}{p.shift ? ` · ${p.shift}` : ''}</Link>
                     <span className="muted small">{p.count} questions · {p.languages.map((l) => LANG_LABEL[l] ?? l).join(', ')}</span>
                   </div>
-                  <PdfButton questions={paperQuestions(p.id)} solutions={kind.toLowerCase().includes("solution")} label="PDF" what={`${p.name} (${kind})`} className="btn small" />
+                  <PdfButton questions={() => paperQuestions(p.id)} solutions={kind.toLowerCase().includes("solution")} label="PDF" what={`${p.name} (${kind})`} className="btn small" />
                 </div>
               ))}
             </div>
@@ -62,12 +62,12 @@ export function PdfsPage() {
                 <div key={s.id} className={`l2-shelf subj-${s.id}`}>
                   <div className="l2-shelf-head"><i /><b>{s.name}</b><span className="muted small">{s.units.reduce((n, u) => n + u.chapters.length, 0)} sets</span></div>
                   {s.units.flatMap((u) => u.chapters.map((c) => {
-                    const n = chapterQuestions(exam.id, s.id, c.id).length;
+                    const n = chapterIds(exam.id, s.id, c.id).length;
                     return (
                       <div key={c.id} className="l2-booklet">
                         <span className="l2-booklet-spine" aria-hidden="true" />
                         <div><Link to={chapterUrl(exam, s.id, c.id)}>{c.name}</Link><span className="muted small">{u.name} · {n} questions</span></div>
-                        <PdfButton questions={chapterQuestions(exam.id, s.id, c.id)} solutions={kind.toLowerCase().includes("solution")} label="PDF" what={`${exam.name} ${c.name} (${kind})`} className="btn small" />
+                        <PdfButton questions={() => chapterQuestions(exam.id, s.id, c.id)} solutions={kind.toLowerCase().includes("solution")} label="PDF" what={`${exam.name} ${c.name} (${kind})`} className="btn small" />
                       </div>
                     );
                   }))}

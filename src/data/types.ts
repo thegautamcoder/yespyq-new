@@ -7,6 +7,10 @@ export interface Option { html: string; isCorrect: boolean }
 export interface Marking { correct: number; wrong: number }
 
 export interface Question {
+  /** Page address, built once by scripts/build-data.mjs. */
+  url: string;
+  /** Id of the paper it belongs to. */
+  paper: string;
   /** 'practice' for questions that never appeared in an exam paper. Anything else is a previous-year question. */
   kind?: 'pyq' | 'practice';
   id: string;

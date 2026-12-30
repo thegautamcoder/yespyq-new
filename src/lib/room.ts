@@ -1,5 +1,5 @@
 // Practice Room state. Everything is localStorage in this preview; each helper is the seam where an API call goes later.
-import { allQuestions, chapterUrl, getExam, getPaper, getQuestion, getSubject, getChapter, paperUrl, testUrl, type Difficulty, type Question } from '../data';
+import { chaptersQuestions, getQuestions, chapterUrl, getExam, getPaper, getQuestion, getSubject, getChapter, paperUrl, testUrl, type Difficulty, type Question } from '../data';
 import { grade, isGradable, summarise, type Attempt, type TestDef } from './test';
 import { readStore, writeStore } from './store';
 
@@ -56,8 +56,9 @@ export function history(): HistoryRow[] {
 /** Question ids answered wrongly / seen at all, from every saved attempt on this device. */
 export function attemptFacts() {
   const wrong = new Set<string>(); const seen = new Set<string>(); const byChapter = new Map<string, { right: number; total: number; q: Question }>();
-  for (const a of savedAttempts()) {
-    if (!a.submittedAt) continue;
+  const done = savedAttempts().filter((a) => a.submittedAt);
+  getQuestions(done.flatMap((a) => a.questionIds)); // one batch download, then the lookups below are instant
+  for (const a of done) {
     for (const id of a.questionIds) {
       const q = getQuestion(id); if (!q) continue;
       const o = grade(q, a.answers[id]);
@@ -83,9 +84,10 @@ export function weakChapters(examId: string) {
 /* ── custom test builder ── */
 export function builderPool(cfg: Pick<BuilderConfig, 'examId' | 'chapters' | 'topics' | 'pool' | 'difficulty' | 'yearFrom' | 'yearTo'>): Question[] {
   const facts = attemptFacts(); const bookmarks = new Set(readStore<string[]>('bookmarks', []));
-  return allQuestions().filter((q) => {
-    if (q.exam !== cfg.examId || !isGradable(q)) return false;
-    if (!cfg.chapters.includes(`${q.subject}/${q.chapter}`)) return false;
+  // saved-question pools are fetched by id; only the open pools download whole chapters
+  const source = cfg.pool === 'bookmarks' ? getQuestions([...bookmarks]) : cfg.pool === 'mistakes' ? getQuestions([...facts.wrong]) : chaptersQuestions(cfg.examId, cfg.chapters);
+  return source.filter((q) => {
+    if (q.exam !== cfg.examId || !isGradable(q) || !cfg.chapters.includes(`${q.subject}/${q.chapter}`)) return false;
     if (cfg.topics.length && !cfg.topics.includes(q.topic)) return false;
     if (q.difficulty && !cfg.difficulty[q.difficulty]) return false;
     if (q.year && (q.year < cfg.yearFrom || q.year > cfg.yearTo)) return false;
