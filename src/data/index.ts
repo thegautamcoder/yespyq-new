@@ -51,12 +51,30 @@ export function questionClass(q: Question): number | undefined {
   return exam?.class ?? getChapter(getSubject(exam, q.subject), q.chapter)?.class;
 }
 export const isPyq = (q: Question) => q.kind !== 'practice';
-/** One address per question: /class-11/physics/kinematics/jee-main/pyq/2025-first-words-of-question-q1001 (no class part for exams without one; no year for practice questions). Only the id at the end is used to find it. */
+/** Top-level words that already mean something in an address. A subject or exam may not use them as its id (QC enforces this). */
+export const RESERVED = ['past-years', 'room', 'search', 'login', 'credits', 'test-series', 'test-analysis', 'qc', 'assets', 'photos', 'exam-logos', 'sample-images', 'pyq', 'practice'];
+const SKIP = new Set(['a', 'an', 'the', 'of', 'is', 'are', 'in', 'on', 'to', 'and', 'that', 'its', 'which', 'following', 'such', 'as', 'with', 'for', 'by', 'at', 'if', 'then']);
+const NAME_MAX = 60;
+/** Coaching and competitor names never appear in an address: it should describe the question, nothing else. Keep in step with scripts/qc.mjs. */
+export const BRANDS = new Set(['allen', 'pw', 'physicswallah', 'wallah', 'aakash', 'fiitjee', 'unacademy', 'byju', 'byjus', 'vedantu', 'examside', 'examgoal', 'narayana', 'chaitanya', 'embibe', 'testbook', 'doubtnut', 'toppr', 'careers360', 'mathongo', 'vidyamandir', 'bansal', 'etoos']);
+/** Readable part of a question's address: first meaningful words of the English text, at most 7 words and 60 characters, cut at a word.
+ *  Questions with too few usable words (they open with a formula or a picture, or have no English text) use their topic or chapter instead. */
+export function questionName(q: Question) {
+  const plain = (q.content.english ?? '').replace(/\\\([\s\S]*?\\\)|\\\[[\s\S]*?\\\]|\$\$[\s\S]*?\$\$|<math[\s\S]*?<\/math>/g, ' '); // maths never goes into an address
+  let words = slugify(stripHtml(plain)).split('-').filter((w) => w && !SKIP.has(w) && !BRANDS.has(w));
+  if (words.filter((w) => /[a-z]{3}/.test(w)).length < 2) words = slugify(q.topic || q.chapter).split('-').filter((w) => !BRANDS.has(w)).concat('question');
+  const out: string[] = [];
+  for (const w of words.slice(0, 7)) { if ([...out, w].join('-').length > NAME_MAX) break; out.push(w); }
+  return out.join('-') || 'question';
+}
+/** One address per question, built only from fixed lists plus the id:
+ *    /class-11/physics/kinematics/jee-main/pyq/2025-particle-moves-along-x-axis-q1001
+ *    [class] / subject / chapter / exam / pyq|practice / [year-]name-id
+ *  Class is dropped for exams that have none; year is dropped for practice questions and untagged papers.
+ *  Only the id (after the last hyphen) finds the question, so every other part can change and old links still land on the right page. */
 export function questionUrl(q: Question) {
-  const SKIP = new Set(['a', 'an', 'the', 'of', 'is', 'are', 'in', 'on', 'to', 'and', 'that', 'its', 'which', 'following', 'such', 'as', 'with', 'for', 'by', 'at', 'if', 'then']);
-  const words = slugify(stripHtml(q.content.english ?? Object.values(q.content)[0] ?? '')).split('-').filter((w) => w && !SKIP.has(w)).slice(0, 7).join('-') || 'question';
   const cls = questionClass(q); const pyq = isPyq(q);
-  return `${cls ? `/class-${cls}` : ''}/${q.subject}/${q.chapter}/${q.exam}/${pyq ? 'pyq' : 'practice'}/${pyq && q.year ? q.year + '-' : ''}${words}-${q.id}`;
+  return `${cls ? `/class-${cls}` : ''}/${q.subject}/${q.chapter}/${q.exam}/${pyq ? 'pyq' : 'practice'}/${pyq && q.year ? q.year + '-' : ''}${questionName(q)}-${q.id}`;
 }
 export const questionIdFromSlug = (slug = '') => slug.slice(slug.lastIndexOf('-') + 1);
 

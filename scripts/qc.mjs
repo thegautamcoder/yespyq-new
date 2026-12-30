@@ -19,6 +19,9 @@ const all = process.argv.includes('--all');
 const hash = (q) => createHash('sha1').update(JSON.stringify(q)).digest('hex').slice(0, 12);
 const text = (h = '') => h.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
 const LETTERS = 'ABCDEFGH';
+const RESERVED = ['past-years', 'room', 'search', 'login', 'credits', 'test-series', 'test-analysis', 'qc', 'assets', 'photos', 'exam-logos', 'sample-images', 'pyq', 'practice'];
+const BRANDS = ['allen', 'pw', 'physicswallah', 'wallah', 'aakash', 'fiitjee', 'unacademy', 'byju', 'byjus', 'vedantu', 'examside', 'examgoal', 'narayana', 'chaitanya', 'embibe', 'testbook', 'doubtnut', 'toppr', 'careers360', 'mathongo', 'vidyamandir', 'bansal', 'etoos'];
+const idCount = new Map(); for (const q of questions) idCount.set(q.id, (idCount.get(q.id) ?? 0) + 1);
 
 function mathErrors(html = '') {
   const errs = [];
@@ -37,8 +40,18 @@ function dataChecks(q, ids, warn) {
     if (!subj) p.push('subject not in exam'); else if (!subj.units.some((u) => u.chapters.some((c) => c.id === q.chapter))) p.push('chapter not in subject');
     if (exam.group !== q.category) p.push('category does not match exam group');
   }
-  if (ids.filter((i) => i === q.id).length > 1) p.push('duplicate id');
-  if (!/^[a-z0-9]+$/i.test(q.id)) p.push('id must be letters and digits only (it ends the page address)');
+  if (idCount.get(q.id) > 1) p.push('duplicate id');
+  for (const [what, v] of [['exam', q.exam], ['subject', q.subject], ['chapter', q.chapter]]) {
+    if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(v ?? '')) p.push(`${what} id "${v}" is not address-safe (lowercase letters, digits, hyphens)`);
+    if (RESERVED.includes(v) || /^class-\d+$/.test(v ?? '')) p.push(`${what} id "${v}" clashes with a reserved address word`);
+  }
+  const seen = text([q.content?.english, q.solution?.english, q.topic, ...(q.options?.english ?? []).map((o) => o.html)].join(' ')).toLowerCase().match(/[a-z0-9]+/g) ?? [];
+  const brand = seen.find((w) => BRANDS.includes(w)); if (brand) p.push(`coaching or competitor name "${brand}" appears in the question`);
+  if (q.kind && !['pyq', 'practice'].includes(q.kind)) p.push('kind must be pyq or practice');
+  if (q.kind === 'practice' && (q.year || q.paperDate)) p.push('practice question carries a paper year');
+  if (exam && ['jee', 'medical', 'cbse'].includes(exam.group) && !exam.class && !exam.subjects.flatMap((s) => s.units.flatMap((u) => u.chapters)).find((c) => c.id === q.chapter)?.class) warn.push('chapter has no class set, so the address has no class part');
+  if (q.year && (q.year < 1950 || q.year > new Date().getFullYear() + 1)) p.push('year out of range');
+  if (!/^[a-z0-9]{2,16}$/.test(q.id)) p.push('id must be 2 to 16 lowercase letters or digits, no hyphen (it ends the page address)');
   if (text(q.content?.english).length < 15) p.push('question text missing or too short');
   if (text(q.solution?.english).length < 15) p.push('text solution missing or too short');
   if (q.videoSolutionUrl) p.push('video solution present (text solutions only)');
