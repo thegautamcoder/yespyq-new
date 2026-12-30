@@ -1,0 +1,2 @@
+# For hosts with rewrite rules (Netlify, Cloudflare Pages): any address without a file is served by the app with status 200.
+/*    /index.html   200
