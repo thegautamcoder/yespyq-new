@@ -29,7 +29,7 @@ export function PrintSheet() {
         <section key={q.id}><h4>{i + 1}. <small>{paperName(q)}</small></h4>{q.passage && <RichHtml html={pick(q.passage)} />}<RichHtml html={pick(q.content)} />
           {pick(q.options) && <ol type="A">{pick(q.options)!.map((o, k) => <li key={k}><RichHtml html={o.html} /></li>)}</ol>}</section>
       ))}
-      {job.solutions && <><h3>Answers and solutions</h3>{job.questions.map((q, i) => <section key={q.id}><h4>{i + 1}. {q.answer ? `Answer: ${q.answer}` : 'Answer not available'}</h4>{pick(q.solution) && <RichHtml html={pick(q.solution)} />}</section>)}</>}
+      {job.solutions && <><h3>Answers and solutions</h3>{job.questions.map((q, i) => <section key={q.id}><h4>{i + 1}. {q.answer ? `Answer: ${q.answer}` : 'Answer not available'}</h4>{pick(q.solution) ? <RichHtml html={pick(q.solution)} /> : <p>No solution available.</p>}</section>)}</>}
       {job.answerKey && !job.solutions && <><h3>Answer key</h3><ol className="ps-key">{job.questions.map((q) => <li key={q.id}>{q.answer ?? '—'}</li>)}</ol></>}
       <footer className="ps-foot">Made on yespyq.com</footer>
     </div>

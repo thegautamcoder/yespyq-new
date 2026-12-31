@@ -4,7 +4,7 @@ import { Meta } from '../components/Meta';
 import { T } from '../lib/titles';
 import { useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { chapterIds, listLang, TYPE_ORDER, TYPE_SHORT, chaptersQuestions, examHasContent, examIndex, examUrl, getExam, ready, stripHtml, type QType, type Question } from '../data';
+import { yearsOf, chapterIds, listLang, TYPE_ORDER, TYPE_SHORT, chaptersQuestions, examHasContent, examIndex, examUrl, getExam, ready, stripHtml, type QType, type Question } from '../data';
 import { ExamSelect } from '../components/ExamSelect';
 import { Breadcrumb, Icon } from '../components/ui';
 import { printPdf } from '../components/PrintSheet';
@@ -46,7 +46,7 @@ export default function PrintPage() {
     if (!chapters.length) return toast('Tick at least one chapter first.');
     setBusy(true);
     try {
-      let qs = (await ready(() => chaptersQuestions(exam.id, chapters))).filter((q) => types[q.type] && (q.year ? q.year >= from && q.year <= to : undated));
+      let qs = (await ready(() => chaptersQuestions(exam.id, chapters))).filter((q) => types[q.type] && (q.year ? yearsOf(q).some((y) => y >= from && y <= to) : undated));
       if (order === 'newest') qs = [...qs].sort((a, b) => (b.year ?? 0) - (a.year ?? 0)).slice(0, count);
       else if (order === 'shuffle') { qs = [...qs]; for (let i = qs.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [qs[i], qs[j]] = [qs[j], qs[i]]; } qs = qs.slice(0, count); }
       else if (qs.length > count) {

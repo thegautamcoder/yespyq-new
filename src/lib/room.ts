@@ -1,5 +1,5 @@
 // Practice Room state. Everything is localStorage in this preview; each helper is the seam where an API call goes later.
-import { chaptersQuestions, getQuestions, chapterUrl, getExam, getPaper, getQuestion, getSubject, getChapter, paperUrl, testUrl, type Difficulty, type Question } from '../data';
+import { yearsOf, chaptersQuestions, getQuestions, chapterUrl, getExam, getPaper, getQuestion, getSubject, getChapter, paperUrl, testUrl, type Difficulty, type Question } from '../data';
 import { grade, isGradable, summarise, type Attempt, type TestDef } from './test';
 import { readStore, writeStore } from './store';
 
@@ -90,7 +90,7 @@ export function builderPool(cfg: Pick<BuilderConfig, 'examId' | 'chapters' | 'to
     if (q.exam !== cfg.examId || !isGradable(q) || !cfg.chapters.includes(`${q.subject}/${q.chapter}`)) return false;
     if (cfg.topics.length && !cfg.topics.includes(q.topic)) return false;
     if (q.difficulty && !cfg.difficulty[q.difficulty]) return false;
-    if (q.year && (q.year < cfg.yearFrom || q.year > cfg.yearTo)) return false;
+    if (q.year && !yearsOf(q).some((y) => y >= cfg.yearFrom && y <= cfg.yearTo)) return false;
     if (cfg.pool === 'bookmarks') return bookmarks.has(q.id);
     if (cfg.pool === 'mistakes') return facts.wrong.has(q.id);
     if (cfg.pool === 'unseen') return !facts.seen.has(q.id);

@@ -70,7 +70,8 @@ function dataChecks(q, ids, warn) {
   if (q.year && (q.year < 1950 || q.year > new Date().getFullYear() + 1)) p.push('year out of range');
   if (!/^[a-z0-9]{2,16}$/.test(q.id)) p.push('id must be 2 to 16 lowercase letters or digits, no hyphen (it ends the page address)');
   if (text(q.content?.english ?? q.content?.hindi).length < 15 && !/<img|<math|\\\(/.test(q.content?.english ?? q.content?.hindi ?? '')) p.push('question text missing or too short');
-  if (text(q.solution?.english ?? q.solution?.hindi).length < 15 && !/<img|<math|\\\(/.test(q.solution?.english ?? q.solution?.hindi ?? '')) p.push('text solution missing');
+  // noSolution: the site says so on the question. Otherwise there must be something to read, however short.
+  if (!q.noSolution && !text(q.solution?.english ?? q.solution?.hindi) && !/<img|<math|\\\(/.test(q.solution?.english ?? q.solution?.hindi ?? '')) p.push('text solution missing');
   if (q.videoSolutionUrl) p.push('video solution present (text solutions only)');
   if (q.paperDate && !/^\d{4}-\d{2}-\d{2}$/.test(q.paperDate)) p.push('bad paper date');
   if (q.paperDate && q.year && +q.paperDate.slice(0, 4) !== q.year) p.push('year and paper date disagree');

@@ -64,7 +64,7 @@ export default function PapersPage() {
         <Breadcrumb items={[{ label: getGroup(exam.group)!.name, to: `/#${exam.group}` }, { label: exam.name, to: examUrl(exam) }, { label: 'Paper-wise' }]} />
         <div className="l2-band-row"><ExamLogo exam={exam} size={62} className="ready" /><div className="l2-band-title"><h1>{exam.name} previous year questions</h1><span>These questions are sorted chapter by chapter. Shift-by-shift papers are not available for this exam yet.</span></div></div>
       </header>
-      <div className="empty"><div className="empty-mark"><Icon name="list" size={26} /></div><h3>Practise {exam.name} chapter-wise</h3><p className="muted">{examTotal(exam.id).toLocaleString('en-IN')} questions with worked solutions, grouped by subject and chapter, each tagged with its year where known.</p><div className="actions center"><Link className="btn primary" to={examUrl(exam)}>Open chapters</Link><Link className="btn" to={`/tests/${exam.id}`}>Chapter tests</Link></div></div>
+      <div className="empty"><div className="empty-mark"><Icon name="list" size={26} /></div><h3>Practise {exam.name} chapter-wise</h3><p className="muted">{examTotal(exam.id).toLocaleString('en-IN')} questions with answers and solutions, grouped by subject and chapter, each tagged with its year where known.</p><div className="actions center"><Link className="btn primary" to={examUrl(exam)}>Open chapters</Link><Link className="btn" to={`/tests/${exam.id}`}>Chapter tests</Link></div></div>
     </div>
   );
   const papers = getPapers(exam.id);

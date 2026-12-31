@@ -90,13 +90,14 @@ export function AnswerInput({ q, lang, value, onChange, reveal }: { q: Question;
 }
 
 export function Solution({ q, lang }: { q: Question; lang: string }) {
-  const sol = q.solution[lang] ?? q.solution.english;
+  const sol = q.solution[lang] ?? q.solution.english ?? Object.values(q.solution)[0];
   const fellBack = !q.solution[lang] && !!sol && lang !== 'english';
+  if (!sol) return <div className="solution no-sol"><b>Answer: {q.answer ?? 'not available'}</b><span>No solution available.</span></div>;
   return (
     <div className="solution l2-sol">
       <div className="l2-sol-head"><span className="l2-sol-ico"><Icon name="bolt" size={15} /></span><span className="solution-head">Explanation</span><span className="l2-sol-why">Why this is the answer</span></div>
       {q.type !== 'mcq-single' && q.type !== 'mcq-multi' && q.answer != null && <p className="l2-sol-answer"><b>Answer:</b> {q.answer}</p>}
-      {sol ? <RichHtml html={sol} className="l2-sol-body" /> : <p className="muted">A written solution has not been added for this question yet.</p>}
+      <RichHtml html={sol} className="l2-sol-body" />
       {fellBack && <p className="muted small">Solution shown in English — the {LANG_LABEL[lang] ?? lang} version is not available yet.</p>}
     </div>
   );
@@ -189,7 +190,7 @@ export function QuestionCard({ q, number, highlight, onChecked }: { q: Question;
             {outcome === 'correct' && <span className="verdict good">Correct</span>}
             {outcome === 'wrong' && <span className="verdict bad">Not quite — correct answer: {answerText}</span>}
             {outcome === 'skipped' && <span className="verdict neutral">Correct answer: {answerText}</span>}
-            <span className="l2-result-sub">{outcome === 'correct' ? (gain ? 'Counted toward today’s goal and this chapter’s mastery.' : 'Already mastered. Nice to see it stick.') : outcome === 'wrong' ? 'Read the why below, then try it again to turn it green.' : gradable ? 'Not counted. Try it yourself next time for XP.' : 'Compare it with your own working.'}</span>
+            <span className="l2-result-sub">{outcome === 'correct' ? (gain ? 'Counted toward today’s goal and this chapter’s mastery.' : 'Already mastered. Nice to see it stick.') : outcome === 'wrong' ? Object.values(q.solution)[0] ? 'Read the why below, then try it again to turn it green.' : 'Try it again to turn it green.' : gradable ? 'Not counted. Try it yourself next time for XP.' : 'Compare it with your own working.'}</span>
           </span>
           {gain > 0 && <span className={`l2-xp ${outcome === 'correct' ? 'ok' : ''}`}>+{gain} XP</span>}
           <button className="btn" onClick={retry}>Try again</button>

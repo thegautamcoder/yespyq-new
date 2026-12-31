@@ -101,7 +101,7 @@ export function Party() {
       <ul className="party-trust">
         <li><b>{(site.exams[exam.id]?.total ?? 0).toLocaleString('en-IN')}</b>{exam.name} questions to draw from</li>
         {site.exams[exam.id]?.minYear && !isPracticeSet(exam) ? <li><b>{site.exams[exam.id].minYear} to {site.exams[exam.id].maxYear}</b>real past papers</li> : <li><b>{all.length}</b>rounds a day</li>}
-        <li><b>10 of 10</b>come with a worked solution</li>
+        <li><b>Instant</b>score and answers when you finish</li>
       </ul>
       <div className="party-pick" role="group" aria-label="Rounds for"><span>Rounds for</span><div className="party-pick-list">{popular.map((e) => <button key={e.id} className={e.id === exam.id ? 'on' : ''} aria-pressed={e.id === exam.id} onClick={() => setExamId(e.id)}>{e.name}</button>)}{!popular.some((e) => e.id === exam.id) && <button className="on" aria-pressed="true">{exam.name}</button>}</div><i>More exams in the picker at the top</i></div>
       <div className="list-tools"><LangSelect examId={exam.id} /><YearSelect examId={exam.id} value={year} onChange={setYear} /></div>

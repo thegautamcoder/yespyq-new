@@ -43,7 +43,7 @@ const FAQ = [
 const GAINS: [string, string, string][] = [
   ['target', 'Your marks, the real way', 'Scored with the exam’s own marking wherever we know it, so the number means something.'],
   ['clock', 'Where the time went', 'Time on every question against exam pace: you see which ones ate your minutes.'],
-  ['check', 'Every solution, worked', 'Each question opens with its worked solution right after you submit.'],
+  ['check', 'See where you went wrong', 'Every question opens with its answer, and its solution where we have one, right after you submit.'],
   ['chart', 'A best score to beat', 'Take the test again and it is measured against your own last best.'],
 ];
 

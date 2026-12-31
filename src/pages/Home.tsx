@@ -34,7 +34,7 @@ export default function Home() {
         <div className="hero-in">
           <div className="hero-copy">
             <h1>Previous year questions, <em>sorted the way you study.</em></h1>
-            <p className="lead">Chapter-wise and paper-wise PYQs with worked solutions. Check an answer, read the explanation, or take a timed chapter test.</p>
+            <p className="lead">Chapter-wise and paper-wise PYQs with answers and solutions. Check an answer, read the explanation, or take a timed chapter test.</p>
             <SearchBox big />
             <div className="hero-popular"><span>Popular</span><Link to="/past-years/jee/jee-main">JEE Main</Link><Link to="/past-years/medical/neet">NEET</Link><Link to="/past-years/year-wise/jee/jee-main">JEE Main papers</Link><Link to="/past-years/jee/jee-main/physics/laws-of-motion/test?n=10">Try a free test</Link></div>
           </div>
@@ -67,7 +67,7 @@ export default function Home() {
             return (
               <article key={e.id} className={`finder-card doors ${e.id === myExam ? 'mine' : ''}`} style={photoStyle(e, true)}>
                 <Link to={examUrl(e)} className="finder-top"><ExamLogo exam={e} size={48} className="ready" /><span className="finder-text"><b>{e.name}</b><i>{isPracticeSet(e) ? 'Practice set' : groups.find((g) => g.id === e.group)?.name}</i></span>{e.id === myExam && <em>Your exam</em>}</Link>
-                <p className="finder-line"><b>{n(e.id).toLocaleString('en-IN')}</b> questions with solutions{x.minYear && x.maxYear ? `, ${x.minYear === x.maxYear ? x.maxYear : `${x.minYear} to ${x.maxYear}`}` : ''}{cp.done > 0 && <span> · {cp.right} mastered</span>}</p>
+                <p className="finder-line"><b>{n(e.id).toLocaleString('en-IN')}</b> questions with answers{x.minYear && x.maxYear ? `, ${x.minYear === x.maxYear ? x.maxYear : `${x.minYear} to ${x.maxYear}`}` : ''}{cp.done > 0 && <span> · {cp.right} mastered</span>}</p>
                 <div className="finder-doors">
                   {([
                     [examUrl(e), 'list', 'Chapter-wise', `${x.chapters} chapter${x.chapters === 1 ? '' : 's'}`],

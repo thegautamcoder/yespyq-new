@@ -497,3 +497,4 @@ button.ts2-row { width: 100%; text-align: left; font: inherit; color: inherit; c
 .finder-doors a:first-child { background: var(--primary); border-color: var(--primary); } .finder-doors a:first-child :is(b, i, svg) { color: var(--primary-ink, #fff); } .finder-doors a:hover { border-color: var(--primary); transform: translateY(-2px); } .finder-card.doors:hover { transform: none; box-shadow: 0 5px 0 var(--pedge, #0a2f8f); }
 .finder-grid:has(.doors) { grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 18px; }
 @media (max-width: 380px) { .finder-doors a { gap: 7px; padding: 8px; } .finder-doors b { font-size: .88rem; } }
+.no-sol { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 14px; padding: 14px 16px; border-radius: 14px; border: 1.5px solid var(--border-strong); background: var(--surface-2); } .no-sol span { color: var(--muted); }

@@ -396,7 +396,7 @@ function Result({ def, attempt, update, onRetake }: { def: TestDef; attempt: Att
       </div>
       <section>
         <div className="review-head">
-          <h2>Review with solutions</h2>
+          <h2>Review your answers</h2>
           <div className="seg">{(['all', 'wrong', 'skipped', 'correct'] as const).map((f) => <button key={f} className={filter === f ? 'on' : ''} onClick={() => setFilter(f)}>{f === 'all' ? 'All' : OUTCOME_LABEL[f]} <span className="count">{f === 'all' ? s.rows.length : s.rows.filter((r) => r.outcome === f).length}</span></button>)}</div>
         </div>
         {rows.length === 0 && <div className="empty small"><div className="muted">No questions in this filter.</div></div>}

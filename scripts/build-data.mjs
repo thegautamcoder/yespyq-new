@@ -57,9 +57,10 @@ export function questionUrl(q) {
 /* ── papers ── */
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const formatDate = (iso, withYear = true) => { if (!iso) return ''; const [y, m, d] = iso.split('-').map(Number); return `${d} ${MONTHS[m - 1]}${withYear ? ' ' + y : ''}`; };
+const yearsOf = (q) => [...(q.year ? [q.year] : []), ...(q.alsoYears ?? [])];   // the same question asked again keeps every year
 const paperIdOf = (q) => slugify([q.exam, q.year ?? 'undated', q.paperDate ? formatDate(q.paperDate, false) : '', q.shift].join(' '));
 const paperShort = (q) => [q.paperDate ? formatDate(q.paperDate) : q.year ? String(q.year) : q.kind === 'practice' ? 'Practice question' : 'Year not tagged', q.shift].filter(Boolean).join(' · ');
-const paperName = (q) => { const exam = examOf(q.exam)?.name ?? q.exam; return q.year ? [`${exam} ${q.year}`, q.paperDate ? formatDate(q.paperDate, false) : '', q.shift].filter(Boolean).join(' · ') : `${exam} · Year not tagged`; };
+const paperName = (q) => { const exam = examOf(q.exam)?.name ?? q.exam; return q.year ? [`${exam} ${yearsOf(q).join(', ')}`, q.paperDate ? formatDate(q.paperDate, false) : '', q.shift].filter(Boolean).join(' · ') : `${exam} · Year not tagged`; };
 const sortKey = (q) => `${q.year ?? '0000'}|${q.paperDate ?? ''}|${q.shift}`;
 const newestFirst = (a, b) => (sortKey(a) < sortKey(b) ? 1 : sortKey(a) > sortKey(b) ? -1 : 0);
 const TYPE_ORDER = ['mcq-single', 'mcq-multi', 'numerical', 'other'];
@@ -119,8 +120,8 @@ for (const exam of catalog.exams) {
   if (exam.lazy) write(`cat/${exam.id}.json`, exam.subjects);
   routes.add(`/tests/${exam.id}`);
   const byChapter = new Map(); for (const q of all) { const k = `${q.subject}/${q.chapter}`; const l = byChapter.get(k); if (l) l.push(q); else byChapter.set(k, [q]); }
-  const examYears = [...new Set(all.map((q) => q.year).filter(Boolean))].sort((a, b) => b - a);
-  const perYear = new Map(examYears.map((y) => { const inYear = all.filter((q) => q.year === y); return [y, { n: inYear.length, papers: new Set(inYear.map((q) => q.paper)).size }]; }));
+  const examYears = [...new Set(all.flatMap(yearsOf))].sort((a, b) => b - a);
+  const perYear = new Map(examYears.map((y) => { const inYear = all.filter((q) => yearsOf(q).includes(y)); return [y, { n: inYear.length, papers: new Set(inYear.map((q) => q.paper)).size }]; }));
   const index = { total: all.length, years: examYears, subjectLatest: {}, chapters: {}, papers: [] };
   for (const s of exam.subjects) {
     routes.add(`${base}/${s.id}`);
@@ -129,7 +130,7 @@ for (const exam of catalog.exams) {
       routes.add(`${base}/${s.id}/${c.id}`); routes.add(`${base}/${s.id}/${c.id}/test`);
       const raw = byChapter.get(`${s.id}/${c.id}`) ?? [];
       const list = TYPE_ORDER.flatMap((t) => raw.filter((q) => q.type === t).sort(newestFirst));
-      const years = examYears.map((year) => { const n = list.filter((q) => q.year === year).length; const y = perYear.get(year); return { year, questions: n, papers: y.papers, avgPerPaper: y.papers ? n / y.papers : 0, weightage: y.n ? (n / y.n) * 100 : 0, change: null }; });
+      const years = examYears.map((year) => { const n = list.filter((q) => yearsOf(q).includes(year)).length; const y = perYear.get(year); return { year, questions: n, papers: y.papers, avgPerPaper: y.papers ? n / y.papers : 0, weightage: y.n ? (n / y.n) * 100 : 0, change: null }; });
       years.forEach((y, i) => { const prev = years[i + 1]; y.change = prev ? y.weightage - prev.weightage : null; });
       const withData = years.filter((y) => y.questions > 0).map((y) => y.year); const byType = {};
       for (const q of list) byType[q.type] = (byType[q.type] ?? 0) + 1;
@@ -142,7 +143,7 @@ for (const exam of catalog.exams) {
   index.inLang = [all.filter(inEn).length, all.filter(inHi).length];
   // Year filter (Tests, PYQ Party): how many answerable questions each year has, and their ids by chapter in a file of its own, loaded only when a year is picked.
   { const by = {}; index.yearCounts = {};
-    for (const q of all) if (q.year && gradable(q)) { ((by[q.year] ??= {})[`${q.subject}/${q.chapter}`] ??= []).push(q.id); const n = (index.yearCounts[q.year] ??= [0, 0]); if (inEn(q)) n[0]++; if (inHi(q)) n[1]++; }
+    for (const q of all) if (gradable(q)) for (const y of yearsOf(q)) { ((by[y] ??= {})[`${q.subject}/${q.chapter}`] ??= []).push(q.id); const n = (index.yearCounts[y] ??= [0, 0]); if (inEn(q)) n[0]++; if (inHi(q)) n[1]++; }
     const only = { h: all.filter((q) => q.year && !inEn(q)).map((q) => q.id), e: index.inLang[1] ? all.filter((q) => q.year && !inHi(q)).map((q) => q.id) : [] };
     if (Object.keys(by).length) write(`year/${exam.id}.json`, { by, only }); }
   const papers = new Map();
@@ -159,8 +160,8 @@ for (const exam of catalog.exams) {
   // One shelf per language: the English shelf never holds a Hindi-only question, and the other way round.
   for (const [suffix, can] of index.inLang[1] >= 10 ? [['', inEn], ['-hi', inHi]] : [['', () => true]]) {
     const mineAll = all.filter(can); const byChapterAll = byChapter; { const byChapter = new Map([...byChapterAll].map(([k, l]) => [k, l.filter(can)]));
-    const all = mineAll; const examYears = [...new Set(all.map((q) => q.year).filter(Boolean))].sort((a, b) => b - a);
-    const fresh = [...all].sort(newestFirst); const ok = fresh.filter(gradable); const books = [];
+    const all = mineAll; const examYears = [...new Set(all.flatMap(yearsOf))].sort((a, b) => b - a);
+    const fresh = [...all].sort(newestFirst); const ok = fresh.filter((q) => gradable(q) && !q.noSolution); /* books promise a solution on every page */ const books = [];
     // Every book has an index: its questions are grouped into sections (years, chapters or topics, whichever tells the reader most) and kept in that order.
     const nameOf = new Map(exam.subjects.flatMap((x) => x.units.flatMap((u) => u.chapters.map((c) => [`${x.id}/${c.id}`, [x.name, c.name]]))));
     const sections = (id, list) => {
@@ -186,17 +187,17 @@ for (const exam of catalog.exams) {
     };
     const add = (id, title, sub, color, list) => { if (list.length < 10) return; const secs = sections(id, list).filter((x) => x.l.length); const ids = secs.flatMap((x) => x.l.map((q) => q.id)); if (new Set(ids).size !== list.length) throw new Error(`book ${exam.id}/${id}: index lost questions`); books.push({ id, title, sub, color, ids, secs: secs.map((x) => [x.t, x.l.length, x.g]) }); };
     const bySize = [...byChapter].sort((a, b) => b[1].length - a[1].length).map(([k]) => k);
-    const spread = (keys, per, cap) => { const out = []; for (let r = 0; r < per && out.length < cap; r++) for (const k of keys) { const q = (byChapter.get(k) ?? []).filter(gradable).sort(newestFirst)[r]; if (q && out.length < cap) out.push(q); } return out; };
+    const spread = (keys, per, cap) => { const out = []; for (let r = 0; r < per && out.length < cap; r++) for (const k of keys) { const q = (byChapter.get(k) ?? []).filter((q) => gradable(q) && !q.noSolution).sort(newestFirst)[r]; if (q && out.length < cap) out.push(q); } return out; };
     add('must-do', 'Must Do 100', 'Ten from each of the ten biggest chapters', 'amber', spread(bySize.slice(0, 10), 10, 100));
     add('top-500', 'Top 500', 'The newest questions from every chapter, biggest chapters first', 'blue', spread(bySize, 12, 500));
-    if (examYears[0]) add(`pyqs-${examYears[0]}`, `${examYears[0]} PYQs`, `Every ${examYears[0]} question we have, up to 300`, 'green', ok.filter((q) => q.year === examYears[0]).slice(0, 300));
+    if (examYears[0]) add(`pyqs-${examYears[0]}`, `${examYears[0]} PYQs`, `Every ${examYears[0]} question we have, up to 300`, 'green', ok.filter((q) => yearsOf(q).includes(examYears[0])).slice(0, 300));
     if (examYears.length > 2) add('last-5-years', 'Last 5 Years', `${examYears[Math.min(4, examYears.length - 1)]} to ${examYears[0]}, up to 100 from each year`, 'violet', examYears.slice(0, 5).flatMap((y) => ok.filter((q) => q.year === y).slice(0, 100)));
     add('numerical-only', 'Numerical Only', 'Type-in-the-answer questions, no options to lean on', 'red', ok.filter((q) => q.type === 'numerical').slice(0, 300));
     add('multi-correct', 'Multi-Correct', 'More than one option is right', 'teal', ok.filter((q) => q.type === 'mcq-multi').slice(0, 300));
     add('hard-ones', 'Hard Ones', 'Questions tagged hard in the bank', 'ink', ok.filter((q) => q.difficulty === 'hard').slice(0, 300));
     for (const s of exam.subjects.filter((x) => x.id !== 'mixed').map((x) => ({ x, n: all.filter((q) => q.subject === x.id).length })).sort((a, b) => b.n - a.n).slice(0, 4)) add(`best-of-${s.x.id}`.slice(0, 60), `${s.x.name} 100`, `The newest 100 from ${s.x.name}`, 'sky', ok.filter((q) => q.subject === s.x.id).slice(0, 100));
     // more shelves: one book per recent year, per class, per subject, per big chapter and per big topic, plus quick sets by length and level
-    for (const y of examYears.slice(1, 8)) add(`pyqs-${y}`, `${y} PYQs`, `Questions from ${y}, up to 300`, 'green', ok.filter((q) => q.year === y).slice(0, 300));
+    for (const y of examYears.slice(1, 8)) add(`pyqs-${y}`, `${y} PYQs`, `Questions from ${y}, up to 300`, 'green', ok.filter((q) => yearsOf(q).includes(y)).slice(0, 300));
     for (const cls of [11, 12, 10, 9]) add(`class-${cls}`, `Class ${cls} Collection`, `From Class ${cls} chapters, newest first`, 'violet', ok.filter((q) => (exam.class ?? chapterOf(exam, q.subject, q.chapter)?.class) === cls).slice(0, 300));
     for (const s of exam.subjects.filter((x) => x.id !== 'mixed').map((x) => ({ x, n: all.filter((q) => q.subject === x.id).length })).sort((a, b) => b.n - a.n).slice(4, 14)) add(`best-of-${s.x.id}`.slice(0, 60), `${s.x.name} 100`, `The newest 100 from ${s.x.name}`, 'sky', ok.filter((q) => q.subject === s.x.id).slice(0, 100));
     for (const k of bySize.slice(0, 20)) { const [sid, cid] = k.split('/'); const c = chapterOf(exam, sid, cid); if (c && cid !== 'mixed-questions' && !cid.startsWith('papers-')) add(`chapter-${cid}`.slice(0, 60), c.name.slice(0, 40), 'One big chapter, newest 150 questions', 'blue', (byChapter.get(k) ?? []).filter(gradable).sort(newestFirst).slice(0, 150)); }

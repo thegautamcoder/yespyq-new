@@ -2,7 +2,7 @@ import { Meta } from '../components/Meta';
 import { T } from '../lib/titles';
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { TYPE_LABEL, TYPE_ORDER, TYPE_SHORT, chapterQuestions, chapterStats, examUrl, getChapter, getExam, getGroup, getSubject, hasPapers, questionUrl, subjectUrl, testUrl, isPracticeSet } from '../data';
+import { yearsOf, TYPE_LABEL, TYPE_ORDER, TYPE_SHORT, chapterQuestions, chapterStats, examUrl, getChapter, getExam, getGroup, getSubject, hasPapers, questionUrl, subjectUrl, testUrl, isPracticeSet } from '../data';
 import { Breadcrumb, Empty, Icon, PdfButton, Trend } from '../components/ui';
 import { ChapterSidebar } from '../components/Sidebar';
 import { RichHtml } from '../components/RichHtml';
@@ -48,8 +48,8 @@ export default function ChapterPage() {
   for (const q of qs) if (q.topic) { const x = byTopic.get(q.topic) ?? { n: 0, done: 0 }; x.n++; if (prog.solved[q.id] === 'correct') x.done++; byTopic.set(q.topic, x); }
   const topicsAll = [...byTopic].map(([t, x]) => ({ t, ...x })); const manyTopics = topicsAll.length > 18;
   const topics = manyTopics && !allTopics ? [...topicsAll].sort((a, b) => b.n - a.n).slice(0, 14) : topicsAll;
-  const matching = qs.filter((q) => (type === 'all' || q.type === type) && (!topic || q.topic === topic) && (year == null || (year === 'none' ? !q.year : q.year === year)));
-  const inYear = new Map<number, number>(); for (const q of qs) if (q.year) inYear.set(q.year, (inYear.get(q.year) ?? 0) + 1); const yearChips = [...inYear].sort((a, b) => b[0] - a[0]).map(([y, questions]) => ({ year: y, questions })); const undatedCount = qs.filter((q) => !q.year).length;
+  const matching = qs.filter((q) => (type === 'all' || q.type === type) && (!topic || q.topic === topic) && (year == null || (year === 'none' ? !q.year : yearsOf(q).includes(year))));
+  const inYear = new Map<number, number>(); for (const q of qs) for (const y of yearsOf(q)) inYear.set(y, (inYear.get(y) ?? 0) + 1); const yearChips = [...inYear].sort((a, b) => b[0] - a[0]).map(([y, questions]) => ({ year: y, questions })); const undatedCount = qs.filter((q) => !q.year).length;
   const shown = matching.slice(0, limit);       // a big chapter is drawn a screenful at a time
   const numberOf = new Map(qs.map((q, i) => [q.id, i + 1]));
   const asked = recent.filter((y) => y.questions > 0).length;

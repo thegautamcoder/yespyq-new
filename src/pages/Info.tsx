@@ -20,7 +20,8 @@ export function About() {
       <h2>What is here</h2>
       <p>{s.total.toLocaleString('en-IN')} questions for {exams} exams and practice sets, sorted by exam, subject and chapter. Most are previous-year questions. Sets named “Practice” hold questions that do not name a past paper, so we do not call them PYQs.</p>
       <h2>How questions are checked</h2>
-      <p>Every question goes through automatic checks before it appears: the text and maths must display properly, the answer key must match the options, and there must be a solution. Questions that fail stay off the site.</p>
+      <p>Every question goes through automatic checks before it appears: the text and maths must display properly, and the answer key must match the options. Questions that fail stay off the site.</p>
+      <p>Most questions have a full solution. Where we do not have one, the question says “No solution available” and still shows its answer.</p>
       <p>These checks do not prove that every answer is right. If something looks wrong, compare it with your textbook or the official answer key.</p>
       <h2>What we are not</h2>
       <p>YesPYQ is independent. It is not run by, or linked to, any exam board, government body or testing agency. Exam names and logos belong to their owners and are used only to show which exam a question is for.</p>

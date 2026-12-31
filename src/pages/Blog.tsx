@@ -74,7 +74,7 @@ export function BlogPostPage() {
             {exams.map((e) => (
               <Link key={e.id} to={examUrl(e)} className="more-card">
                 <ExamLogo exam={e} size={46} className="ready" />
-                <span className="more-text"><b>{e.name}</b><i>Chapter-wise PYQs with solutions</i></span>
+                <span className="more-text"><b>{e.name}</b><i>Chapter-wise PYQs with answers</i></span>
                 <span className="more-n"><b>{(site.exams[e.id]?.total ?? 0).toLocaleString('en-IN')}</b><i>questions</i></span>
               </Link>
             ))}

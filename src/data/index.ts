@@ -112,10 +112,12 @@ export function paperShort(q: Pick<Question, 'year' | 'paperDate' | 'shift' | 'k
   const parts = [q.paperDate ? formatDate(q.paperDate) : q.year ? String(q.year) : q.kind === 'practice' ? 'Practice question' : 'Year not tagged', q.shift].filter(Boolean);
   return parts.join(' · ');
 }
-export function paperName(q: Pick<Question, 'exam' | 'year' | 'paperDate' | 'shift' | 'kind'>) {
+/** Every year this question was asked, newest first. */
+export const yearsOf = (q: Pick<Question, 'year' | 'alsoYears'>) => [...(q.year ? [q.year] : []), ...(q.alsoYears ?? [])];
+export function paperName(q: Pick<Question, 'exam' | 'alsoYears' | 'year' | 'paperDate' | 'shift' | 'kind'>) {
   const exam = getExam(q.exam)?.name ?? q.exam;
   if (!q.year) return q.kind === 'practice' ? exam : `${exam} · Year not tagged`;
-  return [`${exam} ${q.year}`, q.paperDate ? formatDate(q.paperDate, false) : '', q.shift].filter(Boolean).join(' · ');
+  return [`${exam} ${yearsOf(q).join(', ')}`, q.paperDate ? formatDate(q.paperDate, false) : '', q.shift].filter(Boolean).join(' · ');
 }
 
 /* ── per-exam summary: chapter statistics, question ids, paper list (no question text) ── */

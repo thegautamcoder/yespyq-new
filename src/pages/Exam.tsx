@@ -84,7 +84,7 @@ export default function ExamPage() {
             <ExamLogo exam={exam} size={76} className="ready" />
             <div className="ex-hero-title">
               <Meta {...(only ? T.subject(exam, only.name) : T.exam(exam, siteSummary().exams[exam.id]?.total ?? 0, siteSummary().exams[exam.id]?.minYear, siteSummary().exams[exam.id]?.maxYear))} /><h1>{exam.name} {only ? only.name + ' ' : ''}<em>{isPracticeSet(exam) ? 'questions' : 'previous year questions'}</em></h1>
-              <p>{papersOn ? `Chapter-wise PYQs with solutions, ranked by how much each chapter counted in ${latestYear ?? 'the latest year'}.` : 'Chapter-wise PYQs with worked solutions. The chapters with the most questions come first.'}</p>
+              <p>{papersOn ? `Chapter-wise PYQs with answers, ranked by how much each chapter counted in ${latestYear ?? 'the latest year'}.` : 'Chapter-wise PYQs with answers. The chapters with the most questions come first.'}</p>
               <div className="ex-cta">
                 <Link className="btn ex-white" to={top ? chapterUrl(exam, top.s.id, top.c.id) : examUrl(exam)}><Icon name="bolt" />Start with {top?.c.name ?? 'a chapter'}</Link>
                 {hasPapers(exam) ? <Link className="btn ex-ghost" to={papersUrl(exam)}><Icon name="doc" />Paper-wise</Link> : <Link className="btn ex-ghost" to={`/tests/${exam.id}`}><Icon name="clock" />Chapter tests</Link>}

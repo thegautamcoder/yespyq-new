@@ -30,6 +30,10 @@ export interface Question {
   options: Record<string, Option[]>;   // per-language
   answer: string | null;
   solution: Record<string, string>;
+  /** No written solution exists: the page says so and shows the answer key. */
+  noSolution?: boolean;
+  /** Other years the very same question was asked. `year` is the newest. */
+  alsoYears?: number[];
   passageId?: string;
   passage?: Record<string, string>;
   images?: string[];

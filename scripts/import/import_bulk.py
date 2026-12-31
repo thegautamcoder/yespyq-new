@@ -85,7 +85,7 @@ VAGUE = {'JEE', 'NVS', 'AIIMS', 'Applied Skills', 'Applied Knowledge', 'OLETS', 
 PCAT = {'Xylem': 'School', 'Vernacular': 'Regional Language', 'NEET-JEE': 'JEE and NEET', 'CSIR NET/IIT JAM': 'CSIR NET and IIT JAM', 'CSIR NET/JRF': 'CSIR NET and IIT JAM', 'AE/JE': 'AE and JE', 'JAIIB/CAIIB': 'JAIIB and CAIIB'}
 LIVE = {'JEE Mains', 'JEE Advanced', 'NEET'}
 SUBJ = {'maths': ('mathematics', 'Mathematics'), 'math': ('mathematics', 'Mathematics'), 'हिंदी': ('hindi', 'Hindi'), 'हिन्दी': ('hindi', 'Hindi'), 'संस्कृतम्': ('sanskrit', 'Sanskrit'), 'संस्कृत': ('sanskrit', 'Sanskrit')}
-RESERVED = {'past-years', 'room', 'search', 'login', 'credits', 'about', 'privacy', 'terms', 'test-series', 'test-analysis', 'qc', 'assets', 'photos', 'exam-logos', 'sample-images', 'data', 'pyq', 'practice', 'qimg'}
+RESERVED = {'past-years', 'room', 'search', 'login', 'credits', 'test-series', 'test-analysis', 'qc', 'assets', 'photos', 'exam-logos', 'sample-images', 'data', 'pyq', 'practice', 'qimg'}
 # Names the owner does not want on the site, and other test-prep brands. People and science terms that merely share a word stay (Narayana Guru, Chaitanya, Van Allen is held back with the rest of "allen" to be safe).
 BRAND = re.compile(r"\b(?:allen(?!['’]s\s+(?:rule|law))|physics\s*wallah|unacademy|byju['’]?s?|vedantu|testbook|embibe|doubtnut|toppr|fiitjee|examside|examgoal|mathongo|careers360|adda\s*247|gradeup|oliveboard)\b", re.I)
 PW = re.compile(r"(?<![A-Za-z0-9])P\.?W\.?(?![A-Za-z0-9])")
@@ -105,12 +105,12 @@ BLOCKED = set(json.load(open(os.path.join(REPO, 'content/image-blocked.json'))))
 IMG = {k: v for k, v in json.load(open(os.path.join(REPO, 'content/image-map.json'))).items() if v not in BLOCKED}
 site = {q['id'] for q in json.load(open(os.path.join(REPO, 'content/questions.json')))}
 cat = json.load(open(os.path.join(REPO, 'src/data/catalog.json'))); have = {e['id']: e for e in cat['exams']}
-skip = collections.Counter(); by_exam = collections.defaultdict(list); info = {}; chap = collections.defaultdict(dict); changed = []; seen_text = set(); unmapped = collections.Counter(); per_cat = collections.Counter()
-FIXED = {k for f in glob.glob(HERE + '/bulk3/part*/qc.json') for k in json.load(open(f))}     # corrected copies replace the rejected originals
+skip = collections.Counter(); by_exam = collections.defaultdict(list); info = {}; chap = collections.defaultdict(dict); changed = []; seen_text = {}; merged = collections.Counter(); unmapped = collections.Counter(); per_cat = collections.Counter()
+FIXED = {k for f in glob.glob(HERE + '/bulk[34]/part*/qc.json') for k in json.load(open(f))}     # corrected copies replace the rejected originals
 for f in sorted(glob.glob(os.path.join(HERE, 'bulk*/part*/questions.json'))):
     for q in json.load(open(f)):
         qid = q['id']; m = meta[qid]; st = status.get(qid)
-        if qid in FIXED and '/bulk3/' not in f: continue
+        if qid in FIXED and not re.search(r'/bulk[34]/', f): continue
         if not st or st['status'] == 'fail' or qid in REFAILED: skip['failed the check'] += 1; continue
         tags = [re.sub(r'\s+', ' ', t.replace('\xa0', ' ')).strip() for t in m['exam'].split('|')]; tags = [t for t in tags if t]
         if qid in site: skip['already in JEE Main, JEE Advanced or NEET'] += 1; continue
@@ -142,11 +142,17 @@ for f in sorted(glob.glob(os.path.join(HERE, 'bulk*/part*/questions.json'))):
         if URL.search(plain) or '<a ' in after: skip['outside link still in the text'] += 1; continue
         if BRAND.search(plain) or PW.search(TAG.sub(' ', after)): skip['names another coaching or test-prep brand'] += 1; continue
         sol = q['solution'].get(L) or q['solution'].get('english') or ''
-        if len(text(sol)) < 15 and '\\(' not in sol: skip['solution too short to be useful'] += 1; continue
+        if not q.get('noSolution') and not text(sol) and '\\(' not in sol and '<img' not in sol: skip['solution is empty'] += 1; continue     # a short solution is still a solution
         if not text(q['content'][L]) and '\\(' not in q['content'][L]: skip['question text empty'] += 1; continue
         key = (ex['id'], hashlib.sha1((text(q['content'][L]).lower() + '|' + '|'.join(text(o['html']).lower() for o in q['options'].get(L, []))).encode()).hexdigest())
-        if key in seen_text: skip['same question already added to this exam'] += 1; continue
-        seen_text.add(key)
+        if key in seen_text:
+            # the same question again: one page, showing every year it was asked; a copy with a solution lends it to one without
+            o = seen_text[key]; y2 = int(m['year']) if m['year'] and 1950 <= int(m['year']) <= 2026 and not practice else None
+            ys = {o['year'], y2, *o.get('alsoYears', [])} - {None}
+            if y2 and y2 != o['year'] and y2 not in o.get('alsoYears', []): merged['another year added'] += 1
+            if ys and o.get('kind') != 'practice': o['year'] = max(ys); also = sorted(ys - {o['year']}, reverse=True); o.update({'alsoYears': also} if also else {})
+            if o.get('noSolution') and not q.get('noSolution'): o['solution'] = q['solution']; o.pop('noSolution'); merged['solution found in a repeat'] += 1
+            skip['repeat of a question already on this exam (years merged)'] += 1; continue
         sub = re.sub(r'\s+', ' ', m['subject'].replace('\u200d', '')).strip(); ch = re.sub(r'\s+', ' ', m['chapter']).strip(); y = int(m['year']) if m['year'] and 1950 <= int(m['year']) <= 2026 else None
         if not sub or sub.startswith('(no'): sid, sname, cid, cname, unit = 'mixed', 'Mixed PYQs', f'papers-{y}' if y else 'year-not-tagged', f'{y} papers' if y else 'Year not tagged', 'Not yet sorted by chapter'
         else:
@@ -160,6 +166,8 @@ for f in sorted(glob.glob(os.path.join(HERE, 'bulk*/part*/questions.json'))):
         if q.get('passage'): out['passage'] = q['passage']
         if practice: out['kind'] = 'practice'; out['year'] = None
         if after != before: changed.append(out)
+        if q.get('noSolution'): out['noSolution'] = True
+        seen_text[key] = out
         by_exam[ex['id']].append(out); info.setdefault(ex['id'], ex); per_cat[m['category']] += 1
         chap[ex['id']].setdefault((sid, sname, unit), {}).setdefault(cid, cname)
 # near-duplicate chapter names inside a subject (Antonym / Antonyms, Preposition / Prepositions): fold the smaller into the bigger
@@ -179,10 +187,22 @@ for eid, d in chap.items():
         for cid in list(cs):
             if (eid, sid, cid) in remap: del cs[cid]
 print('near-duplicate chapters folded', len(remap))
-small = {e for e, l in by_exam.items() if len(l) < 30}
+# exams with fewer than 30 questions share one page, each under its own name as the subject
+few = [e for e, l in by_exam.items() if len(l) < 30]
+if few:
+    info['other-exams'] = X('other-exams', 'Other Exams', 'more')
+    for e in few:
+        n = info[e]['name']; sid = slug(n) or 'exam'; names = {(k[0], c): v for k, cs in chap[e].items() for c, v in cs.items()}
+        for q in by_exam.pop(e):
+            cid = q['chapter']; cname = names.get((q['subject'], cid), cid)
+            q['exam'] = 'other-exams'; q['category'] = 'more'; q['subject'] = sid
+            by_exam['other-exams'].append(q); chap['other-exams'].setdefault((sid, n, 'All chapters'), {}).setdefault(cid, cname)
+        chap.pop(e, None)
+small = {e for e, l in by_exam.items() if len(l) < 5}
 for e in small: skip['exam with fewer than 30 usable questions'] += len(by_exam[e])
 total = sum(len(l) for e, l in by_exam.items() if e not in small)
 print('TO ADD', total, '| exams', len(by_exam) - len(small), '| chapters', sum(len(cs) for e in by_exam if e not in small for cs in chap[e].values()), '| changed after link removal (re-check these)', len(changed))
+print('merged', dict(merged))
 print('left out:'); [print(f'  {n:7d}  {k}') for k, n in skip.most_common()]
 print('unmapped tags (filed under their own name in "more")', unmapped.most_common(40))
 bg = collections.Counter(); [bg.update({info[e]['group']: len(l)}) for e, l in by_exam.items() if e not in small]; print('by group', bg.most_common())

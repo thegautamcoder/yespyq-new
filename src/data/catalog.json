@@ -8,8 +8,8 @@
     "jee-advanced",
     "bitsat",
     "jee-advanced-aat",
-    "wbjee",
     "mht-cet",
+    "wbjee",
     "viteee"
    ]
   },
@@ -65,6 +65,7 @@
     "coast-guard-navik-gd",
     "agniveer-vayu-y",
     "agniveer-vayu-x",
+    "agniveer-navy-mr",
     "agniveer-army-clerk"
    ]
   },
@@ -73,8 +74,8 @@
    "name": "SSC",
    "exams": [
     "ssc-cgl",
-    "ssc-chsl",
     "ssc-mts",
+    "ssc-chsl",
     "ssc-gd",
     "ssc-stenographer",
     "ssc-cpo",
@@ -116,19 +117,19 @@
    "exams": [
     "ugc-net",
     "ctet",
-    "dsssb",
     "mptet",
+    "dsssb",
     "uptet",
     "htet",
-    "cgtet",
     "reet",
-    "dsssb-assistant",
+    "cgtet",
     "bihar-deled",
+    "dsssb-assistant",
     "bihar-bed",
     "up-tgt",
+    "nvs-junior-assistant",
     "kvs-prt",
     "awes",
-    "nvs-junior-assistant",
     "kvs-pgt",
     "up-pgt",
     "super-tet",
@@ -145,13 +146,14 @@
     "ibps-clerk",
     "sbi-clerk",
     "sbi-po",
-    "ibps-rrb-clerk",
     "rbi-assistant",
+    "ibps-rrb-clerk",
     "ibps-rrb-po",
     "rbi-grade-b",
     "ibps-so",
     "lic-aao",
-    "lic-assistant"
+    "lic-assistant",
+    "lic-ado"
    ]
   },
   {
@@ -176,8 +178,8 @@
     "up-police-si",
     "up-police-constable",
     "ib-acio",
-    "bihar-police-constable",
     "upsssc-pet",
+    "bihar-police-constable",
     "haryana-cet",
     "bihar-police-si",
     "upsssc-junior-assistant",
@@ -199,8 +201,8 @@
    "name": "Law, MBA, Design & more",
    "exams": [
     "neet-practice",
-    "jee-and-neet-practice",
     "jee-practice",
+    "jee-and-neet-practice",
     "tet-practice",
     "regional-language-practice",
     "cuet-practice",
@@ -208,33 +210,35 @@
     "ugc-net-practice",
     "ssc-practice",
     "ailet",
-    "ese-practice",
     "upsc-practice",
-    "state-board-practice",
+    "ese-practice",
     "arts-practice",
+    "state-board-practice",
+    "cat",
     "b-sc-practice",
     "csir-net-and-iit-jam-practice",
-    "cat",
-    "commerce-practice",
     "nift",
+    "commerce-practice",
     "aissee-practice",
     "bpsc-tet-practice",
+    "other-exams",
     "ipmat",
+    "clat",
     "uceed",
     "nid",
     "school-practice",
-    "pharmacy-practice",
     "defence-practice",
-    "nursing-practice",
+    "pharmacy-practice",
     "foundation-practice",
+    "nursing-practice",
     "banking-practice",
     "ca-foundation",
     "cseet",
+    "kcet",
+    "ca-final",
     "design-and-architecture-practice",
     "state-psc-practice",
-    "ca-final",
-    "cs-executive",
-    "kcet"
+    "cs-executive"
    ]
   }
  ],
@@ -2493,7 +2497,7 @@
    "name": "BITSAT",
    "lazy": true,
    "paperwise": false,
-   "count": 553,
+   "count": 561,
    "marking": {
     "correct": 3,
     "wrong": -1
@@ -2514,7 +2518,19 @@
    "id": "mht-cet",
    "group": "jee",
    "name": "MHT CET",
-   "subjects": []
+   "lazy": true,
+   "paperwise": false,
+   "count": 43,
+   "marking": {
+    "correct": 1,
+    "wrong": 0
+   },
+   "practiceMarking": true,
+   "secondsPerQuestion": 108,
+   "languages": [
+    "english",
+    "hindi"
+   ]
   },
   {
    "id": "viteee",
@@ -2561,7 +2577,7 @@
    "name": "NDA",
    "lazy": true,
    "paperwise": false,
-   "count": 6024,
+   "count": 6146,
    "marking": {
     "correct": 1,
     "wrong": 0
@@ -2579,7 +2595,7 @@
    "name": "CDS",
    "lazy": true,
    "paperwise": false,
-   "count": 7817,
+   "count": 7908,
    "marking": {
     "correct": 1,
     "wrong": 0
@@ -2597,7 +2613,7 @@
    "name": "AFCAT",
    "lazy": true,
    "paperwise": false,
-   "count": 1005,
+   "count": 1051,
    "marking": {
     "correct": 3,
     "wrong": -1
@@ -2623,7 +2639,7 @@
    ],
    "lazy": true,
    "paperwise": false,
-   "count": 19732
+   "count": 21724
   },
   {
    "id": "ssc-chsl",
@@ -2631,7 +2647,7 @@
    "name": "SSC CHSL",
    "lazy": true,
    "paperwise": false,
-   "count": 16773,
+   "count": 18900,
    "marking": {
     "correct": 2,
     "wrong": -0.5
@@ -2648,7 +2664,7 @@
    "name": "SSC MTS",
    "lazy": true,
    "paperwise": false,
-   "count": 16753,
+   "count": 19420,
    "marking": {
     "correct": 1,
     "wrong": 0
@@ -2694,7 +2710,7 @@
    "name": "RRB NTPC",
    "lazy": true,
    "paperwise": false,
-   "count": 3108,
+   "count": 3112,
    "marking": {
     "correct": 1,
     "wrong": -0.33
@@ -2728,7 +2744,7 @@
    "name": "CTET",
    "lazy": true,
    "paperwise": false,
-   "count": 16811,
+   "count": 17380,
    "marking": {
     "correct": 1,
     "wrong": 0
@@ -2745,7 +2761,7 @@
    "name": "UGC NET",
    "lazy": true,
    "paperwise": false,
-   "count": 32416,
+   "count": 32795,
    "marking": {
     "correct": 2,
     "wrong": 0
@@ -2762,7 +2778,7 @@
    "name": "IBPS PO",
    "lazy": true,
    "paperwise": false,
-   "count": 1987,
+   "count": 2132,
    "marking": {
     "correct": 1,
     "wrong": -0.25
@@ -2779,7 +2795,7 @@
    "name": "SBI PO",
    "lazy": true,
    "paperwise": false,
-   "count": 434,
+   "count": 510,
    "marking": {
     "correct": 1,
     "wrong": -0.25
@@ -2796,7 +2812,7 @@
    "name": "SBI Clerk",
    "lazy": true,
    "paperwise": false,
-   "count": 647,
+   "count": 732,
    "marking": {
     "correct": 1,
     "wrong": -0.25
@@ -2813,7 +2829,7 @@
    "name": "CUET UG",
    "lazy": true,
    "paperwise": false,
-   "count": 1647,
+   "count": 1954,
    "marking": {
     "correct": 5,
     "wrong": -1
@@ -2830,7 +2846,7 @@
    "name": "ESE Prelims",
    "lazy": true,
    "paperwise": false,
-   "count": 1163,
+   "count": 1179,
    "marking": {
     "correct": 1,
     "wrong": 0
@@ -2847,7 +2863,7 @@
    "name": "SSC GD Constable",
    "lazy": true,
    "paperwise": false,
-   "count": 14123,
+   "count": 14866,
    "marking": {
     "correct": 1,
     "wrong": 0
@@ -2865,7 +2881,7 @@
    "name": "DSSSB",
    "lazy": true,
    "paperwise": false,
-   "count": 11958,
+   "count": 12897,
    "marking": {
     "correct": 1,
     "wrong": 0
@@ -2883,7 +2899,7 @@
    "name": "MP TET",
    "lazy": true,
    "paperwise": false,
-   "count": 8679,
+   "count": 13388,
    "marking": {
     "correct": 1,
     "wrong": 0
@@ -2900,7 +2916,7 @@
    "name": "CUET PG",
    "lazy": true,
    "paperwise": false,
-   "count": 7477,
+   "count": 7515,
    "marking": {
     "correct": 4,
     "wrong": -1
@@ -2917,7 +2933,7 @@
    "name": "SSC Stenographer",
    "lazy": true,
    "paperwise": false,
-   "count": 6163,
+   "count": 6449,
    "marking": {
     "correct": 1,
     "wrong": -0.25
@@ -2934,7 +2950,7 @@
    "name": "UP TET",
    "lazy": true,
    "paperwise": false,
-   "count": 4033,
+   "count": 4337,
    "marking": {
     "correct": 1,
     "wrong": 0
@@ -2951,7 +2967,7 @@
    "name": "CSIR NET",
    "lazy": true,
    "paperwise": false,
-   "count": 4099,
+   "count": 4199,
    "marking": {
     "correct": 1,
     "wrong": 0
@@ -2985,7 +3001,7 @@
    "name": "GATE",
    "lazy": true,
    "paperwise": false,
-   "count": 4747,
+   "count": 6106,
    "marking": {
     "correct": 1,
     "wrong": 0
@@ -3002,7 +3018,7 @@
    "name": "SSC CPO",
    "lazy": true,
    "paperwise": false,
-   "count": 3211,
+   "count": 5093,
    "marking": {
     "correct": 1,
     "wrong": -0.25
@@ -3019,7 +3035,7 @@
    "name": "Board Exams",
    "lazy": true,
    "paperwise": false,
-   "count": 2935,
+   "count": 3499,
    "marking": {
     "correct": 1,
     "wrong": 0
@@ -3054,7 +3070,7 @@
    "name": "Bihar Board",
    "lazy": true,
    "paperwise": false,
-   "count": 2300,
+   "count": 3151,
    "marking": {
     "correct": 1,
     "wrong": 0
@@ -3072,7 +3088,7 @@
    "name": "UPPSC",
    "lazy": true,
    "paperwise": false,
-   "count": 2333,
+   "count": 2541,
    "marking": {
     "correct": 1,
     "wrong": 0
@@ -3090,7 +3106,7 @@
    "name": "BPSC",
    "lazy": true,
    "paperwise": false,
-   "count": 2304,
+   "count": 2309,
    "marking": {
     "correct": 1,
     "wrong": 0
@@ -3108,7 +3124,7 @@
    "name": "SSC Selection Post",
    "lazy": true,
    "paperwise": false,
-   "count": 2080,
+   "count": 2138,
    "marking": {
     "correct": 1,
     "wrong": 0
@@ -3126,7 +3142,7 @@
    "name": "UP Police SI",
    "lazy": true,
    "paperwise": false,
-   "count": 2041,
+   "count": 2082,
    "marking": {
     "correct": 1,
     "wrong": 0
@@ -3161,7 +3177,7 @@
    "name": "NEET PG",
    "lazy": true,
    "paperwise": false,
-   "count": 1612,
+   "count": 1613,
    "marking": {
     "correct": 4,
     "wrong": -1
@@ -3177,7 +3193,7 @@
    "name": "HTET",
    "lazy": true,
    "paperwise": false,
-   "count": 1588,
+   "count": 1636,
    "marking": {
     "correct": 1,
     "wrong": 0
@@ -3211,7 +3227,7 @@
    "name": "GPAT",
    "lazy": true,
    "paperwise": false,
-   "count": 1575,
+   "count": 1578,
    "marking": {
     "correct": 1,
     "wrong": 0
@@ -3229,7 +3245,7 @@
    "name": "IIT JAM",
    "lazy": true,
    "paperwise": false,
-   "count": 1727,
+   "count": 1737,
    "marking": {
     "correct": 1,
     "wrong": 0
@@ -3246,7 +3262,7 @@
    "name": "UP Police Constable",
    "lazy": true,
    "paperwise": false,
-   "count": 1709,
+   "count": 1739,
    "marking": {
     "correct": 1,
     "wrong": 0
@@ -3264,7 +3280,7 @@
    "name": "IBPS Clerk",
    "lazy": true,
    "paperwise": false,
-   "count": 1267,
+   "count": 1372,
    "marking": {
     "correct": 1,
     "wrong": -0.25
@@ -3281,7 +3297,7 @@
    "name": "MP Board",
    "lazy": true,
    "paperwise": false,
-   "count": 1436,
+   "count": 2063,
    "marking": {
     "correct": 1,
     "wrong": 0
@@ -3299,7 +3315,7 @@
    "name": "UP Board",
    "lazy": true,
    "paperwise": false,
-   "count": 1335,
+   "count": 1399,
    "marking": {
     "correct": 1,
     "wrong": 0
@@ -3317,7 +3333,7 @@
    "name": "AILET",
    "lazy": true,
    "paperwise": false,
-   "count": 1069,
+   "count": 1160,
    "marking": {
     "correct": 1,
     "wrong": -0.25
@@ -3333,7 +3349,7 @@
    "name": "REET",
    "lazy": true,
    "paperwise": false,
-   "count": 958,
+   "count": 1043,
    "marking": {
     "correct": 1,
     "wrong": 0
@@ -3350,7 +3366,7 @@
    "name": "CAPF AC",
    "lazy": true,
    "paperwise": false,
-   "count": 791,
+   "count": 890,
    "marking": {
     "correct": 1,
     "wrong": 0
@@ -3368,7 +3384,7 @@
    "name": "CG TET",
    "lazy": true,
    "paperwise": false,
-   "count": 976,
+   "count": 983,
    "marking": {
     "correct": 1,
     "wrong": 0
@@ -3385,7 +3401,7 @@
    "name": "IB ACIO",
    "lazy": true,
    "paperwise": false,
-   "count": 786,
+   "count": 787,
    "marking": {
     "correct": 1,
     "wrong": 0
@@ -3403,7 +3419,7 @@
    "name": "DSSSB Assistant",
    "lazy": true,
    "paperwise": false,
-   "count": 687,
+   "count": 881,
    "marking": {
     "correct": 1,
     "wrong": 0
@@ -3421,7 +3437,7 @@
    "name": "UPSSSC PET",
    "lazy": true,
    "paperwise": false,
-   "count": 676,
+   "count": 737,
    "marking": {
     "correct": 1,
     "wrong": 0
@@ -3439,7 +3455,7 @@
    "name": "Bihar Police Constable",
    "lazy": true,
    "paperwise": false,
-   "count": 678,
+   "count": 680,
    "marking": {
     "correct": 1,
     "wrong": 0
@@ -3457,7 +3473,7 @@
    "name": "TIFR GS",
    "lazy": true,
    "paperwise": false,
-   "count": 642,
+   "count": 649,
    "marking": {
     "correct": 1,
     "wrong": 0
@@ -3474,7 +3490,7 @@
    "name": "Bihar D.El.Ed",
    "lazy": true,
    "paperwise": false,
-   "count": 644,
+   "count": 942,
    "marking": {
     "correct": 1,
     "wrong": 0
@@ -3492,7 +3508,7 @@
    "name": "CAT",
    "lazy": true,
    "paperwise": false,
-   "count": 603,
+   "count": 708,
    "marking": {
     "correct": 3,
     "wrong": -1
@@ -3508,7 +3524,7 @@
    "name": "Territorial Army",
    "lazy": true,
    "paperwise": false,
-   "count": 545,
+   "count": 551,
    "marking": {
     "correct": 1,
     "wrong": 0
@@ -3543,7 +3559,7 @@
    "name": "UPSC",
    "lazy": true,
    "paperwise": false,
-   "count": 466,
+   "count": 468,
    "marking": {
     "correct": 1,
     "wrong": 0
@@ -3561,7 +3577,7 @@
    "name": "Rajasthan Board",
    "lazy": true,
    "paperwise": false,
-   "count": 931,
+   "count": 1007,
    "marking": {
     "correct": 1,
     "wrong": 0
@@ -3579,7 +3595,7 @@
    "name": "NIFT",
    "lazy": true,
    "paperwise": false,
-   "count": 446,
+   "count": 474,
    "marking": {
     "correct": 1,
     "wrong": 0
@@ -3596,7 +3612,7 @@
    "name": "CBSE Board",
    "lazy": true,
    "paperwise": false,
-   "count": 428,
+   "count": 463,
    "marking": {
     "correct": 1,
     "wrong": 0
@@ -3614,7 +3630,7 @@
    "name": "Haryana CET",
    "lazy": true,
    "paperwise": false,
-   "count": 463,
+   "count": 467,
    "marking": {
     "correct": 1,
     "wrong": 0
@@ -3632,7 +3648,7 @@
    "name": "JEE Advanced AAT",
    "lazy": true,
    "paperwise": false,
-   "count": 538,
+   "count": 539,
    "marking": {
     "correct": 1,
     "wrong": 0
@@ -3649,7 +3665,7 @@
    "name": "IBPS RRB Clerk",
    "lazy": true,
    "paperwise": false,
-   "count": 377,
+   "count": 398,
    "marking": {
     "correct": 1,
     "wrong": -0.25
@@ -3666,7 +3682,7 @@
    "name": "RBI Assistant",
    "lazy": true,
    "paperwise": false,
-   "count": 371,
+   "count": 404,
    "marking": {
     "correct": 1,
     "wrong": -0.25
@@ -3701,7 +3717,7 @@
    "name": "IBPS RRB PO",
    "lazy": true,
    "paperwise": false,
-   "count": 345,
+   "count": 376,
    "marking": {
     "correct": 1,
     "wrong": -0.25
@@ -3718,7 +3734,7 @@
    "name": "UPSSSC Junior Assistant",
    "lazy": true,
    "paperwise": false,
-   "count": 335,
+   "count": 336,
    "marking": {
     "correct": 1,
     "wrong": 0
@@ -3736,7 +3752,7 @@
    "name": "Air Force",
    "lazy": true,
    "paperwise": false,
-   "count": 317,
+   "count": 323,
    "marking": {
     "correct": 1,
     "wrong": 0
@@ -3771,7 +3787,7 @@
    "name": "Agniveer Army GD",
    "lazy": true,
    "paperwise": false,
-   "count": 309,
+   "count": 312,
    "marking": {
     "correct": 1,
     "wrong": 0
@@ -3789,7 +3805,7 @@
    "name": "Pharmacist Exams",
    "lazy": true,
    "paperwise": false,
-   "count": 303,
+   "count": 321,
    "marking": {
     "correct": 1,
     "wrong": 0
@@ -3807,7 +3823,7 @@
    "name": "RBI Grade B",
    "lazy": true,
    "paperwise": false,
-   "count": 335,
+   "count": 344,
    "marking": {
     "correct": 1,
     "wrong": 0
@@ -3825,7 +3841,7 @@
    "name": "UP TGT",
    "lazy": true,
    "paperwise": false,
-   "count": 275,
+   "count": 280,
    "marking": {
     "correct": 1,
     "wrong": 0
@@ -3843,7 +3859,7 @@
    "name": "Bihar B.Ed",
    "lazy": true,
    "paperwise": false,
-   "count": 301,
+   "count": 307,
    "marking": {
     "correct": 1,
     "wrong": 0
@@ -3861,7 +3877,7 @@
    "name": "Agniveer Navy SSR",
    "lazy": true,
    "paperwise": false,
-   "count": 243,
+   "count": 249,
    "marking": {
     "correct": 1,
     "wrong": 0
@@ -3879,7 +3895,7 @@
    "name": "Jharkhand Board",
    "lazy": true,
    "paperwise": false,
-   "count": 214,
+   "count": 237,
    "marking": {
     "correct": 1,
     "wrong": 0
@@ -3897,7 +3913,7 @@
    "name": "Allahabad High Court",
    "lazy": true,
    "paperwise": false,
-   "count": 247,
+   "count": 257,
    "marking": {
     "correct": 1,
     "wrong": 0
@@ -3915,7 +3931,7 @@
    "name": "KVS PRT",
    "lazy": true,
    "paperwise": false,
-   "count": 188,
+   "count": 190,
    "marking": {
     "correct": 1,
     "wrong": 0
@@ -3933,7 +3949,7 @@
    "name": "AWES (Army Public School)",
    "lazy": true,
    "paperwise": false,
-   "count": 183,
+   "count": 189,
    "marking": {
     "correct": 1,
     "wrong": 0
@@ -3951,7 +3967,7 @@
    "name": "JEST",
    "lazy": true,
    "paperwise": false,
-   "count": 209,
+   "count": 222,
    "marking": {
     "correct": 1,
     "wrong": 0
@@ -3986,7 +4002,7 @@
    "name": "SSC JE",
    "lazy": true,
    "paperwise": false,
-   "count": 190,
+   "count": 277,
    "marking": {
     "correct": 1,
     "wrong": 0
@@ -4004,7 +4020,7 @@
    "name": "IBPS SO",
    "lazy": true,
    "paperwise": false,
-   "count": 167,
+   "count": 178,
    "marking": {
     "correct": 1,
     "wrong": 0
@@ -4022,7 +4038,7 @@
    "name": "NVS Junior Assistant",
    "lazy": true,
    "paperwise": false,
-   "count": 176,
+   "count": 196,
    "marking": {
     "correct": 1,
     "wrong": 0
@@ -4057,7 +4073,7 @@
    "name": "IPMAT",
    "lazy": true,
    "paperwise": false,
-   "count": 157,
+   "count": 206,
    "marking": {
     "correct": 1,
     "wrong": 0
@@ -4074,7 +4090,7 @@
    "name": "NID DAT",
    "lazy": true,
    "paperwise": false,
-   "count": 155,
+   "count": 160,
    "marking": {
     "correct": 1,
     "wrong": 0
@@ -4109,7 +4125,7 @@
    "name": "LIC AAO",
    "lazy": true,
    "paperwise": false,
-   "count": 137,
+   "count": 145,
    "marking": {
     "correct": 1,
     "wrong": 0
@@ -4127,7 +4143,7 @@
    "name": "Coast Guard Navik GD",
    "lazy": true,
    "paperwise": false,
-   "count": 115,
+   "count": 119,
    "marking": {
     "correct": 1,
     "wrong": 0
@@ -4181,7 +4197,7 @@
    "name": "UCEED",
    "lazy": true,
    "paperwise": false,
-   "count": 157,
+   "count": 161,
    "marking": {
     "correct": 1,
     "wrong": 0
@@ -4198,7 +4214,7 @@
    "name": "Agniveer Vayu (Group Y)",
    "lazy": true,
    "paperwise": false,
-   "count": 82,
+   "count": 85,
    "marking": {
     "correct": 1,
     "wrong": 0
@@ -4216,7 +4232,7 @@
    "name": "Agniveer Vayu (Group X)",
    "lazy": true,
    "paperwise": false,
-   "count": 77,
+   "count": 79,
    "marking": {
     "correct": 1,
     "wrong": 0
@@ -4270,7 +4286,7 @@
    "name": "LIC Assistant",
    "lazy": true,
    "paperwise": false,
-   "count": 60,
+   "count": 64,
    "marking": {
     "correct": 1,
     "wrong": 0
@@ -4288,7 +4304,7 @@
    "name": "CA Foundation",
    "lazy": true,
    "paperwise": false,
-   "count": 58,
+   "count": 78,
    "marking": {
     "correct": 1,
     "wrong": 0
@@ -4339,7 +4355,7 @@
    "name": "Gujarat Board",
    "lazy": true,
    "paperwise": false,
-   "count": 53,
+   "count": 72,
    "marking": {
     "correct": 1,
     "wrong": 0
@@ -4375,7 +4391,7 @@
    "name": "CA Final",
    "lazy": true,
    "paperwise": false,
-   "count": 36,
+   "count": 46,
    "marking": {
     "correct": 1,
     "wrong": 0
@@ -4392,7 +4408,7 @@
    "name": "NEET Practice",
    "lazy": true,
    "paperwise": false,
-   "count": 7440,
+   "count": 17489,
    "marking": {
     "correct": 1,
     "wrong": 0
@@ -4410,7 +4426,7 @@
    "name": "TET Practice",
    "lazy": true,
    "paperwise": false,
-   "count": 4200,
+   "count": 4314,
    "marking": {
     "correct": 1,
     "wrong": 0
@@ -4428,7 +4444,7 @@
    "name": "JEE Practice",
    "lazy": true,
    "paperwise": false,
-   "count": 6105,
+   "count": 15021,
    "marking": {
     "correct": 1,
     "wrong": 0
@@ -4446,7 +4462,7 @@
    "name": "JEE and NEET Practice",
    "lazy": true,
    "paperwise": false,
-   "count": 6674,
+   "count": 13841,
    "marking": {
     "correct": 1,
     "wrong": 0
@@ -4464,7 +4480,7 @@
    "name": "CUET Practice",
    "lazy": true,
    "paperwise": false,
-   "count": 2274,
+   "count": 2430,
    "marking": {
     "correct": 1,
     "wrong": 0
@@ -4482,7 +4498,7 @@
    "name": "Regional Language Practice",
    "lazy": true,
    "paperwise": false,
-   "count": 2574,
+   "count": 3717,
    "marking": {
     "correct": 1,
     "wrong": 0
@@ -4500,7 +4516,7 @@
    "name": "CUET PG Practice",
    "lazy": true,
    "paperwise": false,
-   "count": 1712,
+   "count": 1722,
    "marking": {
     "correct": 1,
     "wrong": 0
@@ -4518,7 +4534,7 @@
    "name": "UGC NET Practice",
    "lazy": true,
    "paperwise": false,
-   "count": 1627,
+   "count": 1651,
    "marking": {
     "correct": 1,
     "wrong": 0
@@ -4536,7 +4552,7 @@
    "name": "SSC Practice",
    "lazy": true,
    "paperwise": false,
-   "count": 1197,
+   "count": 1342,
    "marking": {
     "correct": 1,
     "wrong": 0
@@ -4554,7 +4570,7 @@
    "name": "ESE Practice",
    "lazy": true,
    "paperwise": false,
-   "count": 954,
+   "count": 994,
    "marking": {
     "correct": 1,
     "wrong": 0
@@ -4571,7 +4587,7 @@
    "name": "UPSC Practice",
    "lazy": true,
    "paperwise": false,
-   "count": 952,
+   "count": 1046,
    "marking": {
     "correct": 1,
     "wrong": 0
@@ -4589,7 +4605,7 @@
    "name": "State Board Practice",
    "lazy": true,
    "paperwise": false,
-   "count": 758,
+   "count": 765,
    "marking": {
     "correct": 1,
     "wrong": 0
@@ -4607,7 +4623,7 @@
    "name": "Arts Practice",
    "lazy": true,
    "paperwise": false,
-   "count": 734,
+   "count": 789,
    "marking": {
     "correct": 1,
     "wrong": 0
@@ -4625,7 +4641,7 @@
    "name": "B.Sc Practice",
    "lazy": true,
    "paperwise": false,
-   "count": 653,
+   "count": 662,
    "marking": {
     "correct": 1,
     "wrong": 0
@@ -4643,7 +4659,7 @@
    "name": "CSIR NET and IIT JAM Practice",
    "lazy": true,
    "paperwise": false,
-   "count": 624,
+   "count": 627,
    "marking": {
     "correct": 1,
     "wrong": 0
@@ -4661,7 +4677,7 @@
    "name": "Commerce Practice",
    "lazy": true,
    "paperwise": false,
-   "count": 447,
+   "count": 473,
    "marking": {
     "correct": 1,
     "wrong": 0
@@ -4679,7 +4695,7 @@
    "name": "AISSEE Practice",
    "lazy": true,
    "paperwise": false,
-   "count": 357,
+   "count": 366,
    "marking": {
     "correct": 1,
     "wrong": 0
@@ -4733,7 +4749,7 @@
    "name": "Defence Practice",
    "lazy": true,
    "paperwise": false,
-   "count": 133,
+   "count": 142,
    "marking": {
     "correct": 1,
     "wrong": 0
@@ -4751,7 +4767,7 @@
    "name": "School Practice",
    "lazy": true,
    "paperwise": false,
-   "count": 152,
+   "count": 154,
    "marking": {
     "correct": 1,
     "wrong": 0
@@ -4768,7 +4784,7 @@
    "name": "Nursing Practice",
    "lazy": true,
    "paperwise": false,
-   "count": 116,
+   "count": 117,
    "marking": {
     "correct": 1,
     "wrong": 0
@@ -4786,7 +4802,7 @@
    "name": "Banking Practice",
    "lazy": true,
    "paperwise": false,
-   "count": 89,
+   "count": 100,
    "marking": {
     "correct": 1,
     "wrong": 0
@@ -4804,7 +4820,7 @@
    "name": "Foundation Practice",
    "lazy": true,
    "paperwise": false,
-   "count": 97,
+   "count": 127,
    "marking": {
     "correct": 1,
     "wrong": 0
@@ -4839,7 +4855,7 @@
    "name": "CS Executive",
    "lazy": true,
    "paperwise": false,
-   "count": 34,
+   "count": 37,
    "marking": {
     "correct": 1,
     "wrong": 0
@@ -4856,7 +4872,7 @@
    "name": "KCET",
    "lazy": true,
    "paperwise": false,
-   "count": 32,
+   "count": 47,
    "marking": {
     "correct": 1,
     "wrong": 0
@@ -4874,7 +4890,7 @@
    "name": "Drug Inspector",
    "lazy": true,
    "paperwise": false,
-   "count": 30,
+   "count": 31,
    "marking": {
     "correct": 1,
     "wrong": 0
@@ -4892,13 +4908,84 @@
    "name": "State PSC Practice",
    "lazy": true,
    "paperwise": false,
-   "count": 38,
+   "count": 39,
    "marking": {
     "correct": 1,
     "wrong": 0
    },
    "practiceMarking": true,
    "secondsPerQuestion": 75,
+   "languages": [
+    "english",
+    "hindi"
+   ]
+  },
+  {
+   "id": "other-exams",
+   "group": "more",
+   "name": "Other Exams",
+   "lazy": true,
+   "paperwise": false,
+   "count": 285,
+   "marking": {
+    "correct": 1,
+    "wrong": 0
+   },
+   "practiceMarking": true,
+   "secondsPerQuestion": 75,
+   "languages": [
+    "english",
+    "hindi"
+   ]
+  },
+  {
+   "id": "clat",
+   "group": "more",
+   "name": "CLAT",
+   "lazy": true,
+   "paperwise": false,
+   "count": 203,
+   "marking": {
+    "correct": 1,
+    "wrong": 0
+   },
+   "practiceMarking": true,
+   "secondsPerQuestion": 75,
+   "languages": [
+    "english"
+   ]
+  },
+  {
+   "id": "lic-ado",
+   "group": "banking",
+   "name": "LIC ADO",
+   "lazy": true,
+   "paperwise": false,
+   "count": 31,
+   "marking": {
+    "correct": 1,
+    "wrong": 0
+   },
+   "practiceMarking": true,
+   "secondsPerQuestion": 45,
+   "languages": [
+    "english",
+    "hindi"
+   ]
+  },
+  {
+   "id": "agniveer-navy-mr",
+   "group": "defence",
+   "name": "Agniveer Navy MR",
+   "lazy": true,
+   "paperwise": false,
+   "count": 53,
+   "marking": {
+    "correct": 1,
+    "wrong": 0
+   },
+   "practiceMarking": true,
+   "secondsPerQuestion": 50,
    "languages": [
     "english",
     "hindi"
