@@ -54,4 +54,4 @@ A little inorganic every day, one physical chapter with numericals in the week, 
 
 ## Try it now
 
-Take one NCERT-heavy chapter such as Coordination Compounds from the [chapter tests](/tests) and check how exact your recall is. For daily practice in a few minutes, join the [PYQ Party](/pyq-party/party) round and note any fact you hesitate on.
+Take one NCERT-heavy chapter such as Coordination Compounds from the [chapter tests](/tests) and check how exact your recall is. For daily practice in a few minutes, join the [PYQ Party](/pyq-party) round and note any fact you hesitate on.

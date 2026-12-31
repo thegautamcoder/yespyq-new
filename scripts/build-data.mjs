@@ -105,8 +105,10 @@ function prepare(list) {
 const mainSet = prepare(questions); const baseByExam = new Map();
 for (const q of mainSet) { const l = baseByExam.get(q.exam); if (l) l.push(q); else baseByExam.set(q.exam, [q]); }
 
+/** A question can be read in English, in Hindi, or in both. Lists follow the language the student picks. */
+const inEn = (q) => !!q.content.english, inHi = (q) => !!q.content.hindi;
 const metaOf = {}; const setMeta = (route, m) => { metaOf[route] = [m.title, m.desc]; };   // written into each page's own file by static-routes.mjs
-const site = { total: 0, exams: {} }; const loc = {}; const qRoutes = []; let offered = everything.length; const routes = new Set(['/', '/search', '/login', '/credits', '/about', '/privacy', '/terms', '/tests', '/pyq-party', ...['party', 'builder', 'history', 'bookmarks', 'notes', 'goals', 'settings'].map((p) => `/pyq-party/${p}`), '/print-pyq', '/pyq-book']);
+const site = { total: 0, exams: {} }; const loc = {}; const qRoutes = []; let offered = everything.length; const routes = new Set(['/', '/search', '/login', '/credits', '/about', '/privacy', '/terms', '/tests', '/pyq-party', ...['party', 'dashboard', 'builder', 'history', 'bookmarks', 'notes', 'goals', 'settings'].map((p) => `/pyq-party/${p}`), '/print-pyq', '/pyq-book']);
 for (const exam of catalog.exams) {
   const base = `/past-years/${exam.group}/${exam.id}`, papersBase = `/past-years/year-wise/${exam.group}/${exam.id}`;
   routes.add(base); routes.add(papersBase); routes.add(base + '/pdfs');
@@ -131,16 +133,18 @@ for (const exam of catalog.exams) {
       years.forEach((y, i) => { const prev = years[i + 1]; y.change = prev ? y.weightage - prev.weightage : null; });
       const withData = years.filter((y) => y.questions > 0).map((y) => y.year); const byType = {};
       for (const q of list) byType[q.type] = (byType[q.type] ?? 0) + 1;
-      index.chapters[`${s.id}/${c.id}`] = { ids: list.map((q) => q.id), gradable: list.filter(gradable).length,
+      index.chapters[`${s.id}/${c.id}`] = { ids: list.map((q) => q.id), gradable: list.filter(gradable).length, ...(list.some((q) => inHi(q)) ? { langs: list.map((q) => (inEn(q) ? (inHi(q) ? 'b' : 'e') : 'h')).join(''), gradableIn: [list.filter((q) => inEn(q) && gradable(q)).length, list.filter((q) => inHi(q) && gradable(q)).length] } : {}),
         stats: { total: list.length, papers: new Set(list.map((q) => q.paper)).size, years, yearsCovered: withData.length, latest: years[0] ?? null, byType, minYear: withData.length ? Math.min(...withData) : null, maxYear: withData.length ? Math.max(...withData) : null } };
       if (list.length) write(`ch/${exam.id}/${s.id}/${c.id}.json`, list);
       for (const q of list) (loc[shard(q.id)] ??= {})[q.id] = [q.exam, q.subject, q.chapter, q.url];
     }
   }
+  index.inLang = [all.filter(inEn).length, all.filter(inHi).length];
   // Year filter (Tests, PYQ Party): how many answerable questions each year has, and their ids by chapter in a file of its own, loaded only when a year is picked.
   { const by = {}; index.yearCounts = {};
-    for (const q of all) if (q.year && gradable(q)) { ((by[q.year] ??= {})[`${q.subject}/${q.chapter}`] ??= []).push(q.id); index.yearCounts[q.year] = (index.yearCounts[q.year] ?? 0) + 1; }
-    if (Object.keys(by).length) write(`year/${exam.id}.json`, by); }
+    for (const q of all) if (q.year && gradable(q)) { ((by[q.year] ??= {})[`${q.subject}/${q.chapter}`] ??= []).push(q.id); const n = (index.yearCounts[q.year] ??= [0, 0]); if (inEn(q)) n[0]++; if (inHi(q)) n[1]++; }
+    const only = { h: all.filter((q) => q.year && !inEn(q)).map((q) => q.id), e: index.inLang[1] ? all.filter((q) => q.year && !inHi(q)).map((q) => q.id) : [] };
+    if (Object.keys(by).length) write(`year/${exam.id}.json`, { by, only }); }
   const papers = new Map();
   // Exams without paper dates (paperwise: false) are offered chapter-wise only: no paper files, nothing stored twice.
   if (exam.paperwise !== false) for (const q of all) { let p = papers.get(q.paper); if (!p) papers.set(q.paper, p = { id: q.paper, exam: q.exam, year: q.year, paperDate: q.paperDate, shift: q.shift, name: paperName(q), short: paperShort(q), languages: [], count: 0, key: sortKey(q), qs: [] }); p.qs.push(q); p.count++; for (const l of Object.keys(q.content)) if (!p.languages.includes(l)) p.languages.push(l); }
@@ -152,15 +156,41 @@ for (const exam of catalog.exams) {
     write(`paper/${p.id}.json`, qs); routes.add(`${papersBase}/${p.id}`); routes.add(`${papersBase}/${p.id}/test`);
   }
   /* PYQ Books: ready-made sets of question ids for this exam. Every book is built from facts in the bank (year, type, chapter size), newest questions first. */
-  {
+  // One shelf per language: the English shelf never holds a Hindi-only question, and the other way round.
+  for (const [suffix, can] of index.inLang[1] >= 10 ? [['', inEn], ['-hi', inHi]] : [['', () => true]]) {
+    const mineAll = all.filter(can); const byChapterAll = byChapter; { const byChapter = new Map([...byChapterAll].map(([k, l]) => [k, l.filter(can)]));
+    const all = mineAll; const examYears = [...new Set(all.map((q) => q.year).filter(Boolean))].sort((a, b) => b - a);
     const fresh = [...all].sort(newestFirst); const ok = fresh.filter(gradable); const books = [];
-    const add = (id, title, sub, color, list) => { if (list.length >= 10) books.push({ id, title, sub, color, ids: list.map((q) => q.id) }); };
-    const bySize = Object.entries(index.chapters).sort((a, b) => b[1].ids.length - a[1].ids.length).map(([k]) => k);
+    // Every book has an index: its questions are grouped into sections (years, chapters or topics, whichever tells the reader most) and kept in that order.
+    const nameOf = new Map(exam.subjects.flatMap((x) => x.units.flatMap((u) => u.chapters.map((c) => [`${x.id}/${c.id}`, [x.name, c.name]]))));
+    const sections = (id, list) => {
+      const by = (key) => { const m = new Map(); for (const q of list) { const k = key(q); const l = m.get(k); if (l) l.push(q); else m.set(k, [q]); } return m; };
+      const years = by((q) => q.year ?? 0), chaps = by((q) => `${q.subject}/${q.chapter}`), subs = by((q) => q.subject);
+      const out = (m, title, group = () => '') => [...m].map(([k, l]) => ({ t: title(k), g: group(k), l }));
+      const yearly = () => out(new Map([...years].sort((x, y) => y[0] - x[0])), (y) => (y ? String(y) : 'Year not recorded'));
+      const dated = (years.size > 1 || !years.has(0)) && years.size > 1;
+      if ((id === 'last-5-years' || id === 'classics') && dated) return yearly();
+      if (chaps.size > 1) {
+        // small chapters of a subject share one line, so the index stays readable
+        const big = [], small = new Map();
+        for (const [k, l] of [...chaps].sort((x, y) => y[1].length - x[1].length)) if (l.length >= 4 && big.length < 40) big.push([k, l]); else { const sid = k.split('/')[0]; const m = small.get(sid); if (m) m.push(...l); else small.set(sid, [...l]); }
+        const res = [...big.map(([k, l]) => ({ t: nameOf.get(k)?.[1] ?? k, g: nameOf.get(k)?.[0] ?? '', l })), ...[...small].map(([sid, l]) => { const g = exam.subjects.find((x) => x.id === sid)?.name ?? ''; return { t: big.some(([k]) => k.startsWith(sid + '/')) ? 'More chapters' : 'All chapters', g, l }; })];
+        const weight = new Map(); for (const r of res) weight.set(r.g, (weight.get(r.g) ?? 0) + r.l.length);
+        const sorted = res.sort((x, y) => weight.get(y.g) - weight.get(x.g) || (x.g < y.g ? -1 : x.g > y.g ? 1 : 0) || (x.t === 'More chapters') - (y.t === 'More chapters') || y.l.length - x.l.length);
+        return subs.size > 1 ? sorted : sorted.map((r) => ({ ...r, g: '' }));
+      }
+      const topics = by((q) => q.topic || 'More questions'); const good = [...topics].filter(([t, l]) => t !== 'More questions' && l.length >= 4);
+      if (!id.startsWith('topic-') && good.length >= 3) { const rest = list.filter((q) => !good.some(([t]) => t === q.topic)); return [...good.sort((x, y) => y[1].length - x[1].length).slice(0, 30), ...(rest.length ? [['More questions', rest]] : [])].map(([t, l]) => ({ t, g: '', l })).concat(good.slice(30).length ? [{ t: 'Other topics', g: '', l: good.slice(30).flatMap(([, l]) => l) }] : []); }
+      if (dated) return yearly();
+      return Array.from({ length: Math.ceil(list.length / 20) }, (_, i) => ({ t: `Set ${i + 1}`, g: '', l: list.slice(i * 20, i * 20 + 20) }));
+    };
+    const add = (id, title, sub, color, list) => { if (list.length < 10) return; const secs = sections(id, list).filter((x) => x.l.length); const ids = secs.flatMap((x) => x.l.map((q) => q.id)); if (new Set(ids).size !== list.length) throw new Error(`book ${exam.id}/${id}: index lost questions`); books.push({ id, title, sub, color, ids, secs: secs.map((x) => [x.t, x.l.length, x.g]) }); };
+    const bySize = [...byChapter].sort((a, b) => b[1].length - a[1].length).map(([k]) => k);
     const spread = (keys, per, cap) => { const out = []; for (let r = 0; r < per && out.length < cap; r++) for (const k of keys) { const q = (byChapter.get(k) ?? []).filter(gradable).sort(newestFirst)[r]; if (q && out.length < cap) out.push(q); } return out; };
     add('must-do', 'Must Do 100', 'Ten from each of the ten biggest chapters', 'amber', spread(bySize.slice(0, 10), 10, 100));
     add('top-500', 'Top 500', 'The newest questions from every chapter, biggest chapters first', 'blue', spread(bySize, 12, 500));
     if (examYears[0]) add(`pyqs-${examYears[0]}`, `${examYears[0]} PYQs`, `Every ${examYears[0]} question we have, up to 300`, 'green', ok.filter((q) => q.year === examYears[0]).slice(0, 300));
-    if (examYears.length > 2) add('last-5-years', 'Last 5 Years', `${examYears[Math.min(4, examYears.length - 1)]} to ${examYears[0]}, newest first`, 'violet', ok.filter((q) => q.year && q.year >= examYears[Math.min(4, examYears.length - 1)]).slice(0, 500));
+    if (examYears.length > 2) add('last-5-years', 'Last 5 Years', `${examYears[Math.min(4, examYears.length - 1)]} to ${examYears[0]}, up to 100 from each year`, 'violet', examYears.slice(0, 5).flatMap((y) => ok.filter((q) => q.year === y).slice(0, 100)));
     add('numerical-only', 'Numerical Only', 'Type-in-the-answer questions, no options to lean on', 'red', ok.filter((q) => q.type === 'numerical').slice(0, 300));
     add('multi-correct', 'Multi-Correct', 'More than one option is right', 'teal', ok.filter((q) => q.type === 'mcq-multi').slice(0, 300));
     add('hard-ones', 'Hard Ones', 'Questions tagged hard in the bank', 'ink', ok.filter((q) => q.difficulty === 'hard').slice(0, 300));
@@ -172,7 +202,7 @@ for (const exam of catalog.exams) {
     for (const k of bySize.slice(0, 20)) { const [sid, cid] = k.split('/'); const c = chapterOf(exam, sid, cid); if (c && cid !== 'mixed-questions' && !cid.startsWith('papers-')) add(`chapter-${cid}`.slice(0, 60), c.name.slice(0, 40), 'One big chapter, newest 150 questions', 'blue', (byChapter.get(k) ?? []).filter(gradable).sort(newestFirst).slice(0, 150)); }
     const topics = new Map(); for (const q of ok) if (q.topic) { const l = topics.get(q.topic); if (l) l.push(q); else topics.set(q.topic, [q]); }
     for (const [t, l] of [...topics].sort((a, b) => b[1].length - a[1].length).slice(0, 16)) if (/^[\x20-\x7e]+$/.test(t)) add(`topic-${slugify(t)}`.slice(0, 60), t.slice(0, 40), 'A most-asked topic, newest first', 'teal', l.slice(0, 120));
-    const len = (q) => stripHtml(q.content.english ?? '').length;
+    const len = (q) => stripHtml((suffix ? q.content.hindi : q.content.english) ?? Object.values(q.content)[0] ?? '').length;
     add('quick-ones', 'Quick Ones', 'Short questions you can clear fast: low effort, steady gain', 'amber', ok.filter((q) => len(q) > 15 && len(q) < 110 && !q.passage).slice(0, 200));
     add('long-ones', 'Long Ones', 'Wordy questions that eat time: learn to read them fast', 'ink', ok.filter((q) => len(q) > 420).slice(0, 150));
     add('easy-ones', 'Easy Starters', 'Questions tagged easy in the bank', 'green', ok.filter((q) => q.difficulty === 'easy').slice(0, 300));
@@ -180,8 +210,8 @@ for (const exam of catalog.exams) {
     const olds = examYears.length > 6 ? ok.filter((q) => q.year && q.year <= examYears[Math.min(examYears.length - 1, 8)]) : []; add('classics', 'Classics', 'Older papers that still teach', 'red', olds.slice(0, 200));
     if (!exam.id.endsWith('-practice')) add('year-not-tagged', 'Untagged Extras', 'Exam questions whose year is not recorded', 'ink', ok.filter((q) => !q.year).slice(0, 200));
     { const seen = new Set(); for (let i = books.length - 1; i >= 0; i--) { if (seen.has(books[i].id)) books.splice(i, 1); else seen.add(books[i].id); } }
-    if (books.length) { write(`book/${exam.id}.json`, books); routes.add(`/pyq-book/${exam.id}`); site.books = (site.books ?? 0) + books.length; }
-  }
+    if (books.length) { write(`book/${exam.id}${suffix}.json`, books); routes.add(`/pyq-book/${exam.id}`); site.books = (site.books ?? 0) + books.length; }
+  } }
   write(`exam/${exam.id}.json`, index);
   { const ys = all.map((q) => q.year).filter(Boolean); const lo = ys.length ? ys.reduce((a, b) => Math.min(a, b)) : null, hi = ys.length ? ys.reduce((a, b) => Math.max(a, b)) : null;
     setMeta(base, T.exam(exam, all.length, lo, hi)); setMeta(papersBase, T.papers(exam)); setMeta(`/tests/${exam.id}`, T.tests(exam)); setMeta(`/pyq-book/${exam.id}`, T.books(exam));

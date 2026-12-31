@@ -62,4 +62,4 @@ Some people begin with aptitude to settle down. Others do it in the middle, as a
 
 ## Try it now
 
-Do one short aptitude set from the [chapter tests](/tests) today, before opening your technical subject. To keep the habit light, add the daily ten-question [PYQ Party](/pyq-party/party) on days when you have very little time.
+Do one short aptitude set from the [chapter tests](/tests) today, before opening your technical subject. To keep the habit light, add the daily ten-question [PYQ Party](/pyq-party) on days when you have very little time.

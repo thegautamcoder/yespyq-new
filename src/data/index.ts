@@ -2,6 +2,7 @@
 // Questions are NOT bundled. scripts/build-data.mjs splits the bank into small files under /data and these functions fetch the one
 // they need, once, and remember it. A function that needs a file not yet loaded pauses the screen (React Suspense) until it arrives.
 import catalogJson from './catalog.json';
+import { readStore } from '../lib/store';
 import logosJson from './logos.json';
 import type { ChapterStats, Chapter, Exam, Group, Paper, QType, Question, Subject, YearStat } from './types';
 export * from './types';
@@ -119,18 +120,29 @@ export function paperName(q: Pick<Question, 'exam' | 'year' | 'paperDate' | 'shi
 
 /* ── per-exam summary: chapter statistics, question ids, paper list (no question text) ── */
 export interface PaperInfo extends Paper { ids: string[]; gradable: number; bySubject: Record<string, number> }
-interface ExamIndex { total: number; years: number[]; yearCounts?: Record<string, number>; subjectLatest: Record<string, number>; chapters: Record<string, { ids: string[]; gradable: number; stats: ChapterStats }>; papers: PaperInfo[] }
+interface ExamIndex { total: number; years: number[]; yearCounts?: Record<string, [en: number, hi: number]>; inLang?: [en: number, hi: number]; subjectLatest: Record<string, number>; chapters: Record<string, { ids: string[]; gradable: number; langs?: string; gradableIn?: [number, number]; stats: ChapterStats }>; papers: PaperInfo[] }
 const EMPTY_STATS: ChapterStats = { total: 0, papers: 0, years: [], yearsCovered: 0, latest: null, byType: {}, minYear: null, maxYear: null };
 export const examIndex = (examId: string): ExamIndex => load<ExamIndex>(`exam/${examId}.json`) ?? { total: 0, years: [], subjectLatest: {}, chapters: {}, papers: [] };
+/* ── language of the lists ── */
+export type Lang = 'english' | 'hindi';
+/** Both languages worth offering for this exam? */
+export const hasBoth = (examId: string) => { const n = examIndex(examId).inLang; return !!n && n[0] >= 10 && n[1] >= 10; };
+/** The student's choice where the exam has it, else whichever language the exam does have. */
+export const listLang = (examId: string): Lang => { const n = examIndex(examId).inLang; if (!n) return 'english'; const want = readStore<Lang>('qlang', 'english'); return want === 'hindi' ? (n[1] >= 10 ? 'hindi' : 'english') : n[0] >= 10 || !n[1] ? 'english' : 'hindi'; };
+const skip = (examId: string) => (listLang(examId) === 'hindi' ? 'e' : 'h');
+const readable = (examId: string) => { const l = listLang(examId); return (q: Question) => !!q.content[l]; };
 /** Years with at least `min` answerable questions, newest first. */
-export const yearChoices = (examId: string, min: number) => Object.entries(examIndex(examId).yearCounts ?? {}).filter(([, n]) => n >= min).map(([y, n]) => ({ year: Number(y), n })).sort((a, b) => b.year - a.year);
+export const yearChoices = (examId: string, min: number) => Object.entries(examIndex(examId).yearCounts ?? {}).map(([y, n]) => ({ year: Number(y), n: n[listLang(examId) === 'hindi' ? 1 : 0] })).filter((x) => x.n >= min).sort((a, b) => b.year - a.year);
 /** Answerable question ids of one year, by "subject/chapter". */
-export const yearIds = (examId: string, year: number): Record<string, string[]> => load<Record<string, Record<string, string[]>>>(`year/${examId}.json`)?.[year] ?? {};
+export function yearIds(examId: string, year: number): Record<string, string[]> {
+  const f = load<{ by: Record<string, Record<string, string[]>>; only: { h: string[]; e: string[] } }>(`year/${examId}.json`); if (!f?.by[year]) return {};
+  const out = new Set(f.only[skip(examId) as 'h' | 'e']); return Object.fromEntries(Object.entries(f.by[year]).map(([k, l]) => [k, l.filter((id) => !out.has(id))]));
+}
 export const examTotal = (examId: string) => examIndex(examId).total;
 export const chapterStats = (examId: string, subjectId: string, chapterId: string): ChapterStats => examIndex(examId).chapters[`${subjectId}/${chapterId}`]?.stats ?? EMPTY_STATS;
 /** Question ids of a chapter in display order, without downloading the questions. Enough for counts and progress rings. */
-export const chapterIds = (examId: string, subjectId: string, chapterId: string): string[] => examIndex(examId).chapters[`${subjectId}/${chapterId}`]?.ids ?? [];
-export const chapterGradable = (examId: string, subjectId: string, chapterId: string) => examIndex(examId).chapters[`${subjectId}/${chapterId}`]?.gradable ?? 0;
+export const chapterIds = (examId: string, subjectId: string, chapterId: string): string[] => { const c = examIndex(examId).chapters[`${subjectId}/${chapterId}`]; if (!c) return []; if (!c.langs) return listLang(examId) === 'hindi' ? [] : c.ids; const no = skip(examId); return c.ids.filter((_, i) => c.langs![i] !== no); };
+export const chapterGradable = (examId: string, subjectId: string, chapterId: string) => { const c = examIndex(examId).chapters[`${subjectId}/${chapterId}`]; const hi = listLang(examId) === 'hindi'; return !c ? 0 : c.gradableIn ? c.gradableIn[hi ? 1 : 0] : hi ? 0 : c.gradable; };
 export const getPapers = (examId: string): PaperInfo[] => examIndex(examId).papers;
 /** A paper id starts with its exam id, which is how we know which exam summary holds it. */
 const examOfPaper = (paperId = '') => catalog.exams.filter((e) => paperId.startsWith(e.id + '-')).sort((a, b) => b.id.length - a.id.length)[0];
@@ -138,11 +150,14 @@ export const getPaper = (paperId?: string): PaperInfo | undefined => { const e =
 
 /* ── questions: fetched one chapter or one paper at a time ── */
 /** Chapter questions in display order: grouped by type, newest paper first. */
-export const chapterQuestions = (examId: string, subjectId: string, chapterId: string): Question[] => (chapterIds(examId, subjectId, chapterId).length ? load<Question[]>(`ch/${examId}/${subjectId}/${chapterId}.json`) ?? [] : []);
+export const chapterQuestions = (examId: string, subjectId: string, chapterId: string, everyLang = false): Question[] => {
+  const c = examIndex(examId).chapters[`${subjectId}/${chapterId}`]; const l = c?.ids.length ? load<Question[]>(`ch/${examId}/${subjectId}/${chapterId}.json`) ?? [] : [];
+  return everyLang ? l : l.filter(readable(examId));
+};
 /** Several chapters at once ("subject/chapter" keys). */
 export function chaptersQuestions(examId: string, keys: string[]): Question[] {
   const have = keys.filter((k) => examIndex(examId).chapters[k]?.ids.length);
-  return loadAll<Question[]>(have.map((k) => `ch/${examId}/${k}.json`)).flatMap((x) => x ?? []);
+  return loadAll<Question[]>(have.map((k) => `ch/${examId}/${k}.json`)).flatMap((x) => x ?? []).filter(readable(examId));
 }
 export const paperQuestions = (paperId: string): Question[] => (getPaper(paperId) ? load<Question[]>(`paper/${paperId}.json`) ?? [] : []);
 const shard = (id: string) => { let h = 0; for (const ch of id) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return h % 256; };
@@ -165,8 +180,8 @@ export interface SiteSummary { total: number; exams: Record<string, { total: num
 export const siteSummary = (): SiteSummary => load<SiteSummary>('site.json') ?? { total: 0, exams: {} };
 
 /* ── PYQ Books: ready-made sets per exam (ids only; the questions are fetched a page at a time) ── */
-export interface Book { id: string; title: string; sub: string; color: string; ids: string[] }
-export const examBooks = (examId: string): Book[] => load<Book[]>(`book/${examId}.json`) ?? [];
+export interface Book { id: string; title: string; sub: string; color: string; ids: string[]; /** index lines: name, number of questions, heading above */ secs: [string, number, string][] }
+export const examBooks = (examId: string): Book[] => load<Book[]>(`book/${examId}${hasBoth(examId) && listLang(examId) === 'hindi' ? '-hi' : ''}.json`) ?? [];
 
 /* ── blog ── */
 export interface BlogMeta { slug: string; title: string; description: string; category: string; exams: string[]; minutes: number }

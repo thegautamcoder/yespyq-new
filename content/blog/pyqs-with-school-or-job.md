@@ -59,4 +59,4 @@ Also be fair to yourself when you compare. A full-time student may do three time
 
 ## Try it now
 
-For your short weekday slot, try today's [PYQ Party](/pyq-party/party), since a round is only ten questions. For the commute or the weekend, prepare a paper set in advance with [Print PYQ](/print-pyq).
+For your short weekday slot, try today's [PYQ Party](/pyq-party), since a round is only ten questions. For the commute or the weekend, prepare a paper set in advance with [Print PYQ](/print-pyq).

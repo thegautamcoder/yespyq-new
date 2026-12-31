@@ -52,4 +52,4 @@ Give the first and freshest block to your subject. In the second, shorter block,
 
 ## Try it now
 
-Pick your weakest general section and solve one timed set from the [chapter tests](/tests) today. For the daily mixed round, the ten questions in [PYQ Party](/pyq-party/party) are a light way to keep the habit going.
+Pick your weakest general section and solve one timed set from the [chapter tests](/tests) today. For the daily mixed round, the ten questions in [PYQ Party](/pyq-party) are a light way to keep the habit going.

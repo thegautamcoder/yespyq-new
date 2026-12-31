@@ -3,6 +3,7 @@ import { T } from '../lib/titles';
 import { Fragment, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { CountUp } from '../components/motion';
+import { LangSelect } from '../components/LangSelect';
 import { examIndex, chapterIds, isPracticeSet, siteSummary } from '../data';
 import './examchapter.css';
 import { chapterStats, chapterUrl, examHasContent, examUrl, getExam, getGroup, getPapers, getSubject, hasPapers, papersUrl, paperUrl, subjectUrl, type Exam } from '../data';
@@ -45,7 +46,7 @@ export default function ExamPage() {
   const rows = subjects.flatMap((s) => s.units.flatMap((u) => u.chapters.map((c) => {
     const ids = chapterIds(exam.id, s.id, c.id);
     return { s, u, c, st: chapterStats(exam.id, s.id, c.id), cp: chapterProgress(prog.solved, ids), n: ids.length };
-  })));
+  }))).filter((r) => r.n > 0 || !r.st.total);     // chapters with nothing in the chosen language step aside
   const papersOn = hasPapers(exam);
   const totalQ = rows.reduce((n, r) => n + r.n, 0), right = rows.reduce((n, r) => n + r.cp.right, 0);
   const w = (r: typeof rows[number]) => (papersOn ? r.st.latest?.weightage ?? 0 : totalQ ? (r.n / totalQ) * 100 : 0);
@@ -78,6 +79,7 @@ export default function ExamPage() {
       <section className="ex-hero" style={photoStyle(exam)}>
         <div className="ex-hero-in">
           <Breadcrumb items={crumbs} />
+          <LangSelect examId={exam.id} />
           <div className="ex-hero-main">
             <ExamLogo exam={exam} size={76} className="ready" />
             <div className="ex-hero-title">

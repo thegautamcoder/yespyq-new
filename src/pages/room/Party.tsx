@@ -3,10 +3,12 @@
 // kept on this device; a board across students needs sign-in on a server.
 import { Meta } from '../../components/Meta';
 import { T } from '../../lib/titles';
+import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { yearChoices, yearIds, chapterIds, examHasContent, getExam, getQuestions, liveExams, ready, siteSummary, isPracticeSet, type Exam } from '../../data';
+import { listLang, yearChoices, yearIds, chapterIds, examHasContent, getExam, getQuestions, liveExams, ready, siteSummary, isPracticeSet, type Exam } from '../../data';
 import { ExamLogo } from '../../components/ExamLogo';
 import { PassStrip } from '../../components/Pass';
+import { LangSelect } from '../../components/LangSelect';
 import { YearSelect } from '../../components/YearSelect';
 import { PartyLogo } from '../../components/PartyLogo';
 import { apiReady } from '../../lib/live';
@@ -19,17 +21,17 @@ import { toast, useStore } from '../../lib/store';
 const ROUND = 10;
 const TAG = 'PYQ Party';
 function seeded(seed: string) { let h = 2166136261; for (const c of seed) h = Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0; return () => ((h = (Math.imul(h, 1664525) + 1013904223) >>> 0) / 4294967296); }
-interface Round { exam: Exam; who: string; label: string; keys: string[]; ids: string[] }
+interface Round { exam: Exam; who: string; label: string; keys: string[]; ids: string[]; of: Map<string, string> }
 function rounds(exam: Exam, year: number): Round[] {
   const out: Round[] = []; const ofYear = year ? yearIds(exam.id, year) : null; const tail = year ? ` · ${year}` : '';
   const idsOf = (s: string, c: string) => (ofYear ? ofYear[`${s}/${c}`] ?? [] : chapterIds(exam.id, s, c));
   const chapters = exam.subjects.flatMap((s) => s.units.flatMap((u) => u.chapters.map((c) => ({ key: `${s.id}/${c.id}`, s: s.id, c: c.id, cls: exam.class ?? c.class ?? null }))));
   const make = (who: string, label: string, mine: typeof chapters, seed: string) => {
-    const pool = mine.flatMap((c) => idsOf(c.s, c.c));
+    const of = new Map<string, string>(); const pool = mine.flatMap((c) => { const l = idsOf(c.s, c.c); for (const id of l) of.set(id, c.key); return l; });
     if (pool.length < ROUND * 2) return;
-    const rnd = seeded(`${todayKey()}|${exam.id}|${seed}${year ? `|${year}` : ''}`); const pick = new Set<string>();
+    const rnd = seeded(`${todayKey()}|${exam.id}|${listLang(exam.id) === 'hindi' ? 'hi|' : ''}${seed}${year ? `|${year}` : ''}`); const pick = new Set<string>();
     for (let i = 0; i < 400 && pick.size < ROUND + 6; i++) pick.add(pool[Math.floor(rnd() * pool.length)]);   // a few spare, in case one has no answer key
-    out.push({ exam, who: who + tail, label: label + tail, keys: mine.map((c) => c.key), ids: [...pick] });
+    out.push({ exam, who: who + tail, label: label + tail, keys: mine.map((c) => c.key), ids: [...pick], of });
   };
   const classes = [...new Set(chapters.map((c) => c.cls))].filter((c): c is number => c != null).sort();
   if (classes.length) for (const cls of classes) make(`Class ${cls}`, `Class ${cls} × ${exam.name}`, chapters.filter((c) => c.cls === cls), String(cls));
@@ -39,6 +41,13 @@ function rounds(exam: Exam, year: number): Round[] {
     for (const s of exam.subjects.filter((x) => x.id !== 'mixed').sort((a, b) => size(b.id) - size(a.id)).slice(0, 7)) make(s.name, `${s.name} × ${exam.name}`, chapters.filter((c) => c.s === s.id), s.id);
   }
   return out;
+}
+
+/** Time left until midnight, when the next round opens. */
+function Countdown() {
+  const left = () => { const n = new Date(); return Math.max(0, Math.floor((new Date(n.getFullYear(), n.getMonth(), n.getDate() + 1).getTime() - n.getTime()) / 1000)); };
+  const [s, set] = useState(left); useEffect(() => { const t = setInterval(() => set(left()), 1000); return () => clearInterval(t); }, []);
+  const p = (x: number) => String(x).padStart(2, '0'); return <b role="timer">{p(Math.floor(s / 3600))}:{p(Math.floor(s / 60) % 60)}:{p(s % 60)}</b>;
 }
 
 export function Party() {
@@ -60,30 +69,44 @@ export function Party() {
   };
   const board = [...mine].sort((a, b) => b.marks / (b.maxMarks || 1) - a.marks / (a.maxMarks || 1) || a.timeTaken - b.timeTaken).slice(0, 10);
   // Display only (no new data): today's progress for the hero, and a saved round's title split into its name and its day.
-  const playedCount = all.filter((r) => playedToday(r.label)).length;
+  // Everything that invites a student in is true and theirs: today's chapters, their own best, their own week.
+  const names = new Map<string, string>(exam.subjects.flatMap((x) => x.units.flatMap((u) => u.chapters.map((c) => [`${x.id}/${c.id}`, c.name] as const))));
+  const inside = all[0] ? [...new Set(all[0].ids.slice(0, ROUND).map((id) => names.get(all[0].of.get(id) ?? '')).filter((x): x is string => !!x))] : [];
+  const toBeat = all[0] && best(all[0].label);
+  const playedOn = new Set(mine.map((r) => r.title.slice(r.title.lastIndexOf(' · ') + 3)));
+  const week = Array.from({ length: 7 }, (_, i) => { const d = new Date(Date.now() - (6 - i) * 86400000); return { key: todayKey(d), label: 'SMTWTFS'[d.getDay()], on: playedOn.has(todayKey(d)), now: i === 6 }; });
+  let run = 0; for (let i = 0; i < 400; i++) { if (playedOn.has(todayKey(new Date(Date.now() - i * 86400000)))) run++; else if (i > 0) break; }
+  const dare = `${toBeat ? `I got ${toBeat.marks}/${toBeat.maxMarks} in` : 'Join me in'} the ${exam.name} PYQ Party. Ten questions, same for everyone today. Can you beat me? https://yespyq.com/pyq-party`;
   const dayLabel = new Date().toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short' });
   const parts = (title: string) => { const t = title.replace(`${TAG} · `, ''); const cut = t.lastIndexOf(' · '); const day = cut > 0 ? t.slice(cut + 3) : ''; const d = /^\d{4}-\d{2}-\d{2}$/.test(day) ? new Date(`${day}T00:00:00`) : null; return { name: cut > 0 ? t.slice(0, cut) : t, day: d ? d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) : day }; };
   return (
     <div className="party">
       <header className="party-hero">
-        <div className="party-hero-main"><span className="eyebrow"><i className="live-dot" />New round every day</span><Meta {...T.page.party} /><h1 className="party-logo-h"><PartyLogo /></h1><h2 className="party-sub">Ten questions. One shot a day. Can you beat yesterday?</h2><p>Every day a fresh round of {isPracticeSet(exam) ? `${exam.name} questions` : `real ${exam.name} previous-year questions`}, the same ten for every student. Play it in minutes, see your score, and come back tomorrow.</p>
-          <ul className="party-points"><li><Icon name="clock" size={15} />Done in {fmtDur(ROUND * (exam.secondsPerQuestion ?? 120))}</li><li><Icon name="check" size={15} />Worked solution for every question</li><li><Icon name="fire" size={15} />Your best score and streak saved</li></ul>
-          {all[0] && <button className="btn party-play" onClick={() => start(all[0])}><Icon name="play" />{playedToday(all[0].label) ? 'Play again' : "Play today's round"}</button>}</div>
+        <div className="party-hero-main"><Meta {...T.page.party} /><h1 className="party-logo-h"><PartyLogo /></h1>
+          <h2 className="party-sub">{toBeat ? `Your best is ${toBeat.marks}/${toBeat.maxMarks}. Beat it today.` : `Ten ${exam.name} questions. Can you get all ten?`}</h2>
+          {inside.length > 0 && <p className="party-inside"><span>In today’s round</span>{inside.slice(0, 5).map((c) => <b key={c}>{c}</b>)}{inside.length > 5 && <b>+{inside.length - 5} more</b>}</p>}
+          <div className="party-cta">{all[0] && <button className="btn party-play" onClick={() => start(all[0])}><Icon name="play" />{playedToday(all[0].label) ? 'Play again' : "Play today's round"}</button>}
+            <a className="btn party-dare" href={`https://wa.me/?text=${encodeURIComponent(dare)}`} target="_blank" rel="noreferrer">Challenge a friend</a></div>
+          <p className="party-fine">About {fmtDur(ROUND * (exam.secondsPerQuestion ?? 120))} · no sign-up · everyone gets the same ten</p></div>
         {all.length > 0 && (
           <div className="party-today">
             <span className="party-today-day">{dayLabel}</span>
-            <span className="party-today-n"><b>{playedCount}</b><i>/{all.length}</i></span>
-            <span className="party-today-label">rounds played today</span>
-            <span className="party-today-pips" aria-hidden="true">{all.map((r) => <i key={r.label} className={playedToday(r.label) ? 'on' : ''} />)}</span>
+            <span className="party-clock"><i>New round in</i><Countdown /></span>
+            <span className="party-week" aria-label="Days you played this week">{week.map((d) => <i key={d.key} className={`${d.on ? 'on' : ''}${d.now ? ' now' : ''}`}>{d.on ? <Icon name="check" size={13} /> : d.label}</i>)}</span>
+            <span className="party-today-label">{run > 0 ? `${run}-day streak${week[6].on ? '' : '. Play today to keep it.'}` : 'Play today to start a streak.'}</span>
           </div>
         )}
       </header>
-      <div className="party-pick" role="group" aria-label="Rounds for"><span>Rounds for</span><div className="party-pick-list">{popular.map((e) => <button key={e.id} className={e.id === exam.id ? 'on' : ''} aria-pressed={e.id === exam.id} onClick={() => setExamId(e.id)}>{e.name}</button>)}{!popular.some((e) => e.id === exam.id) && <button className="on" aria-pressed="true">{exam.name}</button>}</div><i>More exams in the picker at the top</i></div>
-      <div className="party-year"><YearSelect examId={exam.id} value={year} onChange={setYear} /></div>
-      {all.length === 0 && <p className="muted party-none">{exam.name} does not have enough questions for a daily round yet. Pick another exam above.</p>}
-      {all.length > 0 && <div className="party-join"><i className="live-dot" /><span><b>Today’s {exam.name} party is open.</b> Every student preparing for {exam.name} gets these same rounds today. Join in, then come back tomorrow for a new set.</span></div>}
-      <PassStrip place="party" text="Play every round, any year" />
       <LiveStrip />
+      <ul className="party-trust">
+        <li><b>{(site.exams[exam.id]?.total ?? 0).toLocaleString('en-IN')}</b>{exam.name} questions to draw from</li>
+        {site.exams[exam.id]?.minYear && !isPracticeSet(exam) ? <li><b>{site.exams[exam.id].minYear} to {site.exams[exam.id].maxYear}</b>real past papers</li> : <li><b>{all.length}</b>rounds a day</li>}
+        <li><b>10 of 10</b>come with a worked solution</li>
+      </ul>
+      <div className="party-pick" role="group" aria-label="Rounds for"><span>Rounds for</span><div className="party-pick-list">{popular.map((e) => <button key={e.id} className={e.id === exam.id ? 'on' : ''} aria-pressed={e.id === exam.id} onClick={() => setExamId(e.id)}>{e.name}</button>)}{!popular.some((e) => e.id === exam.id) && <button className="on" aria-pressed="true">{exam.name}</button>}</div><i>More exams in the picker at the top</i></div>
+      <div className="list-tools"><LangSelect examId={exam.id} /><YearSelect examId={exam.id} value={year} onChange={setYear} /></div>
+      {all.length === 0 && <p className="muted party-none">{exam.name} does not have enough questions for a daily round yet. Pick another exam above.</p>}
+      <PassStrip place="party" text="Play every round, any year" />
       {all[0] && <StudentBoard key={all[0].label} round={all[0].label} label={all[0].who} day={today} mine={mine.filter((r) => r.title === `${TAG} · ${all[0].label} · ${today}`).sort((a, b) => a.date - b.date)[0]} />}
       <section className="card party-board">
         <div className="party-board-head"><h2>Your leaderboard</h2><span className="muted small">Your own rounds on this device. {apiReady ? '' : 'A board across all students is coming with sign-in.'}</span></div>

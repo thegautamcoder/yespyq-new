@@ -53,4 +53,4 @@ Check the marking rules in the notification and practise with them. If there is 
 
 ## Try it now
 
-Start with a reasoning set from the [chapter tests](/tests), writing the claim and the reason for every argument question. On busy school days, one round of [PYQ Party](/pyq-party/party) will at least keep your habit of quick reading alive.
+Start with a reasoning set from the [chapter tests](/tests), writing the claim and the reason for every argument question. On busy school days, one round of [PYQ Party](/pyq-party) will at least keep your habit of quick reading alive.

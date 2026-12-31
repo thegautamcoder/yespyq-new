@@ -15,8 +15,9 @@ import { Login, Room } from './pages/room';
 import { BlogIndex, BlogPostPage } from './pages/Blog';
 import { About, Privacy, Terms } from './pages/Info';
 import { PassPrompt } from './components/Pass';
+import { useStore } from './lib/store';
 import PrintPage from './pages/Print';
-import { BookReader, BookShelf } from './pages/Book';
+import { BookIndex, BookReader, BookShelf } from './pages/Book';
 
 /** The practice area used to live at /room: old links and bookmarks land on the same screen under /pyq-party. */
 function OldRoom() { const l = useLocation(); return <Navigate to={l.pathname.replace(/^\/room/, '/pyq-party') + l.search} replace />; }
@@ -24,10 +25,11 @@ function OldRoom() { const l = useLocation(); return <Navigate to={l.pathname.re
 function OldTests() { const l = useLocation(); return <Navigate to={l.pathname.replace(/^\/test-series/, '/tests') + l.search} replace />; }
 
 export default function App() {
+  const [qlang] = useStore<string>('qlang', 'english');     // a new language redraws every list
   return (
     <Layout>
       <PassPrompt />
-      <Suspense fallback={<div className="page page-loading" role="status" aria-label="Loading"><span /><span /><span /></div>}>
+      <Suspense key={qlang} fallback={<div className="page page-loading" role="status" aria-label="Loading"><span /><span /><span /></div>}>
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/search" element={<SearchPage />} />
@@ -59,7 +61,8 @@ export default function App() {
         <Route path="/print-pyq" element={<PrintPage />} />
         <Route path="/pyq-book" element={<BookShelf />} />
         <Route path="/pyq-book/:exam" element={<BookShelf />} />
-        <Route path="/pyq-book/:exam/:book" element={<BookReader />} />
+        <Route path="/pyq-book/:exam/:book" element={<BookIndex />} />
+        <Route path="/pyq-book/:exam/:book/:sec" element={<BookReader />} />
         <Route path="/print" element={<Navigate to={`/print-pyq${window.location.search}`} replace />} />
         <Route path="/qc" element={<QcPage />} />
         <Route path="/credits" element={<Credits />} />

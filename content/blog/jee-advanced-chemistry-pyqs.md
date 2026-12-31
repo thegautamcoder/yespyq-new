@@ -49,4 +49,4 @@ After every practice paper, list the Chemistry questions you lost and mark each 
 
 ## Try it now
 
-Begin with an organic chapter from the [chapter tests](/tests) and write every intermediate in full. To keep facts from slipping away between longer sessions, use the daily round at [PYQ Party](/pyq-party/party).
+Begin with an organic chapter from the [chapter tests](/tests) and write every intermediate in full. To keep facts from slipping away between longer sessions, use the daily round at [PYQ Party](/pyq-party).

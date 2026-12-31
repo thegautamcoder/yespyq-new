@@ -54,4 +54,4 @@ Clearing the written exam leads to the Services Selection Board interview, which
 
 ## Try it now
 
-Attempt one maths chapter from this month's school syllabus in the [chapter tests](/tests). For GAT, play a daily round of [PYQ Party](/pyq-party/party) and write down each new fact you meet.
+Attempt one maths chapter from this month's school syllabus in the [chapter tests](/tests). For GAT, play a daily round of [PYQ Party](/pyq-party) and write down each new fact you meet.

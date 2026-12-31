@@ -8,6 +8,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom';
 import { examBooks, examHasContent, getExam, getQuestions, type Book, isPracticeSet } from '../data';
 import { ExamSelect } from '../components/ExamSelect';
 import { ExamLogo } from '../components/ExamLogo';
+import { LangSelect } from '../components/LangSelect';
 import { PassStrip } from '../components/Pass';
 import { Breadcrumb, Icon, PdfButton } from '../components/ui';
 import { QuestionCard } from '../components/QuestionCard';
@@ -17,27 +18,26 @@ import { NotFound } from './Exam';
 import './book.css';
 
 const PER = 10;
-/** The big mark on a cover: a year, a count, or a sign for the subject. */
-const SIGNS: [RegExp, string][] = [[/math|quant|numerical ability|arithmetic/i, 'π'], [/physics/i, 'λ'], [/chemis/i, 'H₂O'], [/biolog|botany|zoolog|life/i, 'DNA'], [/english|language|comprehension/i, 'Aa'], [/hindi/i, 'अ'], [/sanskrit/i, 'ॐ'], [/reason|logic|intelligence/i, '?!'], [/computer|programming/i, '</>'], [/econom|commerce|account|financ|bank/i, '₹'], [/histor/i, '1857'], [/geograph|environment/i, 'N↑'], [/polit|civic|constitution|law|legal/i, '§'], [/general|awareness|knowledge|studies|gk/i, 'GK'], [/pedagog|child|teaching/i, 'ABC']];
-function mark(b: Book): string {
-  const y = /^pyqs-(\d{4})$/.exec(b.id); if (y) return y[1];
-  const fixed: Record<string, string> = { 'must-do': '100', 'top-500': '500', 'last-5-years': '5', 'numerical-only': '123', 'multi-correct': '✓✓', 'hard-ones': '★', 'quick-ones': '»', 'long-ones': '¶', 'easy-ones': 'A+', 'single-correct': '✓', classics: 'Old', 'year-not-tagged': '#' };
-  if (fixed[b.id]) return fixed[b.id];
-  const c = /^class-(\d+)$/.exec(b.id); if (c) return c[1];
-  return SIGNS.find(([r]) => r.test(b.title))?.[1] ?? b.title.trim().charAt(0).toUpperCase();
+/** Splits a title into two to four poster lines of similar length, so each can fill the width of the cover. */
+function lines(title: string): string[] {
+  const words = title.replace(/\s+/g, ' ').trim().split(' '); const longest = Math.max(...words.map((w) => w.length)); const fit = Math.max(longest, Math.ceil(title.length / (title.length > 22 ? 3 : 2)), 4); const out: string[] = [];
+  for (const w of words) { const last = out[out.length - 1]; if (last && (last + ' ' + w).length <= fit) out[out.length - 1] = `${last} ${w}`; else out.push(w); }
+  return out.length > 4 ? [...out.slice(0, 3), out.slice(3).join(' ')] : out;
 }
+/** One line of the cover is lit: the one with a number in it, else the longest word. */
+const lit = (l: string[]) => { const n = l.findIndex((x) => /\d/.test(x)); return n >= 0 ? n : l.reduce((b, x, i) => (x.length > l[b].length ? i : b), 0); };
 function Cover({ b, n, exam, done, big }: { b: Book; n: number; exam: string; done: number; big?: boolean }) {
-  const m = mark(b); const len = [...m].length;
+  // each line fills the width; if the stack is then too tall for the cover, all of it shrinks together
+  const l = lines(b.title); const on = lit(l); const size = l.map((x) => Math.min(.42, 1.58 / Math.max(x.length, 3))); const tall = size.reduce((a, x) => a + x * 1.12, 0); const k = Math.min(1, .98 / tall);
   return (
     <span className={`bk3 pal${n % 8} art${(n * 3 + Math.floor(n / 8)) % 5}${big ? ' big' : ''}`}>
       <span className="bk3-pages" aria-hidden="true" />
       <span className="bk3-front">
         <span className="bk3-art" aria-hidden="true" />
-        <span className={`bk3-mark l${Math.min(len, 5)}`} aria-hidden="true">{m}</span>
         <span className="bk3-hinge" aria-hidden="true" />
-        <i>{exam}</i>
-        <b>{b.title}</b>
-        <span className="bk3-foot"><span>{b.ids.length} questions</span><span className="bk3-brand">PYQ Book</span></span>
+        <span className="bk3-top"><i>{exam}</i><em>PYQ Book</em></span>
+        <b className="bk3-title">{l.map((x, i) => <span key={i} className={i === on ? 'on' : ''} style={{ fontSize: `calc(var(--w) * ${(size[i] * k).toFixed(3)})` }}>{x}</span>)}</b>
+        <span className="bk3-foot">{b.ids.length} Qs with solutions</span>
       </span>
       {done > 0 && <span className="bk3-ribbon" title={`${done} solved`}>{Math.round((done / b.ids.length) * 100)}%</span>}
     </span>
@@ -85,7 +85,7 @@ export function BookShelf() {
             <span className="bk-logo" aria-label="PYQ Book"><span className="bk-logo-book" aria-hidden="true"><i /><i /><i /></span><b>PYQ</b><em>Book</em></span>
             <Meta {...T.books(exam)} /><h1>Your {exam.name} bookshelf. <em>Already sorted for you.</em></h1>
             <p>{books.length} ready-made books of {isPracticeSet(exam) ? 'practice questions' : 'real past questions'}. Open one, solve inside it, and print it when you want paper.</p>
-            <div className="bk-for"><ExamSelect value={exam.id} onChange={pick} label="Bookshelf for" />{books[0] && <Link className="btn bk-open" to={`/pyq-book/${exam.id}/${books[0].id}`}>Open {books[0].title}</Link>}</div>
+            <div className="bk-for"><ExamSelect value={exam.id} onChange={pick} label="Bookshelf for" /><LangSelect examId={exam.id} />{books[0] && <Link className="btn bk-open" to={`/pyq-book/${exam.id}/${books[0].id}`}>Open {books[0].title}</Link>}</div>
             <p className="bk-hero-note">{inBooks.toLocaleString('en-IN')} questions, every one with a solution{opened.length ? ` · ${opened.length} book${opened.length === 1 ? '' : 's'} started` : ''}</p>
           </div>
           <div className="bk-fan">{books.slice(0, 3).map((b) => <Link key={b.id} to={`/pyq-book/${exam.id}/${b.id}`} aria-label={`Open ${b.title}`}><Cover b={b} n={order.indexOf(b)} exam={exam.name} done={chapterProgress(solved, b.ids).done} big /></Link>)}</div>
@@ -101,51 +101,81 @@ export function BookShelf() {
   );
 }
 
-export function BookReader() {
-  const { exam: examId, book: bookId } = useParams(); const nav = useNavigate();
-  const exam = getExam(examId); const { solved } = useProgress();
+/** The open book everything below works with: its index lines with where each starts, how far the student is, and where to carry on. */
+function useBook() {
+  const { exam: examId, book: bookId } = useParams(); const exam = getExam(examId); const { solved } = useProgress();
   const [pages, setPages] = useStore<Record<string, number>>('book:page', {});
-  if (!exam || !examHasContent(exam)) return <NotFound what="book" />;
-  const books = examBooks(exam.id); const book = books.find((b) => b.id === bookId);
-  if (!book) return <NotFound what="book" />;
-  const key = `${exam.id}/${book.id}`; const total = Math.ceil(book.ids.length / PER); const page = Math.min(Math.max(0, pages[key] ?? 0), total - 1);
-  const ids = book.ids.slice(page * PER, page * PER + PER); const qs = getQuestions(ids);
-  const p = chapterProgress(solved, book.ids);
-  const go = (n: number) => { setPages({ ...pages, [key]: n }); window.scrollTo(0, 0); };
-  const firstOpen = book.ids.findIndex((i) => !(i in solved));
-  const from = page * PER + 1; const to = Math.min(book.ids.length, from + PER - 1);
+  const books = exam && examHasContent(exam) ? examBooks(exam.id) : []; const book = books.find((b) => b.id === bookId);
+  if (!exam || !book) return null;
+  let at = 0, folio = 1; const secs = book.secs.map(([title, count, group], i) => { const ids = book.ids.slice(at, at + count); const s = { i, title, group, ids, from: at + 1, page: folio, pages: Math.ceil(count / PER), done: ids.filter((x) => x in solved).length }; at += count; folio += s.pages; return s; });
+  const open = book.ids.findIndex((x) => !(x in solved)); const next = open < 0 ? null : secs.find((s) => open < s.from - 1 + s.ids.length)!;
+  const url = (sec?: number) => `/pyq-book/${exam.id}/${book.id}${sec == null ? '' : `/${sec + 1}`}`;
+  const pageOf = (s: { i: number; pages: number }) => Math.min(Math.max(0, pages[`${exam.id}/${book.id}/${s.i}`] ?? 0), s.pages - 1);
+  const setPage = (i: number, page: number) => setPages({ ...pages, [`${exam.id}/${book.id}/${i}`]: page });
+  return { exam, book, secs, total: folio - 1, next, openAt: open, url, pageOf, setPage, n: sorted(books).flatMap((x) => x.list).indexOf(book), p: chapterProgress(solved, book.ids) };
+}
+
+/** Cover first, then the title page and the index. Questions open only from here. */
+export function BookIndex() {
+  const x = useBook(); const nav = useNavigate();
+  if (!x) return <NotFound what="book" />;
+  const { exam, book, secs, total, next, openAt, url, setPage, p } = x;
+  const start = () => { if (!next) return nav(url(0)); setPage(next.i, Math.floor((openAt - (next.from - 1)) / PER)); nav(url(next.i)); };
+  return (
+    <div className="page bk-open-page">
+      <Meta title={`${book.title}: ${exam.name} PYQ Book | YesPYQ`} desc={`${book.sub}. ${book.ids.length} questions with solutions.`} />
+      <Breadcrumb items={[{ label: 'PYQ Book', to: `/pyq-book/${exam.id}` }, { label: book.title }]} />
+      <div className="bk-spread" key={book.id}>
+        <div className="bk-flip" aria-hidden="true"><Cover b={book} n={x.n} exam={exam.name} done={0} big /></div>
+        <section className="bk-leaf left">
+          <span className="bk-mini"><Cover b={book} n={x.n} exam={exam.name} done={0} /></span>
+          <span className="bk-exam"><ExamLogo exam={exam} size={30} className="ready" />{exam.name}</span>
+          <h1>{book.title}</h1>
+          <p className="bk-sub">{book.sub}</p>
+          <span className="bk-orn" aria-hidden="true" />
+          <p className="bk-nums"><b>{book.ids.length}</b> questions · <b>{secs.length}</b> {secs.length === 1 ? 'section' : 'sections'} · <b>{total}</b> pages</p>
+          <div className="bk-read">
+            <button className="btn bk-start" onClick={start}>{p.done === 0 ? 'Start reading' : next ? 'Continue reading' : 'Read again'}<Icon name="chevron" size={16} /></button>
+            {p.done > 0 && <span className="bk-prog"><i style={{ width: `${(p.done / book.ids.length) * 100}%` }} /></span>}
+            <span className="bk-small">{p.done > 0 ? `${p.done} solved, ${p.right} right${next ? ` · next: ${next.title}` : ''}` : 'Solutions are on every page. Answer first, then check.'}</span>
+          </div>
+          <PdfButton questions={() => getQuestions(book.ids.slice(0, 200))} label={book.ids.length > 200 ? 'Print the first 200' : 'Print this book'} what={`${exam.name} ${book.title}`} className="bk-print" />
+        </section>
+        <section className="bk-leaf right">
+          <h2>Index</h2>
+          <ol className="bk-index">{secs.map((s, i) => (
+            <li key={s.i}>{s.group && s.group !== secs[i - 1]?.group && <h3>{s.group}</h3>}
+              <Link to={url(s.i)}><span className="bk-in-n">{s.i + 1}</span><span className="bk-in-t">{s.title}<small>{s.ids.length} question{s.ids.length === 1 ? '' : 's'}{s.done ? ` · ${s.done === s.ids.length ? 'finished' : `${s.done} solved`}` : ''}</small></span><span className="bk-dots" aria-hidden="true" />{s.done === s.ids.length ? <Icon name="check" size={16} /> : null}<span className="bk-in-p">{s.page}</span></Link>
+            </li>
+          ))}</ol>
+        </section>
+      </div>
+    </div>
+  );
+}
+
+export function BookReader() {
+  const x = useBook(); const nav = useNavigate(); const { sec } = useParams(); const [turn, setTurn] = useState('');
+  if (!x) return <NotFound what="book" />;
+  const { exam, book, secs, total, url, pageOf, setPage } = x; const s = secs[Number(sec) - 1];
+  if (!s) return <NotFound what="book section" />;
+  const page = pageOf(s); const ids = s.ids.slice(page * PER, page * PER + PER); const qs = getQuestions(ids); const prev = secs[s.i - 1], after = secs[s.i + 1];
+  const go = (n: number) => { setTurn(n > page ? 'fwd' : 'back'); setPage(s.i, n); window.scrollTo(0, 0); };
+  const open = (t: typeof s, last = false) => { setTurn(last ? 'back' : 'fwd'); setPage(t.i, last ? t.pages - 1 : 0); nav(url(t.i)); };
+  const first = page === 0 && !prev; const end = page === s.pages - 1 && !after;
   return (
     <div className="page bk-reader">
-      <Breadcrumb items={[{ label: 'PYQ Book', to: `/pyq-book/${exam.id}` }, { label: book.title }]} />
-      <header className="bk-desk">
-        <Cover b={book} n={sorted(books).flatMap((x) => x.list).indexOf(book)} exam={exam.name} done={p.done} big />
-        <div className="bk-desk-info">
-          <span className="bk-kicker">{exam.name} · PYQ Book</span>
-          <Meta title={`${book.title}: ${exam.name} PYQ Book | YesPYQ`} desc={`${book.sub}. ${book.ids.length} questions with solutions.`} /><h1>{book.title}</h1>
-          <p>{book.sub}</p>
-          <div className="bk-desk-facts"><span><b>{book.ids.length}</b>questions</span><span><b>{total}</b>pages</span><span><b>{p.done}</b>solved</span><span><b>{p.right}</b>right</span></div>
-          <div className="bk-bar"><span style={{ width: `${(p.done / book.ids.length) * 100}%` }} /></div>
-          <div className="bk-desk-acts">
-            {firstOpen >= 0 && Math.floor(firstOpen / PER) !== page && <button className="btn primary" onClick={() => go(Math.floor(firstOpen / PER))}><Icon name="bolt" />Continue where you left</button>}
-            <PdfButton questions={() => qs} label="Print this page" what={`${exam.name} ${book.title} (page ${page + 1})`} className="btn" />
-            <PdfButton questions={() => getQuestions(book.ids.slice(0, 200))} label={book.ids.length > 200 ? 'Print first 200' : 'Print the book'} what={`${exam.name} ${book.title}`} className="btn" />
-          </div>
-        </div>
-      </header>
-      <details className="bk-toc">
-        <summary>Contents · jump to a page</summary>
-        <div className="bk-toc-grid">{Array.from({ length: total }, (_, n) => { const part = book.ids.slice(n * PER, n * PER + PER); const d = part.filter((i) => i in solved).length; return (
-          <button key={n} className={`${n === page ? 'on' : ''}${d === part.length ? ' done' : d ? ' part' : ''}`} onClick={() => go(n)} title={`Questions ${n * PER + 1} to ${n * PER + part.length}: ${d} solved`}>{n + 1}</button>
-        ); })}</div>
-      </details>
-      <article className="bk-paper">
+      <Meta title={`${s.title} · ${book.title} | YesPYQ`} desc={`${s.ids.length} questions from ${s.title} in ${book.title}, ${exam.name}.`} />
+      <div className="bk-bar2"><Link to={url()} className="bk-toindex"><Icon name="list" size={16} />Index</Link><span className="bk-where"><b>{book.title}</b><i>{exam.name}</i></span><PdfButton questions={() => qs} label="Print page" what={`${exam.name} ${book.title}, ${s.title}`} className="bk-toindex" /></div>
+      <article className={`bk-paper ${turn}`} key={`${s.i}-${page}`}>
         <span className="bk-paper-ribbon" aria-hidden="true" />
-        <div className="bk-paper-head"><span>{book.title}</span><span>{exam.name} · Questions {from} to {to}</span></div>
+        <div className="bk-paper-head"><span>{book.title}</span><span>{s.group || exam.name}</span></div>
+        {page === 0 ? <header className="bk-chap"><span>Section {s.i + 1}</span><h1>{s.title}</h1><p>{s.ids.length} question{s.ids.length === 1 ? '' : 's'}{s.done ? ` · ${s.done} solved` : ''}</p></header> : <h1 className="sr-only">{s.title}</h1>}
         <div className="qstack">{qs.map((q, i) => <QuestionCard key={q.id} q={q} number={page * PER + i + 1} />)}</div>
         <div className="bk-paper-foot">
-          <button className="bk-turn" disabled={page === 0} onClick={() => go(page - 1)}>← Turn back</button>
-          <span className="bk-folio">{page + 1}<i>of {total}</i></span>
-          {page < total - 1 ? <button className="bk-turn next" onClick={() => go(page + 1)}>Turn the page →</button> : <button className="bk-turn next" onClick={() => nav(`/pyq-book/${exam.id}`)}>Close the book</button>}
+          <button className="bk-turn" disabled={first} onClick={() => (page > 0 ? go(page - 1) : open(prev, true))}>← Back</button>
+          <span className="bk-folio">{s.page + page}<i>of {total}</i></span>
+          {end ? <button className="bk-turn next" onClick={() => nav(url())}>Close the book</button> : <button className="bk-turn next" onClick={() => (page < s.pages - 1 ? go(page + 1) : open(after))}>{page < s.pages - 1 ? 'Turn the page →' : 'Next section →'}</button>}
         </div>
       </article>
     </div>

@@ -28,7 +28,7 @@ export default function QuestionPage() {
   useEffect(() => { const el = navRef.current?.querySelector('.here') as HTMLElement | null; if (el && navRef.current) navRef.current.scrollLeft = Math.max(0, el.offsetLeft - 60); }, [q?.id]);
   if (!q || !exam || !subject || !chapter) return <NotFound what="question" />;
   if (loc.pathname !== questionUrl(q)) return <Navigate to={questionUrl(q) + loc.search} replace />; // one address per question; old links land here
-  const all = chapterQuestions(exam.id, subject.id, chapter.id);
+  const mineLang = chapterQuestions(exam.id, subject.id, chapter.id); const all = mineLang.some((x) => x.id === q.id) ? mineLang : chapterQuestions(exam.id, subject.id, chapter.id, true);     // a direct link always opens
   const idx = all.findIndex((x) => x.id === q.id);
   const page = Math.floor(idx / PER_PAGE);
   const pages = Math.ceil(all.length / PER_PAGE);

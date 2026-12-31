@@ -90,24 +90,24 @@ export function Login() {
   );
 }
 
+// The daily party is the front door. Everything a student keeps comes after it, their numbers near the end.
 const NAV = [
-  { to: '/pyq-party', label: 'Dashboard', short: 'Home', icon: 'home', end: true },
-  { to: '/pyq-party/party', label: 'Daily rounds', short: 'Rounds', icon: 'bolt' },
+  { to: '/pyq-party', label: 'Daily PYQ Party', short: 'Party', icon: 'bolt', end: true },
   { to: '/pyq-party/builder', label: 'Create a test', short: 'Create', icon: 'plus' },
-  { to: '/pyq-party/history', label: 'My tests', short: 'Tests', icon: 'chart' },
+  { to: '/pyq-party/history', label: 'My tests', short: 'Tests', icon: 'doc' },
   { to: '/pyq-party/bookmarks', label: 'Bookmarks', short: 'Saved', icon: 'bookmark' },
   { to: '/pyq-party/notes', label: 'Notes', short: 'Notes', icon: 'note' },
-  { to: '/pyq-party/goals', label: 'Daily goals', short: 'Goals', icon: 'target' },
+  { to: '/pyq-party/dashboard', label: 'My progress', short: 'Progress', icon: 'chart' },
   { to: '/pyq-party/settings', label: 'Settings', short: 'Settings', icon: 'gear' },
 ];
 function Shell({ user, children }: { user: User; children: ReactNode }) {
   const [exam, setExam] = useRoomExam();
-  const loginUrl = useLoginUrl();
+  const loginUrl = useLoginUrl(); const at = useLocation().pathname.replace(/\/$/, '');     // the host may add a slash at the end
   return (
     <div className="rm-shell">
       <nav className="rm-nav" aria-label="PYQ Party">
         <div className="rm-nav-title"><PartyLogo small /></div>
-        {NAV.map((n) => <NavLink key={n.to} to={n.to} end={n.end} className="rm-nav-link"><Icon name={n.icon} /><span className="rm-nav-full">{n.label}</span><span className="rm-nav-short">{n.short}</span></NavLink>)}
+        {NAV.map((n) => <NavLink key={n.to} to={n.to} end={n.end} className={({ isActive }) => `rm-nav-link${isActive || (n.end && at === n.to) ? ' active' : ''}`}><Icon name={n.icon} /><span className="rm-nav-full">{n.label}</span><span className="rm-nav-short">{n.short}</span></NavLink>)}
       </nav>
       <div className="rm-main">
         <div className="rm-top">
@@ -133,15 +133,16 @@ export function Room() {
       <Route path="*" element={
         <Shell user={user}>
           <Routes>
-            <Route index element={<Dashboard user={user} />} />
+            <Route index element={<Party />} />
+            <Route path="dashboard" element={<Dashboard user={user} />} />
             <Route path="builder" element={<Builder />} />
             <Route path="history" element={<History />} />
             <Route path="bookmarks" element={<Bookmarks />} />
             <Route path="notes" element={<Notes />} />
-            <Route path="party" element={<Party />} />
+            <Route path="party" element={<Navigate to="/pyq-party" replace />} />
             <Route path="goals" element={<GoalsPage />} />
             <Route path="settings" element={<Settings />} />
-            <Route path="*" element={<Empty title="That Room page does not exist"><Link to="/pyq-party">Back to dashboard</Link></Empty>} />
+            <Route path="*" element={<Empty title="That Room page does not exist"><Link to="/pyq-party">Back to PYQ Party</Link></Empty>} />
           </Routes>
         </Shell>} />
     </Routes>

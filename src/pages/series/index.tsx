@@ -8,6 +8,7 @@ import { createCustomTest, describeAttempt, savedAttempts } from '../../lib/room
 import { ExamSelect } from '../../components/ExamSelect';
 import { toast, useStore } from '../../lib/store';
 import { PassStrip } from '../../components/Pass';
+import { LangSelect } from '../../components/LangSelect';
 import { YearSelect } from '../../components/YearSelect';
 import { fmtDur, loadAttempt, loadBest, remainingSec, summarise } from '../../lib/test';
 import { Breadcrumb, Icon } from '../../components/ui';
@@ -80,7 +81,7 @@ export function SeriesLanding() {
             <span className="eyebrow"><i className="live-dot" />Free · no sign-up · result in seconds</span>
             <Meta {...T.tests()} /><h1>Real exam pressure, <em>ten questions at a time.</em></h1>
             <p>Timed tests from previous-year and practice questions. Pick one, race the clock, and see exactly where your marks went.</p>
-            <div className="ts3-for"><span>Show tests for</span><ExamSelect value={mine.id} onChange={setRoomExam} label="Show tests for" /><YearSelect examId={mine.id} value={0} min={10} onChange={(y) => nav(`/tests/${mine.id}?year=${y}`)} /></div>
+            <div className="ts3-for"><span>Show tests for</span><ExamSelect value={mine.id} onChange={setRoomExam} label="Show tests for" /><LangSelect examId={mine.id} /><YearSelect examId={mine.id} value={0} min={10} onChange={(y) => nav(`/tests/${mine.id}?year=${y}`)} /></div>
             <div className="ts3-cta">
               {first && <Link className="btn ts3-go" to={first.url}><Icon name="play" />Start a {first.count}-question test</Link>}
               <Link className="btn ts3-ghost" to={`/tests/${mine.id}`}>All {mine.name} tests<Icon name="chevron" size={14} /></Link>
@@ -112,7 +113,7 @@ export function SeriesLanding() {
           <div className="ts3-quick">
             {picks.slice(1).map((t) => <Link key={t.key} to={t.url} className="ts3-q"><span className="ts3-q-ico"><Icon name="target" size={20} /></span><span className="ts3-q-main"><b>{t.name}</b><i>{t.sub} · {t.count} questions · {fmtDur(t.count * pace)}</i></span><strong>Start</strong></Link>)}
             {paper && <Link to={paper.url} className="ts3-q"><span className="ts3-q-ico"><Icon name="doc" size={20} /></span><span className="ts3-q-main"><b>{paper.name}</b><i>Past paper as a test · {paper.count} questions · {fmtDur(paper.count * pace)}</i></span><strong>Start</strong></Link>}
-            <Link to="/pyq-party/party" className="ts3-q party"><span className="ts3-q-ico"><Icon name="bolt" size={20} /></span><span className="ts3-q-main"><b>Today’s PYQ Party round</b><i>10 questions, new every day, same for everyone</i></span><strong>Play</strong></Link>
+            <Link to="/pyq-party" className="ts3-q party"><span className="ts3-q-ico"><Icon name="bolt" size={20} /></span><span className="ts3-q-main"><b>Today’s PYQ Party round</b><i>10 questions, new every day, same for everyone</i></span><strong>Play</strong></Link>
             <Link to="/pyq-party/builder" className="ts3-q"><span className="ts3-q-ico"><Icon name="plus" size={20} /></span><span className="ts3-q-main"><b>Build your own test</b><i>Choose the chapters, the years and the length</i></span><strong>Create</strong></Link>
           </div>
         </section>
@@ -172,7 +173,7 @@ export function SeriesPage() {
         {next && <Link className="btn cp-white" to={next.t.url}><Icon name="play" />{next.st.s === 'open' ? 'Resume' : done.length ? 'Next' : 'Start with'} {next.t.name}</Link>}
       </section>
       <PassStrip place="tests" text="Every test for every exam" />
-      <div className="ts2-bar"><div className="seg ts2-tabs"><button className={tab === 'chapter' ? 'on' : ''} onClick={() => setTab('chapter')}>Chapter tests <span className="count">{n('chapter')}</span></button>{hasPapers(exam) && <button className={tab === 'paper' ? 'on' : ''} onClick={() => setTab('paper')}>Past papers <span className="count">{n('paper')}</span></button>}<button className={tab === 'full' ? 'on' : ''} onClick={() => setTab('full')}>Full mocks</button></div>{tab !== 'full' && <YearSelect examId={exam.id} value={year} min={10} onChange={(y) => setSp(y ? { year: String(y) } : {}, { replace: true })} />}</div>
+      <div className="ts2-bar"><div className="seg ts2-tabs"><button className={tab === 'chapter' ? 'on' : ''} onClick={() => setTab('chapter')}>Chapter tests <span className="count">{n('chapter')}</span></button>{hasPapers(exam) && <button className={tab === 'paper' ? 'on' : ''} onClick={() => setTab('paper')}>Past papers <span className="count">{n('paper')}</span></button>}<button className={tab === 'full' ? 'on' : ''} onClick={() => setTab('full')}>Full mocks</button></div>{tab !== 'full' && <span className="ts2-tools"><LangSelect examId={exam.id} /><YearSelect examId={exam.id} value={year} min={10} onChange={(y) => setSp(y ? { year: String(y) } : {}, { replace: true })} /></span>}</div>
       {year > 0 && tab === 'chapter' ? <YearTests key={year} exam={exam} year={year} start={async (name, ids, count) => {
         const pick = ids.map((id) => ({ id, r: Math.random() })).sort((a, b) => a.r - b.r).slice(0, count).map((x) => x.id);     // choose first, then load only those
         const mixed = await ready(() => getQuestions(pick)); if (!mixed.length) return toast('No questions to test here yet.');

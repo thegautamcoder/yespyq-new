@@ -53,4 +53,4 @@ Wrong answers have a cost in AFCAT, and the exact rule is in the latest notifica
 
 ## Try it now
 
-Use [Create a test](/pyq-party/builder) to join one verbal, one numerical and one reasoning topic, and practise changing gears. For a quicker version of the same habit, try today's round of [PYQ Party](/pyq-party/party).
+Use [Create a test](/pyq-party/builder) to join one verbal, one numerical and one reasoning topic, and practise changing gears. For a quicker version of the same habit, try today's round of [PYQ Party](/pyq-party).

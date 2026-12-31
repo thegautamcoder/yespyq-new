@@ -4,11 +4,12 @@ import { Meta } from '../components/Meta';
 import { T } from '../lib/titles';
 import { useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { LANG_LABEL, TYPE_ORDER, TYPE_SHORT, chaptersQuestions, examHasContent, examIndex, examUrl, getExam, ready, stripHtml, type QType, type Question } from '../data';
+import { chapterIds, listLang, TYPE_ORDER, TYPE_SHORT, chaptersQuestions, examHasContent, examIndex, examUrl, getExam, ready, stripHtml, type QType, type Question } from '../data';
 import { ExamSelect } from '../components/ExamSelect';
 import { Breadcrumb, Icon } from '../components/ui';
 import { printPdf } from '../components/PrintSheet';
 import { toast, useStore } from '../lib/store';
+import { LangSelect } from '../components/LangSelect';
 import { PassStrip } from '../components/Pass';
 import { LiveStrip } from '../components/Live';
 import { countPaper } from '../lib/live';
@@ -24,7 +25,7 @@ export default function PrintPage() {
   const [roomExam] = useStore<string>('room:exam', 'jee-main');
   const [examId, setExamId] = useState(() => live(sp.get('exam')) ?? live(roomExam) ?? 'jee-main');
   const exam = getExam(examId)!;
-  const index = examIndex(exam.id);
+  const index = examIndex(exam.id); const lang = listLang(exam.id);
   const years = [...index.years].sort((a, b) => a - b);
   const [chapters, setChapters] = useState<string[]>([]);
   const [count, setCount] = useState(25);
@@ -32,12 +33,11 @@ export default function PrintPage() {
   const [types, setTypes] = useState<Record<QType, boolean>>({ 'mcq-single': true, 'mcq-multi': true, numerical: true, other: true });
   const [order, setOrder] = useState<Order>('chapter');
   const [include, setInclude] = useState<Include>('solutions');
-  const [lang, setLang] = useState('english');
   const [title, setTitle] = useState(''); const [nameLine, setNameLine] = useState(true);
   const [list, setList] = useState<Question[] | null>(null); const [off, setOff] = useState<Set<string>>(new Set()); const [busy, setBusy] = useState(false);
   const change = <T,>(set: (v: T) => void) => (v: T) => { set(v); setList(null); };       // any change to the recipe clears the built list
-  const pickExam = (id: string) => { setExamId(id); setChapters([]); setFrom(0); setTo(9999); setLang('english'); setList(null); };
-  const n = (key: string) => index.chapters[key]?.ids.length ?? 0;
+  const pickExam = (id: string) => { setExamId(id); setChapters([]); setFrom(0); setTo(9999); setList(null); };
+  const n = (key: string) => { const [a, b] = key.split('/'); return chapterIds(exam.id, a, b).length; };
   const available = chapters.reduce((sum, k) => sum + n(k), 0);
   const toggle = (key: string) => change(setChapters)(chapters.includes(key) ? chapters.filter((k) => k !== key) : [...chapters, key]);
   const nameOf = (key: string) => { const [sid, cid] = key.split('/'); return exam.subjects.find((s) => s.id === sid)?.units.flatMap((u) => u.chapters).find((c) => c.id === cid)?.name ?? cid; };
@@ -67,7 +67,6 @@ export default function PrintPage() {
     countPaper();
     printPdf({ title: title.trim() || autoTitle, subtitle: `${exam.name} · ${chapters.length} chapter${chapters.length === 1 ? '' : 's'} · ${chosen.length} question${chosen.length === 1 ? '' : 's'}`, questions: chosen, solutions: include === 'solutions', answerKey: include === 'key', lang, nameLine });
   };
-  const hasHindi = (exam.languages ?? []).includes('hindi');
   return (
     <div className="page pr-page">
       <header className="l2-band pr-band">
@@ -95,7 +94,7 @@ export default function PrintPage() {
         <div className="pr-form">
           <section className="card pr-step">
             <h2><span>1</span>Exam and chapters<i>{chapters.length} chosen</i></h2>
-            <div className="pr-row"><span className="pr-label">Exam</span><ExamSelect value={exam.id} onChange={pickExam} label="Exam" /><Link className="pr-link" to={examUrl(exam)}>Open {exam.name}</Link></div>
+            <div className="pr-row"><span className="pr-label">Exam</span><ExamSelect value={exam.id} onChange={pickExam} label="Exam" /><LangSelect examId={exam.id} /><Link className="pr-link" to={examUrl(exam)}>Open {exam.name}</Link></div>
             {exam.subjects.map((s, i) => {
               const keys = s.units.flatMap((u) => u.chapters.map((c) => `${s.id}/${c.id}`)).filter((k) => n(k) > 0); const on = keys.filter((k) => chapters.includes(k)).length;
               if (!keys.length) return null;
@@ -130,7 +129,6 @@ export default function PrintPage() {
           <section className="card pr-step">
             <h2><span>3</span>What goes on the paper</h2>
             <div className="pr-row"><span className="pr-label">After the questions</span><div className="seg">{([['solutions', 'Answers and solutions'], ['key', 'Answer key only'], ['none', 'Nothing']] as const).map(([k, l]) => <button key={k} className={include === k ? 'on' : ''} onClick={() => setInclude(k)}>{l}</button>)}</div></div>
-            {hasHindi && <div className="pr-row"><span className="pr-label">Language</span><div className="seg">{['english', 'hindi'].map((l) => <button key={l} className={lang === l ? 'on' : ''} onClick={() => setLang(l)}>{LANG_LABEL[l]}</button>)}</div><span className="muted small">Questions without a Hindi version print in English.</span></div>}
             <details className="pr-more"><summary>Paper title and name line</summary>
             <div className="pr-row"><span className="pr-label">Title</span><input className="input pr-title" value={title} onChange={(e) => setTitle(e.target.value)} placeholder={autoTitle} maxLength={90} aria-label="Title on the paper" /></div>
             <div className="pr-row"><span className="pr-label">Top line</span><label className="pr-tick"><input type="checkbox" checked={nameLine} onChange={(e) => setNameLine(e.target.checked)} />Add a line for name, date and score</label></div>

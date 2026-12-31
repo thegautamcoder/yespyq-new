@@ -11,6 +11,7 @@ import { Ring } from '../components/Momentum';
 import { chapterProgress, useProgress } from '../lib/progress';
 import { writeStore } from '../lib/store';
 import { fmtDur } from '../lib/test';
+import { LangSelect } from '../components/LangSelect';
 import { NotFound } from './Exam';
 import { ExamLogo, PaperTag, photoStyle } from '../components/ExamLogo';
 import './examchapter.css';
@@ -32,7 +33,7 @@ export default function ChapterPage() {
   useEffect(() => { setType('all'); setTopic(null); setYear(null); setLimit(STEP); setAllTopics(false); }, [chapterId]);
   useEffect(() => { setLimit(STEP); }, [type, topic, year]);
   if (!exam || exam.group !== group || !subject || !chapter) return <NotFound what="chapter" />;
-  const qs = chapterQuestions(exam.id, subject.id, chapter.id);
+  const qs = chapterQuestions(exam.id, subject.id, chapter.id); const other = qs.length ? 0 : chapterQuestions(exam.id, subject.id, chapter.id, true).length;
   const st = chapterStats(exam.id, subject.id, chapter.id);
   const pace = exam.secondsPerQuestion ?? 120;
   const cp = chapterProgress(prog.solved, qs.map((q) => q.id));
@@ -48,7 +49,7 @@ export default function ChapterPage() {
   const topicsAll = [...byTopic].map(([t, x]) => ({ t, ...x })); const manyTopics = topicsAll.length > 18;
   const topics = manyTopics && !allTopics ? [...topicsAll].sort((a, b) => b.n - a.n).slice(0, 14) : topicsAll;
   const matching = qs.filter((q) => (type === 'all' || q.type === type) && (!topic || q.topic === topic) && (year == null || (year === 'none' ? !q.year : q.year === year)));
-  const yearChips = st.years.filter((y) => y.questions > 0); const undatedCount = qs.filter((q) => !q.year).length;
+  const inYear = new Map<number, number>(); for (const q of qs) if (q.year) inYear.set(q.year, (inYear.get(q.year) ?? 0) + 1); const yearChips = [...inYear].sort((a, b) => b[0] - a[0]).map(([y, questions]) => ({ year: y, questions })); const undatedCount = qs.filter((q) => !q.year).length;
   const shown = matching.slice(0, limit);       // a big chapter is drawn a screenful at a time
   const numberOf = new Map(qs.map((q, i) => [q.id, i + 1]));
   const asked = recent.filter((y) => y.questions > 0).length;
@@ -57,6 +58,7 @@ export default function ChapterPage() {
     <div className="page with-side chapter-page">
       <ChapterSidebar exam={exam} subject={subject} activeChapter={chapter.id} />
       <div className="content">
+        <div className="list-tools"><LangSelect examId={exam.id} />{other > 0 && <span className="muted">This chapter’s {other} question{other === 1 ? ' is' : 's are'} in the other language. Switch to see {other === 1 ? 'it' : 'them'}.</span>}</div>
         <section className={`cp-hero subj-${subject.id}`} style={photoStyle(exam)}>
           <Breadcrumb items={crumbs} />
           <div className="cp-hero-main">
