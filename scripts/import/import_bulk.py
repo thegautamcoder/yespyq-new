@@ -79,7 +79,7 @@ EXAMS = {
  'CA Foundation': X('ca-foundation', 'CA Foundation', 'more'), 'CA Final': X('ca-final', 'CA Final', 'more'), 'CA Intermediate': X('ca-intermediate', 'CA Intermediate', 'more'), 'CSEET': X('cseet', 'CSEET', 'more'), 'CS Executive': X('cs-executive', 'CS Executive', 'more'),
 }
 PACE = {'ssc': 45, 'railways': 45, 'banking': 45, 'state-exams': 45, 'defence': 50, 'teaching': 60, 'medical': 60, 'civil-services': 72, 'cuet': 60, 'cbse': 90, 'gate': 120, 'science-pg': 120, 'engineering-services': 72, 'jee': 108, 'more': 75}
-GROUPS = {'state-exams': 'Police & Govt Jobs', 'science-pg': 'CSIR NET & IIT JAM', 'more': 'Law, MBA & Design'}
+GROUPS = {'state-exams': 'Police & Govt Jobs', 'science-pg': 'CSIR NET & IIT JAM', 'more': 'Law, MBA, Design & more'}
 RENAME = {'cbse': 'School Boards', 'medical': 'Medical & Pharmacy', 'banking': 'Banking & Insurance', 'civil-services': 'UPSC & State PSC', 'teaching': 'Teaching & NET', 'gate': 'GATE', 'engineering-services': 'Engineering Services'}
 VAGUE = {'JEE', 'NVS', 'AIIMS', 'Applied Skills', 'Applied Knowledge', 'OLETS', 'OMETs', 'NBHM', 'ISSO', 'PW Academy'}     # too vague to be an exam page, or not an exam
 PCAT = {'Xylem': 'School', 'Vernacular': 'Regional Language', 'NEET-JEE': 'JEE and NEET', 'CSIR NET/IIT JAM': 'CSIR NET and IIT JAM', 'CSIR NET/JRF': 'CSIR NET and IIT JAM', 'AE/JE': 'AE and JE', 'JAIIB/CAIIB': 'JAIIB and CAIIB'}

@@ -1,7 +1,7 @@
 import './examchapter.css';
 import { Link } from 'react-router-dom';
 import { useState } from 'react';
-import { blogIndex, siteSummary, getSubject, getChapter, examLogo, chapterUrl, examHasContent, examUrl, examsOfGroup, getGroups, hasPapers, liveExams, papersUrl, subjectUrl } from '../data';
+import { blogIndex, siteSummary, getSubject, getChapter, examLogo, chapterUrl, examHasContent, examUrl, examsOfGroup, getGroups, hasPapers, liveExams, papersUrl, subjectUrl, isPracticeSet } from '../data';
 import { examProgress, useProgress } from '../lib/progress';
 import { SearchBox } from '../components/Layout';
 import { Icon } from '../components/ui';
@@ -65,11 +65,18 @@ export default function Home() {
           {shown.map((e) => {
             const cp = examProgress(e.id, n(e.id)); const x = site.exams[e.id] ?? { chapters: 0, minYear: null, maxYear: null };
             return (
-              <Link key={e.id} to={examUrl(e)} className={`finder-card ${e.id === myExam ? 'mine' : ''}`} style={photoStyle(e, true)}>
-                <span className="finder-top"><ExamLogo exam={e} size={48} className="ready" /><span className="finder-text"><b>{e.name}</b><i>{groups.find((g) => g.id === e.group)?.name}</i></span>{e.id === myExam && <em>Your exam</em>}</span>
-                <span className="finder-stats"><span><b>{n(e.id).toLocaleString('en-IN')}</b>questions</span><span><b>{x.chapters}</b>chapters</span><span><b>{x.minYear && x.maxYear ? `${x.minYear}–${String(x.maxYear).slice(2)}` : '—'}</b>years</span></span>
-                <span className="finder-foot"><span>{cp.done ? `${cp.right} mastered` : 'With worked solutions'}</span><strong>{cp.done ? 'Continue' : 'Start'}<Icon name="chevron" size={14} /></strong></span>
-              </Link>
+              <article key={e.id} className={`finder-card doors ${e.id === myExam ? 'mine' : ''}`} style={photoStyle(e, true)}>
+                <Link to={examUrl(e)} className="finder-top"><ExamLogo exam={e} size={48} className="ready" /><span className="finder-text"><b>{e.name}</b><i>{isPracticeSet(e) ? 'Practice set' : groups.find((g) => g.id === e.group)?.name}</i></span>{e.id === myExam && <em>Your exam</em>}</Link>
+                <p className="finder-line"><b>{n(e.id).toLocaleString('en-IN')}</b> questions with solutions{x.minYear && x.maxYear ? `, ${x.minYear === x.maxYear ? x.maxYear : `${x.minYear} to ${x.maxYear}`}` : ''}{cp.done > 0 && <span> · {cp.right} mastered</span>}</p>
+                <div className="finder-doors">
+                  {([
+                    [examUrl(e), 'list', 'Chapter-wise', `${x.chapters} chapter${x.chapters === 1 ? '' : 's'}`],
+                    hasPapers(e) ? [papersUrl(e), 'doc', 'Paper-wise', `${x.papers} papers`] : [`/pyq-book/${e.id}`, 'bookmark', 'PYQ Book', 'Must-do sets'],
+                    [`/tests/${e.id}`, 'clock', 'Tests', 'Timed, scored'],
+                    [`${examUrl(e)}/pdfs`, 'pdf', 'PDFs', 'Print or save'],
+                  ] as const).map(([to, icon, label, sub]) => <Link key={label} to={to}><Icon name={icon} size={18} /><span><b>{label}</b><i>{sub}</i></span></Link>)}
+                </div>
+              </article>
             );
           })}
         </div>
