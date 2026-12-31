@@ -1,3 +1,5 @@
+import { Meta } from '../components/Meta';
+import { T } from '../lib/titles';
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { TYPE_LABEL, TYPE_ORDER, TYPE_SHORT, chapterQuestions, chapterStats, examUrl, getChapter, getExam, getGroup, getSubject, hasPapers, questionUrl, subjectUrl, testUrl, isPracticeSet } from '../data';
@@ -60,7 +62,7 @@ export default function ChapterPage() {
           <div className="cp-hero-main">
             <div className="cp-title">
               <span className="cp-kicker"><ExamLogo exam={exam} size={30} />{exam.name} · {subject.name}{chapter.syllabusReduced && <span className="chip warn">Syllabus reduced</span>}</span>
-              <h1>{chapter.name}</h1>
+              <Meta {...T.chapter(exam, subject.name, chapter.name, qs.length, st.minYear, st.maxYear)} /><h1>{chapter.name}</h1>
               <p>{qs.length ? (cp.done === 0 ? `${cp.total} ${isPracticeSet(exam) ? 'practice' : 'previous year'} questions. Your first one takes under a minute.` : cp.right === cp.total ? 'Every question mastered. Take the timed test to lock it in.' : `${cp.right} of ${cp.total} mastered${cp.done - cp.right ? `, ${cp.done - cp.right} to retry` : ''}. ${cp.total - cp.done} still untouched.`) : 'Questions for this chapter are being added.'}</p>
               {qs.length > 0 && (
                 <div className="cp-actions">

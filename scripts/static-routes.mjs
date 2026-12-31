@@ -6,13 +6,17 @@ import { readFileSync, writeFileSync, mkdirSync, rmSync, existsSync, readdirSync
 import { join } from 'node:path';
 const dist = process.argv[2] ?? 'dist';
 const max = Number((process.argv.find((a) => a.startsWith('--max=')) ?? '--max=30000').slice(6));
-const html = readFileSync(join(dist, 'index.html'));
+const html = readFileSync(join(dist, 'index.html'), 'utf8');
+const metaFile = new URL('../content/page-meta.json', import.meta.url); const metaOf = existsSync(metaFile) ? JSON.parse(readFileSync(metaFile, 'utf8')) : {};
+const esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+/** The page's own title and description, so they are there before the app loads. */
+const page = (r) => { const m = metaOf[r]; return m ? html.replace(/<title>[^<]*<\/title>/, () => `<title>${esc(m[0])}</title>`).replace(/(<meta name="description" content=")[^"]*/, (_, a) => a + esc(m[1])) : html; };
 const list = (f) => (existsSync(join(dist, f)) ? readFileSync(join(dist, f), 'utf8').split('\n').filter((r) => r && r !== '/') : []);
 let routes = list('data/routes.txt'); const questions = list('data/routes-q.txt');
 const many = questions.length > max;
 // Timed-test screens are reached from inside the app; with a big bank they do not need a file each.
 if (many) routes = routes.filter((r) => !r.endsWith('/test')); else routes = routes.concat(questions);
-for (const r of routes) { const dir = join(dist, r); mkdirSync(dir, { recursive: true }); writeFileSync(join(dir, 'index.html'), html); }
+for (const r of routes) { const dir = join(dist, r); mkdirSync(dir, { recursive: true }); writeFileSync(join(dir, 'index.html'), page(r)); }
 writeFileSync(join(dist, '404.html'), html);
 for (const f of ['data/routes.txt', 'data/routes-q.txt']) rmSync(join(dist, f), { force: true });
 console.log(`wrote ${routes.length} page files + 404.html${many ? ` (no file for ${questions.length} question pages: over --max, they open through 404.html or the host's rewrite)` : ''}`);

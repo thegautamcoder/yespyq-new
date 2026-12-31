@@ -5,10 +5,11 @@
 //   GET  /stats                                          { online, papersToday, playersToday }
 //   POST /score     { round, day, marks, maxMarks, time, photo }   first try of each round counts
 //   GET  /board?round=&day=                              top 50
-//   GET  /price?visitor=                                 the price this visitor always sees (price test)
-//   POST /order     { visitor }                          Razorpay order at that price
-//   POST /paid      { order, payment, signature }        checks Razorpay's signature, then records the sale
-// Settings: GOOGLE_CLIENT_ID, SITE, PRICES ("49,99,149" in rupees). Secrets: SESSION_KEY, RAZORPAY_KEY_ID, RAZORPAY_KEY_SECRET.
+//   GET  /price?visitor=&place=                          this visitor's price for the pass at this place (price test)
+//   POST /order     { visitor, place }                   Razorpay order at that price
+//   POST /paid      { order, payment, signature }        checks Razorpay's signature, returns the pass
+//   POST /restore   { payment }     GET /pass     POST /hook (from Razorpay)     GET /report (owner)
+// Settings: GOOGLE_CLIENT_ID, SITE, PRICES, PASS_DAYS. Secrets: SESSION_KEY, RAZORPAY_KEY_ID, RAZORPAY_KEY_SECRET, RAZORPAY_HOOK_SECRET, ADMIN_KEY.
 const enc = new TextEncoder();
 const b64 = (buf) => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 const unb64 = (s) => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), (c) => c.charCodeAt(0));
@@ -39,11 +40,17 @@ async function me(req, env) {
 }
 /** Only a first name and one initial ever leave the server. */
 const publicName = (n) => { const [a, ...r] = String(n ?? 'Student').trim().split(/\s+/); return (a.slice(0, 20) + (r.length ? ` ${r[r.length - 1][0]}.` : '')) || 'Student'; };
-const prices = (env) => String(env.PRICES ?? '').split(',').map(Number).filter((x) => Number.isInteger(x) && x > 0);
-async function priceFor(visitor, env) {
-  const list = prices(env); need(list.length, 'no price set', 503);
-  const d = new DataView(await crypto.subtle.digest('SHA-256', enc.encode(`price:${visitor}`))); return list[d.getUint32(0) % list.length];
+/** PRICES is JSON: rupees to try at each place, e.g. {"visit":[49,99],"print":[29,49]}. "default" covers any place not listed. */
+const listFor = (place, env) => { let p; try { p = JSON.parse(env.PRICES || '{}'); } catch { p = {}; } return (Object.hasOwn(p, place) ? p[place] : p.default ?? []).filter((x) => Number.isInteger(x) && x > 0); };
+const placeOk = (p) => typeof p === 'string' && /^[a-z]{2,20}$/.test(p);
+/** One visitor always gets the same price at the same place, and is charged exactly what was shown. */
+async function priceFor(visitor, place, env) {
+  const list = listFor(place, env); need(list.length, 'no price set', 503);
+  const d = new DataView(await crypto.subtle.digest('SHA-256', enc.encode(`price:${place}:${visitor}`))); return list[d.getUint32(0) % list.length];
 }
+const passDays = (env) => Number(env.PASS_DAYS) || 365;
+const passFor = async (order, paid, env) => { const p = `pass-${order}.${paid + passDays(env) * 86400}`; return { pass: `${p}.${b64(await hmac(env.SESSION_KEY, p))}`, until: paid + passDays(env) * 86400 }; };
+const markPaid = (order, payment, env) => env.DB.prepare('UPDATE orders SET payment = ?, paid = ? WHERE id = ? AND paid IS NULL').bind(payment, now(), order).run();
 
 const routes = {
   'POST /login': async (req, env, q, b) => {
@@ -62,7 +69,7 @@ const routes = {
     return { online: await one('SELECT COUNT(*) n FROM here WHERE seen > ?', now() - 300), papersToday: await one('SELECT COUNT(*) n FROM papers WHERE day = ?', today()), playersToday: await one('SELECT COUNT(DISTINCT user) n FROM scores WHERE day = ?', today()) };
   },
   'POST /score': async (req, env, q, b) => {
-    const user = await me(req, env);
+    const user = await me(req, env); need(!user.startsWith('pass-'), 'sign in first', 401);
     need(typeof b.round === 'string' && b.round.length > 0 && b.round.length <= 80, 'bad round'); need(b.day === today(), 'only today’s rounds count');
     need(Number.isFinite(b.marks) && Number.isFinite(b.maxMarks) && b.maxMarks > 0 && b.maxMarks <= 100 && b.marks <= b.maxMarks && b.marks >= -b.maxMarks, 'bad marks'); need(Number.isInteger(b.time) && b.time >= 10 && b.time <= 7200, 'bad time');
     await env.DB.prepare('INSERT OR IGNORE INTO scores (user, round, day, marks, max, time, photo, at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)').bind(user, b.round, b.day, b.marks, b.maxMarks, b.time, b.photo === true ? 1 : 0, now()).run();
@@ -72,18 +79,35 @@ const routes = {
     const { results } = await env.DB.prepare('SELECT u.name, CASE WHEN s.photo = 1 THEN u.picture END picture, s.marks, s.max maxMarks, s.time FROM scores s JOIN users u ON u.id = s.user WHERE s.round = ? AND s.day = ? ORDER BY s.marks DESC, s.time ASC, s.at ASC LIMIT 50').bind(q.get('round') ?? '', q.get('day') ?? today()).all();
     return { board: results };
   },
-  'GET /price': async (req, env, q) => { need(visitorOk(q.get('visitor')), 'bad visitor'); return { rupees: await priceFor(q.get('visitor'), env) }; },
+  'GET /price': async (req, env, q) => {
+    const [v, place] = [q.get('visitor'), q.get('place')]; need(visitorOk(v) && placeOk(place), 'bad request'); const rupees = await priceFor(v, place, env);
+    await env.DB.prepare('INSERT OR IGNORE INTO offers (visitor, place, rupees, at) VALUES (?, ?, ?, ?)').bind(v, place, rupees, now()).run();
+    return { rupees, days: passDays(env) };
+  },
   'POST /order': async (req, env, q, b) => {
-    need(visitorOk(b.visitor), 'bad visitor'); const rupees = await priceFor(b.visitor, env);     // the price is decided here, never by the page
+    need(visitorOk(b.visitor) && placeOk(b.place), 'bad request'); const rupees = await priceFor(b.visitor, b.place, env);     // the price is decided here, never by the page
     const r = await fetch('https://api.razorpay.com/v1/orders', { method: 'POST', headers: { 'content-type': 'application/json', authorization: 'Basic ' + btoa(`${env.RAZORPAY_KEY_ID}:${env.RAZORPAY_KEY_SECRET}`) }, body: JSON.stringify({ amount: rupees * 100, currency: 'INR' }) });
     need(r.ok, 'payment service did not answer', 502); const o = await r.json();
-    await env.DB.prepare('INSERT INTO orders (id, visitor, rupees, created) VALUES (?, ?, ?, ?)').bind(o.id, b.visitor, rupees, now()).run();
+    await env.DB.prepare('INSERT INTO orders (id, visitor, place, rupees, created) VALUES (?, ?, ?, ?, ?)').bind(o.id, b.visitor, b.place, rupees, now()).run();
     return { order: o.id, rupees, key: env.RAZORPAY_KEY_ID };
   },
   'POST /paid': async (req, env, q, b) => {
     need(b.order && b.payment && b.signature, 'missing details'); need(same(hex(await hmac(env.RAZORPAY_KEY_SECRET, `${b.order}|${b.payment}`)), String(b.signature)), 'signature does not match', 403);
-    const r = await env.DB.prepare('UPDATE orders SET payment = ?, paid = ? WHERE id = ? AND paid IS NULL').bind(b.payment, now(), b.order).run();
-    need(r.meta.changes === 1 || (await env.DB.prepare('SELECT 1 n FROM orders WHERE id = ? AND payment = ?').bind(b.order, b.payment).first()), 'unknown order', 404); return { ok: true };
+    await markPaid(b.order, b.payment, env); const o = await env.DB.prepare('SELECT id, paid FROM orders WHERE id = ? AND payment = ?').bind(b.order, b.payment).first(); need(o, 'unknown order', 404);
+    return passFor(o.id, o.paid, env);
+  },
+  // New phone or cleared browser: the payment id from the receipt brings the pass back.
+  'POST /restore': async (req, env, q, b) => { const o = await env.DB.prepare('SELECT id, paid FROM orders WHERE payment = ? AND paid IS NOT NULL').bind(String(b.payment ?? '').trim()).first(); need(o && o.paid + passDays(env) * 86400 > now(), 'No active pass with that payment ID', 404); return passFor(o.id, o.paid, env); },
+  'GET /pass': async (req, env) => ({ active: (await me(req, env)).startsWith('pass-') }),
+  // Razorpay calls this itself, so a pass is kept even when the student closes the page right after paying.
+  'POST /hook': async (req, env, q, b, raw) => {
+    need(env.RAZORPAY_HOOK_SECRET && same(hex(await hmac(env.RAZORPAY_HOOK_SECRET, raw)), req.headers.get('x-razorpay-signature') ?? ''), 'signature does not match', 403);
+    const p = b.payload?.payment?.entity; if (b.event === 'payment.captured' && p?.order_id) await markPaid(p.order_id, p.id, env); return { ok: true };
+  },
+  // Which price works where: visitors shown, passes sold, money, per place and price.
+  'GET /report': async (req, env) => {
+    need(env.ADMIN_KEY && same(req.headers.get('authorization') ?? '', `Bearer ${env.ADMIN_KEY}`), 'not allowed', 403);
+    return { rows: (await env.DB.prepare('SELECT f.place, f.rupees, COUNT(*) shown, COUNT(o.visitor) sold, COUNT(o.visitor) * f.rupees earned FROM offers f LEFT JOIN (SELECT DISTINCT visitor, place FROM orders WHERE paid IS NOT NULL) o ON o.visitor = f.visitor AND o.place = f.place GROUP BY f.place, f.rupees ORDER BY f.place, f.rupees').all()).results };
   },
 };
 
@@ -93,9 +117,9 @@ export default {
     if (req.method === 'OPTIONS') return new Response(null, { headers });
     const url = new URL(req.url); const run = routes[`${req.method} ${url.pathname}`];
     try {
-      need(run, 'not found', 404); let body = {};
-      if (req.method === 'POST') { need(req.headers.get('origin') === env.SITE, 'wrong site', 403); const t = await req.text(); need(t.length < 5000, 'too big', 413); try { body = JSON.parse(t); } catch { throw new Bad(400, 'bad request'); } }
-      return new Response(JSON.stringify(await run(req, env, url.searchParams, body)), { headers });
+      need(run, 'not found', 404); let body = {}, raw = '';
+      if (req.method === 'POST') { need(url.pathname === '/hook' || req.headers.get('origin') === env.SITE, 'wrong site', 403); raw = await req.text(); need(raw.length < 20000, 'too big', 413); try { body = JSON.parse(raw); } catch { throw new Bad(400, 'bad request'); } }
+      return new Response(JSON.stringify(await run(req, env, url.searchParams, body, raw)), { headers });
     } catch (e) { return new Response(JSON.stringify({ error: e instanceof Bad ? e.message : 'something went wrong' }), { status: e instanceof Bad ? e.status : 500, headers }); }
   },
   async scheduled(event, env) { await env.DB.prepare('DELETE FROM here WHERE seen < ?').bind(now() - 86400).run(); },

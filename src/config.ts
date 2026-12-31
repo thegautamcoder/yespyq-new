@@ -3,3 +3,8 @@
 export const GOOGLE_CLIENT_ID = '';
 /** Address of the API in /server. Empty = live counts, the students' board and sign-in sync stay hidden. */
 export const API_URL = '';
+/** The pass. Shown only when API_URL is set AND PASS_UNLOCKS names what a buyer gets: nobody is asked to pay for an unnamed thing. */
+export const PASS_NAME = 'YesPYQ Pass';
+export const PASS_UNLOCKS: string[] = [];
+/** Visits on which the pass is offered once. It can always be closed. */
+export const PASS_ASK_ON_VISITS = [2, 3];

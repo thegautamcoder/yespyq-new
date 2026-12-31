@@ -5,4 +5,6 @@ CREATE TABLE IF NOT EXISTS papers (visitor TEXT NOT NULL, day TEXT NOT NULL, at 
 CREATE INDEX IF NOT EXISTS papers_day ON papers (day);
 CREATE TABLE IF NOT EXISTS scores (user TEXT NOT NULL, round TEXT NOT NULL, day TEXT NOT NULL, marks REAL NOT NULL, max REAL NOT NULL, time INTEGER NOT NULL, photo INTEGER NOT NULL DEFAULT 0, at INTEGER NOT NULL, PRIMARY KEY (user, round, day));
 CREATE INDEX IF NOT EXISTS scores_board ON scores (round, day, marks DESC, time);
-CREATE TABLE IF NOT EXISTS orders (id TEXT PRIMARY KEY, visitor TEXT NOT NULL, rupees INTEGER NOT NULL, created INTEGER NOT NULL, payment TEXT, paid INTEGER);
+CREATE TABLE IF NOT EXISTS offers (visitor TEXT NOT NULL, place TEXT NOT NULL, rupees INTEGER NOT NULL, at INTEGER NOT NULL, PRIMARY KEY (visitor, place, rupees));
+CREATE TABLE IF NOT EXISTS orders (id TEXT PRIMARY KEY, visitor TEXT NOT NULL, place TEXT NOT NULL, rupees INTEGER NOT NULL, created INTEGER NOT NULL, payment TEXT, paid INTEGER);
+CREATE INDEX IF NOT EXISTS orders_payment ON orders (payment);

@@ -1,3 +1,5 @@
+import { Meta } from '../components/Meta';
+import { T } from '../lib/titles';
 import { useState, type ReactNode } from 'react';
 // PYQ Book: ready-made books of real questions for each exam (Must Do 100, Top 500, the latest year, Numerical Only and more).
 // A book is only a list of question ids built at data-build time; the reader fetches ten questions a page. Marks, bookmarks and notes
@@ -6,6 +8,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom';
 import { examBooks, examHasContent, getExam, getQuestions, type Book, isPracticeSet } from '../data';
 import { ExamSelect } from '../components/ExamSelect';
 import { ExamLogo } from '../components/ExamLogo';
+import { PassStrip } from '../components/Pass';
 import { Breadcrumb, Icon, PdfButton } from '../components/ui';
 import { QuestionCard } from '../components/QuestionCard';
 import { chapterProgress, useProgress } from '../lib/progress';
@@ -80,7 +83,7 @@ export function BookShelf() {
         <div className="bk-hero-row">
           <div className="bk-hero-copy">
             <span className="bk-logo" aria-label="PYQ Book"><span className="bk-logo-book" aria-hidden="true"><i /><i /><i /></span><b>PYQ</b><em>Book</em></span>
-            <h1>Your {exam.name} bookshelf. <em>Already sorted for you.</em></h1>
+            <Meta {...T.books(exam)} /><h1>Your {exam.name} bookshelf. <em>Already sorted for you.</em></h1>
             <p>{books.length} ready-made books of {isPracticeSet(exam) ? 'practice questions' : 'real past questions'}. Open one, solve inside it, and print it when you want paper.</p>
             <div className="bk-for"><ExamSelect value={exam.id} onChange={pick} label="Bookshelf for" />{books[0] && <Link className="btn bk-open" to={`/pyq-book/${exam.id}/${books[0].id}`}>Open {books[0].title}</Link>}</div>
             <p className="bk-hero-note">{inBooks.toLocaleString('en-IN')} questions, every one with a solution{opened.length ? ` · ${opened.length} book${opened.length === 1 ? '' : 's'} started` : ''}</p>
@@ -88,6 +91,7 @@ export function BookShelf() {
           <div className="bk-fan">{books.slice(0, 3).map((b) => <Link key={b.id} to={`/pyq-book/${exam.id}/${b.id}`} aria-label={`Open ${b.title}`}><Cover b={b} n={order.indexOf(b)} exam={exam.name} done={chapterProgress(solved, b.ids).done} big /></Link>)}</div>
         </div>
       </header>
+      <PassStrip place="book" text="Open every book on every shelf" />
       {books.length === 0 ? <div className="empty"><h3>No books for {exam.name} yet</h3><p className="muted">This exam needs a few more questions before a book can be made. Pick another exam above.</p></div> : shelves.map((sh) => (
         <Shelf key={exam.id + sh.title} title={sh.title} sub={sh.sub} count={sh.list.length}>
           {sh.list.map((b) => <Link key={b.id} to={`/pyq-book/${exam.id}/${b.id}`} className="bk-book" title={b.sub}><Cover b={b} n={order.indexOf(b)} exam={exam.name} done={chapterProgress(solved, b.ids).done} /></Link>)}
@@ -117,7 +121,7 @@ export function BookReader() {
         <Cover b={book} n={sorted(books).flatMap((x) => x.list).indexOf(book)} exam={exam.name} done={p.done} big />
         <div className="bk-desk-info">
           <span className="bk-kicker">{exam.name} · PYQ Book</span>
-          <h1>{book.title}</h1>
+          <Meta title={`${book.title}: ${exam.name} PYQ Book | YesPYQ`} desc={`${book.sub}. ${book.ids.length} questions with solutions.`} /><h1>{book.title}</h1>
           <p>{book.sub}</p>
           <div className="bk-desk-facts"><span><b>{book.ids.length}</b>questions</span><span><b>{total}</b>pages</span><span><b>{p.done}</b>solved</span><span><b>{p.right}</b>right</span></div>
           <div className="bk-bar"><span style={{ width: `${(p.done / book.ids.length) * 100}%` }} /></div>

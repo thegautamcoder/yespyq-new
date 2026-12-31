@@ -1,7 +1,9 @@
+import { Meta } from '../components/Meta';
+import { T } from '../lib/titles';
 import { Fragment, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { CountUp } from '../components/motion';
-import { examIndex, chapterIds, isPracticeSet } from '../data';
+import { examIndex, chapterIds, isPracticeSet, siteSummary } from '../data';
 import './examchapter.css';
 import { chapterStats, chapterUrl, examHasContent, examUrl, getExam, getGroup, getPapers, getSubject, hasPapers, papersUrl, paperUrl, subjectUrl, type Exam } from '../data';
 import { Breadcrumb, Empty, Icon, PdfButton, Trend } from '../components/ui';
@@ -79,7 +81,7 @@ export default function ExamPage() {
           <div className="ex-hero-main">
             <ExamLogo exam={exam} size={76} className="ready" />
             <div className="ex-hero-title">
-              <h1>{exam.name} {only ? only.name + ' ' : ''}<em>{isPracticeSet(exam) ? 'questions' : 'previous year questions'}</em></h1>
+              <Meta {...(only ? T.subject(exam, only.name) : T.exam(exam, siteSummary().exams[exam.id]?.total ?? 0, siteSummary().exams[exam.id]?.minYear, siteSummary().exams[exam.id]?.maxYear))} /><h1>{exam.name} {only ? only.name + ' ' : ''}<em>{isPracticeSet(exam) ? 'questions' : 'previous year questions'}</em></h1>
               <p>{papersOn ? `Chapter-wise PYQs with solutions, ranked by how much each chapter counted in ${latestYear ?? 'the latest year'}.` : 'Chapter-wise PYQs with worked solutions. The chapters with the most questions come first.'}</p>
               <div className="ex-cta">
                 <Link className="btn ex-white" to={top ? chapterUrl(exam, top.s.id, top.c.id) : examUrl(exam)}><Icon name="bolt" />Start with {top?.c.name ?? 'a chapter'}</Link>

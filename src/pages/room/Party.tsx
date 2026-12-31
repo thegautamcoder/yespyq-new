@@ -1,9 +1,12 @@
 // PYQ Party: 10-question rounds, new every day, for the exam picked at the top of the room: one per class (JEE, NEET) or one per subject
 // (every other exam). The same round for everyone that day (picked by date), so scores are comparable. Scores shown are this student's own,
 // kept on this device; a board across students needs sign-in on a server.
+import { Meta } from '../../components/Meta';
+import { T } from '../../lib/titles';
 import { useNavigate } from 'react-router-dom';
 import { yearChoices, yearIds, chapterIds, examHasContent, getExam, getQuestions, liveExams, ready, siteSummary, isPracticeSet, type Exam } from '../../data';
 import { ExamLogo } from '../../components/ExamLogo';
+import { PassStrip } from '../../components/Pass';
 import { YearSelect } from '../../components/YearSelect';
 import { PartyLogo } from '../../components/PartyLogo';
 import { apiReady } from '../../lib/live';
@@ -63,7 +66,7 @@ export function Party() {
   return (
     <div className="party">
       <header className="party-hero">
-        <div className="party-hero-main"><span className="eyebrow"><i className="live-dot" />New round every day</span><h1 className="party-logo-h"><PartyLogo /></h1><h2 className="party-sub">Ten questions. One shot a day. Can you beat yesterday?</h2><p>Every day a fresh round of {isPracticeSet(exam) ? `${exam.name} questions` : `real ${exam.name} previous-year questions`}, the same ten for every student. Play it in minutes, see your score, and come back tomorrow.</p>
+        <div className="party-hero-main"><span className="eyebrow"><i className="live-dot" />New round every day</span><Meta {...T.page.party} /><h1 className="party-logo-h"><PartyLogo /></h1><h2 className="party-sub">Ten questions. One shot a day. Can you beat yesterday?</h2><p>Every day a fresh round of {isPracticeSet(exam) ? `${exam.name} questions` : `real ${exam.name} previous-year questions`}, the same ten for every student. Play it in minutes, see your score, and come back tomorrow.</p>
           <ul className="party-points"><li><Icon name="clock" size={15} />Done in {fmtDur(ROUND * (exam.secondsPerQuestion ?? 120))}</li><li><Icon name="check" size={15} />Worked solution for every question</li><li><Icon name="fire" size={15} />Your best score and streak saved</li></ul>
           {all[0] && <button className="btn party-play" onClick={() => start(all[0])}><Icon name="play" />{playedToday(all[0].label) ? 'Play again' : "Play today's round"}</button>}</div>
         {all.length > 0 && (
@@ -79,6 +82,7 @@ export function Party() {
       <div className="party-year"><YearSelect examId={exam.id} value={year} onChange={setYear} /></div>
       {all.length === 0 && <p className="muted party-none">{exam.name} does not have enough questions for a daily round yet. Pick another exam above.</p>}
       {all.length > 0 && <div className="party-join"><i className="live-dot" /><span><b>Today’s {exam.name} party is open.</b> Every student preparing for {exam.name} gets these same rounds today. Join in, then come back tomorrow for a new set.</span></div>}
+      <PassStrip place="party" text="Play every round, any year" />
       <LiveStrip />
       {all[0] && <StudentBoard key={all[0].label} round={all[0].label} label={all[0].who} day={today} mine={mine.filter((r) => r.title === `${TAG} · ${all[0].label} · ${today}`).sort((a, b) => a.date - b.date)[0]} />}
       <section className="card party-board">

@@ -85,7 +85,7 @@ VAGUE = {'JEE', 'NVS', 'AIIMS', 'Applied Skills', 'Applied Knowledge', 'OLETS', 
 PCAT = {'Xylem': 'School', 'Vernacular': 'Regional Language', 'NEET-JEE': 'JEE and NEET', 'CSIR NET/IIT JAM': 'CSIR NET and IIT JAM', 'CSIR NET/JRF': 'CSIR NET and IIT JAM', 'AE/JE': 'AE and JE', 'JAIIB/CAIIB': 'JAIIB and CAIIB'}
 LIVE = {'JEE Mains', 'JEE Advanced', 'NEET'}
 SUBJ = {'maths': ('mathematics', 'Mathematics'), 'math': ('mathematics', 'Mathematics'), 'हिंदी': ('hindi', 'Hindi'), 'हिन्दी': ('hindi', 'Hindi'), 'संस्कृतम्': ('sanskrit', 'Sanskrit'), 'संस्कृत': ('sanskrit', 'Sanskrit')}
-RESERVED = {'past-years', 'room', 'search', 'login', 'credits', 'test-series', 'test-analysis', 'qc', 'assets', 'photos', 'exam-logos', 'sample-images', 'data', 'pyq', 'practice', 'qimg'}
+RESERVED = {'past-years', 'room', 'search', 'login', 'credits', 'about', 'privacy', 'terms', 'test-series', 'test-analysis', 'qc', 'assets', 'photos', 'exam-logos', 'sample-images', 'data', 'pyq', 'practice', 'qimg'}
 # Names the owner does not want on the site, and other test-prep brands. People and science terms that merely share a word stay (Narayana Guru, Chaitanya, Van Allen is held back with the rest of "allen" to be safe).
 BRAND = re.compile(r"\b(?:allen(?!['’]s\s+(?:rule|law))|physics\s*wallah|unacademy|byju['’]?s?|vedantu|testbook|embibe|doubtnut|toppr|fiitjee|examside|examgoal|mathongo|careers360|adda\s*247|gradeup|oliveboard)\b", re.I)
 PW = re.compile(r"(?<![A-Za-z0-9])P\.?W\.?(?![A-Za-z0-9])")

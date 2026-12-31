@@ -13,6 +13,8 @@ import SearchPage from './pages/Search';
 import { SeriesLanding, SeriesPage } from './pages/series';
 import { Login, Room } from './pages/room';
 import { BlogIndex, BlogPostPage } from './pages/Blog';
+import { About, Privacy, Terms } from './pages/Info';
+import { PassPrompt } from './components/Pass';
 import PrintPage from './pages/Print';
 import { BookReader, BookShelf } from './pages/Book';
 
@@ -24,6 +26,7 @@ function OldTests() { const l = useLocation(); return <Navigate to={l.pathname.r
 export default function App() {
   return (
     <Layout>
+      <PassPrompt />
       <Suspense fallback={<div className="page page-loading" role="status" aria-label="Loading"><span /><span /><span /></div>}>
       <Routes>
         <Route path="/" element={<Home />} />
@@ -60,6 +63,9 @@ export default function App() {
         <Route path="/print" element={<Navigate to={`/print-pyq${window.location.search}`} replace />} />
         <Route path="/qc" element={<QcPage />} />
         <Route path="/credits" element={<Credits />} />
+        <Route path="/about" element={<About />} />
+        <Route path="/privacy" element={<Privacy />} />
+        <Route path="/terms" element={<Terms />} />
         <Route path="/login" element={<Login />} />
         <Route path="/pyq-party/*" element={<Room />} />
         <Route path="/room/*" element={<OldRoom />} />

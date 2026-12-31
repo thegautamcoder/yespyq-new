@@ -1,10 +1,13 @@
 // Test catalogue. Everything here is derived from the question data and from the visitor's own attempts: no invented tests, dates or numbers.
+import { Meta } from '../../components/Meta';
+import { T } from '../../lib/titles';
 import { useState } from 'react';
 import { Link, Navigate, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { getQuestions, ready, yearChoices, yearIds, PAPER_TEST_MAX, chapterGradable, examHasContent, examsOfGroup, getExam, getGroup, getGroups, getPapers, hasPapers, liveExams, paperUrl, siteSummary, testUrl, type Exam } from '../../data';
 import { createCustomTest, describeAttempt, savedAttempts } from '../../lib/room';
 import { ExamSelect } from '../../components/ExamSelect';
 import { toast, useStore } from '../../lib/store';
+import { PassStrip } from '../../components/Pass';
 import { YearSelect } from '../../components/YearSelect';
 import { fmtDur, loadAttempt, loadBest, remainingSec, summarise } from '../../lib/test';
 import { Breadcrumb, Icon } from '../../components/ui';
@@ -75,7 +78,7 @@ export function SeriesLanding() {
         <div className="ts3-in">
           <div className="ts3-copy">
             <span className="eyebrow"><i className="live-dot" />Free · no sign-up · result in seconds</span>
-            <h1>Real exam pressure, <em>ten questions at a time.</em></h1>
+            <Meta {...T.tests()} /><h1>Real exam pressure, <em>ten questions at a time.</em></h1>
             <p>Timed tests from previous-year and practice questions. Pick one, race the clock, and see exactly where your marks went.</p>
             <div className="ts3-for"><span>Show tests for</span><ExamSelect value={mine.id} onChange={setRoomExam} label="Show tests for" /><YearSelect examId={mine.id} value={0} min={10} onChange={(y) => nav(`/tests/${mine.id}?year=${y}`)} /></div>
             <div className="ts3-cta">
@@ -164,10 +167,11 @@ export function SeriesPage() {
     <div className="page">
       <section className="cp-hero ts2-head" style={photoStyle(exam)}>
         <Breadcrumb items={[{ label: 'Tests', to: '/tests' }, { label: exam.name }]} />
-        <div className="ts2-head-row"><ExamLogo exam={exam} size={60} /><div><h1>{exam.name} tests</h1><p>{getGroup(exam.group)?.name} · {exam.practiceMarking ? 'practice marking +1, no negative marks' : `marked +${exam.marking?.correct ?? 4} / ${exam.marking?.wrong ?? -1}`} · {fmtDur(pace)} per question</p></div></div>
+        <div className="ts2-head-row"><ExamLogo exam={exam} size={60} /><div><Meta {...T.tests(exam)} /><h1>{exam.name} tests</h1><p>{getGroup(exam.group)?.name} · {exam.practiceMarking ? 'practice marking +1, no negative marks' : `marked +${exam.marking?.correct ?? 4} / ${exam.marking?.wrong ?? -1}`} · {fmtDur(pace)} per question</p></div></div>
         <div className="ts2-facts"><span><b>{done.length}/{tests.length}</b>tests done</span><span><b>{done.length ? `${Math.round(done.reduce((m, x) => m + x.st.pct, 0) / done.length)}%` : '–'}</b>average score</span></div>
         {next && <Link className="btn cp-white" to={next.t.url}><Icon name="play" />{next.st.s === 'open' ? 'Resume' : done.length ? 'Next' : 'Start with'} {next.t.name}</Link>}
       </section>
+      <PassStrip place="tests" text="Every test for every exam" />
       <div className="ts2-bar"><div className="seg ts2-tabs"><button className={tab === 'chapter' ? 'on' : ''} onClick={() => setTab('chapter')}>Chapter tests <span className="count">{n('chapter')}</span></button>{hasPapers(exam) && <button className={tab === 'paper' ? 'on' : ''} onClick={() => setTab('paper')}>Past papers <span className="count">{n('paper')}</span></button>}<button className={tab === 'full' ? 'on' : ''} onClick={() => setTab('full')}>Full mocks</button></div>{tab !== 'full' && <YearSelect examId={exam.id} value={year} min={10} onChange={(y) => setSp(y ? { year: String(y) } : {}, { replace: true })} />}</div>
       {year > 0 && tab === 'chapter' ? <YearTests key={year} exam={exam} year={year} start={async (name, ids, count) => {
         const pick = ids.map((id) => ({ id, r: Math.random() })).sort((a, b) => a.r - b.r).slice(0, count).map((x) => x.id);     // choose first, then load only those

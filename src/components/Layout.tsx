@@ -122,7 +122,7 @@ export function Footer() {
         <div><Logo /><p className="muted">Previous-year questions with solutions, organised chapter by chapter and paper by paper.</p></div>
         <div><h4>Practice</h4><Link to="/">All exams</Link><Link to="/tests">Tests</Link><Link to="/pyq-party">PYQ Party</Link><Link to="/print-pyq">Print PYQ</Link></div>
         <div><h4>Popular</h4><Link to="/past-years/jee/jee-main">JEE Main PYQs</Link><Link to="/past-years/medical/neet">NEET PYQs</Link><Link to="/past-years/year-wise/jee/jee-main">JEE Main papers</Link></div>
-        <div><h4>YesPYQ</h4><span className="muted">Real previous-year questions, checked one by one.</span><Link to="/blog">Blog</Link><Link to="/credits">Photo credits</Link></div>
+        <div><h4>YesPYQ</h4><Link to="/about">About</Link><Link to="/blog">Blog</Link><Link to="/privacy">Privacy</Link><Link to="/terms">Terms</Link><Link to="/credits">Photo credits</Link></div>
       </div>
     </footer>
   );

@@ -1,5 +1,7 @@
 // Print PYQ: pick an exam and chapters, set a few filters, look through the list, untick what you do not want,
 // then print it or save it as a PDF (the browser's print dialog offers "Save as PDF" on every device).
+import { Meta } from '../components/Meta';
+import { T } from '../lib/titles';
 import { useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { LANG_LABEL, TYPE_ORDER, TYPE_SHORT, chaptersQuestions, examHasContent, examIndex, examUrl, getExam, ready, stripHtml, type QType, type Question } from '../data';
@@ -7,6 +9,7 @@ import { ExamSelect } from '../components/ExamSelect';
 import { Breadcrumb, Icon } from '../components/ui';
 import { printPdf } from '../components/PrintSheet';
 import { toast, useStore } from '../lib/store';
+import { PassStrip } from '../components/Pass';
 import { LiveStrip } from '../components/Live';
 import { countPaper } from '../lib/live';
 import './print.css';
@@ -71,7 +74,7 @@ export default function PrintPage() {
         <Breadcrumb items={[{ label: 'Print PYQ' }]} />
         <div className="pr-hero">
           <div className="pr-hero-copy">
-            <h1>Your own question paper, <em>ready in 30 seconds.</em></h1>
+            <Meta {...T.page.print} /><h1>Your own question paper, <em>ready in 30 seconds.</em></h1>
             <p>Pick the chapters, choose the years and how many questions, and get a clean paper to print or save as a PDF. Real previous-year questions from {exam.name}, free, no sign-up.</p>
             <ul className="pr-points">
               <li><Icon name="check" size={16} />Only the chapters and years you want</li>
@@ -86,6 +89,7 @@ export default function PrintPage() {
           </div>
         </div>
       </header>
+      <PassStrip place="print" text="Print as many papers as you like" />
       <LiveStrip papers />
       <div className="pr-grid" id="pr-start">
         <div className="pr-form">

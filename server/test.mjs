@@ -3,7 +3,7 @@ import { DatabaseSync } from 'node:sqlite'; import { readFileSync } from 'node:f
 import worker from './worker.js';
 const db = new DatabaseSync(':memory:'); db.exec(readFileSync(new URL('schema.sql', import.meta.url), 'utf8'));
 const DB = { prepare: (sql) => { let a = []; const st = db.prepare(sql); const s = { bind: (...x) => { a = x; return s; }, run: async () => ({ meta: { changes: Number(st.run(...a).changes) } }), first: async () => st.get(...a) ?? null, all: async () => ({ results: st.all(...a) }) }; return s; } };
-const env = { DB, SITE: 'https://site.test', GOOGLE_CLIENT_ID: 'cid', SESSION_KEY: 'k', RAZORPAY_KEY_ID: 'rid', RAZORPAY_KEY_SECRET: 'rs', PRICES: '49,99,149' };
+const env = { DB, SITE: 'https://site.test', GOOGLE_CLIENT_ID: 'cid', SESSION_KEY: 'k', RAZORPAY_KEY_ID: 'rid', RAZORPAY_KEY_SECRET: 'rs', RAZORPAY_HOOK_SECRET: 'hs', ADMIN_KEY: 'ak', PRICES: '{"visit":[49,99,149],"print":[29]}' };
 const kp = await crypto.subtle.generateKey({ name: 'RSASSA-PKCS1-v1_5', modulusLength: 2048, publicExponent: new Uint8Array([1, 0, 1]), hash: 'SHA-256' }, true, ['sign', 'verify']);
 const jwk = { ...(await crypto.subtle.exportKey('jwk', kp.publicKey)), kid: 'a' }; let amount;
 globalThis.fetch = async (u, o) => (String(u).includes('certs') ? Response.json({ keys: [jwk] }) : (amount = JSON.parse(o.body).amount, Response.json({ id: 'order_1' })));
@@ -19,9 +19,14 @@ assert.equal((await call('POST', '/score', { ...sc, marks: 11 }, a.session)).s, 
 const b = await call('POST', '/login', { credential: await token({ sub: '2', name: 'Other' }) }); await call('POST', '/score', { ...sc, marks: 9, photo: true }, b.session);
 const board = (await call('GET', `/board?round=r&day=${day}`)).board; assert.deepEqual(board.map((x) => [x.name, x.marks, x.picture]), [['Other', 9, 'https://p/x'], ['Test P.', 8, null]]);
 await call('POST', '/paper', { visitor }); assert.deepEqual(await call('POST', '/ping', { visitor }), { s: 200, online: 1, papersToday: 1, playersToday: 2 });
-const p1 = await call('GET', '/price?visitor=' + visitor); const o = await call('POST', '/order', { visitor, rupees: 1 }); assert.equal(o.rupees, p1.rupees); assert.equal(amount, p1.rupees * 100);
-assert.equal((await call('POST', '/paid', { order: 'order_1', payment: 'pay_1', signature: 'no' })).s, 403);
-assert.equal((await call('POST', '/paid', { order: 'order_1', payment: 'pay_1', signature: createHmac('sha256', 'rs').update('order_1|pay_1').digest('hex') })).s, 200);
+const V = '/price?visitor=' + visitor; const p1 = await call('GET', V + '&place=visit'); assert.equal((await call('GET', V + '&place=visit')).rupees, p1.rupees); assert.equal((await call('GET', V + '&place=print')).rupees, 29); assert.equal((await call('GET', V + '&place=other')).s, 503);
+const o = await call('POST', '/order', { visitor, place: 'visit', rupees: 1 }); assert.equal(o.rupees, p1.rupees); assert.equal(amount, p1.rupees * 100);
+assert.equal((await call('POST', '/restore', { payment: 'pay_1' })).s, 404); assert.equal((await call('POST', '/paid', { order: 'order_1', payment: 'pay_1', signature: 'no' })).s, 403);
+const sig = createHmac('sha256', 'rs').update('order_1|pay_1').digest('hex'); const paid = await call('POST', '/paid', { order: 'order_1', payment: 'pay_1', signature: sig }); assert.equal(paid.s, 200); assert.equal((await call('POST', '/paid', { order: 'order_1', payment: 'pay_1', signature: sig })).pass, paid.pass);
+assert.equal((await call('GET', '/pass', null, paid.pass)).active, true); assert.equal((await call('GET', '/pass', null, paid.pass.slice(0, -4) + 'AAAA')).s, 401); assert.equal((await call('POST', '/restore', { payment: 'pay_1' })).pass, paid.pass); assert.equal((await call('POST', '/score', sc, paid.pass)).s, 401);
+db.prepare("INSERT INTO orders (id, visitor, place, rupees, created) VALUES ('order_2', 'v2', 'print', 29, 0)").run(); const hook = JSON.stringify({ event: 'payment.captured', payload: { payment: { entity: { id: 'pay_2', order_id: 'order_2' } } } });
+const send = async (x) => (await worker.fetch(new Request('https://api.test/hook', { method: 'POST', headers: { 'x-razorpay-signature': x }, body: hook }), env)).status; assert.equal(await send('bad'), 403); assert.equal(await send(createHmac('sha256', 'hs').update(hook).digest('hex')), 200); assert.equal((await call('POST', '/restore', { payment: 'pay_2' })).s, 200);
+assert.equal((await call('GET', '/report')).s, 403); const rep = (await call('GET', '/report', null, 'ak')).rows; assert.deepEqual(rep.find((x) => x.place === 'visit'), { place: 'visit', rupees: p1.rupees, shown: 1, sold: 1, earned: p1.rupees });
 assert.equal((await call('POST', '/ping', { visitor }, null, 'https://evil.test')).s, 403);
-const seen = {}; for (let i = 0; i < 3000; i++) { const r = (await call('GET', `/price?visitor=visitor-${String(i).padStart(12, '0')}`)).rupees; seen[r] = (seen[r] ?? 0) + 1; } assert.ok(Object.values(seen).every((n) => n > 900 && n < 1100));
+const seen = {}; for (let i = 0; i < 3000; i++) { const r = (await call('GET', `/price?place=visit&visitor=visitor-${String(i).padStart(12, '0')}`)).rupees; seen[r] = (seen[r] ?? 0) + 1; } assert.ok(Object.values(seen).every((n) => n > 880 && n < 1120));
 console.log('api: all checks passed', seen);

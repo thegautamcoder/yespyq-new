@@ -1,4 +1,6 @@
 // Blog: short, practical articles on using previous-year questions. Written as Markdown in content/blog, turned into small files at build.
+import { Meta } from '../components/Meta';
+import { T } from '../lib/titles';
 import { useState, type MouseEvent } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { blogIndex, blogPost, examUrl, getExam, siteSummary, type BlogMeta, type Exam } from '../data';
@@ -30,7 +32,7 @@ export function BlogIndex() {
     <div className="page blog-page">
       <header className="l2-band blog-band">
         <Breadcrumb items={[{ label: 'Blog' }]} />
-        <h1>Get more out of every previous-year question</h1>
+        <Meta {...T.page.blog} /><h1>Get more out of every previous-year question</h1>
         <p>Short, practical guides on how to practise PYQs: what to solve, in what order, and what to do after you get one wrong.</p>
         <div className="blog-band-facts"><span><b>{posts.length}</b>guides</span><span><b>{cats.length}</b>topics</span><span><b>3–5</b>minutes each</span></div>
       </header>
@@ -60,7 +62,7 @@ export function BlogPostPage() {
       <Breadcrumb items={[{ label: 'Blog', to: '/blog' }, { label: post.category }]} />
       <header className="blog-head">
         <span className="blog-cat">{post.category}</span>
-        <h1>{post.title}</h1>
+        <Meta {...T.post(post.title, post.description)} /><h1>{post.title}</h1>
         <p className="lead">{post.description}</p>
         <span className="blog-meta"><Icon name="clock" size={14} />{post.minutes} min read</span>
       </header>

@@ -1,3 +1,5 @@
+import { Meta } from '../components/Meta';
+import { T } from '../lib/titles';
 import { useEffect, useRef, useState } from 'react';
 import { ExamLogo, photoStyle } from '../components/ExamLogo';
 import { Link, Navigate, useLocation, useParams } from 'react-router-dom';
@@ -56,7 +58,7 @@ export default function QuestionPage() {
             <Ring value={cp.right} max={cp.total} size={62} stroke={6}><b>{cp.pct}%</b></Ring>
             <div className="l2-band-title">
               <span className="band-exam"><ExamLogo exam={exam} size={28} />{exam.name} · {subject.name}</span>
-              <h1>{chapter.name}</h1>
+              <Meta {...T.chapter(exam, subject.name, chapter.name, all.length)} /><h1>{chapter.name}</h1>
             </div>
             <div className="l2-band-facts">
               <span><b>{cp.right}</b>/{cp.total}<i>mastered</i></span>

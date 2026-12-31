@@ -4,7 +4,8 @@ compatibility_date = "2025-01-01"
 [vars]
 SITE = ""             # the site's address, e.g. https://example.com
 GOOGLE_CLIENT_ID = ""
-PRICES = ""           # rupees, comma separated; each visitor is always shown the same one
+PRICES = ''           # rupees to try at each place, e.g. '{"visit":[49,99],"print":[29,49],"default":[49]}'
+PASS_DAYS = "365"
 [[d1_databases]]
 binding = "DB"
 database_name = "web"

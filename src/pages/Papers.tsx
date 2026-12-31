@@ -1,3 +1,5 @@
+import { Meta } from '../components/Meta';
+import { T } from '../lib/titles';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { LANG_LABEL, examHasContent, examTotal, examUrl, formatDate, getExam, getGroup, getPaper, getPapers, hasPapers, paperQuestions, papersUrl, paperUrl, type Exam, type Paper, type PaperInfo } from '../data';
 import { fmtDur, loadAttempt, summarise } from '../lib/test';
@@ -77,7 +79,7 @@ export default function PapersPage() {
         <Breadcrumb items={[{ label: getGroup(exam.group)!.name, to: `/#${exam.group}` }, { label: exam.name, to: examUrl(exam) }, { label: 'Paper-wise' }]} />
         <div className="l2-band-row">
           <ExamLogo exam={exam} size={62} className="ready" />
-          <div className="l2-band-title"><h1>{exam.name} previous year papers</h1><span>Every paper with questions in order. Practise freely, download, or take it as a timed test.</span></div>
+          <div className="l2-band-title"><Meta {...T.papers(exam)} /><h1>{exam.name} previous year papers</h1><span>Every paper with questions in order. Practise freely, download, or take it as a timed test.</span></div>
           <Link className="btn l2-band-btn" to={examUrl(exam)}><Icon name="list" />Chapter-wise</Link>
         </div>
         {examHasContent(exam) && (
@@ -151,7 +153,7 @@ export function PaperPage() {
           <Breadcrumb items={[{ label: getGroup(exam.group)!.name, to: `/#${exam.group}` }, { label: exam.name, to: examUrl(exam) }, { label: 'Paper-wise', to: papersUrl(exam) }, { label: paper.short }]} />
           <div className="l2-band-row">
             <DateBlock p={paper} />
-            <div className="l2-band-title"><h1>{paper.name}</h1><span>{allQs.length} questions in paper order · {paper.languages.map((l) => LANG_LABEL[l] ?? l).join(', ')}</span></div>
+            <div className="l2-band-title"><Meta {...T.paper(paper.name, allQs.length)} /><h1>{paper.name}</h1><span>{allQs.length} questions in paper order · {paper.languages.map((l) => LANG_LABEL[l] ?? l).join(', ')}</span></div>
             <Ring value={cp.right} max={cp.total} size={62} stroke={6}><b>{cp.pct}%</b></Ring>
           </div>
           <div className="l2-band-stats">

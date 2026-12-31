@@ -11,6 +11,7 @@
 // Also the single place a question's address (slug) is built. Run: npm run build:data
 import { readFileSync, writeFileSync, mkdirSync, rmSync, existsSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
+import { HOME, T } from '../src/lib/titles.ts';
 import { gzipSync } from 'node:zlib';
 import { marked } from 'marked';
 
@@ -29,7 +30,7 @@ const moreFile = (examId) => join(CONTENT, 'more', examId + '.json');
 const questions = everything.filter((q) => ['pass', 'auto'].includes(qc[q.id]?.status));
 
 /* ── addresses ── */
-export const RESERVED = ['past-years', 'room', 'pyq-party', 'blog', 'print', 'print-pyq', 'pyq-book', 'search', 'login', 'credits', 'test-series', 'tests', 'test-analysis', 'qc', 'assets', 'photos', 'exam-logos', 'sample-images', 'data', 'pyq', 'practice'];
+export const RESERVED = ['past-years', 'room', 'pyq-party', 'blog', 'print', 'print-pyq', 'pyq-book', 'search', 'login', 'credits', 'about', 'privacy', 'terms', 'test-series', 'tests', 'test-analysis', 'qc', 'assets', 'photos', 'exam-logos', 'sample-images', 'data', 'pyq', 'practice'];
 export const BRANDS = ['allen', 'pw', 'physicswallah', 'wallah', 'aakash', 'fiitjee', 'unacademy', 'byju', 'byjus', 'vedantu', 'examside', 'examgoal', 'narayana', 'chaitanya', 'embibe', 'testbook', 'doubtnut', 'toppr', 'careers360', 'mathongo', 'vidyamandir', 'bansal', 'etoos'];
 const SKIP = new Set(['a', 'an', 'the', 'of', 'is', 'are', 'in', 'on', 'to', 'and', 'that', 'its', 'which', 'following', 'such', 'as', 'with', 'for', 'by', 'at', 'if', 'then']);
 const NAME_MAX = 60;
@@ -104,7 +105,8 @@ function prepare(list) {
 const mainSet = prepare(questions); const baseByExam = new Map();
 for (const q of mainSet) { const l = baseByExam.get(q.exam); if (l) l.push(q); else baseByExam.set(q.exam, [q]); }
 
-const site = { total: 0, exams: {} }; const loc = {}; const qRoutes = []; let offered = everything.length; const routes = new Set(['/', '/search', '/login', '/credits', '/tests', '/pyq-party', ...['party', 'builder', 'history', 'bookmarks', 'notes', 'goals', 'settings'].map((p) => `/pyq-party/${p}`), '/print-pyq', '/pyq-book']);
+const metaOf = {}; const setMeta = (route, m) => { metaOf[route] = [m.title, m.desc]; };   // written into each page's own file by static-routes.mjs
+const site = { total: 0, exams: {} }; const loc = {}; const qRoutes = []; let offered = everything.length; const routes = new Set(['/', '/search', '/login', '/credits', '/about', '/privacy', '/terms', '/tests', '/pyq-party', ...['party', 'builder', 'history', 'bookmarks', 'notes', 'goals', 'settings'].map((p) => `/pyq-party/${p}`), '/print-pyq', '/pyq-book']);
 for (const exam of catalog.exams) {
   const base = `/past-years/${exam.group}/${exam.id}`, papersBase = `/past-years/year-wise/${exam.group}/${exam.id}`;
   routes.add(base); routes.add(papersBase); routes.add(base + '/pdfs');
@@ -181,6 +183,10 @@ for (const exam of catalog.exams) {
     if (books.length) { write(`book/${exam.id}.json`, books); routes.add(`/pyq-book/${exam.id}`); site.books = (site.books ?? 0) + books.length; }
   }
   write(`exam/${exam.id}.json`, index);
+  { const ys = all.map((q) => q.year).filter(Boolean); const lo = ys.length ? ys.reduce((a, b) => Math.min(a, b)) : null, hi = ys.length ? ys.reduce((a, b) => Math.max(a, b)) : null;
+    setMeta(base, T.exam(exam, all.length, lo, hi)); setMeta(papersBase, T.papers(exam)); setMeta(`/tests/${exam.id}`, T.tests(exam)); setMeta(`/pyq-book/${exam.id}`, T.books(exam));
+    for (const s of exam.subjects) { setMeta(`${base}/${s.id}`, T.subject(exam, s.name)); for (const u of s.units) for (const c of u.chapters) { const x = index.chapters[`${s.id}/${c.id}`]; if (x) setMeta(`${base}/${s.id}/${c.id}`, T.chapter(exam, s.name, c.name, x.stats.total, x.stats.minYear, x.stats.maxYear)); } }
+    for (const p of index.papers) setMeta(`${papersBase}/${p.id}`, T.paper(p.name, p.count)); }
   // one line per question: text, topic, paper (a bare year where there is no paper name, to keep the file small), address
   write(`search/${exam.id}.json`, all.map((q) => [stripHtml(q.content.english ?? Object.values(q.content)[0] ?? '').slice(0, exam.lazy ? 160 : 220), q.topic ?? '', exam.paperwise === false ? q.year ?? 0 : paperName(q), q.url]));
   // "hot" chapters: biggest share of the latest paper; for exams without dated papers, simply the chapters holding the most questions (share of the whole bank)
@@ -202,7 +208,7 @@ if (existsSync(blogDir)) for (const f of readdirSync(blogDir).filter((x) => x.en
   // only exams that are live get a "practise now" button
   const exams = (fm.exams ?? '').replace(/[\[\]]/g, '').split(',').map((x) => x.trim()).filter((id) => catalog.exams.some((e) => e.id === id && e.subjects.length));
   const meta = { slug: fm.slug, title: fm.title, description: fm.description ?? '', category: fm.category ?? 'PYQ method', exams, minutes: Number(fm.minutes) || 4 };
-  posts.push(meta); write(`blog/${fm.slug}.json`, { ...meta, html: marked.parse(m[2]) }); routes.add(`/blog/${fm.slug}`);
+  posts.push(meta); write(`blog/${fm.slug}.json`, { ...meta, html: marked.parse(m[2]) }); routes.add(`/blog/${fm.slug}`); setMeta(`/blog/${fm.slug}`, T.post(meta.title, meta.description));
 }
 if (posts.length) { write('blog/index.json', posts); routes.add('/blog'); }
 write('routes.txt', [...routes].join('\n') + '\n'); write('routes-q.txt', qRoutes.join('\n') + '\n');
@@ -210,3 +216,6 @@ console.log(`images: ${ownImg} served from our own copies; ${heldForImages} ques
 console.log(`blog: ${posts.length} articles`);
 console.log(`data: ${site.total} of ${offered} questions live, ${Object.keys(site.exams).length} exams, ${routes.size} pages + ${qRoutes.length} question addresses, ${files} files, ${(bytes / 1e6).toFixed(0)} MB`);
 writeFileSync(join(CONTENT, 'image-used.json'), JSON.stringify([...usedImg]));   // static-routes.mjs publishes only these
+setMeta('/', HOME); setMeta('/tests', T.tests()); setMeta('/blog', T.page.blog); setMeta('/print-pyq', T.page.print); setMeta('/pyq-party', T.page.party); setMeta('/pyq-party/party', T.page.party);
+for (const k of ['about', 'privacy', 'terms']) setMeta(`/${k}`, T.page[k]);
+writeFileSync(join(CONTENT, 'page-meta.json'), JSON.stringify(metaOf));
