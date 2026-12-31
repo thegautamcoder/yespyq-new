@@ -66,7 +66,7 @@ const gradable = (q) => q.answer != null && q.type !== 'other';
 const shard = (id) => { let h = 0; for (const ch of id) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return h % 256; };
 
 rmSync(OUT, { recursive: true, force: true });
-const PACKED = /^(ch|paper|search|exam|loc|cat|book)\//;
+const PACKED = /^(ch|paper|search|exam|loc|cat|book|year)\//;
 const KEY = [0x59, 0x50, 0x71, 0x21, 0xa7, 0x3c, 0x11, 0xe4, 0x6b, 0x92, 0x0d, 0xf5, 0x38, 0xc1, 0x7e, 0x84];   // same bytes in src/data/index.ts
 const pack = (text) => { const b = gzipSync(Buffer.from(text), { level: 9 }); for (let i = 0; i < b.length; i++) b[i] ^= KEY[i % KEY.length]; return b; };
 let bytes = 0, files = 0;
@@ -135,6 +135,10 @@ for (const exam of catalog.exams) {
       for (const q of list) (loc[shard(q.id)] ??= {})[q.id] = [q.exam, q.subject, q.chapter, q.url];
     }
   }
+  // Year filter (Tests, PYQ Party): how many answerable questions each year has, and their ids by chapter in a file of its own, loaded only when a year is picked.
+  { const by = {}; index.yearCounts = {};
+    for (const q of all) if (q.year && gradable(q)) { ((by[q.year] ??= {})[`${q.subject}/${q.chapter}`] ??= []).push(q.id); index.yearCounts[q.year] = (index.yearCounts[q.year] ?? 0) + 1; }
+    if (Object.keys(by).length) write(`year/${exam.id}.json`, by); }
   const papers = new Map();
   // Exams without paper dates (paperwise: false) are offered chapter-wise only: no paper files, nothing stored twice.
   if (exam.paperwise !== false) for (const q of all) { let p = papers.get(q.paper); if (!p) papers.set(q.paper, p = { id: q.paper, exam: q.exam, year: q.year, paperDate: q.paperDate, shift: q.shift, name: paperName(q), short: paperShort(q), languages: [], count: 0, key: sortKey(q), qs: [] }); p.qs.push(q); p.count++; for (const l of Object.keys(q.content)) if (!p.languages.includes(l)) p.languages.push(l); }

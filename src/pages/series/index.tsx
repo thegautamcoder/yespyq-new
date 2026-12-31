@@ -1,10 +1,11 @@
 // Test catalogue. Everything here is derived from the question data and from the visitor's own attempts: no invented tests, dates or numbers.
 import { useState } from 'react';
-import { Link, Navigate, useParams, useSearchParams } from 'react-router-dom';
-import { PAPER_TEST_MAX, chapterGradable, examHasContent, examsOfGroup, getExam, getGroup, getGroups, getPapers, hasPapers, liveExams, paperUrl, siteSummary, testUrl, type Exam } from '../../data';
-import { describeAttempt, savedAttempts } from '../../lib/room';
+import { Link, Navigate, useNavigate, useParams, useSearchParams } from 'react-router-dom';
+import { getQuestions, ready, yearChoices, yearIds, PAPER_TEST_MAX, chapterGradable, examHasContent, examsOfGroup, getExam, getGroup, getGroups, getPapers, hasPapers, liveExams, paperUrl, siteSummary, testUrl, type Exam } from '../../data';
+import { createCustomTest, describeAttempt, savedAttempts } from '../../lib/room';
 import { ExamSelect } from '../../components/ExamSelect';
-import { useStore } from '../../lib/store';
+import { toast, useStore } from '../../lib/store';
+import { YearSelect } from '../../components/YearSelect';
 import { fmtDur, loadAttempt, loadBest, remainingSec, summarise } from '../../lib/test';
 import { Breadcrumb, Icon } from '../../components/ui';
 import { CountUp, Reveal } from '../../components/motion';
@@ -48,7 +49,7 @@ export function SeriesLanding() {
   const [open, setOpen] = useState(0);
   const [tab, setTab] = useState('all');
   const [showAll, setShowAll] = useState(false);
-  const [roomExam, setRoomExam] = useStore<string>('room:exam', 'jee-main');
+  const [roomExam, setRoomExam] = useStore<string>('room:exam', 'jee-main'); const nav = useNavigate();
   if (pre && examHasContent(pre)) return <Navigate to={`/tests/${pre.id}`} replace />;
   // Counts come from the one-file site summary and from this device's saved attempts; only the visitor's own exam is opened in full.
   const site = siteSummary(); const sum = (id: string) => { const x = site.exams[id] ?? { total: 0, papers: 0, chapters: 0 }; return { ...x, chapters: x.tests ?? x.chapters }; };
@@ -76,7 +77,7 @@ export function SeriesLanding() {
             <span className="eyebrow"><i className="live-dot" />Free · no sign-up · result in seconds</span>
             <h1>Real exam pressure, <em>ten questions at a time.</em></h1>
             <p>Timed tests from previous-year and practice questions. Pick one, race the clock, and see exactly where your marks went.</p>
-            <div className="ts3-for"><span>Show tests for</span><ExamSelect value={mine.id} onChange={setRoomExam} label="Show tests for" /></div>
+            <div className="ts3-for"><span>Show tests for</span><ExamSelect value={mine.id} onChange={setRoomExam} label="Show tests for" /><YearSelect examId={mine.id} value={0} min={10} onChange={(y) => nav(`/tests/${mine.id}?year=${y}`)} /></div>
             <div className="ts3-cta">
               {first && <Link className="btn ts3-go" to={first.url}><Icon name="play" />Start a {first.count}-question test</Link>}
               <Link className="btn ts3-ghost" to={`/tests/${mine.id}`}>All {mine.name} tests<Icon name="chevron" size={14} /></Link>
@@ -151,8 +152,9 @@ export function SeriesLanding() {
 export function SeriesPage() {
   const { series } = useParams();
   const exam = getExam(series);
-  const [tab, setTab] = useState<'chapter' | 'paper' | 'full'>('chapter');
+  const [tab, setTab] = useState<'chapter' | 'paper' | 'full'>('chapter'); const [sp, setSp] = useSearchParams(); const nav = useNavigate();
   if (!exam || !examHasContent(exam)) return <Navigate to="/tests" replace />;
+  const asked = Number(sp.get('year')) || 0; const year = yearChoices(exam.id, 10).some((y) => y.year === asked) ? asked : 0;
   const tests = testsOf(exam); const pace = exam.secondsPerQuestion ?? 120;
   const n = (k: string) => tests.filter((t) => t.kind === k).length;
   const states = tests.map((t) => ({ t, st: stateOf(t) }));
@@ -166,15 +168,34 @@ export function SeriesPage() {
         <div className="ts2-facts"><span><b>{done.length}/{tests.length}</b>tests done</span><span><b>{done.length ? `${Math.round(done.reduce((m, x) => m + x.st.pct, 0) / done.length)}%` : '–'}</b>average score</span></div>
         {next && <Link className="btn cp-white" to={next.t.url}><Icon name="play" />{next.st.s === 'open' ? 'Resume' : done.length ? 'Next' : 'Start with'} {next.t.name}</Link>}
       </section>
-      <div className="seg ts2-tabs"><button className={tab === 'chapter' ? 'on' : ''} onClick={() => setTab('chapter')}>Chapter tests <span className="count">{n('chapter')}</span></button>{hasPapers(exam) && <button className={tab === 'paper' ? 'on' : ''} onClick={() => setTab('paper')}>Past papers <span className="count">{n('paper')}</span></button>}<button className={tab === 'full' ? 'on' : ''} onClick={() => setTab('full')}>Full mocks</button></div>
-      {tab === 'full' ? <div className="empty"><div className="empty-mark"><Icon name="clock" size={26} /></div><h3>Full mocks are coming</h3><p className="muted">They open once the full {exam.name} question bank is in. Until then, {hasPapers(exam) ? 'a past paper is the closest thing' : 'chapter tests cover every topic'}.</p><button className="btn primary" onClick={() => setTab(hasPapers(exam) ? 'paper' : 'chapter')}>{hasPapers(exam) ? 'See past papers' : 'See chapter tests'}</button></div>
-        : <div className="ts2-rows">{states.filter((x) => x.t.kind === tab).map(({ t, st }) => (
+      <div className="ts2-bar"><div className="seg ts2-tabs"><button className={tab === 'chapter' ? 'on' : ''} onClick={() => setTab('chapter')}>Chapter tests <span className="count">{n('chapter')}</span></button>{hasPapers(exam) && <button className={tab === 'paper' ? 'on' : ''} onClick={() => setTab('paper')}>Past papers <span className="count">{n('paper')}</span></button>}<button className={tab === 'full' ? 'on' : ''} onClick={() => setTab('full')}>Full mocks</button></div>{tab !== 'full' && <YearSelect examId={exam.id} value={year} min={10} onChange={(y) => setSp(y ? { year: String(y) } : {}, { replace: true })} />}</div>
+      {year > 0 && tab === 'chapter' ? <YearTests key={year} exam={exam} year={year} start={async (name, ids, count) => {
+        const pick = ids.map((id) => ({ id, r: Math.random() })).sort((a, b) => a.r - b.r).slice(0, count).map((x) => x.id);     // choose first, then load only those
+        const mixed = await ready(() => getQuestions(pick)); if (!mixed.length) return toast('No questions to test here yet.');
+        nav(`/pyq-party/test/${createCustomTest({ id: '', name, examId: exam.id, chapters: [...new Set(mixed.map((q) => `${q.subject}/${q.chapter}`))], topics: [], pool: 'all', difficulty: { easy: true, moderate: true, hard: true }, yearFrom: year, yearTo: year, count, savedAt: 0 }, mixed)}`);
+      }} /> : tab === 'full' ? <div className="empty"><div className="empty-mark"><Icon name="clock" size={26} /></div><h3>Full mocks are coming</h3><p className="muted">They open once the full {exam.name} question bank is in. Until then, {hasPapers(exam) ? 'a past paper is the closest thing' : 'chapter tests cover every topic'}.</p><button className="btn primary" onClick={() => setTab(hasPapers(exam) ? 'paper' : 'chapter')}>{hasPapers(exam) ? 'See past papers' : 'See chapter tests'}</button></div>
+        : <div className="ts2-rows">{states.filter((x) => x.t.kind === tab && (!year || x.t.name.includes(String(year)))).map(({ t, st }) => (
           <Link key={t.key} to={t.url} className={`ts2-row ${st.s}`}>
             {st.s === 'done' ? <Ring value={st.pct} max={100} size={46} stroke={5}><b>{st.pct}</b></Ring> : <span className="ts2-ico"><Icon name={st.s === 'open' ? 'clock' : t.kind === 'paper' ? 'doc' : 'target'} size={20} /></span>}
             <span className="ts2-row-main"><b>{t.name}</b><i>{t.sub} · {t.count} questions · {fmtDur(t.count * pace)}{st.label ? ` · ${st.label}` : ''}</i></span>
             <span className={`btn small ${st.s === 'done' ? '' : 'primary'}`}>{st.s === 'open' ? 'Resume' : st.s === 'done' ? 'See result' : 'Start'}</span>
           </Link>
         ))}</div>}
+    </div>
+  );
+}
+
+/** One year only: a mixed test over the whole year, then every chapter with at least five answerable questions from it. */
+function YearTests({ exam, year, start }: { exam: Exam; year: number; start: (name: string, ids: string[], count: number) => void }) {
+  const by = yearIds(exam.id, year); const all = Object.values(by).flat(); const pace = exam.secondsPerQuestion ?? 120; const big = Math.min(25, all.length);
+  const rows = exam.subjects.flatMap((s) => s.units.flatMap((u) => u.chapters.map((c) => ({ key: `${s.id}/${c.id}`, name: c.name, sub: s.name, ids: by[`${s.id}/${c.id}`] ?? [] })))).filter((r) => r.ids.length >= 5).sort((a, b) => b.ids.length - a.ids.length);
+  const Row = ({ name, sub, count, ids, title }: { name: string; sub: string; count: number; ids: string[]; title: string }) => (
+    <button className="ts2-row new" onClick={() => start(title, ids, count)}><span className="ts2-ico"><Icon name="target" size={20} /></span><span className="ts2-row-main"><b>{name}</b><i>{sub} · {count} questions · {fmtDur(count * pace)}</i></span><span className="btn small primary">Start</span></button>
+  );
+  return (
+    <div className="ts2-rows">
+      <Row name={`${year} mixed test`} sub={`From all ${all.length.toLocaleString('en-IN')} questions of ${year}`} count={big} ids={all} title={`${exam.name} ${year} mixed test`} />
+      {rows.map((r) => <Row key={r.key} name={r.name} sub={`${r.sub} · ${year}`} count={Math.min(10, r.ids.length)} ids={r.ids} title={`${r.name} · ${year}`} />)}
     </div>
   );
 }

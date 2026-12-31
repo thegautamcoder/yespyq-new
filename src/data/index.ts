@@ -17,7 +17,7 @@ type Entry = { v?: unknown; p: Promise<void>; done: boolean };
 const cache = new Map<string, Entry>();
 const known = new Map<string, Question>(); // every question downloaded so far, by id
 // The big data folders are stored compressed and lightly scrambled (see scripts/build-data.mjs): smaller downloads, and not plain text for a copy-bot.
-const PACKED = /^(ch|paper|search|exam|loc|cat|book)\//;
+const PACKED = /^(ch|paper|search|exam|loc|cat|book|year)\//;
 const KEY = [0x59, 0x50, 0x71, 0x21, 0xa7, 0x3c, 0x11, 0xe4, 0x6b, 0x92, 0x0d, 0xf5, 0x38, 0xc1, 0x7e, 0x84];
 async function fetchData(path: string): Promise<unknown> {
   if (automated) return null;
@@ -119,9 +119,13 @@ export function paperName(q: Pick<Question, 'exam' | 'year' | 'paperDate' | 'shi
 
 /* ── per-exam summary: chapter statistics, question ids, paper list (no question text) ── */
 export interface PaperInfo extends Paper { ids: string[]; gradable: number; bySubject: Record<string, number> }
-interface ExamIndex { total: number; years: number[]; subjectLatest: Record<string, number>; chapters: Record<string, { ids: string[]; gradable: number; stats: ChapterStats }>; papers: PaperInfo[] }
+interface ExamIndex { total: number; years: number[]; yearCounts?: Record<string, number>; subjectLatest: Record<string, number>; chapters: Record<string, { ids: string[]; gradable: number; stats: ChapterStats }>; papers: PaperInfo[] }
 const EMPTY_STATS: ChapterStats = { total: 0, papers: 0, years: [], yearsCovered: 0, latest: null, byType: {}, minYear: null, maxYear: null };
 export const examIndex = (examId: string): ExamIndex => load<ExamIndex>(`exam/${examId}.json`) ?? { total: 0, years: [], subjectLatest: {}, chapters: {}, papers: [] };
+/** Years with at least `min` answerable questions, newest first. */
+export const yearChoices = (examId: string, min: number) => Object.entries(examIndex(examId).yearCounts ?? {}).filter(([, n]) => n >= min).map(([y, n]) => ({ year: Number(y), n })).sort((a, b) => b.year - a.year);
+/** Answerable question ids of one year, by "subject/chapter". */
+export const yearIds = (examId: string, year: number): Record<string, string[]> => load<Record<string, Record<string, string[]>>>(`year/${examId}.json`)?.[year] ?? {};
 export const examTotal = (examId: string) => examIndex(examId).total;
 export const chapterStats = (examId: string, subjectId: string, chapterId: string): ChapterStats => examIndex(examId).chapters[`${subjectId}/${chapterId}`]?.stats ?? EMPTY_STATS;
 /** Question ids of a chapter in display order, without downloading the questions. Enough for counts and progress rings. */
