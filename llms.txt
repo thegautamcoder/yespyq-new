@@ -1,0 +1,14 @@
+# YesPYQ
+
+> Previous year questions (PYQs) of Indian exams, sorted by exam, subject and chapter, with answers and, for most, full solutions. Practice and timed tests are free and need no account.
+
+YesPYQ is independent: it is not run by, or linked to, any exam board, government body or testing agency. Sets named "Practice" are not tied to a past paper.
+
+## Main pages
+- [Home](https://yespyq.com/): every exam, by group
+- [Tests](https://yespyq.com/tests/): timed chapter tests and past papers
+- [PYQ Party](https://yespyq.com/pyq-party/): ten questions, a new round every day
+- [PYQ Book](https://yespyq.com/pyq-book/): ready-made sets by year, subject and topic
+- [Print PYQ](https://yespyq.com/print-pyq/): make a question paper and print it or save it as a PDF
+- [Study guides](https://yespyq.com/blog/): how to use previous year questions
+- [About](https://yespyq.com/about/): who runs it and how to report a mistake
