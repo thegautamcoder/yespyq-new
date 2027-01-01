@@ -28,5 +28,6 @@ db.prepare("INSERT INTO orders (id, visitor, place, rupees, created) VALUES ('or
 const send = async (x) => (await worker.fetch(new Request('https://api.test/hook', { method: 'POST', headers: { 'x-razorpay-signature': x }, body: hook }), env)).status; assert.equal(await send('bad'), 403); assert.equal(await send(createHmac('sha256', 'hs').update(hook).digest('hex')), 200); assert.equal((await call('POST', '/restore', { payment: 'pay_2' })).s, 200);
 assert.equal((await call('GET', '/report')).s, 403); const rep = (await call('GET', '/report', null, 'ak')).rows; assert.deepEqual(rep.find((x) => x.place === 'visit'), { place: 'visit', rupees: p1.rupees, shown: 1, sold: 1, earned: p1.rupees });
 assert.equal((await call('POST', '/ping', { visitor }, null, 'https://evil.test')).s, 403);
+assert.equal((await call('GET', '/api' + V + '&place=visit')).rupees, p1.rupees);
 const seen = {}; for (let i = 0; i < 3000; i++) { const r = (await call('GET', `/price?place=visit&visitor=visitor-${String(i).padStart(12, '0')}`)).rupees; seen[r] = (seen[r] ?? 0) + 1; } assert.ok(Object.values(seen).every((n) => n > 880 && n < 1120));
 console.log('api: all checks passed', seen);

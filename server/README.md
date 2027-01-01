@@ -11,3 +11,11 @@ Scores are reported by the browser, so a determined person can fake one. Do not 
 Test: `node server/test.mjs`
 
 Price test results: `curl -H "Authorization: Bearer <ADMIN_KEY>" <address>/report`
+
+## Serving the whole site
+The same worker serves the built site from R2, with the API under `/api`, so `API_URL` is `/api`.
+
+1. `npx wrangler r2 bucket create web`
+2. Make an R2 API token, then `rclone sync <dist> r2:web --checksum --transfers 32` and `rclone sync server/seo r2:web/_seo --checksum`
+3. `npx wrangler deploy`, check the workers.dev address, then point the domain at the worker
+4. Only when search should open: `SEO_WAVE = "1"`, deploy, submit `/sitemap.xml`

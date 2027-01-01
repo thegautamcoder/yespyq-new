@@ -2,6 +2,7 @@
 import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { siteSummary } from '../data';
+import { CONTACT_EMAIL } from '../config';
 import { Meta } from '../components/Meta';
 import { Breadcrumb } from '../components/ui';
 import { toast } from '../lib/store';
@@ -10,7 +11,7 @@ import './blog.css';
 
 const Page = ({ id, title, lead, children }: { id: string; title: string; lead: string; children: ReactNode }) => (
   <div className="page narrow info-page"><Meta {...T.page[id]} /><Breadcrumb items={[{ label: title }]} /><h1>{title}</h1><p className="lead">{lead}</p>{children}
-    <p className="info-links"><Link to="/about">About</Link><Link to="/privacy">Privacy</Link><Link to="/terms">Terms</Link></p></div>
+    <p className="info-links"><Link to="/about">About</Link><Link to="/privacy">Privacy</Link><Link to="/terms">Terms</Link>{CONTACT_EMAIL && <Link to="/contact">Contact</Link>}</p></div>
 );
 
 export function About() {
@@ -27,6 +28,16 @@ export function About() {
       <p>YesPYQ is independent. It is not run by, or linked to, any exam board, government body or testing agency. Exam names and logos belong to their owners and are used only to show which exam a question is for.</p>
       <h2>What it costs</h2>
       <p>Practising is free and needs no account.</p>
+    </Page>
+  );
+}
+
+export function Contact() {
+  return (
+    <Page id="contact" title="Contact" lead="Found a wrong answer, or need help? Write to us.">
+      <p><a className="btn primary" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>
+      <h2>To report a question</h2>
+      <p>Copy the address of the question page into your message and say what looks wrong. That is enough for us to find it.</p>
     </Page>
   );
 }

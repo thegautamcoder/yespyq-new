@@ -8,3 +8,5 @@ export const PASS_NAME = 'YesPYQ Pass';
 export const PASS_UNLOCKS: string[] = [];
 /** Visits on which the pass is offered once. It can always be closed. */
 export const PASS_ASK_ON_VISITS = [2, 3];
+/** Public contact address. Empty = no Contact page and no link to it. Use a site address, not a personal one. */
+export const CONTACT_EMAIL = '';

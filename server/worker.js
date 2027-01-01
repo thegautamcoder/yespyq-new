@@ -10,6 +10,7 @@
 //   POST /paid      { order, payment, signature }        checks Razorpay's signature, returns the pass
 //   POST /restore   { payment }     GET /pass     POST /hook (from Razorpay)     GET /report (owner)
 // Settings: GOOGLE_CLIENT_ID, SITE, PRICES, PASS_DAYS. Secrets: SESSION_KEY, RAZORPAY_KEY_ID, RAZORPAY_KEY_SECRET, RAZORPAY_HOOK_SECRET, ADMIN_KEY.
+import { serveSite } from './site.js';
 const enc = new TextEncoder();
 const b64 = (buf) => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 const unb64 = (s) => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), (c) => c.charCodeAt(0));
@@ -115,7 +116,8 @@ export default {
   async fetch(req, env) {
     const headers = { 'access-control-allow-origin': env.SITE, 'access-control-allow-headers': 'content-type, authorization', 'access-control-allow-methods': 'GET, POST', vary: 'origin', 'content-type': 'application/json', 'cache-control': 'no-store' };
     if (req.method === 'OPTIONS') return new Response(null, { headers });
-    const url = new URL(req.url); const run = routes[`${req.method} ${url.pathname}`];
+    const url = new URL(req.url); if (env.SITE_FILES && !url.pathname.startsWith('/api/')) return serveSite(req, env);     // one worker: the site, and the API under /api
+    url.pathname = url.pathname.replace(/^\/api(?=\/)/, ''); const run = routes[`${req.method} ${url.pathname}`];
     try {
       need(run, 'not found', 404); let body = {}, raw = '';
       if (req.method === 'POST') { need(url.pathname === '/hook' || req.headers.get('origin') === env.SITE, 'wrong site', 403); raw = await req.text(); need(raw.length < 20000, 'too big', 413); try { body = JSON.parse(raw); } catch { throw new Bad(400, 'bad request'); } }

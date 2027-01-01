@@ -6,6 +6,10 @@ SITE = ""             # the site's address, e.g. https://example.com
 GOOGLE_CLIENT_ID = ""
 PRICES = ''           # rupees to try at each place, e.g. '{"visit":[49,99],"print":[29,49],"default":[49]}'
 PASS_DAYS = "365"
+SEO_WAVE = "0"        # 0 hidden from search engines, 1 main pages, 2 JEE and NEET questions, 3 all strong questions
+[[r2_buckets]]
+binding = "SITE_FILES"
+bucket_name = "web"
 [[d1_databases]]
 binding = "DB"
 database_name = "web"

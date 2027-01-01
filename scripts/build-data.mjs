@@ -77,6 +77,8 @@ const write = (path, data) => { const f = join(OUT, path); mkdirSync(dirname(f),
 const imgMap = existsSync(join(CONTENT, 'image-map.json')) ? JSON.parse(readFileSync(join(CONTENT, 'image-map.json'), 'utf8')) : {};
 // Images that carry another company's logo or watermark: any question using one stays off the site.
 const blocked = new Set(existsSync(join(CONTENT, 'image-blocked.json')) ? JSON.parse(readFileSync(join(CONTENT, 'image-blocked.json'), 'utf8')) : []);
+// Solutions written for questions that came without one; each was solved blind and matched the answer key.
+const written = existsSync(join(CONTENT, 'written-solutions.json')) ? JSON.parse(readFileSync(join(CONTENT, 'written-solutions.json'), 'utf8')) : {};
 const usedImg = new Set();
 let ownImg = 0, outsideImg = 0;
 const selfHostLinks = (html) => html.replace(/(<a[^>]+href=")([^"]+\.(?:png|jpe?g|gif|webp|svg))(")/gi, (m, a, u, b) => { const to = imgMap[u.replace(/&amp;/g, '&')]; if (to) { ownImg++; return a + to + b; } outsideImg++; return m; });
@@ -90,6 +92,7 @@ const TAIL_TAG = /(?:<br\s*\/?>|&nbsp;|\s)*\[\s*(?:JEE\s*Mains?|JEE\s*Advanced|J
 function prepare(list) {
   const out = [];
   for (const q of list) {
+    if (q.noSolution && written[q.id]) { q.solution = { english: written[q.id] }; delete q.noSolution; }
     // the paper name typed at the end of the question ("[JEE Main 2019, 9 Jan (Shift 1)]") is already shown as a tag: drop the repeat
     for (const l of Object.keys(q.content ?? {})) q.content[l] = selfHost(q.content[l]).replace(TAIL_TAG, '');
     for (const l of Object.keys(q.solution ?? {})) q.solution[l] = selfHost(q.solution[l]);
@@ -108,6 +111,7 @@ for (const q of mainSet) { const l = baseByExam.get(q.exam); if (l) l.push(q); e
 
 /** A question can be read in English, in Hindi, or in both. Lists follow the language the student picks. */
 const inEn = (q) => !!q.content.english, inHi = (q) => !!q.content.hindi;
+const metaCount = {};
 const metaOf = {}; const setMeta = (route, m) => { metaOf[route] = [m.title, m.desc]; };   // written into each page's own file by static-routes.mjs
 const site = { total: 0, exams: {} }; const loc = {}; const qRoutes = []; let offered = everything.length; const routes = new Set(['/', '/search', '/login', '/credits', '/about', '/privacy', '/terms', '/tests', '/pyq-party', ...['party', 'dashboard', 'builder', 'history', 'bookmarks', 'notes', 'goals', 'settings'].map((p) => `/pyq-party/${p}`), '/print-pyq', '/pyq-book']);
 for (const exam of catalog.exams) {
@@ -213,6 +217,7 @@ for (const exam of catalog.exams) {
     { const seen = new Set(); for (let i = books.length - 1; i >= 0; i--) { if (seen.has(books[i].id)) books.splice(i, 1); else seen.add(books[i].id); } }
     if (books.length) { write(`book/${exam.id}${suffix}.json`, books); routes.add(`/pyq-book/${exam.id}`); site.books = (site.books ?? 0) + books.length; }
   } }
+  for (const [k, c] of Object.entries(index.chapters)) metaCount[`${exam.id}/${k}`] = [c.ids.length, c.langs ? c.gradableIn[0] : c.ids.length];
   write(`exam/${exam.id}.json`, index);
   { const ys = all.map((q) => q.year).filter(Boolean); const lo = ys.length ? ys.reduce((a, b) => Math.min(a, b)) : null, hi = ys.length ? ys.reduce((a, b) => Math.max(a, b)) : null;
     setMeta(base, T.exam(exam, all.length, lo, hi)); setMeta(papersBase, T.papers(exam)); setMeta(`/tests/${exam.id}`, T.tests(exam)); setMeta(`/pyq-book/${exam.id}`, T.books(exam));
@@ -250,3 +255,12 @@ writeFileSync(join(CONTENT, 'image-used.json'), JSON.stringify([...usedImg]));  
 setMeta('/', HOME); setMeta('/tests', T.tests()); setMeta('/blog', T.page.blog); setMeta('/print-pyq', T.page.print); setMeta('/pyq-party', T.page.party); setMeta('/pyq-party/party', T.page.party);
 for (const k of ['about', 'privacy', 'terms']) setMeta(`/${k}`, T.page[k]);
 writeFileSync(join(CONTENT, 'page-meta.json'), JSON.stringify(metaOf));
+// For the Cloudflare worker (server/site.js): chapter lists and wave-1 sitemaps. Kept outside the build, so nothing here is public until the worker serves it.
+{ const S = new URL('../server/seo/', import.meta.url).pathname; rmSync(S, { recursive: true, force: true }); mkdirSync(S + 'exam', { recursive: true }); const SITE = 'https://yespyq.com'; const exams = [], chapters = [];
+  for (const e of catalog.exams) { const x = site.exams[e.id]; if (!x?.total) continue; const base = `/past-years/${e.group}/${e.id}`; exams.push(base);
+    const subs = e.subjects.map((s) => [s.id, s.name, s.units.flatMap((u) => u.chapters).map((c) => { const m = metaCount[`${e.id}/${s.id}/${c.id}`]; if (m?.[0] >= 10) chapters.push(`${base}/${s.id}/${c.id}`); return [c.id, c.name, m?.[0] ?? 0, m?.[1] ?? 0]; }).filter((c) => c[2] > 0)]).filter((s) => s[2].length);
+    writeFileSync(`${S}exam/${e.id}.json`, JSON.stringify({ name: e.name, group: e.group, practice: e.id.endsWith('-practice'), subs })); }
+  const maps = { main: ['/', '/tests', '/pyq-party', '/pyq-book', '/print-pyq', '/blog', '/about'], exams, chapters, articles: posts.map((p) => `/blog/${p.slug}`) };
+  const xml = (tag, item, l) => `<?xml version="1.0" encoding="UTF-8"?>\n<${tag} xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${l.map((u) => `<${item}><loc>${SITE}${u}</loc></${item}>`).join('')}</${tag}>\n`;
+  for (const [k, l] of Object.entries(maps)) writeFileSync(`${S}sitemap-${k}.xml`, xml('urlset', 'url', l)); writeFileSync(`${S}sitemap.xml`, xml('sitemapindex', 'sitemap', Object.keys(maps).map((k) => `/sitemap-${k}.xml`)));
+  console.log('sitemaps:', Object.entries(maps).map(([k, l]) => `${k} ${l.length}`).join(', ')); }

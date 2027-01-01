@@ -12,3 +12,5 @@ content/more-pass.json
 
 content/image-*.json
 content/page-meta.json
+content/written-solutions.json
+server/seo/

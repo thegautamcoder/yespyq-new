@@ -13,9 +13,10 @@ import SearchPage from './pages/Search';
 import { SeriesLanding, SeriesPage } from './pages/series';
 import { Login, Room } from './pages/room';
 import { BlogIndex, BlogPostPage } from './pages/Blog';
-import { About, Privacy, Terms } from './pages/Info';
+import { About, Contact, Privacy, Terms } from './pages/Info';
 import { PassPrompt } from './components/Pass';
 import { useStore } from './lib/store';
+import { CONTACT_EMAIL } from './config';
 import PrintPage from './pages/Print';
 import { BookIndex, BookReader, BookShelf } from './pages/Book';
 
@@ -67,6 +68,7 @@ export default function App() {
         <Route path="/qc" element={<QcPage />} />
         <Route path="/credits" element={<Credits />} />
         <Route path="/about" element={<About />} />
+        {CONTACT_EMAIL && <Route path="/contact" element={<Contact />} />}
         <Route path="/privacy" element={<Privacy />} />
         <Route path="/terms" element={<Terms />} />
         <Route path="/login" element={<Login />} />
