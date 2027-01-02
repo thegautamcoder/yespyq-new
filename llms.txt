@@ -12,3 +12,4 @@ YesPYQ is independent: it is not run by, or linked to, any exam board, governmen
 - [Print PYQ](https://yespyq.com/print-pyq/): make a question paper and print it or save it as a PDF
 - [Study guides](https://yespyq.com/blog/): how to use previous year questions
 - [About](https://yespyq.com/about/): who runs it and how to report a mistake
+- [YouTube](https://www.youtube.com/@yespyqcom): our own channel, short videos
