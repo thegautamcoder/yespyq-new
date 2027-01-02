@@ -10,6 +10,8 @@ YesPYQ is independent: it is not run by, or linked to, any exam board, governmen
 - [PYQ Party](https://yespyq.com/pyq-party/): ten questions from one chapter, a new chapter every day
 - [PYQ Book](https://yespyq.com/pyq-book/): ready-made sets by year, subject and topic
 - [Print PYQ](https://yespyq.com/print-pyq/): make a question paper and print it or save it as a PDF
-- [Study guides](https://yespyq.com/blog/): how to use previous year questions
-- [About](https://yespyq.com/about/): who runs it and how to report a mistake
+- [All features](https://yespyq.com/features/): what each one is, who it is for, how to use it step by step, and what it costs
+- [PDF pass](https://yespyq.com/pdf-pass/): what is free, what is paid, and the price of every pass (the first PDF is free; a pass is one payment for 1 year)
+- [Blog](https://yespyq.com/blog/): study guides and chapter weightage reports
+- [About](https://yespyq.com/about/): what YesPYQ is, where the questions come from and how to report a mistake
 - [YouTube](https://www.youtube.com/@yespyqcom): our own channel, short videos
