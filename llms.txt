@@ -7,7 +7,7 @@ YesPYQ is independent: it is not run by, or linked to, any exam board, governmen
 ## Main pages
 - [Home](https://yespyq.com/): every exam, by group
 - [Tests](https://yespyq.com/tests/): timed chapter tests and past papers
-- [PYQ Party](https://yespyq.com/pyq-party/): ten questions, a new round every day
+- [PYQ Party](https://yespyq.com/pyq-party/): ten questions from one chapter, a new chapter every day
 - [PYQ Book](https://yespyq.com/pyq-book/): ready-made sets by year, subject and topic
 - [Print PYQ](https://yespyq.com/print-pyq/): make a question paper and print it or save it as a PDF
 - [Study guides](https://yespyq.com/blog/): how to use previous year questions
